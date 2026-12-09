@@ -1,0 +1,299 @@
+{
+  "format": "gen9championsvgc2026regmc",
+  "games_per_opponent": 100,
+  "sheets": "open",
+  "policies": [
+    "greedy",
+    "search-d1"
+  ],
+  "teams": {
+    "Search/Top 1": {
+      "cells": {
+        "greedy|greedy": {
+          "overall": 60.583333333333336,
+          "spearman": 0.16462372005951137,
+          "blastoise_salamence": 0.39,
+          "by_opponent": {
+            "Charizard Tailwind": 26.0,
+            "Raichu Salamence": 80.0,
+            "Archaludon Rain": 86.0,
+            "Staraptor Raichu": 89.0,
+            "Volcarona Glimmora": 77.0,
+            "Sand": 41.0,
+            "Gengar Perish": 85.0,
+            "Blastoise Salamence": 39.0,
+            "Golisopod Raichu": 78.0,
+            "Sun TR": 66.0,
+            "Tailroom": 37.0,
+            "Snow": 23.0
+          }
+        },
+        "greedy|search-d1": {
+          "overall": 39.5,
+          "spearman": 0.16462372005951137,
+          "blastoise_salamence": 0.01,
+          "by_opponent": {
+            "Charizard Tailwind": 4.0,
+            "Raichu Salamence": 53.0,
+            "Archaludon Rain": 50.0,
+            "Staraptor Raichu": 35.0,
+            "Volcarona Glimmora": 67.0,
+            "Sand": 3.0,
+            "Gengar Perish": 86.0,
+            "Blastoise Salamence": 1.0,
+            "Golisopod Raichu": 72.0,
+            "Sun TR": 44.0,
+            "Tailroom": 42.0,
+            "Snow": 17.0
+          }
+        },
+        "search-d1|greedy": {
+          "overall": 62.5,
+          "spearman": 0.37894736842105264,
+          "blastoise_salamence": 0.47,
+          "by_opponent": {
+            "Charizard Tailwind": 32.0,
+            "Raichu Salamence": 61.0,
+            "Archaludon Rain": 87.0,
+            "Staraptor Raichu": 91.0,
+            "Volcarona Glimmora": 80.0,
+            "Sand": 29.0,
+            "Gengar Perish": 97.0,
+            "Blastoise Salamence": 47.0,
+            "Golisopod Raichu": 50.0,
+            "Sun TR": 73.0,
+            "Tailroom": 50.0,
+            "Snow": 53.0
+          }
+        },
+        "search-d1|search-d1": {
+          "overall": 44.416666666666664,
+          "spearman": 0.2596491228070175,
+          "blastoise_salamence": 0.19,
+          "by_opponent": {
+            "Charizard Tailwind": 16.0,
+            "Raichu Salamence": 39.0,
+            "Archaludon Rain": 66.0,
+            "Staraptor Raichu": 32.0,
+            "Volcarona Glimmora": 73.0,
+            "Sand": 9.0,
+            "Gengar Perish": 97.0,
+            "Blastoise Salamence": 19.0,
+            "Golisopod Raichu": 37.0,
+            "Sun TR": 65.0,
+            "Tailroom": 43.0,
+            "Snow": 37.0
+          }
+        }
+      },
+      "robust": {
+        "greedy": {
+          "mean": 50.04166666666667,
+          "min": 39.5,
+          "worst_vs": "search-d1"
+        },
+        "search-d1": {
+          "mean": 53.45833333333333,
+          "min": 44.416666666666664,
+          "worst_vs": "search-d1"
+        },
+        "all": {
+          "mean": 51.75,
+          "min": 39.5
+        }
+      }
+    },
+    "Fixtures/Sand": {
+      "cells": {
+        "greedy|greedy": {
+          "overall": 53.833333333333336,
+          "spearman": null,
+          "blastoise_salamence": 0.42,
+          "by_opponent": {
+            "Charizard Tailwind": 16.0,
+            "Raichu Salamence": 66.0,
+            "Archaludon Rain": 62.0,
+            "Staraptor Raichu": 59.0,
+            "Volcarona Glimmora": 67.0,
+            "Sand": 32.0,
+            "Gengar Perish": 80.0,
+            "Blastoise Salamence": 42.0,
+            "Golisopod Raichu": 63.0,
+            "Sun TR": 71.0,
+            "Tailroom": 57.0,
+            "Snow": 31.0
+          }
+        },
+        "greedy|search-d1": {
+          "overall": 30.5,
+          "spearman": null,
+          "blastoise_salamence": 0.01,
+          "by_opponent": {
+            "Charizard Tailwind": 3.0,
+            "Raichu Salamence": 43.0,
+            "Archaludon Rain": 21.0,
+            "Staraptor Raichu": 35.0,
+            "Volcarona Glimmora": 46.0,
+            "Sand": 19.0,
+            "Gengar Perish": 71.0,
+            "Blastoise Salamence": 1.0,
+            "Golisopod Raichu": 34.0,
+            "Sun TR": 60.0,
+            "Tailroom": 23.0,
+            "Snow": 10.0
+          }
+        },
+        "search-d1|greedy": {
+          "overall": 67.66666666666667,
+          "spearman": null,
+          "blastoise_salamence": 0.61,
+          "by_opponent": {
+            "Charizard Tailwind": 43.0,
+            "Raichu Salamence": 67.0,
+            "Archaludon Rain": 78.0,
+            "Staraptor Raichu": 86.0,
+            "Volcarona Glimmora": 80.0,
+            "Sand": 56.0,
+            "Gengar Perish": 67.0,
+            "Blastoise Salamence": 61.0,
+            "Golisopod Raichu": 86.0,
+            "Sun TR": 79.0,
+            "Tailroom": 50.0,
+            "Snow": 59.0
+          }
+        },
+        "search-d1|search-d1": {
+          "overall": 44.583333333333336,
+          "spearman": null,
+          "blastoise_salamence": 0.17,
+          "by_opponent": {
+            "Charizard Tailwind": 15.0,
+            "Raichu Salamence": 55.0,
+            "Archaludon Rain": 48.0,
+            "Staraptor Raichu": 54.0,
+            "Volcarona Glimmora": 56.0,
+            "Sand": 29.0,
+            "Gengar Perish": 71.0,
+            "Blastoise Salamence": 17.0,
+            "Golisopod Raichu": 67.0,
+            "Sun TR": 64.0,
+            "Tailroom": 33.0,
+            "Snow": 26.0
+          }
+        }
+      },
+      "robust": {
+        "greedy": {
+          "mean": 42.16666666666667,
+          "min": 30.5,
+          "worst_vs": "search-d1"
+        },
+        "search-d1": {
+          "mean": 56.125,
+          "min": 44.583333333333336,
+          "worst_vs": "search-d1"
+        },
+        "all": {
+          "mean": 49.145833333333336,
+          "min": 30.5
+        }
+      }
+    },
+    "Fixtures/Pest Control": {
+      "cells": {
+        "greedy|greedy": {
+          "overall": 44.75,
+          "spearman": null,
+          "blastoise_salamence": 0.72,
+          "by_opponent": {
+            "Charizard Tailwind": 12.0,
+            "Raichu Salamence": 45.0,
+            "Archaludon Rain": 30.0,
+            "Staraptor Raichu": 73.0,
+            "Volcarona Glimmora": 68.0,
+            "Sand": 36.0,
+            "Gengar Perish": 27.0,
+            "Blastoise Salamence": 72.0,
+            "Golisopod Raichu": 86.0,
+            "Sun TR": 37.0,
+            "Tailroom": 20.0,
+            "Snow": 31.0
+          }
+        },
+        "greedy|search-d1": {
+          "overall": 24.833333333333332,
+          "spearman": null,
+          "blastoise_salamence": 0.52,
+          "by_opponent": {
+            "Charizard Tailwind": 1.0,
+            "Raichu Salamence": 26.0,
+            "Archaludon Rain": 16.0,
+            "Staraptor Raichu": 51.0,
+            "Volcarona Glimmora": 10.0,
+            "Sand": 11.0,
+            "Gengar Perish": 20.0,
+            "Blastoise Salamence": 52.0,
+            "Golisopod Raichu": 79.0,
+            "Sun TR": 19.0,
+            "Tailroom": 9.0,
+            "Snow": 4.0
+          }
+        },
+        "search-d1|greedy": {
+          "overall": 53.91666666666667,
+          "spearman": null,
+          "blastoise_salamence": 0.83,
+          "by_opponent": {
+            "Charizard Tailwind": 22.0,
+            "Raichu Salamence": 58.0,
+            "Archaludon Rain": 64.0,
+            "Staraptor Raichu": 65.0,
+            "Volcarona Glimmora": 76.0,
+            "Sand": 57.0,
+            "Gengar Perish": 41.0,
+            "Blastoise Salamence": 83.0,
+            "Golisopod Raichu": 94.0,
+            "Sun TR": 59.0,
+            "Tailroom": 15.0,
+            "Snow": 13.0
+          }
+        },
+        "search-d1|search-d1": {
+          "overall": 37.33333333333333,
+          "spearman": null,
+          "blastoise_salamence": 0.69,
+          "by_opponent": {
+            "Charizard Tailwind": 12.0,
+            "Raichu Salamence": 31.0,
+            "Archaludon Rain": 62.0,
+            "Staraptor Raichu": 59.0,
+            "Volcarona Glimmora": 24.0,
+            "Sand": 17.0,
+            "Gengar Perish": 36.0,
+            "Blastoise Salamence": 69.0,
+            "Golisopod Raichu": 87.0,
+            "Sun TR": 42.0,
+            "Tailroom": 4.0,
+            "Snow": 5.0
+          }
+        }
+      },
+      "robust": {
+        "greedy": {
+          "mean": 34.791666666666664,
+          "min": 24.833333333333332,
+          "worst_vs": "search-d1"
+        },
+        "search-d1": {
+          "mean": 45.625,
+          "min": 37.33333333333333,
+          "worst_vs": "search-d1"
+        },
+        "all": {
+          "mean": 40.208333333333336,
+          "min": 24.833333333333332
+        }
+      }
+    }
+  }
+}

@@ -50,8 +50,8 @@ def analyse(g, own_role: str) -> dict:
                 leads[role].append(species)
             elif turn == 1 and role == own_role:
                 t1_switch_in.append(species)
-        elif kind == "-boost" and len(m) > 5 and m[2].startswith(own_role) and "Competitive" in "|".join(m[5:]):
-            competitive = True
+        elif kind == "-ability" and len(m) > 3 and m[2].startswith(own_role) and m[3] == "Competitive":
+            competitive = True                  # "|-ability|p1a: Empoleon|Competitive|boost", then "|-boost|...|spa|2"
     return {"own_lead": leads[own_role], "foe_lead": leads[foe_role], "t1_switch_in": t1_switch_in,
             "competitive": competitive}
 

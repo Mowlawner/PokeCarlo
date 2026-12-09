@@ -259,6 +259,20 @@ the Battle Lab (Spearman -0.08 vs 0.59), and `search` (depth 2) is ~6x slower wi
 Speed: calcs are memoised across the positions of one search, and leaves are scored by the same scorer
 with fewer options. Timings are in `results/2026-12-10-search-bot.md`.
 
+## Cross-play and closed team sheets
+
+- `eval --pool battle-lab ... --matrix greedy search-d1` plays every team with our policy x their policy for all
+  pairs and prints the matrix with a robust score (mean and minimum across the opponent policies), plus Spearman
+  and the Blastoise Salamence rate per cell. `--opponent-policy` sets one opponent policy for a single run.
+- `--sheets open|closed` (default open, the VGC default). Closed makes both players reject Showdown's open-team-sheet
+  request: a bot sees only species at preview and learns moves, items and abilities as they are revealed. The bot
+  keeps a belief over each foe's set from the usage stats (`SetGuesser`: spread, ability, item, four moves, and whether
+  it holds its Mega stone), samples one set per foe per game and corrects it on reveals; `greedy-mode` and
+  `search-d1-mode` use the most likely set instead. Results are cached per sheets mode.
+- `benchmarks/compare_sheets.py` compares two matrix files (open vs closed); `benchmarks/pest_lines.py` counts the
+  Pest Control lines (Empoleon into Intimidate, Tsareena vs Fake Out) from battle logs. Results and caveats:
+  `results/2026-12-10-cross-play-closed-sheets.md`.
+
 ## Battle Lab benchmark
 
 `benchmarks/battle-lab-team-sheets.md` holds the 12 PokéSynergy Battle Lab opponents (Reg M-C): two exact

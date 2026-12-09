@@ -1,0 +1,57 @@
+{
+  "games_per_opponent": 25,
+  "configs": {
+    "greedy|open": {
+      "n": 300,
+      "wins": 122,
+      "intim": 162,
+      "empo_in_intim": 47,
+      "no_intim": 138,
+      "empo_in_no": 58,
+      "fo": 223,
+      "tsa_back_fo": 140,
+      "tsa_lead_fo": 83,
+      "tsa_t1": 4,
+      "comp": 64
+    },
+    "greedy|closed": {
+      "n": 300,
+      "wins": 97,
+      "intim": 191,
+      "empo_in_intim": 61,
+      "no_intim": 109,
+      "empo_in_no": 55,
+      "fo": 223,
+      "tsa_back_fo": 144,
+      "tsa_lead_fo": 79,
+      "tsa_t1": 7,
+      "comp": 72
+    },
+    "search-d1|open": {
+      "n": 300,
+      "wins": 102,
+      "intim": 162,
+      "empo_in_intim": 47,
+      "no_intim": 138,
+      "empo_in_no": 58,
+      "fo": 223,
+      "tsa_back_fo": 140,
+      "tsa_lead_fo": 83,
+      "tsa_t1": 6,
+      "comp": 57
+    },
+    "search-d1|closed": {
+      "n": 300,
+      "wins": 100,
+      "intim": 188,
+      "empo_in_intim": 48,
+      "no_intim": 112,
+      "empo_in_no": 54,
+      "fo": 220,
+      "tsa_back_fo": 146,
+      "tsa_lead_fo": 74,
+      "tsa_t1": 10,
+      "comp": 59
+    }
+  }
+}
