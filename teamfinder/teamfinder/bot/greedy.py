@@ -132,11 +132,28 @@ class GreedyPolicy:
     def on_team(self, team: Team) -> None:
         self.own_sets = {to_id(s.species): s for s in team.sets}
 
+    # ---- per-battle randomness (common random numbers): each battle gets its own generators from a given seed, so
+    # a battle's sampled choices don't depend on what other battles on the same policy drew, or in which order
+    def begin_battle(self, tag: str, seed: int) -> None:
+        self._battle_rngs = getattr(self, "_battle_rngs", {})
+        self._battle_rngs[tag] = (random.Random(seed), random.Random(seed + 1), random.Random(seed + 2))
+
+    def focus(self, tag: str) -> None:
+        """Switch the policy's generators to this battle's (decisions are synchronous, so no interleaving)."""
+        rngs = getattr(self, "_battle_rngs", {}).get(tag)
+        if rngs is None:
+            return
+        self.rng, self.guesser.rng = rngs[0], rngs[1]
+        if hasattr(self, "sim_rng"):
+            self.sim_rng = rngs[2]
+
     def teampreview(self, battle: AbstractBattle, bring: int) -> str:
         from ..battle import preview_order
+        self.focus(battle.battle_tag)
         return preview_order(battle, self._preview_choice(battle, bring))
 
     def choose_move(self, battle: AbstractBattle) -> BattleOrder:
+        self.focus(battle.battle_tag)
         try:
             view = BattleView.build(battle, self.dex, self.guesser, self.own_sets)
             if isinstance(battle, DoubleBattle):

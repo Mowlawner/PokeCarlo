@@ -295,6 +295,21 @@ instead of greedy; it puts the Tsareena switch on top in every seed on the Pest 
 MCTS is **not** better than greedy or search-d1 as a finalist checker and is about 70x slower than search-d1, so it is
 kept for analysis; see `results/2026-12-10-mcts.md`.
 
+## Noise: common random numbers and paired comparisons
+
+A win rate against one opponent is a binomial with a wide interval: +-5 points (95%) takes about 385 games at p = 0.5
+(`benchmark.games_for_halfwidth`), fewer for lopsided matchups. To compare bots or scorers on the same teams:
+
+- `eval --crn SEED` gives game k of every matchup the same Showdown battle PRNG and the same policy generators under
+  every policy, so two policies differ only where their decisions differ. The bot sends `/editbattle reseed` before its
+  first decision. That needs `forcewin: true` on the default group (`symbol: ' '`) in `vendor/pokemon-showdown/config/
+  config.js`, which is gitignored; edit it by hand on a fresh checkout and restart the server. Same seed and index
+  replays the same game at any concurrency (`tests/test_crn.py`). `--crn` is part of the cache key.
+- Policies keep per-battle generators (`GreedyPolicy.begin_battle` / `focus`), so a battle's sampled choices don't depend
+  on what other concurrent battles drew.
+- `benchmark.paired_by_opponent` compares two evaluations opponent by opponent; the mean difference is paired across
+  opponents so the large spread between opponents cancels.
+
 ## Battle Lab benchmark
 
 `benchmarks/battle-lab-team-sheets.md` holds the 12 PokéSynergy Battle Lab opponents (Reg M-C): two exact

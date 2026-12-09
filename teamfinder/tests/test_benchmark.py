@@ -170,3 +170,17 @@ def test_sheets_change_flags_only_moves_beyond_noise():
     c = bm.sheets_change(open_, closed, games=100)
     assert [n for n, _ in c["moved"]] == ["Blastoise Salamence"]
     assert c["overall"] == pytest.approx(30.0 / 12 + 5.0 / 12)
+
+
+def test_games_needed_for_a_five_point_interval():
+    assert bm.games_for_halfwidth(0.5, 0.05) == 385
+    assert bm.games_for_halfwidth(0.1, 0.05) < 140
+    assert abs(bm.halfwidth(200, 400) - 0.048) < 0.002
+
+
+def test_paired_difference_cancels_the_spread_between_opponents():
+    a = {f"o{i}": (w, 400) for i, w in enumerate([40, 200, 360, 120, 300, 80])}
+    b = {n: (w + 20, 400) for n, (w, _) in a.items()}      # B is 5 points better against every opponent
+    r = bm.paired_by_opponent(b, a)
+    assert abs(r["mean"] - 0.05) < 1e-9 and r["ci"][0] > 0.04 and r["ci"][1] < 0.06
+    assert bm.paired_by_opponent(a, a)["mean"] == 0
