@@ -307,3 +307,65 @@ Relaxed Nature
 - Protect
 - Dazzling Gleam
 - Simple Beam
+
+=== [gen9championsvgc2026regmc] Search/Top 1 (reconstructed) ===
+
+Zoroark-Hisui @ Choice Scarf
+Ability: Illusion
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Snarl
+- Shadow Ball
+- Icy Wind
+- Hyper Voice
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 2 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Roost
+
+Maushold @ Wide Lens
+Ability: Technician
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Follow Me
+- Population Bomb
+- Encore
+- Feint
+
+Pyroar @ Pyroarite
+Ability: Unnerve
+Level: 50
+EVs: 4 HP / 2 Def / 32 SpA / 1 SpD / 27 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Overheat
+- Scorching Sands
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 19 HP / 22 Def / 5 SpA / 19 SpD / 1 Spe
+Modest Nature
+- Trick Room
+- Psychic
+- Helping Hand
+- Thunderbolt
+
+Audino @ Audinite
+Ability: Healer
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Trick Room
+- Protect
+- Dazzling Gleam
+- Simple Beam

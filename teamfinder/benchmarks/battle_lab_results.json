@@ -1,0 +1,12 @@
+{
+  "Search/Top 1": {
+    "source": "real Battle Lab results supplied by the user",
+    "team": "Staraptor, Maushold, Audino, Zoroark-Hisui, Farigiraf, Pyroar",
+    "overall": 30.9,
+    "by_opponent": {
+      "Charizard Tailwind": 27, "Raichu Salamence": 54, "Archaludon Rain": 27, "Staraptor Raichu": 30,
+      "Volcarona Glimmora": 81, "Sand": 25, "Gengar Perish": 16, "Blastoise Salamence": 4,
+      "Golisopod Raichu": 14, "Sun TR": 48, "Tailroom": 17, "Snow": 28
+    }
+  }
+}

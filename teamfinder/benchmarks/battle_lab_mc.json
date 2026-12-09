@@ -1,0 +1,939 @@
+{
+  "format": "gen9championsvgc2026regmc",
+  "built_from": "battle-lab-team-sheets.md",
+  "smogon": "gen9championsvgc2026regmc 2026-11 @1630",
+  "teams": [
+    {
+      "number": 1,
+      "name": "Charizard Tailwind",
+      "player": "138mysx",
+      "status": "PARTIAL",
+      "showdown": "Rillaboom @ Sitrus Berry\nAbility: Grassy Surge\nLevel: 50\nEVs: 24 HP / 32 Atk / 1 Def / 1 SpD / 8 Spe\nAdamant Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- U-turn\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 30 HP / 31 Def / 1 SpA / 4 Spe\nModest Nature\n- Heat Wave\n- Weather Ball\n- Ancient Power\n- Protect\n\nKingambit @ Life Orb\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- Protect\n\nSylveon @ Fairy Feather\nAbility: Pixilate\nLevel: 50\nEVs: 7 HP / 32 Def / 20 SpA / 7 Spe\nModest Nature\n- Hyper Beam\n- Hyper Voice\n- Quick Attack\n- Detect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 10 Atk / 4 Def / 20 SpA / 32 Spe\nHasty Nature\n- Hyper Voice\n- Tailwind\n- Double-Edge\n- Protect\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Close Combat\n- Dire Claw\n- Protect\n",
+      "sets": [
+        {
+          "species": "Rillaboom",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Rillaboom",
+            "probability": 0.0355,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        },
+        {
+          "species": "Charizard",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Charizard-Mega-Y",
+            "probability": 0.0636,
+            "nature_matched": true,
+            "source_nature": "Modest",
+            "sheet_nature": "Modest"
+          }
+        },
+        {
+          "species": "Kingambit",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Kingambit",
+            "probability": 0.1065,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        },
+        {
+          "species": "Sylveon",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Sylveon",
+            "probability": 0.0857,
+            "nature_matched": true,
+            "source_nature": "Modest",
+            "sheet_nature": "Modest"
+          }
+        },
+        {
+          "species": "Salamence",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Salamence-Mega",
+            "probability": 0.0117,
+            "nature_matched": true,
+            "source_nature": "Hasty",
+            "sheet_nature": "Hasty"
+          }
+        },
+        {
+          "species": "Sneasler",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Sneasler",
+            "probability": 0.261,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Raichu Salamence",
+      "player": "Luca",
+      "status": "PARTIAL",
+      "showdown": "Salamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 32 HP / 11 Def / 23 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nArcanine-Hisui @ Focus Sash\nAbility: Rock Head\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Flare Blitz\n- Head Smash\n- Extreme Speed\n- Protect\n\nSylveon @ Fairy Feather\nAbility: Pixilate\nLevel: 50\nEVs: 7 HP / 32 Def / 20 SpA / 7 Spe\nModest Nature\n- Hyper Voice\n- Hyper Beam\n- Quick Attack\n- Detect\n\nGholdengo @ Life Orb\nAbility: Good as Gold\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Make It Rain\n- Shadow Ball\n- Nasty Plot\n- Protect\n\nRillaboom @ Miracle Seed\nAbility: Grassy Surge\nLevel: 50\nEVs: 24 HP / 32 Atk / 1 Def / 1 SpD / 8 Spe\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n",
+      "sets": [
+        {
+          "species": "Salamence",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Salamence-Mega",
+            "probability": 0.1565,
+            "nature_matched": true,
+            "source_nature": "Timid",
+            "sheet_nature": "Timid"
+          }
+        },
+        {
+          "species": "Raichu",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Raichu-Mega-Y",
+            "probability": 0.1564,
+            "nature_matched": true,
+            "source_nature": "Timid",
+            "sheet_nature": "Timid"
+          }
+        },
+        {
+          "species": "Arcanine-Hisui",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Arcanine-Hisui",
+            "probability": 0.2947,
+            "nature_matched": true,
+            "source_nature": "Jolly",
+            "sheet_nature": "Jolly"
+          }
+        },
+        {
+          "species": "Sylveon",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Sylveon",
+            "probability": 0.0857,
+            "nature_matched": true,
+            "source_nature": "Modest",
+            "sheet_nature": "Modest"
+          }
+        },
+        {
+          "species": "Gholdengo",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Gholdengo",
+            "probability": 0.0632,
+            "nature_matched": true,
+            "source_nature": "Timid",
+            "sheet_nature": "Timid"
+          }
+        },
+        {
+          "species": "Rillaboom",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Rillaboom",
+            "probability": 0.0355,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Archaludon Rain",
+      "player": "Aditya Subramanian",
+      "status": "PARTIAL",
+      "showdown": "Golisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Leech Life\n- Drill Run\n- Iron Head\n- Protect\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Heat Wave\n- Hurricane\n- Weather Ball\n- Protect\n\nPolitoed @ Mystic Water\nAbility: Drizzle\nLevel: 50\nEVs: 7 HP / 32 SpA / 27 Spe\nModest Nature\n- Muddy Water\n- Ice Beam\n- Weather Ball\n- Protect\n\nArchaludon @ Leftovers\nAbility: Stamina\nLevel: 50\nEVs: 32 HP / 1 Def / 1 SpA / 32 SpD\nBold Nature\n- Dragon Pulse\n- Snarl\n- Electro Shot\n- Protect\n\nGrimmsnarl @ Light Clay\nAbility: Prankster\nLevel: 50\nEVs: 29 HP / 22 Def / 15 SpD\nSassy Nature\n- Light Screen\n- Reflect\n- Parting Shot\n- Spirit Break\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 32 HP / 20 Def / 14 SpD\nBold Nature\n- Psychic\n- Trick Room\n- Protect\n- Grass Knot\n",
+      "sets": [
+        {
+          "species": "Golisopod",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Golisopod-Mega",
+            "probability": 0.2938,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        },
+        {
+          "species": "Charizard",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Charizard-Mega-Y",
+            "probability": 0.0489,
+            "nature_matched": true,
+            "source_nature": "Timid",
+            "sheet_nature": "Timid"
+          }
+        },
+        {
+          "species": "Politoed",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Politoed",
+            "probability": 0.0713,
+            "nature_matched": true,
+            "source_nature": "Modest",
+            "sheet_nature": "Modest"
+          }
+        },
+        {
+          "species": "Archaludon",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Archaludon",
+            "probability": 0.026,
+            "nature_matched": true,
+            "source_nature": "Bold",
+            "sheet_nature": "Bold"
+          }
+        },
+        {
+          "species": "Grimmsnarl",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Grimmsnarl",
+            "probability": 0.0956,
+            "nature_matched": true,
+            "source_nature": "Sassy",
+            "sheet_nature": "Sassy"
+          }
+        },
+        {
+          "species": "Farigiraf",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Farigiraf",
+            "probability": 0.0282,
+            "nature_matched": true,
+            "source_nature": "Bold",
+            "sheet_nature": "Bold"
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Staraptor Raichu",
+      "player": "Lorenzo Arce",
+      "status": "PARTIAL",
+      "showdown": "Milotic @ Sitrus Berry\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 17 Def / 8 SpA / 5 SpD / 4 Spe\nCalm Nature\n- Coil\n- Hypnosis\n- Ice Beam\n- Muddy Water\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 32 HP / 11 Def / 23 Spe\nTimid Nature\n- Zap Cannon\n- Protect\n- Fake Out\n- Focus Blast\n\nCeruledge @ Grassy Seed\nAbility: Flash Fire\nLevel: 50\nEVs: 31 HP / 7 Atk / 24 Def / 3 SpD / 1 Spe\nAdamant Nature\n- Protect\n- Bitter Blade\n- Swords Dance\n- Shadow Sneak\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 29 HP / 1 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Brave Bird\n- Tailwind\n- Protect\n- Close Combat\n\nGholdengo @ Life Orb\nAbility: Good as Gold\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Shadow Ball\n- Nasty Plot\n- Make It Rain\n- Protect\n\nRillaboom @ Miracle Seed\nAbility: Grassy Surge\nLevel: 50\nEVs: 24 HP / 32 Atk / 1 Def / 1 SpD / 8 Spe\nAdamant Nature\n- Wood Hammer\n- Fake Out\n- High Horsepower\n- Grassy Glide\n",
+      "sets": [
+        {
+          "species": "Milotic",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Milotic",
+            "probability": 0.1176,
+            "nature_matched": true,
+            "source_nature": "Calm",
+            "sheet_nature": "Calm"
+          }
+        },
+        {
+          "species": "Raichu",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Raichu-Mega-Y",
+            "probability": 0.1564,
+            "nature_matched": true,
+            "source_nature": "Timid",
+            "sheet_nature": "Timid"
+          }
+        },
+        {
+          "species": "Ceruledge",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Ceruledge",
+            "probability": 0.1962,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        },
+        {
+          "species": "Staraptor",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Staraptor-Mega",
+            "probability": 0.1789,
+            "nature_matched": true,
+            "source_nature": "Jolly",
+            "sheet_nature": "Jolly"
+          }
+        },
+        {
+          "species": "Gholdengo",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Gholdengo",
+            "probability": 0.1031,
+            "nature_matched": true,
+            "source_nature": "Modest",
+            "sheet_nature": "Modest"
+          }
+        },
+        {
+          "species": "Rillaboom",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Rillaboom",
+            "probability": 0.0355,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Volcarona Glimmora",
+      "player": "Yegorushhka",
+      "status": "PARTIAL",
+      "showdown": "Salamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 1 HP / 24 SpA / 9 SpD / 32 Spe\nModest Nature\n- Draco Meteor\n- Hyper Voice\n- Heat Wave\n- Protect\n\nGlimmora @ Glimmoranite\nAbility: Toxic Debris\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Power Gem\n- Sludge Bomb\n- Earth Power\n- Spiky Shield\n\nVolcarona @ Rocky Helmet\nAbility: Flame Body\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nBold Nature\n- Overheat\n- Tailwind\n- Rage Powder\n- Protect\n\nKingambit @ Focus Sash\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Low Kick\n- Protect\n\nBasculegion @ Life Orb\nAbility: Adaptability\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Wave Crash\n- Last Respects\n- Aqua Jet\n- Protect\n\nRillaboom @ Miracle Seed\nAbility: Grassy Surge\nLevel: 50\nEVs: 24 HP / 32 Atk / 1 Def / 1 SpD / 8 Spe\nAdamant Nature\n- Wood Hammer\n- High Horsepower\n- Grassy Glide\n- Fake Out\n",
+      "sets": [
+        {
+          "species": "Salamence",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Salamence-Mega",
+            "probability": 0.0939,
+            "nature_matched": true,
+            "source_nature": "Modest",
+            "sheet_nature": "Modest"
+          }
+        },
+        {
+          "species": "Glimmora",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Glimmora-Mega",
+            "probability": 0.1596,
+            "nature_matched": true,
+            "source_nature": "Timid",
+            "sheet_nature": "Timid"
+          }
+        },
+        {
+          "species": "Volcarona",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Volcarona",
+            "probability": 0.0319,
+            "nature_matched": true,
+            "source_nature": "Bold",
+            "sheet_nature": "Bold"
+          }
+        },
+        {
+          "species": "Kingambit",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Kingambit",
+            "probability": 0.1065,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        },
+        {
+          "species": "Basculegion",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Basculegion",
+            "probability": 0.1363,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        },
+        {
+          "species": "Rillaboom",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Rillaboom",
+            "probability": 0.0355,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Sand",
+      "player": "Joseph Ugarte",
+      "status": "PARTIAL",
+      "showdown": "Excadrill @ Focus Sash\nAbility: Sand Rush\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Iron Head\n- High Horsepower\n- Rock Slide\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Flamethrower\n- Protect\n\nTyranitar @ Tyranitarite\nAbility: Sand Stream\nLevel: 50\nEVs: 18 HP / 16 Atk / 32 Spe\nJolly Nature\n- Rock Slide\n- Knock Off\n- Low Kick\n- Protect\n\nIndeedee @ Choice Scarf\nAbility: Psychic Surge\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Expanding Force\n- Mystical Fire\n- Trick\n- Protect\n\nCorviknight @ Psychic Seed\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 1 Atk / 1 Def / 15 SpD / 17 Spe\nCareful Nature\n- Brave Bird\n- Power Trip\n- Bulk Up\n- Roost\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Dire Claw\n- Close Combat\n- Coaching\n- Protect\n",
+      "sets": [
+        {
+          "species": "Excadrill",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Excadrill",
+            "probability": 0.1073,
+            "nature_matched": true,
+            "source_nature": "Jolly",
+            "sheet_nature": "Jolly"
+          }
+        },
+        {
+          "species": "Salamence",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Salamence-Mega",
+            "probability": 0.1565,
+            "nature_matched": true,
+            "source_nature": "Timid",
+            "sheet_nature": "Timid"
+          }
+        },
+        {
+          "species": "Tyranitar",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Tyranitar-Mega",
+            "probability": 0.228,
+            "nature_matched": true,
+            "source_nature": "Jolly",
+            "sheet_nature": "Jolly"
+          }
+        },
+        {
+          "species": "Indeedee",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Indeedee",
+            "probability": 0.1629,
+            "nature_matched": true,
+            "source_nature": "Modest",
+            "sheet_nature": "Modest"
+          }
+        },
+        {
+          "species": "Corviknight",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Corviknight",
+            "probability": 0.0968,
+            "nature_matched": true,
+            "source_nature": "Careful",
+            "sheet_nature": "Careful"
+          }
+        },
+        {
+          "species": "Sneasler",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Sneasler",
+            "probability": 0.261,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Gengar Perish",
+      "player": "Brady Smith",
+      "status": "PARTIAL",
+      "showdown": "Archaludon @ Leftovers\nAbility: Stamina\nLevel: 50\nEVs: 32 HP / 1 Def / 1 SpA / 32 SpD\nBold Nature\n- Dragon Pulse\n- Flash Cannon\n- Electro Shot\n- Protect\n\nIncineroar @ Passho Berry\nAbility: Intimidate\nLevel: 50\nEVs: 31 HP / 15 Def / 20 SpD\nSassy Nature\n- Fake Out\n- Parting Shot\n- Darkest Lariat\n- Protect\n\nPolitoed @ Sitrus Berry\nAbility: Drizzle\nLevel: 50\nEVs: 31 HP / 23 Def / 12 SpD\nCalm Nature\n- Perish Song\n- Weather Ball\n- Encore\n- Protect\n\nVivillon @ Focus Sash\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Sleep Powder\n- Rage Powder\n- Hurricane\n- Protect\n\nRillaboom @ Eject Button\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 4 Def / 30 SpD\nCareful Nature\n- Fake Out\n- Grassy Glide\n- U-turn\n- Protect\n\nGengar @ Gengarite\nAbility: Cursed Body\nLevel: 50\nEVs: 32 HP / 26 SpD / 8 Spe\nModest Nature\n- Shadow Ball\n- Sludge Bomb\n- Perish Song\n- Protect\n",
+      "sets": [
+        {
+          "species": "Archaludon",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Archaludon",
+            "probability": 0.026,
+            "nature_matched": true,
+            "source_nature": "Bold",
+            "sheet_nature": "Bold"
+          }
+        },
+        {
+          "species": "Incineroar",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Incineroar",
+            "probability": 0.0383,
+            "nature_matched": true,
+            "source_nature": "Sassy",
+            "sheet_nature": "Sassy"
+          }
+        },
+        {
+          "species": "Politoed",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Politoed",
+            "probability": 0.0357,
+            "nature_matched": true,
+            "source_nature": "Calm",
+            "sheet_nature": "Calm"
+          }
+        },
+        {
+          "species": "Vivillon",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Vivillon",
+            "probability": 0.6077,
+            "nature_matched": true,
+            "source_nature": "Timid",
+            "sheet_nature": "Timid"
+          }
+        },
+        {
+          "species": "Rillaboom",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Rillaboom",
+            "probability": 0.0024,
+            "nature_matched": true,
+            "source_nature": "Careful",
+            "sheet_nature": "Careful"
+          }
+        },
+        {
+          "species": "Gengar",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Gengar-Mega",
+            "probability": 0.0922,
+            "nature_matched": true,
+            "source_nature": "Modest",
+            "sheet_nature": "Modest"
+          }
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Blastoise Salamence",
+      "player": "Ze Penguin",
+      "status": "EXACT",
+      "showdown": "Sneasler @ Psychic Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 SpD\nSassy Nature\n- Psychic\n- Follow Me\n- Helping Hand\n- Trick Room\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nKingambit @ Focus Sash\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Low Kick\n- Iron Head\n\nBasculegion @ Life Orb\nAbility: Adaptability\nLevel: 50\nEVs: 13 HP / 32 Atk / 4 Def / 3 SpD / 14 Spe\nAdamant Nature\n- Wave Crash\n- Last Respects\n- Aqua Jet\n- Protect\n\nBlastoise @ Blastoisinite\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Water Spout\n- Aura Sphere\n- Shell Smash\n- Protect\n",
+      "sets": [
+        {
+          "species": "Sneasler",
+          "spread": {
+            "status": "exact",
+            "source": "team sheet (stat points)"
+          }
+        },
+        {
+          "species": "Indeedee-F",
+          "spread": {
+            "status": "exact",
+            "source": "team sheet (stat points)"
+          }
+        },
+        {
+          "species": "Salamence",
+          "spread": {
+            "status": "exact",
+            "source": "team sheet (stat points)"
+          },
+          "ability": {
+            "status": "placeholder",
+            "value": "Intimidate",
+            "note": "source listed only the post-Mega ability; kept as listed"
+          }
+        },
+        {
+          "species": "Kingambit",
+          "spread": {
+            "status": "exact",
+            "source": "team sheet (stat points)"
+          }
+        },
+        {
+          "species": "Basculegion",
+          "spread": {
+            "status": "exact",
+            "source": "team sheet (stat points)"
+          }
+        },
+        {
+          "species": "Blastoise",
+          "spread": {
+            "status": "exact",
+            "source": "team sheet (stat points)"
+          },
+          "ability": {
+            "status": "placeholder",
+            "value": "Torrent",
+            "note": "source listed only the post-Mega ability; kept as listed"
+          }
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Golisopod Raichu",
+      "player": "shaikhvgc786",
+      "status": "PARTIAL",
+      "showdown": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 32 HP / 11 Def / 23 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Protect\n- Encore\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 32 HP / 20 Def / 14 SpD\nBold Nature\n- Trick Room\n- Psychic Noise\n- Thunderbolt\n- Protect\n\nIncineroar @ Expert Belt\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Darkest Lariat\n- Flare Blitz\n- Parting Shot\n- Fake Out\n\nRillaboom @ Life Orb\nAbility: Grassy Surge\nLevel: 50\nEVs: 24 HP / 32 Atk / 1 Def / 1 SpD / 8 Spe\nAdamant Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nMilotic @ Leftovers\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 17 Def / 8 SpA / 5 SpD / 4 Spe\nCalm Nature\n- Coil\n- Muddy Water\n- Hypnosis\n- Protect\n\nGolisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Swords Dance\n- Leech Life\n- Sucker Punch\n- Protect\n",
+      "sets": [
+        {
+          "species": "Raichu",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Raichu-Mega-Y",
+            "probability": 0.1564,
+            "nature_matched": true,
+            "source_nature": "Timid",
+            "sheet_nature": "Timid"
+          }
+        },
+        {
+          "species": "Farigiraf",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Farigiraf",
+            "probability": 0.0282,
+            "nature_matched": true,
+            "source_nature": "Bold",
+            "sheet_nature": "Bold"
+          }
+        },
+        {
+          "species": "Incineroar",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Incineroar",
+            "probability": 0.0181,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        },
+        {
+          "species": "Rillaboom",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Rillaboom",
+            "probability": 0.0355,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        },
+        {
+          "species": "Milotic",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Milotic",
+            "probability": 0.1176,
+            "nature_matched": true,
+            "source_nature": "Calm",
+            "sheet_nature": "Calm"
+          }
+        },
+        {
+          "species": "Golisopod",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Golisopod-Mega",
+            "probability": 0.2938,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Sun TR",
+      "player": "Renny Payumo",
+      "status": "EXACT",
+      "showdown": "Torkoal @ Charcoal\nAbility: Drought\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nQuiet Nature\n- Protect\n- Heat Wave\n- Eruption\n- Weather Ball\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 15 HP / 18 Def / 1 SpA / 32 Spe\nModest Nature\n- Protect\n- Weather Ball\n- Heat Wave\n- Solar Beam\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nJolly Nature\n- Fake Out\n- U-turn\n- Close Combat\n- Dire Claw\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Trick Room\n- Follow Me\n- Helping Hand\n- Psychic\n\nGardevoir @ Gardevoirite\nAbility: Trace\nLevel: 50\nEVs: 32 HP / 22 Def / 6 SpA / 1 SpD / 5 Spe\nQuiet Nature\n- Expanding Force\n- Hyper Voice\n- Trick Room\n- Protect\n\nIncineroar @ Life Orb\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nBrave Nature\n- Fake Out\n- Flare Blitz\n- Throat Chop\n- Close Combat\n",
+      "sets": [
+        {
+          "species": "Torkoal",
+          "spread": {
+            "status": "exact",
+            "source": "team sheet (stat points)"
+          }
+        },
+        {
+          "species": "Charizard",
+          "spread": {
+            "status": "exact",
+            "source": "team sheet (stat points)"
+          },
+          "ability": {
+            "status": "placeholder",
+            "value": "Blaze",
+            "note": "source listed only the post-Mega ability; kept as listed"
+          }
+        },
+        {
+          "species": "Sneasler",
+          "spread": {
+            "status": "exact",
+            "source": "team sheet (stat points)"
+          }
+        },
+        {
+          "species": "Indeedee-F",
+          "spread": {
+            "status": "exact",
+            "source": "team sheet (stat points)"
+          }
+        },
+        {
+          "species": "Gardevoir",
+          "spread": {
+            "status": "exact",
+            "source": "team sheet (stat points)"
+          },
+          "ability": {
+            "status": "placeholder",
+            "value": "Trace",
+            "note": "source listed only the post-Mega ability; kept as listed"
+          }
+        },
+        {
+          "species": "Incineroar",
+          "spread": {
+            "status": "exact",
+            "source": "team sheet (stat points)"
+          }
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Tailroom",
+      "player": "Lightoz",
+      "status": "PARTIAL",
+      "showdown": "Sneasler @ Psychic Seed\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Throat Chop\n- Protect\n\nIndeedee @ Focus Sash\nAbility: Psychic Surge\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Expanding Force\n- Helping Hand\n- Trick Room\n- Protect\n\nSylveon @ Fairy Feather\nAbility: Pixilate\nLevel: 50\nEVs: 7 HP / 32 Def / 20 SpA / 7 Spe\nModest Nature\n- Hyper Voice\n- Hyper Beam\n- Quick Attack\n- Detect\n\nBasculegion @ Life Orb\nAbility: Adaptability\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Wave Crash\n- Last Respects\n- Aqua Jet\n- Protect\n\nDragonite @ Dragoninite\nAbility: Multiscale\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Dragon Pulse\n- Heat Wave\n- Tailwind\n- Protect\n\nIncineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Flare Blitz\n- Throat Chop\n- Fake Out\n- Parting Shot\n",
+      "sets": [
+        {
+          "species": "Sneasler",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Sneasler",
+            "probability": 0.261,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        },
+        {
+          "species": "Indeedee",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Indeedee",
+            "probability": 0.5513,
+            "nature_matched": true,
+            "source_nature": "Timid",
+            "sheet_nature": "Timid"
+          }
+        },
+        {
+          "species": "Sylveon",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Sylveon",
+            "probability": 0.0857,
+            "nature_matched": true,
+            "source_nature": "Modest",
+            "sheet_nature": "Modest"
+          }
+        },
+        {
+          "species": "Basculegion",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Basculegion",
+            "probability": 0.1363,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        },
+        {
+          "species": "Dragonite",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Dragonite-Mega",
+            "probability": 0.2909,
+            "nature_matched": true,
+            "source_nature": "Modest",
+            "sheet_nature": "Modest"
+          }
+        },
+        {
+          "species": "Incineroar",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Incineroar",
+            "probability": 0.0181,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Snow",
+      "player": "Esa Ishaque",
+      "status": "PARTIAL",
+      "showdown": "Froslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 32 HP / 11 Def / 23 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Encore\n- Protect\n\nRillaboom @ Sitrus Berry\nAbility: Grassy Surge\nLevel: 50\nEVs: 24 HP / 32 Atk / 1 Def / 1 SpD / 8 Spe\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nKingambit @ Life Orb\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Swords Dance\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nArcanine-Hisui @ Focus Sash\nAbility: Rock Head\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Flare Blitz\n- Head Smash\n- Extreme Speed\n- Protect\n",
+      "sets": [
+        {
+          "species": "Froslass",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Froslass-Mega",
+            "probability": 0.2325,
+            "nature_matched": true,
+            "source_nature": "Timid",
+            "sheet_nature": "Timid"
+          }
+        },
+        {
+          "species": "Raichu",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Raichu-Mega-Y",
+            "probability": 0.1564,
+            "nature_matched": true,
+            "source_nature": "Timid",
+            "sheet_nature": "Timid"
+          }
+        },
+        {
+          "species": "Rillaboom",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Rillaboom",
+            "probability": 0.0355,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        },
+        {
+          "species": "Kingambit",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Kingambit",
+            "probability": 0.1065,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        },
+        {
+          "species": "Sneasler",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Sneasler",
+            "probability": 0.261,
+            "nature_matched": true,
+            "source_nature": "Adamant",
+            "sheet_nature": "Adamant"
+          }
+        },
+        {
+          "species": "Arcanine-Hisui",
+          "spread": {
+            "status": "guessed",
+            "source": "smogon gen9championsvgc2026regmc 2026-11 @1630",
+            "forme": "Arcanine-Hisui",
+            "probability": 0.2947,
+            "nature_matched": true,
+            "source_nature": "Jolly",
+            "sheet_nature": "Jolly"
+          }
+        }
+      ]
+    }
+  ]
+}
