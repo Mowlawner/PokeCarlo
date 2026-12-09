@@ -1,0 +1,8 @@
+# Keep the fixture's Mega Tyranitar and Excadrill sets, find the other four.
+format = "doubles-md"
+
+[generation]
+seed = 1
+
+[constraints]
+build_around = ["Sand/Tyranitar", "Sand/Excadrill"]

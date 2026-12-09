@@ -21,7 +21,8 @@ DEFAULT_TEAMS = showdown.PACKAGE_ROOT / "my_teams.txt"
 
 
 def _format_args(p: argparse.ArgumentParser) -> None:
-    p.add_argument("--format", default=DEFAULT_FORMAT, help=f"one of {', '.join(FORMATS)} (default {DEFAULT_FORMAT})")
+    p.add_argument("--format", default=None, help=f"one of {', '.join(FORMATS)} (default {DEFAULT_FORMAT}, "
+                                                 "or the config file's)")
     p.add_argument("--month", help="stats month YYYY-MM")
     p.add_argument("--cutoff", type=int, choices=CUTOFFS, help="stats rating cutoff")
     p.add_argument("--stats-format", help="override the Smogon metagame id used for stats")
@@ -33,7 +34,8 @@ def _constraint_args(p: argparse.ArgumentParser) -> None:
     g.add_argument("--allowed-types", nargs="+", default=[])
     g.add_argument("--type-forme", default="base", choices=["base", "battle", "both", "either"])
     g.add_argument("--type-match", default="any", choices=["any", "all"])
-    g.add_argument("--build-around", nargs="+", default=[], help="species names")
+    g.add_argument("--build-around", nargs="+", default=[],
+                   help="species names, or Team/Species to take a full set from the team file")
     for kind in ("species", "items", "moves"):
         g.add_argument(f"--ban-{kind}", nargs="+", default=[])
         g.add_argument(f"--require-{kind}", nargs="+", default=[])
@@ -42,9 +44,11 @@ def _constraint_args(p: argparse.ArgumentParser) -> None:
 
 
 def _constraints(a) -> Constraints:
+    from .config import resolve_build_around
+    tf = TeamFile.load(a.file) if getattr(a, "file", None) else TeamFile.load(DEFAULT_TEAMS)
     return Constraints(
         exclude_top_n=a.exclude_top_n, allowed_types=frozenset(a.allowed_types), type_forme=a.type_forme,
-        type_match=a.type_match, build_around=tuple(a.build_around),
+        type_match=a.type_match, build_around=resolve_build_around(a.build_around, tf),
         banned_species=frozenset(a.ban_species), required_species=frozenset(a.require_species),
         banned_items=frozenset(a.ban_items), required_items=frozenset(a.require_items),
         banned_moves=frozenset(a.ban_moves), required_moves=frozenset(a.require_moves),
@@ -53,7 +57,94 @@ def _constraints(a) -> Constraints:
 
 
 def _spec(a):
-    return get_format(a.format).with_stats(a.month, a.cutoff, a.stats_format)
+    if getattr(a, "config", None):
+        return _run_config(a).spec
+    return get_format(a.format or DEFAULT_FORMAT).with_stats(a.month, a.cutoff, a.stats_format)
+
+
+def _run_config(a):
+    """--config file (if any) merged with CLI flags; CLI format/stats flags override the file."""
+    from dataclasses import replace
+    from .config import RunConfig
+    tf = TeamFile.load(getattr(a, "file", None) or DEFAULT_TEAMS)
+    cfg = RunConfig.load(a.config, tf) if getattr(a, "config", None) else RunConfig()
+    over = {k: v for k, v in (("format", a.format), ("month", a.month), ("cutoff", a.cutoff),
+                              ("stats_format", a.stats_format)) if v is not None}
+    if getattr(a, "seed", None) is not None and hasattr(a, "prior_free_rate"):
+        over["seed"] = a.seed
+    if getattr(a, "prior_free_rate", None) is not None:
+        over["prior_free_rate"] = a.prior_free_rate
+    if getattr(a, "include_unused", False):
+        over["include_unused"] = True
+    cfg = replace(cfg, **over)
+    if hasattr(a, "exclude_top_n"):
+        cfg = cfg.with_constraints(_constraints(a))
+    return cfg
+
+
+def _pool_for(cfg):
+    dex = Dex.load(cfg.spec.sim_format)
+    return CandidatePool.build(UsageStats.load(cfg.spec.stats), dex, cfg.constraints,
+                               include_unused=cfg.include_unused)
+
+
+def _team_line(t, dex) -> str:
+    megas = set(t.megas(dex))
+    return ", ".join(s.species + ("*" if dex.mega_forme(s.species, s.item) in megas else "") for s in t.sets)
+
+
+def cmd_generate(a) -> int:
+    import random
+    from .generator import TeamSampler
+    cfg = _run_config(a)
+    pool = _pool_for(cfg)
+    sampler = TeamSampler(pool, prior_free_rate=0.0 if not a.prior_free else cfg.prior_free_rate)
+    rng = random.Random(cfg.seed)
+    t0 = time.perf_counter()
+    teams = sampler.generate(rng, a.n, prefix=a.name)
+    dt = time.perf_counter() - t0
+    dex = pool.dex
+    print(f"{len(teams)} teams for {cfg.spec.sim_format} (config: {cfg.source}; pool {len(pool)} formes) "
+          f"in {dt:.1f}s - all pass constraints and Showdown validation.  * = Mega")
+    from collections import Counter
+    print("Megas per team:", dict(sorted(Counter(len(t.megas(dex)) for t in teams).items())))
+    for t in teams:
+        print(f"  {t.name}: {_team_line(t, dex)}")
+        if a.show_sets:
+            print("    " + t.to_showdown().replace("\n", "\n    "))
+    if a.save:
+        tf = TeamFile.load(a.file)
+        tf.append([type(t)(t.sets, name=t.name, format=cfg.spec.sim_format, folder=a.save) for t in teams])
+        print(f"appended {len(teams)} teams to {tf.path} under folder {a.save!r}")
+    return 0
+
+
+def _sampler_for_existing(a):
+    import random
+    from .generator import TeamSampler
+    cfg = _run_config(a)
+    pool = _pool_for(cfg)
+    tf = TeamFile.load(a.file)
+    return TeamSampler(pool, prior_free_rate=cfg.prior_free_rate), tf.get(a.team), random.Random(cfg.seed), pool.dex
+
+
+def cmd_neighbors(a) -> int:
+    sampler, team, rng, dex = _sampler_for_existing(a)
+    print(f"{team.name}: {_team_line(team, dex)}")
+    for i in range(a.n):
+        nb = sampler.neighbor(team, rng, k=a.k, name=f"{team.name} ~{i}")
+        kept = {s.key() for s in team.sets}
+        print(f"  ~{i}: " + ", ".join(s.species if s.key() in kept else f"+{s.species}" for s in nb.sets))
+    return 0
+
+
+def cmd_mutate(a) -> int:
+    sampler, team, rng, dex = _sampler_for_existing(a)
+    print(f"{team.name}: {_team_line(team, dex)}")
+    for _ in range(a.n):
+        _, desc = sampler.mutate(team, rng, kind=a.kind)
+        print(f"  {desc}")
+    return 0
 
 
 def cmd_teams(a) -> int:
@@ -74,11 +165,10 @@ def cmd_teams(a) -> int:
 
 
 def cmd_pool(a) -> int:
-    spec = _spec(a)
-    dex = Dex.load(spec.sim_format)
-    stats = UsageStats.load(spec.stats)
-    cons = _constraints(a)
-    pool = CandidatePool.build(stats, dex, cons)
+    cfg = _run_config(a)
+    spec, cons = cfg.spec, cfg.constraints
+    pool = _pool_for(cfg)
+    dex, stats = pool.dex, pool.stats
     print(f"format {spec.sim_format} ({dex.format.game_type}, bring {dex.format.picked_team_size}); "
           f"stats {stats.source}, {stats.n_battles:,} battles, {len(stats.species)} entries")
     print(f"candidate pool: {len(pool)} formes ({len(pool.megas())} Megas), dropped {len(pool.dropped)}")
@@ -271,6 +361,9 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("pool", help="show the candidate pool for a format + constraints")
     _format_args(p)
     _constraint_args(p)
+    p.add_argument("--config", type=Path, help="TOML run config (merged with flags)")
+    p.add_argument("--include-unused", action="store_true", help="add legal species with no usage data")
+    p.add_argument("--file", type=Path, default=DEFAULT_TEAMS)
     p.add_argument("--top", type=int, default=40)
     p.add_argument("--show-dropped", action="store_true")
     p.set_defaults(fn=cmd_pool)
@@ -338,6 +431,39 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--def-hp", type=float, default=1.0, help="defender's current HP fraction")
     p.add_argument("--file", type=Path, default=DEFAULT_TEAMS)
     p.set_defaults(fn=cmd_calc)
+
+    def gen_common(p):
+        _format_args(p)
+        _constraint_args(p)
+        p.add_argument("--config", type=Path, help="TOML run config (merged with flags)")
+        p.add_argument("--seed", type=int)
+        p.add_argument("--prior-free-rate", type=float, help="share of resampling that ignores the usage prior")
+        p.add_argument("--include-unused", action="store_true", help="add legal species with no usage data")
+        p.add_argument("--file", type=Path, default=DEFAULT_TEAMS)
+
+    p = sub.add_parser("generate", help="sample teams from usage stats under the configured modes")
+    gen_common(p)
+    p.add_argument("-n", type=int, default=10)
+    p.add_argument("--name", default="Gen", help="name prefix for generated teams")
+    p.add_argument("--prior-free", action="store_true",
+                   help="apply prior_free_rate to fresh generation too (default: usage prior only)")
+    p.add_argument("--show-sets", action="store_true")
+    p.add_argument("--save", metavar="FOLDER", help="append the teams to the team file under this folder")
+    p.set_defaults(fn=cmd_generate)
+
+    p = sub.add_parser("neighbors", help="keep k members of a team and resample the rest")
+    gen_common(p)
+    p.add_argument("team")
+    p.add_argument("-k", type=int, help="members to keep (default: random 3-5)")
+    p.add_argument("-n", type=int, default=5)
+    p.set_defaults(fn=cmd_neighbors)
+
+    p = sub.add_parser("mutate", help="small changes to a team (member/item/move/spread/ability)")
+    gen_common(p)
+    p.add_argument("team")
+    p.add_argument("-n", type=int, default=8)
+    p.add_argument("--kind", choices=["member", "item", "move", "spread", "ability"])
+    p.set_defaults(fn=cmd_mutate)
 
     a = ap.parse_args(argv)
     return a.fn(a)

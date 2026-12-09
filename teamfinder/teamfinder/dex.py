@@ -92,6 +92,9 @@ class Dex:
         ab = self.abilities.get(to_id(ability_id))
         return ab["name"] if ab else ability_id
 
+    def learnset(self, species: str) -> frozenset[str]:
+        return self._learnsets.get(to_id(species), frozenset())
+
     def can_learn(self, species: str, move: str) -> bool:
         return to_id(move) in self._learnsets.get(to_id(species), frozenset())
 
