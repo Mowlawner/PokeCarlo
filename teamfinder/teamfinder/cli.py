@@ -12,9 +12,9 @@ from pathlib import Path
 from . import showdown
 from .constraints import Constraints
 from .dex import Dex
-from .formats import CUTOFFS, DEFAULT_FORMAT, FORMATS, get_format
+from .formats import CUTOFFS, DEFAULT_FORMAT, FORMATS, STATS_SOURCES, get_format
 from .pool import CandidatePool
-from .stats import UsageStats
+from .stats import UsageStats, cite, load_usage, stats_record
 from .teams import ScaleWarning, TeamFile
 
 DEFAULT_TEAMS = showdown.PACKAGE_ROOT / "my_teams.txt"
@@ -26,6 +26,8 @@ def _format_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--month", help="stats month YYYY-MM")
     p.add_argument("--cutoff", type=int, choices=CUTOFFS, help="stats rating cutoff")
     p.add_argument("--stats-format", help="override the Smogon metagame id used for stats")
+    p.add_argument("--stats-source", choices=STATS_SOURCES,
+                   help="usage stats source (default smogon, or the config file's)")
 
 
 def _constraint_args(p: argparse.ArgumentParser) -> None:
@@ -59,7 +61,8 @@ def _constraints(a) -> Constraints:
 def _spec(a):
     if getattr(a, "config", None):
         return _run_config(a).spec
-    return get_format(a.format or DEFAULT_FORMAT).with_stats(a.month, a.cutoff, a.stats_format)
+    return get_format(a.format or DEFAULT_FORMAT).with_stats(a.month, a.cutoff, a.stats_format,
+                                                             getattr(a, "stats_source", None))
 
 
 def _run_config(a):
@@ -69,7 +72,8 @@ def _run_config(a):
     tf = TeamFile.load(getattr(a, "file", None) or DEFAULT_TEAMS)
     cfg = RunConfig.load(a.config, tf) if getattr(a, "config", None) else RunConfig()
     over = {k: v for k, v in (("format", a.format), ("month", a.month), ("cutoff", a.cutoff),
-                              ("stats_format", a.stats_format)) if v is not None}
+                              ("stats_format", a.stats_format),
+                              ("stats_source", getattr(a, "stats_source", None))) if v is not None}
     if getattr(a, "seed", None) is not None and hasattr(a, "prior_free_rate"):
         over["seed"] = a.seed
     if getattr(a, "prior_free_rate", None) is not None:
@@ -84,7 +88,7 @@ def _run_config(a):
 
 def _pool_for(cfg):
     dex = Dex.load(cfg.spec.sim_format)
-    return CandidatePool.build(UsageStats.load(cfg.spec.stats), dex, cfg.constraints,
+    return CandidatePool.build(load_usage(cfg.spec), dex, cfg.constraints,
                                include_unused=cfg.include_unused)
 
 
@@ -106,6 +110,7 @@ def cmd_generate(a) -> int:
     dex = pool.dex
     print(f"{len(teams)} teams for {cfg.spec.sim_format} (config: {cfg.source}; pool {len(pool)} formes) "
           f"in {dt:.1f}s - all pass constraints and Showdown validation.  * = Mega")
+    print(cite(pool.stats.provenance))
     from collections import Counter
     print("Megas per team:", dict(sorted(Counter(len(t.megas(dex)) for t in teams).items())))
     for t in teams:
@@ -189,7 +194,7 @@ def cmd_search(a) -> int:
         return 0
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir = Path(a.run_dir) if a.run_dir else showdown.PACKAGE_ROOT / "data" / "runs" / f"{stamp}-{a.name}"
-    print(f"\nmode: {cfg.source}; {cfg.constraints}\nrun dir: {run_dir}\n")
+    print(f"\nmode: {cfg.source}; {cfg.constraints}\n{stats_record(cfg.spec)['citation']}\nrun dir: {run_dir}\n")
     t0 = time.perf_counter()
     res = run_search(cfg, sc, baselines=baselines, run_dir=run_dir)
     print(f"\nsearch: {res.search_games:,} games; held-out: {res.heldout_games:,} new games; {res.seconds / 60:.1f} min")
@@ -211,7 +216,8 @@ def cmd_search(a) -> int:
     sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate)
     heldout = OpponentPool.sample(ctx, sc.heldout_opponents, seed=sc.heldout_seed, format_id=spec.sim_format)
     pid = f"{policy_version(sc.policy)}/vs/{policy_version(sc.policy)}"
-    report = {"heldout": [{"team": r.team.name, "rate": r.rate, "ci": r.ci} for r in rows]}
+    report = {"stats": stats_record(cfg.spec),
+              "heldout": [{"team": r.team.name, "rate": r.rate, "ci": r.ci} for r in rows]}
 
     if a.ablate:
         print(f"\nABLATION (held-out; delta = team minus team with that member swapped for the best alternative):")
@@ -278,6 +284,7 @@ def cmd_pool(a) -> int:
     dex, stats = pool.dex, pool.stats
     print(f"format {spec.sim_format} ({dex.format.game_type}, bring {dex.format.picked_team_size}); "
           f"stats {stats.source}, {stats.n_battles:,} battles, {len(stats.species)} entries")
+    print(cite(stats.provenance))
     print(f"candidate pool: {len(pool)} formes ({len(pool.megas())} Megas), dropped {len(pool.dropped)}")
     if pool.excluded_top:
         print(f"excluded top-{cons.exclude_top_n} species: {', '.join(sorted(pool.excluded_top))}")
@@ -404,10 +411,33 @@ def cmd_evaluate(a) -> int:
     return 0
 
 
+def cmd_stats_compare(a) -> int:
+    """Pikalytics vs Smogon on M-C (how far to trust it), then what Reg M-D adds. Network on a cold cache."""
+    from . import pikalytics, statscompare
+    client = pikalytics.Client(min_delay=a.delay)
+    mc_spec = get_format("doubles-mc").with_stats(a.month, a.cutoff)
+    smogon = UsageStats.load(mc_spec.stats)
+    only = set(a.only) if a.only else None
+    mc_index, mc_pages, mc_missing = pikalytics.fetch_all(client, mc_spec.sim_format, only)
+    cmp = statscompare.compare(mc_index, mc_pages, smogon, str(mc_spec.stats))
+    print(chr(10).join(cmp.lines()))
+    print(f"  (Pikalytics data updated {mc_index.data_updated}; pages missing: {mc_missing or '-'})")
+    if not a.skip_md:
+        md_fmt = get_format("doubles-md").sim_format
+        md_index, md_pages, md_missing = pikalytics.fetch_all(client, md_fmt, only)
+        print()
+        print(chr(10).join(statscompare.newly_legal(md_index, md_pages, smogon, mc_index).lines()))
+        print(f"  (Pikalytics {md_index.format_name} data updated {md_index.data_updated}; "
+              f"pages missing: {md_missing or '-'})")
+    print(f"{chr(10)}{client.network_requests} network requests this run (rest from cache, {client.cache_dir})")
+    print("According to Pikalytics (Pokemon Champions VGC 2026 Reg M-C / M-D).")
+    return 0
+
+
 def cmd_calc_check(a) -> int:
     from .calccheck import run_check
     spec = _spec(a)
-    pool = CandidatePool.build(UsageStats.load(spec.stats), Dex.load(spec.sim_format))
+    pool = CandidatePool.build(load_usage(spec), Dex.load(spec.sim_format))
     t0 = time.perf_counter()
     rep = run_check(pool, n=a.n, seed=a.seed)
     print(f"{spec.sim_format}: {rep.exact}/{rep.n} scenarios match Showdown roll-for-roll ({rep.rate:.2%}); "
@@ -511,6 +541,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--concurrency", type=int, default=10)
     p.add_argument("--port", type=int, default=8000)
     p.set_defaults(fn=cmd_evaluate)
+
+    p = sub.add_parser("stats-compare", help="Pikalytics vs Smogon on Reg M-C, then list what Reg M-D adds")
+    p.add_argument("--month", help="Smogon month for the M-C comparison (default 2026-11)")
+    p.add_argument("--cutoff", type=int, choices=CUTOFFS)
+    p.add_argument("--delay", type=float, default=1.5, help="seconds between network requests (min 1)")
+    p.add_argument("--only", nargs="+", help="restrict to these Pikalytics species (debugging)")
+    p.add_argument("--skip-md", action="store_true")
+    p.set_defaults(fn=cmd_stats_compare)
 
     p = sub.add_parser("calc-check", help="compare the damage calc with Showdown roll-for-roll")
     _format_args(p)

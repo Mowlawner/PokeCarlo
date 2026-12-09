@@ -10,11 +10,12 @@ Mega forme, e.g. "Tyranitar-Mega" holding Tyranitarite), abilities/items/moves a
 
 from __future__ import annotations
 
+import datetime
 import json
 import re
 import ssl
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import showdown
@@ -59,6 +60,7 @@ class SpeciesUsage:
     spreads: dict[Spread, float]
     teammates: dict[str, float]
     checks: dict[str, float]        # opponent -> estimated P(that opponent beats this)
+    field_sources: dict[str, str] = field(default_factory=dict)   # field -> where it came from (see pikalytics.py)
 
     @classmethod
     def from_chaos(cls, name: str, d: dict) -> "SpeciesUsage":
@@ -89,6 +91,7 @@ class UsageStats:
     source: StatsSource
     n_battles: int
     species: dict[str, SpeciesUsage]     # by Smogon forme name, sorted by usage desc
+    provenance: dict = field(default_factory=dict)   # which source/date/fields; recorded in run results
 
     def ranked(self) -> list[SpeciesUsage]:
         return list(self.species.values())
@@ -108,7 +111,14 @@ class UsageStats:
         if not path.exists():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(_fetch(source.url))
-        return cls.from_chaos(source, json.loads(path.read_text()))
+        stats = cls.from_chaos(source, json.loads(path.read_text()))
+        stats.provenance = {
+            "source": "smogon", "format": source.format, "month": source.month, "cutoff": source.cutoff,
+            "url": source.url,
+            "fetched": datetime.date.fromtimestamp(path.stat().st_mtime).isoformat(),
+            "attribution": f"Smogon usage stats, {source}",
+        }
+        return stats
 
 
 def list_stats_formats(month: str, contains: str = "champions") -> list[str]:
@@ -116,3 +126,45 @@ def list_stats_formats(month: str, contains: str = "champions") -> list[str]:
     html = _fetch(f"https://www.smogon.com/stats/{month}/chaos/", timeout=30).decode()
     names = {m.group(1) for m in re.finditer(r'href="([a-z0-9]+)-\d+\.json"', html)}
     return sorted(n for n in names if contains in n)
+
+
+_load_cache: dict = {}
+
+
+def cite(prov: dict) -> str:
+    """One line saying where the numbers came from (Pikalytics requires attribution + format)."""
+    if prov.get("source") == "pikalytics":
+        from .pikalytics import attribution
+        return "stats: " + attribution(prov)
+    note = f" ({prov['note']})" if prov.get("note") else ""
+    return f"stats: {prov.get('attribution', 'smogon')}, fetched {prov.get('fetched', '?')}{note}"
+
+
+def stats_record(spec) -> dict:
+    """What a run used: source, dates, and which fields came from where. Saved with run results."""
+    prov = load_usage(spec).provenance
+    return {"stats_source": spec.stats_source, "provenance": prov, "citation": cite(prov)}
+
+
+def load_usage(spec, *, client=None, dex=None) -> UsageStats:
+    """Usage stats for a FormatSpec from its configured source.
+
+    "smogon" loads the chaos file; "pikalytics" builds forme-level stats from Pikalytics'
+    markdown pages (cached on disk) with Smogon filling what it lacks. Formats Pikalytics has
+    no data for (singles) stay on Smogon, and the provenance says so. In-process memoised,
+    since every pool / worker asks for the same thing."""
+    key = (spec.sim_format, spec.stats, spec.stats_source)
+    if client is None and dex is None and key in _load_cache:
+        return _load_cache[key]
+    if spec.stats_source == "pikalytics" and spec.pikalytics_format:
+        from . import pikalytics
+        stats = pikalytics.load(spec, client=client, dex=dex)
+    else:
+        stats = UsageStats.load(spec.stats)
+        if spec.stats_source == "pikalytics":
+            stats.provenance["requested_source"] = "pikalytics"
+            stats.provenance["note"] = ("Pikalytics has no data for this format "
+                                        "(BSS only exists for Reg M-A); using Smogon")
+    if client is None and dex is None:
+        _load_cache[key] = stats
+    return stats

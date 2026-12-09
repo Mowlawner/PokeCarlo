@@ -101,9 +101,9 @@ def make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Polic
 def policy_context(spec) -> PolicyContext:
     """Context for a FormatSpec: format dex + an unconstrained usage pool as the prior."""
     from .pool import CandidatePool
-    from .stats import UsageStats
+    from .stats import load_usage
     dex = Dex.load(spec.sim_format)
-    return PolicyContext(dex, CandidatePool.build(UsageStats.load(spec.stats), dex))
+    return PolicyContext(dex, CandidatePool.build(load_usage(spec), dex))
 
 
 # --- player adapter ------------------------------------------------------------

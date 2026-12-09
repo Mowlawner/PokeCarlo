@@ -28,7 +28,7 @@ from .constraints import NO_CONSTRAINTS
 from .evaluate import EvalResult, MatchupStat, OpponentPool, ResultCache, policy_version, team_hash
 from .generator import GenerationError, TeamSampler
 from .pool import CandidatePool
-from .stats import UsageStats
+from .stats import load_usage, stats_record
 from .teams import Team, format_team_file
 
 
@@ -145,7 +145,7 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
     showdown.ensure_server()
     ctx = policy_context(spec)
     dex = ctx.dex
-    pool = CandidatePool.build(UsageStats.load(spec.stats), dex, cfg.constraints, include_unused=cfg.include_unused)
+    pool = CandidatePool.build(load_usage(spec), dex, cfg.constraints, include_unused=cfg.include_unused)
     sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate)
     rng = random.Random(sc.seed)
     heldout = OpponentPool.sample(ctx, sc.heldout_opponents, seed=sc.heldout_seed, format_id=spec.sim_format)
@@ -278,6 +278,7 @@ def save_run(run_dir: Path, cfg: RunConfig, sc: SearchConfig, result: SearchResu
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "search_config.json").write_text(json.dumps(asdict(sc), indent=2))
     (run_dir / "run_config.txt").write_text(repr(cfg))
+    (run_dir / "stats_source.json").write_text(json.dumps(stats_record(cfg.spec), indent=2))
     (run_dir / "history.json").write_text(json.dumps(result.history, indent=2))
     (run_dir / "finalists.txt").write_text(format_team_file([e.team for e in result.finalists]))
     rows = [{"team": e.team.name, "heldout_rate": round(e.rate, 4), "ci": [round(x, 4) for x in e.ci],

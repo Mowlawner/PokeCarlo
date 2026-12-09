@@ -3,6 +3,8 @@
 Example (TOML):
 
     format = "doubles-md"            # doubles-md | doubles-mc | singles-md | singles-mc
+    stats_source = "smogon"          # smogon | pikalytics (Smogon fills what Pikalytics lacks;
+                                     # singles have no Pikalytics data and stay on Smogon)
 
     [stats]                          # optional overrides of the format's stats source
     month = "2026-11"
@@ -33,7 +35,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .constraints import NO_CONSTRAINTS, Constraints, constraints_from_dict
-from .formats import DEFAULT_FORMAT, FormatSpec, get_format
+from .formats import DEFAULT_FORMAT, STATS_SOURCES, FormatSpec, get_format
 from .teams import PokemonSet, TeamFile, parse_set
 
 
@@ -71,6 +73,7 @@ class RunConfig:
     month: str | None = None
     cutoff: int | None = None
     stats_format: str | None = None
+    stats_source: str = "smogon"
     constraints: Constraints = NO_CONSTRAINTS
     include_unused: bool = False
     prior_free_rate: float = 0.2
@@ -79,11 +82,11 @@ class RunConfig:
 
     @property
     def spec(self) -> FormatSpec:
-        return get_format(self.format).with_stats(self.month, self.cutoff, self.stats_format)
+        return get_format(self.format).with_stats(self.month, self.cutoff, self.stats_format, self.stats_source)
 
     @classmethod
     def from_dict(cls, d: dict, team_file: TeamFile | None = None, source: str = "dict") -> "RunConfig":
-        known = {"format", "stats", "pool", "generation", "constraints"}
+        known = {"format", "stats_source", "stats", "pool", "generation", "constraints"}
         bad = set(d) - known
         if bad:
             raise ConfigError(f"unknown config sections/keys: {sorted(bad)}")
@@ -100,11 +103,14 @@ class RunConfig:
                 raise ConfigError(f"unknown keys in [{section}]: {sorted(extra)}")
         fmt = d.get("format", DEFAULT_FORMAT)
         get_format(fmt)   # validate early
+        src = d.get("stats_source", "smogon")
+        if src not in STATS_SOURCES:
+            raise ConfigError(f"stats_source must be one of {STATS_SOURCES}, got {src!r}")
         rate = float(gen.get("prior_free_rate", 0.2))
         if not 0 <= rate <= 1:
             raise ConfigError("prior_free_rate must be in [0, 1]")
         return cls(format=fmt, month=stats.get("month"), cutoff=stats.get("cutoff"),
-                   stats_format=stats.get("format"), constraints=constraints_from_dict(cons),
+                   stats_format=stats.get("format"), stats_source=src, constraints=constraints_from_dict(cons),
                    include_unused=bool(pool.get("include_unused", False)), prior_free_rate=rate,
                    seed=int(gen.get("seed", 0)), source=source)
 

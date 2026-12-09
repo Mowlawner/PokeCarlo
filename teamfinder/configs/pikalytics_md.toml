@@ -1,0 +1,7 @@
+# Reg M-D doubles on Pikalytics usage (Smogon's 2026-11 M-C stats fill spreads, pairwise
+# teammates and checks, which Pikalytics does not publish). Singles stay on Smogon.
+format = "doubles-md"
+stats_source = "pikalytics"     # "smogon" (default) | "pikalytics"
+
+[generation]
+seed = 7

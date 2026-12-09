@@ -11,6 +11,7 @@ from dataclasses import dataclass, replace
 DEFAULT_MONTH = "2026-11"
 DEFAULT_CUTOFF = 1630
 CUTOFFS = (0, 1500, 1630, 1760)
+STATS_SOURCES = ("smogon", "pikalytics")
 
 
 @dataclass(frozen=True)
@@ -33,13 +34,25 @@ class FormatSpec:
     sim_format: str         # Showdown format id
     regulation: str         # "M-C", "M-D", ...
     game_type: str          # "doubles" | "singles"
-    stats: StatsSource
+    stats: StatsSource      # the Smogon source (also the fallback when stats_source == "pikalytics")
+    stats_source: str = "smogon"    # one of STATS_SOURCES
 
     def with_stats(self, month: str | None = None, cutoff: int | None = None,
-                   stats_format: str | None = None) -> "FormatSpec":
+                   stats_format: str | None = None, source: str | None = None) -> "FormatSpec":
         s = self.stats
+        if source is not None and source not in STATS_SOURCES:
+            raise KeyError(f"Unknown stats source {source!r}; known: {', '.join(STATS_SOURCES)}")
         return replace(self, stats=StatsSource(stats_format or s.format, month or s.month,
-                                               s.cutoff if cutoff is None else cutoff))
+                                               s.cutoff if cutoff is None else cutoff),
+                       stats_source=source or self.stats_source)
+
+    @property
+    def pikalytics_format(self) -> str | None:
+        """Pikalytics format code, or None when it has no data for this format.
+
+        Doubles formats share Showdown's id with Pikalytics' (gen9championsvgc2026regmd).
+        Pikalytics only has BSS for Reg M-A, so singles formats stay on Smogon."""
+        return self.sim_format if self.game_type == "doubles" else None
 
 
 _VGC_MC = "gen9championsvgc2026regmc"

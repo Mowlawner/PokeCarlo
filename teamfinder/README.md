@@ -52,7 +52,9 @@ reads M-C stats until Smogon publishes M-D ones.
 | --- | --- |
 | `tools/bridge.js` | persistent node process: dex dump + team validation using Showdown's own code |
 | `teamfinder/dex.py` | format data from Showdown (species, Megas, learnsets, bans), cached per revision |
-| `teamfinder/stats.py` | Smogon chaos stats → per-species probability tables |
+| `teamfinder/stats.py` | Smogon chaos stats → per-species probability tables; `load_usage` picks the source |
+| `teamfinder/pikalytics.py` | Pikalytics `/ai/` markdown → the same tables (cached, rate-limited), Smogon filling gaps |
+| `teamfinder/statscompare.py` | Pikalytics vs Smogon agreement, and what a new regulation adds |
 | `teamfinder/teams.py` | sets/teams, Showdown import/export, the multi-team file |
 | `teamfinder/formats.py` | sim format ↔ stats source registry |
 | `teamfinder/constraints.py` | composable modes: pool filter + team check shared by generator/mutator/optimizer |
@@ -130,6 +132,45 @@ One-turn lookahead, scored in units of "one opposing Pokémon's HP":
   synergy (setter + abusers); leads favour Fake Out, speed control and a Mega
 - opposing sets: open team sheets (VGC) reveal everything but stat points; spreads come
   from the most common usage spread with that nature. Singles uses the usage prior
+
+## Stats sources: Smogon and Pikalytics
+
+`stats_source = "smogon"` (default) or `"pikalytics"` in a config file, or `--stats-source` on any
+command. Pikalytics is for Champions doubles (VGC) only; Reg M-D has no Smogon stats yet. Pikalytics
+only has BSS singles for Reg M-A, so singles formats stay on Smogon M-C and the run results say so.
+
+```bash
+.venv/bin/python -m teamfinder pool --format doubles-md --stats-source pikalytics
+.venv/bin/python -m teamfinder generate --config configs/pikalytics_md.toml -n 10
+.venv/bin/python -m teamfinder stats-compare        # Pikalytics vs Smogon M-C, then what Reg M-D adds
+```
+
+Data comes from Pikalytics' markdown endpoints for automated clients (`/ai/pokedex/{format}` and
+`/ai/pokedex/{format}/{Species}`; `robots.txt` allows them, no terms page restricts scraping). It is
+polite by construction: one request per page, at least 1.5 s between requests, a generic
+User-Agent, and every response cached under `data/cache/pikalytics/` with its fetch date, so
+re-runs never refetch (delete the directory to refresh). **Anything that cites this data says
+"According to Pikalytics" and names the format.**
+
+How it maps onto the Smogon tables, and what it lacks:
+
+| field | from Pikalytics | where it lacks, falls back to |
+| --- | --- | --- |
+| species usage | share of teams (top 50 species only; the rest are not imported) | - |
+| moves, items, abilities | top 10 each, normalised to ids | - (Mega formes get the base species' abilities) |
+| Mega formes | species split into base + one forme per Mega stone, usage x stone share | stone -> forme from the dex, else Smogon's Mega entries, else team-list names, else a guess (flagged) |
+| spreads | the single most common spread | Smogon's spreads for that forme; if Smogon has none, the Pikalytics spread alone |
+| teammates | flat top 6 (no pairwise table) | Smogon's table for that forme with Pikalytics' six values laid over it |
+| checks | not published | Smogon's, else none |
+| Tera | not applicable in Champions | - |
+
+The M-D pages are built from tournament team sheets, so move probabilities are P(move in set), the
+same scale as Smogon's. The M-C pages are ladder data whose move rates sum to ~1.7 instead of ~4
+(moves only count once revealed); the importer rescales any page under 2.5 and flags it.
+
+Each run records its source in `run_config`-adjacent results: `stats_source.json` (search runs) and the
+`stats` key of `report.json`, with the Pikalytics format name, data-updated and fetch dates, the
+Smogon fallback, how many species/formes took each field from which source, and the species that fell back.
 
 ## Modes and generation
 
