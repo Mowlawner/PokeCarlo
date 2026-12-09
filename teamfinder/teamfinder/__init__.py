@@ -1,0 +1,1 @@
+"""Pokémon Champions team finder."""

@@ -1,0 +1,224 @@
+"""Play battles between two teams on the local Showdown server via poke-env.
+
+The decision-making policy is a separate object (`Policy`) so bots are swappable;
+`PolicyPlayer` adapts any policy to poke-env's Player API. `MatchRunner` keeps one
+logged-in pair of players and swaps teams between matchups, so many matchups can be
+played without reconnecting.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import random
+from dataclasses import dataclass, field
+from typing import Protocol
+
+from poke_env import AccountConfiguration, LocalhostServerConfiguration, ServerConfiguration
+from poke_env.battle import AbstractBattle
+from poke_env.player import BattleOrder, Player
+
+from . import showdown
+from .dex import Dex
+from .teams import Team
+
+log = logging.getLogger(__name__)
+
+
+# --- policies ------------------------------------------------------------------
+
+class Policy(Protocol):
+    name: str
+
+    def choose_move(self, battle: AbstractBattle) -> BattleOrder: ...
+
+    def teampreview(self, battle: AbstractBattle, bring: int) -> str:
+        """Return '/team 1234...' choosing `bring` mons (first ones lead). Use
+        `preview_order`, which marks the selections as poke-env expects."""
+        ...
+
+
+def preview_order(battle: AbstractBattle, order: list[int]) -> str:
+    """Build a teampreview command from 1-based slots, marking the selections."""
+    mons = list(battle.team.values())
+    for j, m in enumerate(mons, 1):
+        m._selected_in_teampreview = j in order
+    return "/team " + "".join(str(i) for i in order)
+
+
+class RandomPolicy:
+    """Uniform over legal joint actions; random bring/leads."""
+    name = "random"
+
+    def __init__(self, seed: int | None = None):
+        self.rng = random.Random(seed)
+
+    def choose_move(self, battle: AbstractBattle) -> BattleOrder:
+        return Player.choose_random_move(battle)
+
+    def teampreview(self, battle: AbstractBattle, bring: int) -> str:
+        slots = list(range(1, len(battle.team) + 1))
+        self.rng.shuffle(slots)
+        return preview_order(battle, slots[:bring])
+
+
+POLICIES: dict[str, type] = {"random": RandomPolicy}
+
+
+# --- player adapter ------------------------------------------------------------
+
+@dataclass
+class _Tracking:
+    megas: dict[str, list[str]] = field(default_factory=dict)    # battle tag -> mega lines
+    preview: dict[str, str] = field(default_factory=dict)         # battle tag -> /team command
+    brought: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    errors: dict[str, list[str]] = field(default_factory=dict)
+
+
+class PolicyPlayer(Player):
+    def __init__(self, policy: Policy, bring: int, **kwargs):
+        super().__init__(**kwargs)
+        self.policy = policy
+        self.bring = bring  # from the format's rules; poke-env doesn't know it for these formats
+        self.tracking = _Tracking()
+
+    def choose_move(self, battle: AbstractBattle):
+        return self.policy.choose_move(battle)
+
+    def teampreview(self, battle: AbstractBattle):
+        # Showdown sends the preview request twice in these formats (the open-team-sheet
+        # flow); decide once per battle and resend the same choice.
+        tag = battle.battle_tag
+        if tag not in self.tracking.preview:
+            cmd = self.policy.teampreview(battle, self.bring)
+            mons = list(battle.team.values())
+            slots = [int(ch) for ch in cmd.split()[-1] if ch.isdigit()]
+            self.tracking.preview[tag] = cmd
+            self.tracking.brought[tag] = tuple(mons[i - 1].species for i in slots[: self.bring])
+        return self.tracking.preview[tag]
+
+    async def _handle_battle_message(self, split_messages):
+        tag = split_messages[0][0][1:] if split_messages and split_messages[0] else ""
+        for msg in split_messages:
+            if len(msg) > 2 and msg[1] == "-mega":
+                self.tracking.megas.setdefault(tag, []).append(msg[2])
+            elif len(msg) > 2 and msg[1] == "error":
+                self.tracking.errors.setdefault(tag, []).append("|".join(msg[2:]))
+        return await super()._handle_battle_message(split_messages)
+
+
+# --- results -------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class GameResult:
+    battle_tag: str
+    winner: str | None              # "a" | "b" | None (tie)
+    turns: int
+    brought_a: tuple[str, ...]      # species chosen at team preview
+    brought_b: tuple[str, ...]      # opponent species that were revealed
+    mega_a: str | None              # who Mega Evolved (pokemon ident) for each side
+    mega_b: str | None
+    errors: tuple[str, ...] = ()
+
+
+@dataclass
+class MatchResult:
+    team_a: Team
+    team_b: Team
+    format: str
+    games: list[GameResult]
+
+    @property
+    def wins_a(self) -> int:
+        return sum(g.winner == "a" for g in self.games)
+
+    @property
+    def wins_b(self) -> int:
+        return sum(g.winner == "b" for g in self.games)
+
+    @property
+    def ties(self) -> int:
+        return sum(g.winner is None for g in self.games)
+
+    def summary(self) -> str:
+        n = len(self.games)
+        turns = sum(g.turns for g in self.games) / max(n, 1)
+        return (f"{self.team_a.name or 'A'} vs {self.team_b.name or 'B'} [{self.format}] "
+                f"{self.wins_a}-{self.wins_b}-{self.ties} over {n} games, avg {turns:.1f} turns")
+
+
+class InvalidTeamError(ValueError):
+    pass
+
+
+# --- runner --------------------------------------------------------------------
+
+_counter = 0
+
+
+def _account(prefix: str) -> AccountConfiguration:
+    global _counter
+    _counter += 1
+    return AccountConfiguration(f"{prefix}{random.randrange(36**4):04x}{_counter}"[:18], None)
+
+
+class MatchRunner:
+    """A pair of connected players for one format; reuse it for many matchups."""
+
+    def __init__(self, sim_format: str, policy_a: Policy | None = None, policy_b: Policy | None = None,
+                 *, concurrency: int = 10, server: ServerConfiguration = LocalhostServerConfiguration,
+                 validate: bool = True, log_level: int = logging.WARNING):
+        self.format = sim_format
+        self.validate = validate
+        self.dex = Dex.load(sim_format)
+        common = dict(battle_format=sim_format, server_configuration=server, bring=self.dex.format.picked_team_size,
+                      max_concurrent_battles=concurrency, log_level=log_level)
+        self.player_a = PolicyPlayer(policy_a or RandomPolicy(), account_configuration=_account("tfa"), **common)
+        self.player_b = PolicyPlayer(policy_b or RandomPolicy(), account_configuration=_account("tfb"), **common)
+        self._validated: dict[tuple, list[str]] = {}
+
+    def check_teams(self, *teams: Team) -> None:
+        todo = [t for t in teams if t.key() not in self._validated]
+        for t, probs in zip(todo, showdown.validate_teams(self.format, [t.to_showdown() for t in todo])):
+            self._validated[t.key()] = probs
+        bad = {t.name or "?": self._validated[t.key()] for t in teams if self._validated[t.key()]}
+        if bad:
+            raise InvalidTeamError(f"Illegal in {self.format}: {bad}")
+
+    async def play(self, team_a: Team, team_b: Team, n_games: int = 1, timeout: float | None = None) -> MatchResult:
+        if self.validate:
+            self.check_teams(team_a, team_b)   # an illegal team makes Showdown drop the challenge silently
+        self.player_a.update_team(team_a.to_showdown())
+        self.player_b.update_team(team_b.to_showdown())
+        before = set(self.player_a.battles)
+        coro = self.player_a.battle_against(self.player_b, n_battles=n_games)
+        await asyncio.wait_for(coro, timeout or 60 + 5 * n_games)
+        games = [self._result(tag, b) for tag, b in self.player_a.battles.items() if tag not in before]
+        return MatchResult(team_a, team_b, self.format, games)
+
+    def _result(self, tag: str, b: AbstractBattle) -> GameResult:
+        role_a = b.player_role or "p1"
+        megas = self.player_a.tracking.megas.get(tag, [])
+        mega_a = next((m for m in megas if m.startswith(role_a)), None)
+        mega_b = next((m for m in megas if not m.startswith(role_a)), None)
+        errors = tuple(self.player_a.tracking.errors.get(tag, []) + self.player_b.tracking.errors.get(tag, []))
+        return GameResult(
+            battle_tag=tag, winner="a" if b.won else ("b" if b.lost else None), turns=b.turn,
+            brought_a=self.player_a.tracking.brought.get(tag, ()),
+            # opponent_team only holds mons that actually entered the field
+            brought_b=tuple(m.species for m in b.opponent_team.values()),
+            mega_a=mega_a, mega_b=mega_b, errors=errors,
+        )
+
+
+def play_match(team_a: Team, team_b: Team, sim_format: str, n_games: int = 1,
+               policy_a: Policy | None = None, policy_b: Policy | None = None,
+               concurrency: int = 10) -> MatchResult:
+    """Synchronous one-shot helper (starts the server if needed)."""
+    showdown.ensure_server()
+
+    async def go():
+        runner = MatchRunner(sim_format, policy_a, policy_b, concurrency=concurrency)
+        return await runner.play(team_a, team_b, n_games)
+
+    return asyncio.run(go())

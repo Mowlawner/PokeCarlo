@@ -19,3 +19,5 @@ src/data/generated/
 
 # Raw API dumps
 src/data/raw/
+# Local Showdown server checkout
+vendor/
