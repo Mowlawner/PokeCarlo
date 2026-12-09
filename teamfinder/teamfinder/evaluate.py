@@ -1,0 +1,199 @@
+"""Evaluate teams against an opponent pool sampled from usage stats.
+
+* Opponents: `OpponentPool.sample` draws teams from the *unconstrained* usage pool (top
+  Pokémon included), validated by Showdown. A held-out pool uses a different seed.
+* Results: win rate with a Wilson 95% interval and a per-opponent breakdown.
+* Cache: SQLite keyed by (format, policy version, team, opponent); the policy version
+  hashes the bot + calc source, so changing the bot invalidates its results.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+import math
+import random
+import sqlite3
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from . import showdown
+from .battle import MatchRunner, PolicyContext, make_policy
+from .constraints import NO_CONSTRAINTS
+from .formats import FormatSpec
+from .generator import TeamSampler
+from .teams import Team
+
+PKG = Path(__file__).resolve().parent
+
+
+def wilson(wins: float, n: int, z: float = 1.96) -> tuple[float, float]:
+    if n == 0:
+        return (0.0, 1.0)
+    p = wins / n
+    denom = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    return (max(0.0, centre - half), min(1.0, centre + half))
+
+
+def team_hash(team: Team) -> str:
+    return hashlib.sha1(json.dumps(team.key(), sort_keys=True).encode()).hexdigest()[:16]
+
+
+def policy_version(name: str) -> str:
+    """Name + hash of the code that decides moves, so cached results follow the bot."""
+    h = hashlib.sha1(name.encode())
+    if name != "random":
+        for p in sorted((PKG / "bot").glob("*.py")) + [PKG / "calc.py"]:
+            h.update(p.read_bytes())
+    return f"{name}-{h.hexdigest()[:10]}"
+
+
+# --- opponents ---------------------------------------------------------------------------
+
+@dataclass
+class OpponentPool:
+    teams: list[Team]
+    seed: int
+
+    @classmethod
+    def sample(cls, ctx: PolicyContext, n: int, seed: int, format_id: str, max_attempts: int = 10) -> "OpponentPool":
+        sampler = TeamSampler(ctx.prior, NO_CONSTRAINTS)
+        rng = random.Random(seed)
+        teams: list[Team] = []
+        attempts = 0
+        while len(teams) < n and attempts < n * max_attempts:
+            batch = [sampler.sample(rng, name=f"opp{seed}-{len(teams) + k}") for k in range(n - len(teams))]
+            attempts += len(batch)
+            for t, probs in zip(batch, showdown.validate_teams(format_id, [t.to_showdown() for t in batch])):
+                if not probs and len(teams) < n:
+                    teams.append(Team(t.sets, name=f"opp{seed}-{len(teams)}", format=format_id))
+        if len(teams) < n:
+            raise RuntimeError(f"only {len(teams)}/{n} legal opponent teams after {attempts} samples")
+        return cls(teams, seed)
+
+
+# --- cache -------------------------------------------------------------------------------
+
+class ResultCache:
+    def __init__(self, path: Path = showdown.CACHE_DIR / "results.sqlite"):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(path)
+        self.db.execute("""CREATE TABLE IF NOT EXISTS results (
+            format TEXT, policy TEXT, team TEXT, opponent TEXT,
+            wins INTEGER, losses INTEGER, ties INTEGER, PRIMARY KEY (format, policy, team, opponent))""")
+
+    def get(self, fmt: str, policy: str, team: str, opp: str) -> tuple[int, int, int]:
+        row = self.db.execute("SELECT wins, losses, ties FROM results WHERE format=? AND policy=? AND team=? "
+                              "AND opponent=?", (fmt, policy, team, opp)).fetchone()
+        return tuple(row) if row else (0, 0, 0)
+
+    def add(self, fmt: str, policy: str, team: str, opp: str, w: int, l: int, t: int) -> None:
+        cw, cl, ct = self.get(fmt, policy, team, opp)
+        self.db.execute("INSERT OR REPLACE INTO results VALUES (?,?,?,?,?,?,?)",
+                        (fmt, policy, team, opp, cw + w, cl + l, ct + t))
+        self.db.commit()
+
+
+# --- evaluation --------------------------------------------------------------------------
+
+@dataclass
+class MatchupStat:
+    opponent: Team
+    wins: float         # ties count half
+    games: int
+
+    @property
+    def rate(self) -> float:
+        return self.wins / self.games if self.games else 0.0
+
+
+@dataclass
+class EvalResult:
+    team: Team
+    matchups: list[MatchupStat] = field(default_factory=list)
+    seconds: float = 0.0
+    new_games: int = 0
+
+    @property
+    def wins(self) -> float:
+        return sum(m.wins for m in self.matchups)
+
+    @property
+    def games(self) -> int:
+        return sum(m.games for m in self.matchups)
+
+    @property
+    def rate(self) -> float:
+        return self.wins / self.games if self.games else 0.0
+
+    @property
+    def ci(self) -> tuple[float, float]:
+        return wilson(self.wins, self.games)
+
+    def summary(self) -> str:
+        lo, hi = self.ci
+        return (f"{self.team.name or '?':24} {self.rate:6.1%}  [{lo:5.1%}, {hi:5.1%}]  "
+                f"n={self.games}")
+
+    def breakdown(self, k: int = 5) -> str:
+        ms = sorted(self.matchups, key=lambda m: m.rate)
+        def fmt(m: MatchupStat) -> str:
+            return f"{m.rate:4.0%} vs {', '.join(s.species for s in m.opponent.sets)}"
+        worst = "\n".join("      " + fmt(m) for m in ms[:k])
+        best = "\n".join("      " + fmt(m) for m in ms[-k:][::-1])
+        return f"    worst matchups:\n{worst}\n    best matchups:\n{best}"
+
+
+class Evaluator:
+    def __init__(self, spec: FormatSpec, ctx: PolicyContext, opponents: OpponentPool, *,
+                 policy: str = "greedy", opponent_policy: str | None = None, games_per_opponent: int = 4,
+                 concurrency: int = 10, cache: ResultCache | None = None, seed: int = 0):
+        self.spec = spec
+        self.ctx = ctx
+        self.opponents = opponents
+        self.policy = policy
+        self.opponent_policy = opponent_policy or policy
+        self.games = games_per_opponent
+        self.concurrency = concurrency
+        self.cache = cache if cache is not None else ResultCache()
+        self.seed = seed
+        self.policy_id = f"{policy_version(self.policy)}/vs/{policy_version(self.opponent_policy)}"
+        self._runner: MatchRunner | None = None
+
+    async def _get_runner(self) -> MatchRunner:
+        if self._runner is None:
+            self._runner = MatchRunner(self.spec.sim_format,
+                                       make_policy(self.policy, self.ctx, self.seed),
+                                       make_policy(self.opponent_policy, self.ctx, self.seed + 1),
+                                       concurrency=self.concurrency)
+        return self._runner
+
+    async def evaluate(self, team: Team) -> EvalResult:
+        runner = await self._get_runner()
+        runner.check_teams(team)
+        th = team_hash(team)
+        res = EvalResult(team)
+        t0 = time.perf_counter()
+        for opp in self.opponents.teams:
+            oh = team_hash(opp)
+            w, l, t = self.cache.get(self.spec.sim_format, self.policy_id, th, oh)
+            need = self.games - (w + l + t)
+            if need > 0:
+                m = await runner.play(team, opp, need)
+                self.cache.add(self.spec.sim_format, self.policy_id, th, oh, m.wins_a, m.wins_b, m.ties)
+                res.new_games += len(m.games)
+                w, l, t = w + m.wins_a, l + m.wins_b, t + m.ties
+            res.matchups.append(MatchupStat(opp, w + 0.5 * t, w + l + t))
+        res.seconds = time.perf_counter() - t0
+        return res
+
+    def evaluate_sync(self, teams: list[Team]) -> list[EvalResult]:
+        showdown.ensure_server()
+
+        async def go():
+            return [await self.evaluate(t) for t in teams]
+        return asyncio.run(go())

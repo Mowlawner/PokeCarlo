@@ -19,7 +19,7 @@ from poke_env.battle import AbstractBattle
 from poke_env.player import BattleOrder, Player
 
 from . import showdown
-from .dex import Dex
+from .dex import Dex, to_id
 from .teams import Team
 
 log = logging.getLogger(__name__)
@@ -62,7 +62,33 @@ class RandomPolicy:
         return preview_order(battle, slots[:bring])
 
 
-POLICIES: dict[str, type] = {"random": RandomPolicy}
+@dataclass
+class PolicyContext:
+    """What a policy may know about the format: its rules/data and the usage prior."""
+    dex: Dex
+    prior: object          # CandidatePool built from the stats source (opponent set guesses)
+
+
+def _greedy(ctx: PolicyContext, seed: int | None = None):
+    from .bot.greedy import GreedyPolicy
+    return GreedyPolicy(ctx.dex, ctx.prior, seed=seed)
+
+
+POLICIES = {"random": lambda ctx, seed=None: RandomPolicy(seed), "greedy": _greedy}
+
+
+def make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Policy:
+    if name not in POLICIES:
+        raise KeyError(f"unknown policy {name!r}; known: {', '.join(POLICIES)}")
+    return POLICIES[name](ctx, seed)
+
+
+def policy_context(spec) -> PolicyContext:
+    """Context for a FormatSpec: format dex + an unconstrained usage pool as the prior."""
+    from .pool import CandidatePool
+    from .stats import UsageStats
+    dex = Dex.load(spec.sim_format)
+    return PolicyContext(dex, CandidatePool.build(UsageStats.load(spec.stats), dex))
 
 
 # --- player adapter ------------------------------------------------------------
@@ -73,11 +99,14 @@ class _Tracking:
     preview: dict[str, str] = field(default_factory=dict)         # battle tag -> /team command
     brought: dict[str, tuple[str, ...]] = field(default_factory=dict)
     errors: dict[str, list[str]] = field(default_factory=dict)
+    switched_in: dict[str, dict[str, list[str]]] = field(default_factory=dict)  # tag -> side -> species
+    log: dict[str, list[list[str]]] | None = None   # raw protocol per battle, when enabled
 
 
 class PolicyPlayer(Player):
-    def __init__(self, policy: Policy, bring: int, **kwargs):
+    def __init__(self, policy: Policy, bring: int, dex: Dex | None = None, **kwargs):
         super().__init__(**kwargs)
+        self.dex = dex
         self.policy = policy
         self.bring = bring  # from the format's rules; poke-env doesn't know it for these formats
         self.tracking = _Tracking()
@@ -99,9 +128,18 @@ class PolicyPlayer(Player):
 
     async def _handle_battle_message(self, split_messages):
         tag = split_messages[0][0][1:] if split_messages and split_messages[0] else ""
+        if self.tracking.log is not None:
+            self.tracking.log.setdefault(tag, []).extend(m for m in split_messages[1:] if len(m) > 1)
         for msg in split_messages:
             if len(msg) > 2 and msg[1] == "-mega":
                 self.tracking.megas.setdefault(tag, []).append(msg[2])
+            elif len(msg) > 3 and msg[1] in ("switch", "drag"):
+                side, species = msg[2][:2], msg[3].split(",")[0]
+                sp = self.dex.species.get(to_id(species)) if self.dex else None
+                species = sp["outOfBattle"] if sp else species   # record the team-sheet species
+                seen = self.tracking.switched_in.setdefault(tag, {}).setdefault(side, [])
+                if species not in seen:
+                    seen.append(species)
             elif len(msg) > 2 and msg[1] == "error":
                 self.tracking.errors.setdefault(tag, []).append("|".join(msg[2:]))
         return await super()._handle_battle_message(split_messages)
@@ -115,7 +153,7 @@ class GameResult:
     winner: str | None              # "a" | "b" | None (tie)
     turns: int
     brought_a: tuple[str, ...]      # species chosen at team preview
-    brought_b: tuple[str, ...]      # opponent species that were revealed
+    brought_b: tuple[str, ...]      # opponent species that entered the field
     mega_a: str | None              # who Mega Evolved (pokemon ident) for each side
     mega_b: str | None
     errors: tuple[str, ...] = ()
@@ -172,7 +210,9 @@ class MatchRunner:
         self.validate = validate
         self.dex = Dex.load(sim_format)
         common = dict(battle_format=sim_format, server_configuration=server, bring=self.dex.format.picked_team_size,
-                      max_concurrent_battles=concurrency, log_level=log_level)
+                      dex=self.dex,
+                      max_concurrent_battles=concurrency, log_level=log_level,
+                      accept_open_team_sheet="vgc" in sim_format)
         self.player_a = PolicyPlayer(policy_a or RandomPolicy(), account_configuration=_account("tfa"), **common)
         self.player_b = PolicyPlayer(policy_b or RandomPolicy(), account_configuration=_account("tfb"), **common)
         self._validated: dict[tuple, list[str]] = {}
@@ -188,8 +228,10 @@ class MatchRunner:
     async def play(self, team_a: Team, team_b: Team, n_games: int = 1, timeout: float | None = None) -> MatchResult:
         if self.validate:
             self.check_teams(team_a, team_b)   # an illegal team makes Showdown drop the challenge silently
-        self.player_a.update_team(team_a.to_showdown())
-        self.player_b.update_team(team_b.to_showdown())
+        for player, team in ((self.player_a, team_a), (self.player_b, team_b)):
+            player.update_team(team.to_showdown())
+            if hasattr(player.policy, "on_team"):
+                player.policy.on_team(team)   # the bot knows its own spreads
         before = set(self.player_a.battles)
         coro = self.player_a.battle_against(self.player_b, n_battles=n_games)
         await asyncio.wait_for(coro, timeout or 60 + 5 * n_games)
@@ -205,8 +247,8 @@ class MatchRunner:
         return GameResult(
             battle_tag=tag, winner="a" if b.won else ("b" if b.lost else None), turns=b.turn,
             brought_a=self.player_a.tracking.brought.get(tag, ()),
-            # opponent_team only holds mons that actually entered the field
-            brought_b=tuple(m.species for m in b.opponent_team.values()),
+            brought_b=tuple(self.player_a.tracking.switched_in.get(tag, {}).get(
+                "p2" if role_a == "p1" else "p1", [])),
             mega_a=mega_a, mega_b=mega_b, errors=errors,
         )
 

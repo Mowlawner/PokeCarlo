@@ -17,7 +17,7 @@ const fs = require('fs');
 const readline = require('readline');
 
 const showdownDir = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', 'vendor', 'pokemon-showdown'));
-const { Dex, TeamValidator, Teams } = require(path.join(showdownDir, 'dist', 'sim'));
+const { Battle, Dex, TeamValidator, Teams } = require(path.join(showdownDir, 'dist', 'sim'));
 
 const STAT_IDS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 const MOVE_KEYS = [
@@ -28,6 +28,8 @@ const MOVE_KEYS = [
 	'breaksProtect', 'isZ', 'isMax', 'overrideOffensiveStat', 'overrideDefensiveStat',
 	'ignoreDefensive', 'ignoreEvasion', 'selfdestruct', 'mindBlownRecoil', 'struggleRecoil',
 	'hasCrashDamage', 'damage', 'tracksTarget', 'smartTarget', 'spreadModifier',
+	'overrideOffensivePokemon', 'overrideDefensivePokemon', 'hasSheerForce', 'ignoreAbility',
+	'multiaccuracy', 'critModifier', 'ignoreNegativeOffensive', 'ignorePositiveDefensive',
 ];
 
 function dumpDex(formatId) {
@@ -52,7 +54,7 @@ function dumpDex(formatId) {
 		species[s.id] = {
 			id: s.id, name: s.name, num: s.num, baseSpecies: s.baseSpecies, forme: s.forme,
 			types: s.types, baseStats: s.baseStats, abilities: Object.values(s.abilities),
-			weightkg: s.weightkg, isMega: !!s.isMega, requiredItem: s.requiredItem || null,
+			weightkg: s.weightkg, nfe: !!s.nfe, isMega: !!s.isMega, requiredItem: s.requiredItem || null,
 			battleOnly: s.battleOnly || null, outOfBattle: outOfBattle.name,
 			tags: s.tags, isNonstandard: s.isNonstandard || null,
 			banned: !!ruleTable.isBannedSpecies(s) || !!(s.battleOnly && ruleTable.isBannedSpecies(outOfBattle)),
@@ -73,6 +75,9 @@ function dumpDex(formatId) {
 		const out = { id: m.id };
 		for (const k of MOVE_KEYS) if (m[k] !== undefined) out[k] = m[k];
 		out.banned = ruleTable.isBanned(`move:${m.id}`);
+		// names of special-case handlers, so the Python calc can tell what it must model
+		out.callbacks = Object.keys(m).filter(k => typeof m[k] === 'function');
+		if (m.condition) out.callbacks.push(...Object.keys(m.condition).filter(k => typeof m.condition[k] === 'function').map(k => `condition.${k}`));
 		moves[m.id] = JSON.parse(JSON.stringify(out));
 	}
 	const abilities = {};
@@ -82,6 +87,13 @@ function dumpDex(formatId) {
 	}
 	const natures = {};
 	for (const n of dex.natures.all()) natures[n.id] = { name: n.name, plus: n.plus || null, minus: n.minus || null };
+	// damageTaken codes: 0 neutral, 1 super effective, 2 resisted, 3 immune
+	const types = {};
+	for (const t of dex.types.all()) {
+		if (t.isNonstandard) continue;
+		types[t.name] = {};
+		for (const [atk, code] of Object.entries(t.damageTaken)) if (dex.types.get(atk).exists) types[t.name][atk] = code;
+	}
 
 	return {
 		format: {
@@ -92,7 +104,111 @@ function dumpDex(formatId) {
 			itemClause: ruleTable.has('itemclause') ? Number(ruleTable.valueRules.get('itemclause') || 1) : null,
 			speciesClause: ruleTable.has('speciesclause'),
 		},
-		statIds: STAT_IDS, species, items, moves, abilities, natures,
+		statIds: STAT_IDS, species, items, moves, abilities, natures, types,
+	};
+}
+
+/**
+ * Reference damage rolls from the simulator itself (used to validate the Python calc).
+ *
+ * req: {format, attacker, defender (PokemonSet JSON), move, mega_attacker, mega_defender,
+ *       weather, terrain, atk_boosts, def_boosts, atk_status, def_status, atk_hp, def_hp
+ *       (fractions), spread, crit, def_screens[], helping_hand, fainted_allies}
+ * Battles are built in the real format, entry effects are then reset so the requested
+ * state is exactly what applies. Returns all 16 rolls, or null if the move can't damage.
+ */
+const FILLER = {
+	species: 'Snorlax', ability: 'Gluttony', item: '', moves: ['Protect'], nature: 'Serious',
+	evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, level: 50,
+};
+
+function calc(req) {
+	const battle = new Battle({ formatid: req.format, seed: [1, 2, 3, 4] });
+	battle.setPlayer('p1', { name: 'A', team: [req.attacker, FILLER] });
+	battle.setPlayer('p2', { name: 'B', team: [req.defender, FILLER] });
+	if (battle.requestState === 'teampreview') {
+		battle.choose('p1', 'team 12');
+		battle.choose('p2', 'team 12');
+	}
+	const atk = battle.p1.active[0];
+	const def = battle.p2.active[0];
+	if (req.mega_attacker && atk.canMegaEvo) battle.actions.runMegaEvo(atk);
+	if (req.mega_defender && def.canMegaEvo) battle.actions.runMegaEvo(def);
+
+	// Reset what entry abilities did, then apply the requested state. Field effects go first
+	// so anything they trigger (e.g. terrain seeds) is undone by the boost/volatile reset.
+	battle.field.clearWeather();
+	battle.field.clearTerrain();
+	if (req.weather) battle.field.setWeather(req.weather, atk);
+	if (req.terrain) battle.field.setTerrain(req.terrain, atk);
+	for (const side of battle.sides) {
+		for (const id of Object.keys(side.sideConditions)) side.removeSideCondition(id);
+		for (const p of side.active) {
+			if (!p) continue;
+			p.clearBoosts();
+			for (const v of Object.keys(p.volatiles)) if (v !== 'dynamax') p.removeVolatile(v);
+		}
+	}
+	if (req.atk_boosts) Object.assign(atk.boosts, req.atk_boosts);
+	if (req.def_boosts) Object.assign(def.boosts, req.def_boosts);
+	for (const [p, st] of [[atk, req.atk_status], [def, req.def_status]]) {
+		if (st) { p.status = st; p.statusState = { id: st, target: p }; }
+	}
+	if (req.atk_hp !== undefined) atk.hp = Math.max(1, Math.floor(atk.maxhp * req.atk_hp));
+	if (req.def_hp !== undefined) def.hp = Math.max(1, Math.floor(def.maxhp * req.def_hp));
+	for (const sc of req.def_screens || []) battle.p2.addSideCondition(sc, def);
+	if (req.helping_hand) atk.addVolatile('helpinghand', battle.p1.active[1]);
+	if (req.fainted_allies) battle.p1.totalFainted = req.fainted_allies;
+
+	battle.activePokemon = atk;   // Mega Sol and similar check the moving Pokémon
+	battle.activeTarget = def;    // Unaware checks the active target
+	const hps = [atk.hp, def.hp];
+	// items can be used up by a damage calc (resist berries); restore them before every roll
+	const items = [[atk, atk.item], [def, def.item]];
+	const tr = battle.trunc;
+	const rolls = [];
+	let finalType = null;
+	let category = null;
+	for (let r = 0; r < 16; r++) {
+		battle.randomizer = d => tr(tr(d * (100 - r)) / 100);
+		for (const [p, it] of items) {
+			if (p.item !== it) { p.item = it; p.itemState = battle.initEffectState({ id: it, target: p }); }
+		}
+		atk.hp = hps[0];
+		def.hp = hps[1];
+		let move = battle.dex.getActiveMove(req.move);
+		battle.activeMove = move;
+		// priority as the action queue computes it (Gale Wings, Grassy Glide, Prankster, ...)
+		move.priority = battle.runEvent('ModifyPriority', atk, null, move, move.priority);
+		// the type/move modification steps useMove performs before damage
+		battle.singleEvent('ModifyType', move, null, atk, def, move, move);
+		battle.singleEvent('ModifyMove', move, null, atk, def, move, move);
+		move = battle.runEvent('ModifyType', atk, def, move, move);
+		move = battle.runEvent('ModifyMove', atk, def, move, move);
+		battle.runEvent('TryPrimaryHit', def, atk, move);
+		move.willCrit = !!req.crit || !!move.willCrit;
+		move.spreadHit = !!req.spread;
+		move.hit = 1;
+		finalType = move.type;
+		category = move.category;
+		if (move.category === 'Status') break;
+		// TryHit is where absorb/immunity abilities (Soundproof, Flash Fire, ...) and Psychic
+		// Terrain's priority block live; getDamage alone skips them
+		const ownTryHit = battle.singleEvent('TryHit', move, null, def, atk, move);
+		if (!ownTryHit && ownTryHit !== 0) break;
+		const tryHit = battle.runEvent('TryHit', def, atk, move);
+		if (!tryHit && tryHit !== 0) break;
+		const d = battle.actions.getDamage(atk, def, move, true);
+		if (d === false || d === null || d === undefined || d < 0) break;
+		rolls.push(d);
+	}
+	return {
+		rolls: rolls.length ? rolls : null, type: finalType, category,
+		// items as they were before the first roll (a roll may consume them)
+		attacker: { species: atk.species.name, maxhp: atk.maxhp, stats: atk.storedStats, hp: hps[0],
+			ability: atk.ability, item: items[0][1], types: atk.getTypes() },
+		defender: { species: def.species.name, maxhp: def.maxhp, stats: def.storedStats, hp: hps[1],
+			ability: def.ability, item: items[1][1], types: def.getTypes() },
 	};
 }
 
@@ -126,6 +242,11 @@ rl.on('line', line => {
 		let result;
 		if (req.cmd === 'dex') result = dumpDex(req.format);
 		else if (req.cmd === 'validate') result = validate(req.format, req.teams);
+		else if (req.cmd === 'calc') {
+			result = (req.batch || [req]).map(r => {
+				try { return calc(r); } catch (e) { return { error: String(e && e.stack || e).split('\n').slice(0, 3).join(' | ') }; }
+			});
+		}
 		else if (req.cmd === 'version') result = version();
 		else throw new Error(`unknown cmd ${req.cmd}`);
 		resp = { id: req.id, ok: true, result };
