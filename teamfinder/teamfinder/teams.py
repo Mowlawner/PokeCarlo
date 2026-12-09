@@ -271,3 +271,11 @@ class TeamFile:
 
     def save(self) -> None:
         self.path.write_text(format_team_file(self.teams))
+
+    def append(self, teams: list[Team]) -> None:
+        """Append teams to the end of the file without rewriting what's already there."""
+        existing = self.path.read_text() if self.path.exists() else ""
+        sep = "" if not existing or existing.endswith("\n\n") else ("\n" if existing.endswith("\n") else "\n\n")
+        with self.path.open("a") as fh:
+            fh.write(sep + format_team_file(teams))
+        self.teams.extend(teams)

@@ -39,6 +39,7 @@ class Candidate:
     spreads: dict[Spread, float]     # legal spreads, renormalised
     teammates: dict[str, float]      # forme -> P(teammate | this)
     ability_source: str = "stats"    # "stats" | "base-forme stats" | "dex default"
+    source: str = "stats"            # "stats" (usage data) | "dex" (no usage data: neutral prior)
     data: SpeciesUsage | None = field(default=None, repr=False)
 
     @property
@@ -115,6 +116,81 @@ def _make_candidate(u: SpeciesUsage, stats: UsageStats, dex: Dex, cons: Constrai
     ), ""
 
 
+GENERIC_ITEMS = ("Sitrus Berry", "Focus Sash", "Life Orb", "Leftovers", "Choice Scarf", "Assault Vest",
+                 "Choice Band", "Choice Specs", "Expert Belt", "Rocky Helmet", "Mental Herb", "Clear Amulet")
+PROTECT_LIKE = {"protect", "detect", "spikyshield", "kingsshield", "banefulbunker", "silktrap", "burningbulwark"}
+
+
+def dex_candidate(dex: Dex, forme_name: str, cons: Constraints = NO_CONSTRAINTS) -> Candidate | None:
+    """A candidate for a format-legal forme with no usage data: neutral, structured priors."""
+    sp = dex.species.get(to_id(forme_name))
+    if sp is None or sp["banned"]:
+        return None
+    team_sp = dex.get_species(sp["outOfBattle"])
+    if team_sp["banned"]:
+        return None
+    stone = sp["requiredItem"] if sp["isMega"] else None
+    if stone and (dex.item_banned(stone) or to_id(stone) in {to_id(i) for i in cons.banned_items}):
+        return None
+    banned_items = {to_id(i) for i in cons.banned_items}
+    banned_moves = {to_id(m) for m in cons.banned_moves}
+    abilities = _renorm({a: 1.0 for a in team_sp["abilities"] if not dex.abilities.get(to_id(a), {}).get("banned")})
+    if stone:
+        items: dict[str | None, float] = {stone: 1.0}
+    else:
+        items = _renorm({i: 1.0 for i in GENERIC_ITEMS
+                         if not dex.item_banned(i) and to_id(i) not in banned_items}) or {None: 1.0}
+    types = set(sp["types"])
+    base = sp["baseStats"]
+    physical = base["atk"] >= base["spa"]
+    raw: dict[str, float] = {}
+    for mid in dex.learnset(team_sp["name"]):
+        mv = dex.moves.get(mid)
+        if not mv or mv["banned"] or mid in banned_moves:
+            continue
+        if mv["category"] == "Status":
+            w = 0.9 if mid == "protect" else 0.25 if mid in ("tailwind", "trickroom", "followme", "ragepowder",
+                                                             "helpinghand", "fakeout", "spore", "willowisp",
+                                                             "swordsdance", "nastyplot", "calmmind", "dragondance")                 else 0.02
+        else:
+            bp = mv.get("basePower") or 0
+            if bp <= 0:
+                continue
+            on_side = (mv["category"] == "Physical") == physical
+            w = (bp / 100) * (1.5 if mv["type"] in types else 1.0) * (1.0 if on_side else 0.3)
+            w *= (mv["accuracy"] / 100) if isinstance(mv.get("accuracy"), int) else 1.0
+            flags = mv.get("flags", {})
+            self_effect = (mv.get("self") or {}).get("volatileStatus")
+            if self_effect == "mustrecharge" or mv.get("mindBlownRecoil") or mv.get("selfdestruct") \
+                    or mv.get("ohko") or flags.get("charge") or flags.get("futuremove"):
+                w *= 0.1     # recharge, self-damage, self-KO, OHKO, charge turn or delayed hit
+            if mid == "fakeout":
+                w = 0.4
+        raw[mv["name"]] = w
+    status = {m for m in raw if dex.moves[to_id(m)]["category"] == "Status"}
+    top = max((w for m, w in raw.items() if m not in status), default=1.0)
+    scale = 0.9 / top if top else 1.0
+    moves = {m: (min(0.9, w) if m in status else min(0.9, w * scale)) for m, w in raw.items()}
+    moves = {m: p for m, p in sorted(moves.items(), key=lambda kv: -kv[1]) if p > 0.01}
+    atk_nat = "Adamant" if physical else "Modest"
+    spe_nat = "Jolly" if physical else "Timid"
+    off = (0, 32, 0, 0, 0, 32) if physical else (0, 0, 0, 32, 0, 32)
+    spreads = {Spread(spe_nat, (2,) + off[1:]): 0.4, Spread(atk_nat, (2,) + off[1:]): 0.3,
+               Spread(atk_nat, (32, 32, 0, 0, 2, 0) if physical else (32, 0, 0, 32, 2, 0)): 0.3}
+    return Candidate(
+        forme=sp["name"], species=team_sp["name"], base_species=sp["baseSpecies"], mega_stone=stone,
+        types=tuple(sp["types"]), base_types=tuple(team_sp["types"]), usage=0.0, rank=10_000,
+        species_rank=10_000, abilities=abilities, items=items, moves=moves, spreads=spreads, teammates={},
+        ability_source="dex default", source="dex",
+    )
+
+
+def dex_formes(dex: Dex) -> list[str]:
+    """Team-buildable formes in the format: regular formes plus Megas (not other battle-only formes)."""
+    return [s["name"] for s in dex.species.values()
+            if not s["banned"] and (not s["battleOnly"] or s["isMega"]) and not s["isNonstandard"]]
+
+
 @dataclass
 class CandidatePool:
     stats: UsageStats
@@ -126,7 +202,10 @@ class CandidatePool:
     species_usage: dict[str, float]             # base species -> summed usage
 
     @classmethod
-    def build(cls, stats: UsageStats, dex: Dex, constraints: Constraints = NO_CONSTRAINTS) -> "CandidatePool":
+    def build(cls, stats: UsageStats, dex: Dex, constraints: Constraints = NO_CONSTRAINTS,
+              include_unused: bool = False) -> "CandidatePool":
+        """include_unused: also add format-legal formes with no usage data (neutral priors, usage 0;
+        reachable only through prior-free mutations or constraints)."""
         # species-level usage: a team holds at most one forme of a species, so forme shares add
         species_usage: dict[str, float] = defaultdict(float)
         base_of: dict[str, str] = {}
@@ -153,14 +232,29 @@ class CandidatePool:
                 continue
             kept[cand.forme] = cand
 
+        seen_formes = {to_id(c.forme) for c in kept.values()} | {to_id(f) for f, _ in dropped}
+        extra = [f for f in dex_formes(dex) if to_id(f) not in seen_formes] if include_unused else []
+        # mandatory species with no usage data still get a (dex-prior) candidate
+        for m in mandatory:
+            if not any(MemberInfo.of_candidate(c).matches(m) for c in kept.values()):
+                extra += [f for f in dex_formes(dex) if m in (to_id(f), to_id(dex.get_species(f)["baseSpecies"]),
+                                                           to_id(dex.get_species(f)["outOfBattle"]))]
+        for f in dict.fromkeys(extra):
+            cand = dex_candidate(dex, f, constraints)
+            if cand is None or cand.forme in kept:
+                continue
+            probs = constraints.allows_candidate(cand, excluded_top)
+            if probs:
+                dropped.append((f, "; ".join(probs)))
+                continue
+            kept[cand.forme] = cand
+
         missing = [m for m in mandatory
                    if not any(MemberInfo.of_candidate(c).matches(m) for c in kept.values())]
-        # build-around full sets don't need usage data; bare species names do
         set_species = {to_id(s.species) for s in constraints.build_around_sets}
         missing = [m for m in missing if m not in set_species]
         if missing:
-            raise ValueError(f"required species {missing} not in the candidate pool "
-                             f"(no usage data or filtered); supply full sets via build_around")
+            raise ValueError(f"required species {missing} are not legal here or are excluded by other constraints")
         return cls(stats, dex, constraints, kept, dropped, excluded_top, dict(species_usage))
 
     # ---- queries
@@ -188,4 +282,10 @@ class CandidatePool:
         return _renorm(w)
 
     def usage_weights(self) -> dict[str, float]:
-        return _renorm({c.forme: c.usage for c in self})
+        """Usage-prior weights; dex-only candidates (usage 0) are never drawn from these."""
+        return _renorm({c.forme: c.usage for c in self if c.usage > 0})
+
+    def for_species(self, name: str) -> list[Candidate]:
+        """Candidates matching a species/forme name (constraint matching rules)."""
+        nid = to_id(name)
+        return [c for c in self if MemberInfo.of_candidate(c).matches(nid)]

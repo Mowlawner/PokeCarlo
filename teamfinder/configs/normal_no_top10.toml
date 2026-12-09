@@ -1,0 +1,12 @@
+# Normal-type teams (type checked on the base forme), top-10 species excluded, 2+ Megas.
+format = "doubles-md"
+
+[generation]
+seed = 7
+prior_free_rate = 0.2
+
+[constraints]
+allowed_types = ["Normal"]
+type_forme = "base"
+exclude_top_n = 10
+min_megas = 2

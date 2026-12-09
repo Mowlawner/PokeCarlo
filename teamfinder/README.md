@@ -27,6 +27,10 @@ python3.13 -m venv .venv && .venv/bin/pip install -e . pytest
 .venv/bin/python -m teamfinder evaluate Sand "Pest Control" sample:8 weak:4 --heldout-seed 12   # 150 opponents x 2 games
 .venv/bin/python -m teamfinder calc Sand Tyranitar "Rock Slide" "Pest Control" Dragonite --mega-attacker --spread --weather sandstorm
 .venv/bin/python -m teamfinder calc-check -n 5000            # Python calc vs Showdown, roll for roll
+.venv/bin/python -m teamfinder generate --config configs/normal_no_top10.toml -n 10 [--save Generated]
+.venv/bin/python -m teamfinder generate --build-around Sand/Tyranitar --min-megas 2 --ban-items "Focus Sash"
+.venv/bin/python -m teamfinder neighbors "Pest Control" -k 4 -n 5
+.venv/bin/python -m teamfinder mutate "Pest Control" -n 10 --prior-free-rate 0.3
 .venv/bin/python -m pytest                                  # battle tests need the server running
 ```
 
@@ -54,7 +58,8 @@ reads M-C stats until Smogon publishes M-D ones.
 | `teamfinder/battle.py` | swappable `Policy`, `PolicyPlayer`, reusable `MatchRunner` |
 | `teamfinder/calc.py` | Champions damage calc (pure Python), mirrors Showdown's rounding |
 | `teamfinder/calccheck.py` | usage-weighted scenarios compared roll-for-roll with Showdown's own `getDamage` |
-| `teamfinder/generator.py` | usage-weighted set and team sampling (teammate correlation, clauses, coherence) |
+| `teamfinder/generator.py` | constructive team generation under constraints, neighbours, mutations (usage-weighted or prior-free) |
+| `teamfinder/config.py` | `RunConfig`: format + stats source + pool options + generation + constraints, from TOML |
 | `teamfinder/bot/state.py` | per-turn battle view: own sheets, opposing sets from team sheets + usage prior |
 | `teamfinder/bot/greedy.py` | greedy doubles/singles policy and team preview |
 | `teamfinder/evaluate.py` | opponent pools, win rates with Wilson CIs, per-opponent breakdown, SQLite cache |
@@ -123,3 +128,34 @@ One-turn lookahead, scored in units of "one opposing Pokémon's HP":
   synergy (setter + abusers); leads favour Fake Out, speed control and a Mega
 - opposing sets: open team sheets (VGC) reveal everything but stat points; spreads come
   from the most common usage spread with that nature. Singles uses the usage prior
+
+## Modes and generation
+
+A mode is just a field of `Constraints`, so modes compose. They can come from a TOML
+file (`configs/*.toml`, see `teamfinder/config.py`) and/or CLI flags. Flags are merged
+on top of the file and the result is at least as strict as both.
+
+| field | effect |
+| --- | --- |
+| `exclude_top_n` | drop the N most-used *species* (forme usage summed) from candidates; opponents keep them |
+| `allowed_types`, `type_forme`, `type_match` | type filter on the `base` (team-sheet) forme by default, or `battle`/`both`/`either`; `any` vs `all` types |
+| `build_around` | species names, `Team/Species` references into `my_teams.txt`, or pasted sets (kept verbatim) |
+| `banned_*` / `required_*` | species, items, moves; banned ones vanish from distributions, required ones are placed on a member that can use them |
+| `min_megas` | a floor, never a cap |
+| `min_usage` | drop rare candidates |
+| `[pool] include_unused` | also allow format-legal species with no usage data (neutral priors, usage 0) |
+| `[generation] prior_free_rate` | share of resampling (neighbours, mutations) that ignores the usage prior |
+
+Generation is constructive: mandatory members first, then Megas up to `min_megas`, then
+partners. Each partner is weighted by usage × the smoothed teammate lift with every
+current member (strong cores like sand or rain stay together), then sets are filled
+from usage distributions with item clause and move/item coherence, and finally the
+constraint check and Showdown validation run. Only legal teams are returned. On 2,000 samples:
+Megas per team 1.77 vs 1.78 implied by the stats; species frequency vs usage r = 0.99;
+P(Excadrill | Mega Tyranitar) 0.61 (stats 0.74; averaging teammate weights gave 0.24).
+
+`neighbor(team, k)` keeps k members (mandatory ones always) and resamples the rest.
+`mutate(team)` changes one member, item, move, spread or ability. Both always return a
+different, legal team that still satisfies the constraints. Species required by a
+constraint but missing from the stats (e.g. Heatran, legal in M-D but banned in M-C)
+get a dex-derived candidate automatically.

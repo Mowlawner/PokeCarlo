@@ -1,0 +1,6 @@
+# Singles (BSS Reg M-D) with at least three Megas and no Focus Sash.
+format = "singles-md"
+
+[constraints]
+min_megas = 3
+banned_items = ["Focus Sash"]

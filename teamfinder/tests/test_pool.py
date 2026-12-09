@@ -92,9 +92,15 @@ def test_format_bans_apply(mini_stats, dex_mc):
     assert all(not (banned & set(c.items)) for c in pool)
 
 
-def test_missing_required_species_raises(mini_stats, dex_md):
-    with pytest.raises(ValueError, match="not in the candidate pool"):
-        CandidatePool.build(mini_stats, dex_md, Constraints(required_species={"Heatran"}))
+def test_required_species_without_usage_gets_dex_candidate(mini_stats, dex_md):
+    pool = CandidatePool.build(mini_stats, dex_md, Constraints(required_species={"Heatran"}))
+    assert pool["Heatran"].source == "dex" and pool["Heatran"].usage == 0
+    assert "Protect" in pool["Heatran"].moves
+
+
+def test_required_species_that_is_illegal_raises(mini_stats, dex_mc):
+    with pytest.raises(ValueError, match="not legal here"):     # Heatran is banned in Reg M-C
+        CandidatePool.build(mini_stats, dex_mc, Constraints(required_species={"Heatran"}))
 
 
 def test_teammate_weights_renormalised_within_pool(mini_stats, dex_md):
