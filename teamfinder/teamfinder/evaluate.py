@@ -152,8 +152,9 @@ class Evaluator:
     def __init__(self, spec: FormatSpec, ctx: PolicyContext, opponents: OpponentPool, *,
                  policy: str = "greedy", opponent_policy: str | None = None, games_per_opponent: int = 2,
                  concurrency: int = 10, cache: ResultCache | None = None, seed: int = 0,
-                 sheets: str = "open"):
+                 sheets: str = "open", seconds_per_game: float = 5.0):
         self.sheets = sheets
+        self.seconds_per_game = seconds_per_game      # slow policies (MCTS) need a longer per-matchup timeout
         self.spec = spec
         self.ctx = ctx
         self.opponents = opponents
@@ -187,7 +188,7 @@ class Evaluator:
             w, l, t = self.cache.get(self.spec.sim_format, self.policy_id, th, oh)
             need = self.games - (w + l + t)
             if need > 0:
-                m = await runner.play(team, opp, need)
+                m = await runner.play(team, opp, need, timeout=60 + self.seconds_per_game * need)
                 self.cache.add(self.spec.sim_format, self.policy_id, th, oh, m.wins_a, m.wins_b, m.ties)
                 res.new_games += len(m.games)
                 w, l, t = w + m.wins_a, l + m.wins_b, t + m.ties

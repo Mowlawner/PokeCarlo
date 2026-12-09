@@ -491,6 +491,39 @@ def _evaluate_matrix(a, spec, ctx, teams, opps, games) -> int:
     return 0
 
 
+def cmd_analyse(a) -> int:
+    """`analyse POSITION.json`: our best joint action in a saved position, with each policy's own estimates."""
+    from . import position
+    from .battle import make_policy, policy_context
+    from .bot.search import SearchPolicy
+    spec = _spec(a)
+    ctx = policy_context(spec)
+    helper = make_policy("search-d1", ctx, 0)
+    for path in a.positions:
+        state, name = position.load_position(path, ctx, closed=a.sheets == "closed")
+        print(f"\n== {name}")
+        believed = position.believe(state, make_policy("mcts", ctx, a.seed)) if a.sheets == "closed" else None
+        for pol in a.policies:
+            p = make_policy(pol, ctx, a.seed)
+            if a.iterations and hasattr(p, "iterations"):
+                p.iterations = a.iterations
+            st = believed if believed is not None else state      # every policy sees the same believed foes
+            if hasattr(p, "sample_sets") and a.sheets == "closed":
+                p.sample_sets = True
+            if isinstance(p, SearchPolicy):
+                res = position.analyse(st, p, a.top)
+                unit = "win rate (visits)" if hasattr(p, "iterations") else "search value"
+            else:
+                res = position.rank_greedy(st, p, helper, a.top)
+                unit = "greedy value"
+            print(f"\n  {pol}: {unit}, {res['seconds']:.1f}s  {res['stats']}")
+            for r in res["rows"]:
+                est = f"{r['estimate']:.0%}" if hasattr(p, "iterations") and isinstance(p, SearchPolicy) else f"{r['estimate']:+.2f}"
+                visits = f" +-{r['se']:.0%} ({r['visits']})" if r["visits"] is not None else ""
+                print(f"    {est:>6}{visits:7} {r['line']}")
+    return 0
+
+
 def cmd_benchmark_build(a) -> int:
     from . import benchmark, pikalytics
     pool = benchmark.build_pool(pikalytics_client=pikalytics.Client())
@@ -670,6 +703,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--concurrency", type=int, default=10)
     p.add_argument("--port", type=int, default=8000)
     p.set_defaults(fn=cmd_evaluate)
+
+    p = sub.add_parser("analyse", help="our best joint action in saved positions (benchmarks/positions/*.json)")
+    _format_args(p)
+    p.add_argument("positions", nargs="+", type=Path)
+    p.add_argument("--policies", nargs="+", default=["greedy", "search-d1", "mcts"])
+    p.add_argument("--iterations", type=int, help="MCTS iterations per decision (default: the policy's)")
+    p.add_argument("--top", type=int, default=6, help="lines to show per policy")
+    p.add_argument("--sheets", choices=["open", "closed"], default="open",
+                   help="closed: foes keep only their `revealed_*` facts; MCTS plans over sampled sets")
+    p.add_argument("--seed", type=int, default=0)
+    p.set_defaults(fn=cmd_analyse)
 
     p = sub.add_parser("benchmark-build", help="(re)build benchmarks/battle_lab_mc.json from the team sheets")
     p.set_defaults(fn=cmd_benchmark_build)

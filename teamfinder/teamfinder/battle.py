@@ -88,6 +88,13 @@ def _search_variant(**kw):
     return make
 
 
+def _mcts_variant(**kw):
+    def make(ctx: PolicyContext, seed: int | None = None):
+        from .bot.mcts import MCTSPolicy
+        return MCTSPolicy(ctx.dex, ctx.prior, seed=seed, **kw)
+    return make
+
+
 POLICIES = {
     "random": lambda ctx, seed=None: RandomPolicy(seed),
     "greedy": _greedy,
@@ -101,6 +108,10 @@ POLICIES = {
     # shallow search over joint actions (doubles; falls back to greedy elsewhere)
     "search": _search_variant(),
     "search-d1": _search_variant(depth=1),
+    "mcts": _mcts_variant(),
+    "mcts-fast": _mcts_variant(iterations=40, rollout_depth=3),
+    "mcts-deep": _mcts_variant(iterations=400, rollout_depth=6),
+    "mcts-closed": _mcts_variant(sample_sets=True),
     "search-d1-mode": _search_variant(depth=1, belief="mode"),
     "search-pos": _search_variant(depth=1, leaf="position"),
     "search-minimax": _search_variant(mode="minimax"),
