@@ -101,3 +101,37 @@ def test_tiny_ablation(sand):
     for r in rows:
         assert r.best_alternative is None or r.best_alternative.species != r.member.species
         assert r.delta is None or -1 <= r.delta <= 1
+
+
+def test_battle_pool_recovers_from_stuck_battles(sand, pest):
+    import asyncio
+    from types import SimpleNamespace
+    from teamfinder.battlepool import BattlePool, Job
+
+    class Stuck:
+        async def play(self, *a, **k):
+            raise TimeoutError("stuck battle")
+
+    class Flaky:
+        calls = 0
+
+        async def play(self, team, opp, games, timeout=None):
+            Flaky.calls += 1
+            if Flaky.calls == 1:
+                raise TimeoutError("first try fails")
+            g = SimpleNamespace(turns=7)
+            return SimpleNamespace(wins_a=games, wins_b=0, ties=0, games=[g] * games)
+
+    def pool_with(factory):
+        bp = BattlePool.__new__(BattlePool)        # no server connections
+        bp.failed_jobs, bp._made = 0, 0
+        bp.runners = [factory()]
+        bp._new_runner = factory
+        return bp
+
+    bp = pool_with(Stuck)
+    (res,) = asyncio.run(bp.run([Job(sand, pest, 1, "a")]))
+    assert res.games == 0 and bp.failed_jobs == 1          # reported as no games, not a loss
+    bp = pool_with(Flaky)
+    (res,) = asyncio.run(bp.run([Job(sand, pest, 2, "b")]))
+    assert (res.wins, res.games, bp.failed_jobs) == (2, 2, 0)   # retried on a fresh pair
