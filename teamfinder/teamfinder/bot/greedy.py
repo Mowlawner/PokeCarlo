@@ -676,6 +676,47 @@ class GreedyPolicy:
             share = (sum(1 for d in dmg if d["category"] == cat) / len(dmg)) if dmg else 0.5
         return rules.screens_value(incoming, share)
 
+    def _priority_cover(self, view: BattleView, i: int, cand: MonView, probs) -> float:
+        """Value of switching in a Pokemon whose side blocks the priority moves (Fake Out, Extreme Speed, ...)
+        aimed at either of our slots: Queenly Majesty / Armor Tail / Dazzling protect the whole side, and Psychic
+        Terrain blocks grounded targets. Switching *before* the hit means the Fake Out is blocked rather than landing
+        and flinching, and the switch-in also covers the partner the foe is more likely to target."""
+        total = 0.0
+        partner = view.me[1 - i] if len(view.me) > 1 else None
+        for k, target in enumerate(view.me):
+            if target is None:
+                continue
+            if k == i:
+                new_def, new_ab = cand, [cand.calc.ability] + ([partner.calc.ability] if partner else [])
+            else:
+                new_def, new_ab = target, [cand.calc.ability, target.calc.ability]
+            old_ab = [m.calc.ability for m in view.me if m]
+            for j, foe in enumerate(view.opp):
+                if not foe:
+                    continue
+                p = probs.get((j, k), 0.0)
+                if p <= 0:
+                    continue
+                fc = foe.as_calc(bool(foe.mega_calc))
+                best = 0.0
+                for mv in foe.moves:
+                    data = self.dex.moves.get(mv)
+                    if not data or data.get("priority", 0) <= 0 or (mv == "fakeout" and not foe.poke.first_turn):
+                        continue
+                    if not priority_blocked(data, fc, new_def.calc, new_ab, view.field_against(new_def)):
+                        continue
+                    if priority_blocked(data, fc, target.calc, old_ab, view.field_against(target)):
+                        continue
+                    gain = 0.8 if mv == "fakeout" else 0.0                  # the flinch that would cost our move
+                    if data["category"] != "Status":
+                        res = view.dmg(foe, target, mv, atk_mega=bool(foe.mega_calc))
+                        if res.rolls and not res.disguised:
+                            hp = max(target.calc.cur_hp, 1)
+                            gain += min(1.0, res.mean / hp) + KO_BONUS * res.ko_chance(hp)
+                    best = max(best, gain)
+                total += p * FOE_ATTACKS_P * best
+        return total
+
     def _perish_switch_bonus(self, view: BattleView, i: int) -> float:
         cur = view.me[i]
         mine = perish_counter(cur.poke)
@@ -739,7 +780,7 @@ class GreedyPolicy:
                 t = self._best_threat(view, foe, cand, my_abilities, bool(foe.mega_calc))
                 in_pred += probs.get((j, i), 0) * (t[0] + KO_BONUS * t[1])
         return ((in_cur - in_pred) + 0.5 * (off_new - off_cur) - self.switch_cost
-                + self._perish_switch_bonus(view, i))
+                + self._perish_switch_bonus(view, i) + self._priority_cover(view, i, cand, probs))
 
     # ==================================================================== choosing
     def _joint_value(self, a: Option, b: Option, weights: dict[int, float], view: BattleView) -> float:
@@ -791,7 +832,8 @@ class GreedyPolicy:
                 v += PROTECT_TEMPO * sum(blk * odmg.get(j, (0.0, 0.0))[1] for j, blk in p_opt.blocks.items())
         return v
 
-    def _choose_doubles(self, battle: DoubleBattle, view: BattleView) -> BattleOrder:
+    def _joint_scored(self, battle, view: BattleView):
+        """Every joint action of the two slots, scored: (scored, per_slot, weights, threats, probs)."""
         threats = self._threats(view)
         probs = self._target_probs(view, threats)
         weights = {j: self._foe_weight(view, threats, probs, j) for j, f in enumerate(view.opp) if f}
@@ -809,6 +851,10 @@ class GreedyPolicy:
                        for opts in per_slot for o in opts if o.redirect_move}
         scored = [(self._joint_value(a, b, weights, view), (a, b)) for a in per_slot[0] for b in per_slot[1]]
         scored = [x for x in scored if x[0] > float("-inf")]
+        return scored, per_slot, weights, threats, probs
+
+    def _choose_doubles(self, battle: DoubleBattle, view: BattleView) -> BattleOrder:
+        scored, per_slot, weights, threats, probs = self._joint_scored(battle, view)
         if not scored:
             return DoubleBattleOrder(DefaultBattleOrder(), DefaultBattleOrder())
         best_v, best = self._pick(scored)

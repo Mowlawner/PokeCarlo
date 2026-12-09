@@ -81,6 +81,13 @@ def _greedy_variant(**kw):
     return make
 
 
+def _search_variant(**kw):
+    def make(ctx: PolicyContext, seed: int | None = None):
+        from .bot.search import SearchPolicy
+        return SearchPolicy(ctx.dex, ctx.prior, seed=seed, **kw)
+    return make
+
+
 POLICIES = {
     "random": lambda ctx, seed=None: RandomPolicy(seed),
     "greedy": _greedy,
@@ -89,6 +96,11 @@ POLICIES = {
     "greedy-switchy": _greedy_variant(switch_cost=0.0),
     "greedy-protective": _greedy_variant(protect_factor=0.9),
     "greedy-noprotect": _greedy_variant(protect_factor=0.1),
+    # shallow search over joint actions (doubles; falls back to greedy elsewhere)
+    "search": _search_variant(),
+    "search-d1": _search_variant(depth=1),
+    "search-minimax": _search_variant(mode="minimax"),
+    "search-wide": _search_variant(top_ours=8, top_theirs=8),
 }
 
 

@@ -173,3 +173,39 @@ def screens_value(incoming_total: float, category_share: float) -> float:
 def setup_cover_bonus(setup_raw: float, setup_taken: float) -> float:
     """A redirector protects the setter, so the part of the setup value that danger discounting removed comes back."""
     return SETUP_COVER * max(0.0, setup_raw - setup_taken)
+
+
+INTIMIDATE_IMMUNE = {"clearbody", "whitesmoke", "fullmetalbody", "hypercutter", "innerfocus", "oblivious",
+                     "owntempo", "scrappy", "mirrorarmor"}
+
+
+def intimidate_boosts(ability: str) -> dict[str, int]:
+    """Stat changes an Intimidate hit causes on a Pokemon with `ability`: -1 Attack, unless it is immune, and the
+    reactions it triggers (Defiant +2 Attack, Competitive +2 Sp. Atk, Rattled +1 Speed, Contrary reverses the drop,
+    Guard Dog turns it into +1 Attack)."""
+    if ability in INTIMIDATE_IMMUNE:
+        return {}
+    if ability == "guarddog":
+        return {"atk": 1}
+    if ability == "contrary":
+        return {"atk": 1}
+    out = {"atk": -1}
+    if ability == "defiant":
+        out["atk"] += 2
+    elif ability == "competitive":
+        out["spa"] = 2
+    elif ability == "rattled":
+        out["spe"] = 1
+    return out
+
+
+def stat_drop_reaction(ability: str, drops: dict[str, int]) -> dict[str, int]:
+    """Boosts a Pokemon gains when a foe's move lowers its stats (Defiant, Competitive)."""
+    n = sum(1 for v in drops.values() if v < 0)
+    if not n:
+        return {}
+    if ability == "defiant":
+        return {"atk": 2 * n}
+    if ability == "competitive":
+        return {"spa": 2 * n}
+    return {}

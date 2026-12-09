@@ -132,3 +132,22 @@ def test_pool_json_roundtrips_through_the_team_parser(stored, tmp_path):
     path.write_text(json.dumps(raw), encoding="utf-8")
     again, raw2 = bm.load_pool(path)
     assert [t.key() for t in again] == [t.key() for t in teams] and raw2 == raw
+
+
+# ---- real practice games ------------------------------------------------------------------------------
+
+def test_practice_file_has_the_blastoise_record():
+    recs = bm.load_practice()
+    mine = [r for r in recs if r["team"] == "Search/Top 1" and r["opponent"] == "Blastoise Salamence"]
+    assert mine and (mine[0]["wins"], mine[0]["losses"]) == (0, 3)
+    assert mine[0]["opponent"] in bm.LAB_NAMES
+
+
+def test_practice_check_flags_an_optimistic_bot_and_scores_likelihood():
+    rec = [{"team": "T", "opponent": "Sand", "wins": 0, "losses": 3}]
+    hi = bm.practice_check("T", {"Sand": 0.80}, rec)[0]
+    lo = bm.practice_check("T", {"Sand": 0.10}, rec)[0]
+    assert hi["verdict"] == "bot too optimistic" and lo["verdict"] == "consistent"
+    assert lo["loglik"] > hi["loglik"]                               # the likelier bot explains 0-3 better
+    assert bm.practice_check("Other", {"Sand": 0.5}, rec) == []      # records belong to their team
+    assert hi["p_this_bad"] == pytest.approx(0.2 ** 3)

@@ -112,6 +112,7 @@ class BattleView:
     my_bench: list[MonView] = field(default_factory=list)
     opp_bench: list[MonView] = field(default_factory=list)
     _dmg_cache: dict = field(default_factory=dict)
+    shared_cache: dict | None = None       # content-keyed calc memo shared by the views of one search
     illusion: MonView | None = None        # an enemy Zoroark/Zorua that has not been revealed yet
     _illusion_q: list[float] = field(default_factory=lambda: [0.0, 0.0])
 
@@ -303,6 +304,8 @@ class BattleView:
     # ---- damage
     def dmg(self, atk: MonView, dfn: MonView, move: str, *, atk_mega: bool = False, dfn_mega: bool = False,
             spread: bool = False, helping: bool = False) -> DamageResult:
+        if self.shared_cache is not None:
+            return self._dmg_shared(atk, dfn, move, atk_mega, dfn_mega, spread, helping)
         key = (id(atk), id(dfn), move, atk_mega, dfn_mega, spread, helping)
         hit = self._dmg_cache.get(key)
         if hit is None:
@@ -316,6 +319,29 @@ class BattleView:
                                    self.field_against(dfn), spread=spread)
             self._dmg_cache[key] = hit
         return hit
+
+    def _dmg_shared(self, atk, dfn, move, atk_mega, dfn_mega, spread, helping) -> DamageResult:
+        """Same as `dmg`, memoised on the *contents* of both Pokemon and the field, so the many positions of a
+        search tree (which differ in a few HP values and boosts) reuse each other's calcs."""
+        attacker, defender = atk.as_calc(atk_mega), dfn.as_calc(dfn_mega)
+        f = self.field_against(dfn)
+        key = (_calc_key(attacker), _calc_key(defender), move, spread, helping, f.weather, f.terrain,
+               f.weather_suppressed, f.gravity, f.defender_screens, f.auras, f.friend_guard)
+        hit = self.shared_cache.get(key)
+        if hit is None:
+            if move not in self.dex.moves:
+                hit = DamageResult([], "???")
+            else:
+                if helping:
+                    attacker = replace(attacker, helping_hand=True)
+                hit = total_damage(self.dex, attacker, defender, move, f, spread=spread)
+            self.shared_cache[key] = hit
+        return hit
+
+
+def _calc_key(c: CalcMon) -> tuple:
+    return (id(c.stats), c.species, c.hp, tuple(sorted(c.boosts.items())), c.status, c.item, c.ability,
+            c.helping_hand, c.fainted_allies, c.flash_fire, c.can_mega)
 
 
 def perish_counter(p: Pokemon) -> int | None:

@@ -192,3 +192,41 @@ def lab_table(name: str, ours: dict[str, float], lab: dict) -> tuple[list[str], 
     lines.append(f"  gap {stats['gap']:+.1f} pts; mean |diff| {stats['mae']:.1f} pts; "
                  f"rank correlation {stats['spearman']:.2f} (Spearman), {stats['pearson']:.2f} (Pearson)")
     return lines, stats
+
+
+# ---- the user's real practice games as ground truth ------------------------------------------------------
+
+PRACTICE_JSON = BENCH_DIR / "practice_results.json"
+
+
+def load_practice(path: Path = PRACTICE_JSON) -> list[dict]:
+    return json.loads(path.read_text(encoding="utf-8"))["results"] if path.exists() else []
+
+
+def _binom_tail(n: int, k: int, p: float, lower: bool) -> float:
+    """P(W <= k) if `lower`, else P(W >= k), for W ~ Binomial(n, p)."""
+    ks = range(0, k + 1) if lower else range(k, n + 1)
+    return sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in ks)
+
+
+def practice_check(team_name: str, ours: dict[str, float], records: list[dict] | None = None) -> list[dict]:
+    """Compare a bot's per-opponent win rates with the real practice games for `team_name`.
+
+    For each recorded opponent: the bot's rate p, the chance of a record at least this bad / good under p, a
+    verdict (`consistent`, `bot too optimistic`, `bot too pessimistic`: the real record is in a <5% tail), and the
+    log-likelihood of the real record under p (higher = the bot explains it better; sum it to compare bots).
+    With a handful of games almost nothing is rejected, so treat this as a sanity check that grows with data."""
+    out = []
+    for rec in records if records is not None else load_practice():
+        if rec["team"] != team_name or rec["opponent"] not in ours:
+            continue
+        w, l = rec["wins"], rec["losses"]
+        n = w + l
+        p = min(0.99, max(0.01, ours[rec["opponent"]]))
+        low = _binom_tail(n, w, p, lower=True)
+        high = _binom_tail(n, w, p, lower=False)
+        verdict = "bot too optimistic" if low < 0.05 else "bot too pessimistic" if high < 0.05 else "consistent"
+        out.append({"opponent": rec["opponent"], "record": f"{w}-{l}", "bot_rate": p, "p_this_bad": low,
+                    "p_this_good": high, "verdict": verdict,
+                    "loglik": w * math.log(p) + l * math.log(1 - p), "notes": rec.get("notes", "")})
+    return out

@@ -424,8 +424,15 @@ def _evaluate_pool(a, spec, ctx, teams) -> int:
             for n in benchmark.LAB_NAMES:
                 print(f"  {n:20} {ours[n] * 100:5.0f}%")
             summary = None
+        practice = benchmark.practice_check(full, ours)
+        if practice:
+            print("  real practice games (benchmarks/practice_results.json):")
+            for c in practice:
+                print(f"    vs {c['opponent']}: real {c['record']}, bot {c['bot_rate']:.0%}, "
+                      f"P(record this bad) {c['p_this_bad']:.2f}: {c['verdict']}")
         out["teams"][full] = {"overall": mean, "ci": [lo, hi], "games": r.games,
-                              "by_opponent": {n: round(v * 100, 1) for n, v in ours.items()}, "vs_lab": summary}
+                              "by_opponent": {n: round(v * 100, 1) for n, v in ours.items()}, "vs_lab": summary,
+                              "practice": practice}
     if a.json:
         a.json.write_text(json.dumps(out, indent=2), encoding="utf-8")
         print(f"\nsaved {a.json}")

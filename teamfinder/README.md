@@ -230,6 +230,33 @@ One-turn lookahead, scored in units of "one opposing Pokémon's HP":
       redirector beside a setter or setup sweeper (Shell Smash, Dragon Dance) gets the danger-discounted
       part of the setup value back
 
+## Search bot
+
+`--policy search` (default stays `greedy`) wraps the greedy scorer in a shallow search over joint actions
+(`bot/search.py`). Per turn, in doubles:
+
+1. the scorer ranks every joint action for us and, through a mirrored view of the same battle, for the
+   opponent; each side keeps its top 5;
+2. every (ours, theirs) pair is simulated for one turn with the damage calc: priority and speed order
+   (Trick Room, Tailwind), Protect, Follow Me / Rage Powder, Helping Hand, screens, weather and terrain,
+   setup boosts, healing, switches, and one Mega per side. Damage is applied as expected values, and each
+   Pokémon carries an alive probability so a KO'd attacker doesn't move;
+3. the resulting position is scored by the greedy scorer's best joint value for us minus the opponent's
+   (leaf, each side's value capped at 2 and discounted by `gamma` 0.6), which makes it two turns deep;
+4. our action is the one with the best expected value over the opponent's replies, weighted by their scorer
+   rating (`mode="expected"`), or by the worst reply (`search-minimax`), then the usual softmax.
+
+Anything the simulator doesn't model (Perish Song, status moves, recoil, Fake Out value...) keeps the
+scorer's own value. Singles, forced switches and one-option turns use the greedy choice. Variants:
+`search`, `search-d1` (no leaf: one turn plus the scorer), `search-minimax`, `search-wide` (top 8).
+
+Use: greedy for the broad search; `search-d1` only to re-check finalists, since it plays support lines
+(Tsareena hard switch, Intimidate leads) that greedy can't. It does not rank opponents better than greedy on
+the Battle Lab (Spearman -0.08 vs 0.59), and `search` (depth 2) is ~6x slower with no gain.
+
+Speed: calcs are memoised across the positions of one search, and leaves are scored by the same scorer
+with fewer options. Timings are in `results/2026-12-10-search-bot.md`.
+
 ## Battle Lab benchmark
 
 `benchmarks/battle-lab-team-sheets.md` holds the 12 PokéSynergy Battle Lab opponents (Reg M-C): two exact
