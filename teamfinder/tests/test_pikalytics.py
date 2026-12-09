@@ -404,3 +404,20 @@ def test_tatsugiri_mega_resolves_on_the_real_dex(dex_md):
     f, desc = pk.make_stone_map(dex_md)
     assert desc == "dex" and f("tatsugirinite", "Tatsugiri") == "Tatsugiri-Curly-Mega"
     assert dex_md.species["tatsugiricurlymega"]["outOfBattle"] == "Tatsugiri"
+
+
+def test_hybrid_adds_missing_megas_of_covered_species_at_small_share(tmp_path, mini_stats, monkeypatch):
+    from dataclasses import replace
+    from teamfinder.stats import UsageStats
+    # Incineroar is covered by Pikalytics; give Smogon a Mega for it that Pikalytics' top-10 items cannot show
+    extra = replace(mini_stats.get("Tyranitar-Mega"), name="Incineroar-Mega", usage=0.05)
+    smogon = UsageStats(mini_stats.source, mini_stats.n_battles, {**mini_stats.species, "Incineroar-Mega": extra},
+                        dict(mini_stats.provenance))
+    stats, _ = _hybrid(tmp_path, smogon, monkeypatch)
+    src = stats.provenance["species_sources"]
+    assert src["Incineroar-Mega"].startswith("smogon M-C") and "Mega missing" in src["Incineroar-Mega"]
+    assert stats.provenance["smogon_only"]["mega_fill"] == ["Incineroar-Mega"]
+    assert src["Incineroar"] == "pikalytics"                               # the species itself stays Pikalytics
+    cap = pk.parse_index(_text("index_regmd")).rows[49].usage
+    assert stats.get("Incineroar-Mega").usage <= 0.9 * cap + 1e-12 < stats.get("Incineroar").usage
+    assert stats.get("Incineroar-Mega").items == extra.items               # its own Smogon data, untouched

@@ -249,7 +249,10 @@ Pikalytics data above for those species and then adds:
   unchanged, and at species level every Pikalytics species outranks every Smogon-only one. (Forme-level `rank`
   can interleave, because a Pikalytics species' Mega split gives its formes smaller shares.) For a species
   Pikalytics covers, only Pikalytics' own base/Mega split is used and Smogon's forme entries for it are not
-  added, so a Mega that Pikalytics' top-10 items omit is absent.
+  added, except Smogon *Mega* formes missing from Pikalytics' stone split (its pages list only the top 10
+  items, so a rarely held stone can drop out). Those are added at the same scale as the other Smogon-only
+  entries, far below the species' own formes, and tagged `[smogon M-C]` with `mega_fill` in the provenance.
+  In the 2026-12-09 M-D data none are missing.
 - **A per-forme source log.** `pool` ends each row with `[pikalytics]`, `[pikalytics (outside top 50)]` or
   `[smogon M-C]` and prints the totals; `provenance["species_sources"]` in `stats_source.json` / `report.json`
   lists every forme with its source, plus `source_counts` and the scale applied.

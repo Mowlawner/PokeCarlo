@@ -462,20 +462,33 @@ def newcomer_species(index: FormatIndex, pages: dict[str, SpeciesPage], smogon: 
 
 
 def merge_hybrid(stats: UsageStats, smogon: UsageStats, index: FormatIndex, covered: set[str]) -> UsageStats:
-    """Keep every Smogon entry whose species Pikalytics did not cover, with its usage scaled
-    below Pikalytics' #50 species so the Pikalytics species always rank first."""
+    """Add Smogon entries Pikalytics lacks, with usage scaled below Pikalytics' #50 species.
+
+    * species Pikalytics did not cover: every Smogon forme, at its own data;
+    * species Pikalytics did cover: only Smogon *Mega* formes missing from Pikalytics' stone split (its
+      species page lists just the top 10 items, so a rarely held stone is absent). Same scale, so each
+      sits far below the species' own Pikalytics formes."""
     from dataclasses import replace
     from .statscompare import species_of
-    rest = {f: u for f, u in smogon.species.items() if species_of(f, covered) not in covered}
+    rest: dict[str, SpeciesUsage] = {}
+    mega_fill: set[str] = set()
+    for f, u in smogon.species.items():
+        if species_of(f, covered) not in covered:
+            rest[f] = u
+        elif _MEGA_RE.search(f) and f not in stats.species:
+            rest[f] = u
+            mega_fill.add(f)
     n50 = min(len(index.rows), TOP_N)
     cap = index.rows[n50 - 1].usage
     top = max((u.usage for u in rest.values()), default=0.0)
     k = min(1.0, HYBRID_HEADROOM * cap / top) if top else 1.0
     label = f"smogon M-C (usage x{k:.3f}, below Pikalytics #{n50})"
+    fill_label = f"smogon M-C (usage x{k:.3f}, Mega missing from Pikalytics' stone split)"
     smogon_fields = {x: "smogon" for x in ("moves", "abilities", "items", "spreads", "teammates", "checks")}
     merged = dict(stats.species)
     for f, u in rest.items():
-        merged[f] = replace(u, usage=u.usage * k, field_sources=smogon_fields | {"species": label})
+        merged[f] = replace(u, usage=u.usage * k,
+                            field_sources=smogon_fields | {"species": fill_label if f in mega_fill else label})
     ordered = dict(sorted(merged.items(), key=lambda kv: -kv[1].usage))
     species_sources = {f: u.field_sources.get("species", "smogon") for f, u in ordered.items()}
     counts: dict[str, int] = {}
@@ -485,7 +498,7 @@ def merge_hybrid(stats: UsageStats, smogon: UsageStats, index: FormatIndex, cove
     prov = dict(stats.provenance)
     prov.update(source="hybrid", formes=len(ordered), species_sources=species_sources, source_counts=counts,
                 smogon_only={"formes": len(rest), "usage_scale": k, "pikalytics_rank_cap_usage": cap,
-                             "smogon": str(smogon.source)})
+                             "smogon": str(smogon.source), "mega_fill": sorted(mega_fill)})
     prov["attribution"] = attribution(prov)
     return UsageStats(stats.source, stats.n_battles, ordered, prov)
 
