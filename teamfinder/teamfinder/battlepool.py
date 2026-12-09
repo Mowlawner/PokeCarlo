@@ -9,6 +9,7 @@ since the Python side (poke-env parsing + the greedy policy) is CPU-bound.
 from __future__ import annotations
 
 import asyncio
+import logging
 import multiprocessing as mp
 import os
 from dataclasses import dataclass
@@ -16,6 +17,8 @@ from dataclasses import dataclass
 from .battle import MatchRunner, make_policy, policy_context
 from .formats import FormatSpec
 from .teams import Team
+
+log = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -40,35 +43,54 @@ class JobResult:
 
 
 class BattlePool:
+    PLAY_TIMEOUT = 300.0   # seconds per job; a stuck battle replaces the player pair instead of hanging
+
     def __init__(self, spec: FormatSpec, ctx=None, *, policy: str = "greedy", opponent_policy: str | None = None,
                  pairs: int = 6, concurrency: int = 4, seed: int = 0):
         self.spec = spec
         self.ctx = ctx or policy_context(spec)
-        self.runners = [
-            MatchRunner(spec.sim_format, make_policy(policy, self.ctx, seed + 2 * i),
-                        make_policy(opponent_policy or policy, self.ctx, seed + 2 * i + 1),
-                        concurrency=concurrency, validate=False)
-            for i in range(pairs)
-        ]
+        self.policy, self.opponent_policy = policy, opponent_policy or policy
+        self.concurrency = concurrency
+        self.seed = seed
+        self._made = 0
+        self.failed_jobs = 0
+        self.runners = [self._new_runner() for _ in range(pairs)]
+
+    def _new_runner(self) -> MatchRunner:
+        i = self._made
+        self._made += 1
+        return MatchRunner(self.spec.sim_format, make_policy(self.policy, self.ctx, self.seed + 2 * i),
+                           make_policy(self.opponent_policy, self.ctx, self.seed + 2 * i + 1),
+                           concurrency=self.concurrency, validate=False)
 
     async def run(self, jobs: list[Job]) -> list[JobResult]:
-        """Teams must already be legal (the generator and OpponentPool guarantee it)."""
+        """Teams must already be legal (the generator and OpponentPool guarantee it). A job whose
+        battles fail twice comes back with 0 games (callers skip it) rather than as a loss."""
         queue: asyncio.Queue = asyncio.Queue()
         for i, j in enumerate(jobs):
             queue.put_nowait((i, j))
         out: list[JobResult | None] = [None] * len(jobs)
 
-        async def worker(runner: MatchRunner):
+        async def worker(slot: int):
             while True:
                 try:
                     i, j = queue.get_nowait()
                 except asyncio.QueueEmpty:
                     return
-                m = await runner.play(j.team, j.opponent, j.games)
-                turns = sum(g.turns for g in m.games) / max(len(m.games), 1)
-                out[i] = JobResult(j.tag, m.wins_a, m.wins_b, m.ties, turns)
+                for attempt in range(2):
+                    try:
+                        m = await self.runners[slot].play(j.team, j.opponent, j.games, timeout=self.PLAY_TIMEOUT)
+                        turns = sum(g.turns for g in m.games) / max(len(m.games), 1)
+                        out[i] = JobResult(j.tag, m.wins_a, m.wins_b, m.ties, turns)
+                        break
+                    except Exception as e:      # timeouts, dropped connections: fresh players, retry once
+                        log.warning("battle job failed (attempt %d): %r; replacing player pair", attempt + 1, e)
+                        self.runners[slot] = self._new_runner()
+                else:
+                    self.failed_jobs += 1
+                    out[i] = JobResult(j.tag, 0, 0, 0, 0.0)
 
-        await asyncio.gather(*(worker(r) for r in self.runners))
+        await asyncio.gather(*(worker(k) for k in range(len(self.runners))))
         return out  # type: ignore[return-value]
 
 

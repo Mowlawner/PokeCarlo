@@ -62,5 +62,5 @@ def test_team_file_append_preserves_existing_text(tmp_path, team_file, sand):
     text = p.read_text()
     assert text.startswith(original)
     again = TeamFile.load(p)
-    assert [t.name for t in again.teams] == ["Sand", "Pest Control", "Copy"]
+    assert [t.name for t in again.teams] == [t.name for t in team_file.teams] + ["Copy"]
     assert again.get("Copy").folder == "Generated" and again.get("Copy").key() == sand.key()

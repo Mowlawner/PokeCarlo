@@ -171,6 +171,7 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
 
     history: list[dict] = []
     search_games = 0
+    failed_jobs = 0
     with ProcessBattlePool(spec, workers=sc.workers, pairs=sc.pairs, policy=sc.policy, seed=sc.seed) as bp:
         for gen in range(1, sc.generations + 1):
             t_gen = time.perf_counter()
@@ -198,6 +199,9 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
                 opps = stream.draw(sc.opponents_per_round)
                 jobs = [Job(r.team, o, sc.games, r.team.key()) for r in survivors for o in opps]
                 for res in bp.run(jobs):
+                    if res.games == 0:
+                        failed_jobs += 1          # battles that failed twice: excluded, not counted as losses
+                        continue
                     rec = records[res.tag]
                     rec.wins += res.wins + 0.5 * res.ties
                     rec.games += res.games
@@ -213,11 +217,12 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
             h = {"generation": gen, "rounds": rounds, "best": best.team.name, "best_score": round(best.score, 3),
                  "best_games": best.games, "mean_score": round(sum(r.score for r in population) / len(population), 3),
                  "new_in_population": sum(r.born == gen for r in population), "distinct_species": len(species),
-                 "games": search_games, "seconds": round(time.perf_counter() - t_gen, 1)}
+                 "games": search_games, "failed_jobs": failed_jobs,
+                 "seconds": round(time.perf_counter() - t_gen, 1)}
             history.append(h)
             log(f"gen {gen}: rounds {rounds} | best {best.team.name} {best.score:.3f} over {best.games} games | "
                 f"mean {h['mean_score']:.3f} | {h['new_in_population']} new | {len(species)} species | "
-                f"{h['seconds']}s")
+                f"{h['seconds']}s" + (f" | {failed_jobs} failed jobs so far" if failed_jobs else ""))
 
         # finalists: best by score among teams with a meaningful number of games
         min_games = sc.opponents_per_round * sc.games * 2

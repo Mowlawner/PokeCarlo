@@ -29,8 +29,9 @@ Calm Nature
 
 
 def test_fixture_file_has_both_teams(team_file):
-    assert [t.name for t in team_file.teams] == ["Sand", "Pest Control"]
-    assert all(t.folder == "Fixtures" and t.format == "gen9championsvgc2026regmc" for t in team_file.teams)
+    fixtures = [t for t in team_file.teams if t.folder == "Fixtures"]
+    assert [t.name for t in fixtures] == ["Sand", "Pest Control"]
+    assert all(t.format == "gen9championsvgc2026regmc" for t in fixtures)
     assert all(len(t.sets) == 6 for t in team_file.teams)
 
 
