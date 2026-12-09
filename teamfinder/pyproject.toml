@@ -1,0 +1,15 @@
+[project]
+name = "teamfinder"
+version = "0.1.0"
+description = "Pokémon Champions team search via poke-env and a local Showdown server."
+requires-python = ">=3.13"
+dependencies = ["poke-env>=0.17", "certifi"]
+
+[dependency-groups]
+dev = ["pytest>=8.4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools]
+packages = ["teamfinder"]
