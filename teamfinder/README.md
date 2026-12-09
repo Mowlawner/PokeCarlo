@@ -196,6 +196,52 @@ One-turn lookahead, scored in units of "one opposing Pokémon's HP":
   synergy (setter + abusers); leads favour Fake Out, speed control and a Mega
 - opposing sets: open team sheets (VGC) reveal everything but stat points; spreads come
   from the most common usage spread with that nature. Singles uses the usage prior
+- rules added from Battle Lab calibration (`bot/rules.py`, tests in `tests/test_bot_rules.py`):
+  - *foes' Follow Me / Rage Powder*: a single-target move aimed past a known redirector is split
+    between its target and the redirector (55%), so spread moves and moves aimed at the redirector
+    win; Rage Powder is ignored by Grass types, Overcoat and Safety Goggles, Stalwart / Propeller Tail /
+    Snipe Shot ignore both
+  - *contact recoil*: Rocky Helmet (1/6 of the attacker's HP), Rough Skin and Iron Barbs (1/8) are
+    charged per hit, so Population Bomb into a Helmet is expensive; Long Reach and Protective Pads
+    are exempt
+  - *speed drops* (Icy Wind, Electroweb, Bulldoze ...) are worth less than nothing under Trick Room,
+    where a slowed foe moves first
+  - *Psychic Terrain* stops priority moves, including Prankster status moves, on grounded targets
+    (Fake Out into it is scored as a wasted turn)
+  - *Protect when low*: a Pokémon under 40% HP that is probably KO'd before it moves gets extra
+    Protect value
+  - *switching* compares the damage the slot is predicted to take now with what the switch-in
+    would take from the same foes, using the foes' best move into it (it used to average over all foes)
+  - *Illusion*: an enemy Zoroark/Zorua on the open team sheet that has never been seen as itself may be
+    any displayed foe (1/3 each, 1/2 when a species shows twice); threat and damage estimates blend in
+    its moves. poke-env reports the disguise as the active Pokémon, so without this the bot trusts it
+  - one Mega per side is enforced by the team-preview designation and the joint-action check, and
+    the opponent is not assumed to Mega again once it has
+
+## Battle Lab benchmark
+
+`benchmarks/battle-lab-team-sheets.md` holds the 12 PokéSynergy Battle Lab opponents (Reg M-C): two exact
+sheets with stat points (Blastoise Salamence, Sun TR) and ten open team sheets without spreads.
+`benchmarks/battle_lab_mc.json` is the fixed pool built from them (`benchmark-build` rebuilds it):
+
+- spreads for the ten partial teams are filled from **Smogon 2026-11 M-C** for that forme (a Mega's own
+  entry for stone holders), taking the most common spread with the *sheet's nature*, which is never
+  changed; if Smogon had none it would use Pikalytics' top M-C spread. All 60 filled spreads came from
+  Smogon with matching natures, and each is marked `"status": "guessed"` with its source, probability and
+  natures in the JSON; the 12 exact sets are `"exact"`
+- abilities the sheet flags as placeholders (Salamence Intimidate and Blastoise Torrent on team 8,
+  Charizard Blaze and Gardevoir Trace on team 10) stay as listed and are recorded as `"placeholder"`
+
+```bash
+.venv/bin/python -m teamfinder eval --pool battle-lab Sand "Pest Control" "Top 1 (reconstructed)" --games 100 \
+    --json benchmarks/calibration/run.json
+```
+
+Each team plays `--games` games (default 100) against each of the 12, and the output uses the lab's layout:
+the overall rate (the mean over the 12 opponents, as the lab computes it) and a win rate per opponent. When
+`benchmarks/battle_lab_results.json` holds the real lab numbers for a team (currently `Search/Top 1`), they are
+printed alongside with the gap, mean absolute difference and the Spearman / Pearson correlation of the
+per-opponent ranking. `benchmarks/calibration/` keeps before/after runs of the bot changes.
 
 ## Stats sources: Smogon and Pikalytics
 

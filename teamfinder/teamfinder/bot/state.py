@@ -112,6 +112,8 @@ class BattleView:
     my_bench: list[MonView] = field(default_factory=list)
     opp_bench: list[MonView] = field(default_factory=list)
     _dmg_cache: dict = field(default_factory=dict)
+    illusion: MonView | None = None        # an enemy Zoroark/Zorua that has not been revealed yet
+    _illusion_q: list[float] = field(default_factory=lambda: [0.0, 0.0])
 
     @classmethod
     def build(cls, battle: AbstractBattle, dex: Dex, guesser: SetGuesser,
@@ -131,7 +133,31 @@ class BattleView:
         v.my_bench = [v._own(p, None, False) for p in brought]
         v.opp_bench = [v._opp(p, None) for p in battle.opponent_team.values()
                        if not p.fainted and id(p) not in active_ids]
+        v._find_illusion(opp_actives)
         return v
+
+    def _find_illusion(self, opp_actives) -> None:
+        """An opposing Zoroark/Zorua (Illusion, visible on the open team sheet) that has never been seen
+        as itself may be any displayed foe: poke-env reports the disguise as the active Pokemon."""
+        from .rules import ILLUSION_USERS, illusion_weight
+        hidden = [p for p in self.battle.opponent_team.values()
+                  if to_id(p.species) in ILLUSION_USERS and not p.fainted and not p.revealed
+                  and to_id(p.ability or "") == "illusion"]
+        if not hidden or not isinstance(opp_actives, list):
+            return
+        self.illusion = self._opp(hidden[0], None)
+        shown = [to_id(p.species) if p and not p.fainted else "" for p in opp_actives]
+        self._illusion_q = illusion_weight(shown, len(hidden)) + [0.0] * (2 - len(shown))
+
+    def illusion_q(self, slot: int) -> float:
+        return self._illusion_q[slot] if self.illusion is not None and slot < len(self._illusion_q) else 0.0
+
+    def illusion_view(self, slot: int) -> MonView:
+        """The hidden Illusion user, at the displayed foe's HP fraction."""
+        z = self.illusion
+        shown = self.opp[slot]
+        calc = replace(z.calc, hp=max(1, round((shown.hp_frac if shown else 1.0) * z.calc.max_hp)))
+        return replace(z, calc=calc, slot=slot, hp_frac=shown.hp_frac if shown else 1.0)
 
     # ---- construction
     def _forme_of(self, p: Pokemon) -> str:

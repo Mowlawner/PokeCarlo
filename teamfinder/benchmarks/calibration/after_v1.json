@@ -1,0 +1,83 @@
+{
+  "format": "gen9championsvgc2026regmc",
+  "games_per_opponent": 100,
+  "policy": "greedy-7ab4280f6b/vs/greedy-7ab4280f6b",
+  "teams": {
+    "Search/Top 1 (reconstructed)": {
+      "overall": 58.25,
+      "ci": [
+        0.5543776383889685,
+        0.6100958272231187
+      ],
+      "games": 1200,
+      "by_opponent": {
+        "Charizard Tailwind": 1.0,
+        "Raichu Salamence": 70.0,
+        "Archaludon Rain": 87.0,
+        "Staraptor Raichu": 98.0,
+        "Volcarona Glimmora": 92.0,
+        "Sand": 86.0,
+        "Gengar Perish": 82.0,
+        "Blastoise Salamence": 12.0,
+        "Golisopod Raichu": 56.0,
+        "Sun TR": 98.0,
+        "Tailroom": 11.0,
+        "Snow": 6.0
+      },
+      "vs_lab": {
+        "overall_ours": 58.25,
+        "overall_lab": 30.9,
+        "gap": 27.35,
+        "mae": 36.333333333333336,
+        "spearman": 0.45964912280701753,
+        "pearson": 0.4734678435888208
+      }
+    },
+    "Fixtures/Sand": {
+      "overall": 50.0,
+      "ci": [
+        0.47175501149539095,
+        0.5282449885046091
+      ],
+      "games": 1200,
+      "by_opponent": {
+        "Charizard Tailwind": 21.0,
+        "Raichu Salamence": 46.0,
+        "Archaludon Rain": 39.0,
+        "Staraptor Raichu": 33.0,
+        "Volcarona Glimmora": 70.0,
+        "Sand": 81.0,
+        "Gengar Perish": 71.0,
+        "Blastoise Salamence": 45.0,
+        "Golisopod Raichu": 51.0,
+        "Sun TR": 70.0,
+        "Tailroom": 59.0,
+        "Snow": 14.0
+      },
+      "vs_lab": null
+    },
+    "Fixtures/Pest Control": {
+      "overall": 33.75,
+      "ci": [
+        0.31130184216261764,
+        0.3647352710256954
+      ],
+      "games": 1200,
+      "by_opponent": {
+        "Charizard Tailwind": 8.0,
+        "Raichu Salamence": 26.0,
+        "Archaludon Rain": 18.0,
+        "Staraptor Raichu": 16.0,
+        "Volcarona Glimmora": 2.0,
+        "Sand": 38.0,
+        "Gengar Perish": 50.0,
+        "Blastoise Salamence": 47.0,
+        "Golisopod Raichu": 100.0,
+        "Sun TR": 74.0,
+        "Tailroom": 8.0,
+        "Snow": 18.0
+      },
+      "vs_lab": null
+    }
+  }
+}

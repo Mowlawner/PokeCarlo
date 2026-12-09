@@ -28,6 +28,7 @@ from ..calc import priority_blocked
 from ..dex import Dex, to_id
 from ..pool import CandidatePool
 from ..teams import PokemonSet, Team
+from . import rules
 from .state import BattleView, MonView, SetGuesser
 
 KO_BONUS = 0.6
@@ -238,34 +239,47 @@ class GreedyPolicy:
         return best
 
     # ==================================================================== threat model
+    def _best_threat(self, view: BattleView, foe: MonView, me: MonView, my_abilities, foe_mega: bool) -> tuple:
+        """(E[frac], P(KO), priority, is_spread) of `foe`'s best move into `me`."""
+        best = (0.0, 0.0, 0, False)
+        for mv in foe.moves:
+            data = self.dex.moves.get(mv)
+            if not data or data["category"] == "Status":
+                continue
+            spread_move = data["target"] in SPREAD_FOES | SPREAD_ALL
+            spread = view.dex.format.doubles and spread_move and sum(1 for x in view.me if x) > 1
+            if priority_blocked(data, foe.as_calc(foe_mega), me.calc, my_abilities, view.field_against(me)):
+                continue    # Queenly Majesty / Armor Tail / Dazzling / Psychic Terrain on our side
+            res = view.dmg(foe, me, mv, atk_mega=foe_mega, spread=spread)
+            if not res.rolls or res.disguised:
+                continue
+            acc = _accuracy(data, foe.as_calc(foe_mega), view)
+            frac = min(1.0, res.mean * acc / max(me.calc.cur_hp, 1))
+            ko = res.ko_chance(me.calc.cur_hp) * acc
+            if frac + ko > best[0] + best[1]:
+                best = (frac, ko, data.get("priority", 0), spread_move)
+        return best
+
     def _threats(self, view: BattleView) -> dict:
-        """threat[(j, i)] = (E[frac], P(KO), priority, is_spread) of foe j's best move into my slot i."""
+        """threat[(j, i)] = (E[frac], P(KO), priority, is_spread) of foe j's best move into my slot i.
+
+        A foe that might be a hidden Illusion user (Zoroark) is a mix of the displayed Pokemon and it."""
         out = {}
         my_abilities = [m.calc.ability for m in view.me if m]
         for j, foe in enumerate(view.opp):
             if not foe:
                 continue
             foe_mega = bool(foe.mega_calc)
+            q = view.illusion_q(j)
+            zoro = view.illusion_view(j) if q > 0 else None
             for i, me in enumerate(view.me):
                 if not me:
                     continue
-                best = (0.0, 0.0, 0, False)
-                for mv in foe.moves:
-                    data = self.dex.moves.get(mv)
-                    if not data or data["category"] == "Status":
-                        continue
-                    spread_move = data["target"] in SPREAD_FOES | SPREAD_ALL
-                    spread = view.dex.format.doubles and spread_move and sum(1 for x in view.me if x) > 1
-                    if priority_blocked(data, foe.as_calc(foe_mega), me.calc, my_abilities, view.field_against(me)):
-                        continue    # Queenly Majesty / Armor Tail / Dazzling on our side
-                    res = view.dmg(foe, me, mv, atk_mega=foe_mega, spread=spread)
-                    if not res.rolls or res.disguised:
-                        continue
-                    acc = _accuracy(data, foe.as_calc(foe_mega), view)
-                    frac = min(1.0, res.mean * acc / max(me.calc.cur_hp, 1))
-                    ko = res.ko_chance(me.calc.cur_hp) * acc
-                    if frac + ko > best[0] + best[1]:
-                        best = (frac, ko, data.get("priority", 0), spread_move)
+                best = self._best_threat(view, foe, me, my_abilities, foe_mega)
+                if zoro is not None:
+                    zb = self._best_threat(view, zoro, me, my_abilities, False)
+                    best = ((1 - q) * best[0] + q * zb[0], (1 - q) * best[1] + q * zb[1],
+                            best[2] if q < 0.5 else zb[2], best[3])
                 out[(j, i)] = best
         return out
 
@@ -395,14 +409,14 @@ class GreedyPolicy:
                 foe_slots = [j for j, f in enumerate(view.opp) if f][:1]
             n_targets = len(foe_slots) + (1 if tgt_kind in SPREAD_ALL and self._ally(view, i) else 0)
             spread = doubles and n_targets > 1
-            for j in foe_slots:
-                foe = view.opp[j]
+            def hit(j: int, foe: MonView, spread_flag: bool):
+                """(E[frac], P(KO), helping-hand variant, p_prot, recoil) of this move into foe slot j."""
                 side_abilities = [f.calc.ability for f in view.opp if f]
                 if priority_blocked(data, mc, foe.calc, side_abilities, view.field_against(foe)):
-                    continue
-                res = view.dmg(me, foe, move, atk_mega=mega, dfn_mega=bool(foe.mega_calc), spread=spread)
+                    return None
+                res = view.dmg(me, foe, move, atk_mega=mega, dfn_mega=bool(foe.mega_calc), spread=spread_flag)
                 if not res.rolls or res.disguised:
-                    continue
+                    return None
                 hp = max(foe.as_calc(bool(foe.mega_calc)).cur_hp, 1)
                 p_prot = FOE_PROTECT_P if (_has_protect(foe) and foe.poke.protect_counter == 0) else 0.0
                 if move == "feint":
@@ -412,16 +426,55 @@ class GreedyPolicy:
                     p_prot = 1 - (1 - p_prot) * FOE_ATTACKS_P
                 exp = min(1.0, res.mean / hp) * acc * act * (1 - p_prot)
                 pko = res.ko_chance(hp) * acc * act * (1 - p_prot)
-                o.dmg[j] = (exp, pko)
-                if move == "fellstinger":
-                    o.misc += FELL_STINGER_KO * pko
+                q = view.illusion_q(j)
+                if q > 0:       # the displayed foe may really be an unrevealed Zoroark
+                    zoro = view.illusion_view(j)
+                    zres = view.dmg(me, zoro, move, atk_mega=mega, dfn_mega=False, spread=spread_flag)
+                    if zres.rolls and not zres.disguised:
+                        zhp = max(zoro.calc.cur_hp, 1)
+                        exp = (1 - q) * exp + q * min(1.0, zres.mean / zhp) * acc * act * (1 - p_prot)
+                        pko = (1 - q) * pko + q * zres.ko_chance(zhp) * acc * act * (1 - p_prot)
+                    else:
+                        exp, pko = (1 - q) * exp, (1 - q) * pko
+                hh = None
                 ally_hh = self._ally(view, i)
                 if ally_hh and "helpinghand" in ally_hh.moves:
-                    hh = view.dmg(me, foe, move, atk_mega=mega, dfn_mega=bool(foe.mega_calc), spread=spread,
-                                  helping=True)
-                    if hh.rolls and not hh.disguised:
-                        o.hh_dmg[j] = (min(1.0, hh.mean / hp) * acc * act * (1 - p_prot),
-                                       hh.ko_chance(hp) * acc * act * (1 - p_prot))
+                    hhr = view.dmg(me, foe, move, atk_mega=mega, dfn_mega=bool(foe.mega_calc), spread=spread_flag,
+                                   helping=True)
+                    if hhr.rolls and not hhr.disguised:
+                        hh = (min(1.0, hhr.mean / hp) * acc * act * (1 - p_prot),
+                              hhr.ko_chance(hp) * acc * act * (1 - p_prot))
+                hits = data.get("multihit")
+                n_hits = (sum(hits) / 2 if isinstance(hits, list) else hits) if hits else 1
+                recoil = rules.contact_recoil(data, mc, foe.as_calc(bool(foe.mega_calc))) * n_hits
+                return exp, pko, hh, p_prot, recoil
+
+            for j in foe_slots:
+                foe = view.opp[j]
+                h = hit(j, foe, spread)
+                if h is None:
+                    continue
+                exp, pko, hh, p_prot, recoil = h
+                redirect = rules.redirect_split(data, mc, view.opp, j) if (doubles and not spread
+                                                                            and tgt_kind in SINGLE_TARGET) else None
+                if redirect:    # Follow Me / Rage Powder may pull this single-target move onto the foe's partner
+                    r, pr = redirect
+                    h_r = hit(r, view.opp[r], False)
+                    o.dmg[j] = ((1 - pr) * exp, (1 - pr) * pko)
+                    if h_r is not None:
+                        old = o.dmg.get(r, (0.0, 0.0))
+                        o.dmg[r] = (old[0] + pr * h_r[0], old[1] + pr * h_r[1])
+                else:
+                    o.dmg[j] = (exp, pko)
+                if move == "fellstinger":
+                    o.misc += FELL_STINGER_KO * pko
+                if hh is not None:
+                    o.hh_dmg[j] = hh
+                if recoil:      # Rocky Helmet / Rough Skin / Iron Barbs: the user loses HP for every contact hit
+                    cost = recoil * acc * act * (1 - p_prot)
+                    if recoil * mc.max_hp >= mc.cur_hp:
+                        cost += 0.5 * acc * act
+                    o.misc -= cost
             ally = self._ally(view, i)
             if (tgt_kind in SPREAD_ALL or ally_targeted) and ally:
                 res = view.dmg(me, ally, move, atk_mega=mega, spread=spread)
@@ -468,7 +521,7 @@ class GreedyPolicy:
         sec = data.get("secondary") or {}
         sec_boosts = sec.get("boosts") or {}
         if sec.get("chance") == 100 and sec_boosts.get("spe", 0) < 0:
-            v += 0.08 * len(foe_slots) * act
+            v += rules.speed_drop_value(view.trick_room, len(foe_slots), act)
         if sec.get("chance") == 100 and (sec_boosts.get("spa", 0) < 0 or sec_boosts.get("atk", 0) < 0):
             v += 0.06 * len(foe_slots) * act
         if data.get("recoil"):
@@ -492,7 +545,8 @@ class GreedyPolicy:
         incoming = self._incoming(threats, probs, i)
         if data.get("stallingMove"):
             succ = (1 / 3) ** me.poke.protect_counter
-            return succ * (incoming + KO_BONUS * danger) * self.protect_factor - PROTECT_COST
+            return (succ * (incoming + KO_BONUS * danger) * self.protect_factor - PROTECT_COST
+                    + rules.low_hp_protect(me.hp_frac, danger, succ))
         if mid == "wideguard":
             spread_threat = sum(t[0] for (j, ii), t in threats.items() if t[3])
             return 0.6 * spread_threat - 0.05
@@ -558,6 +612,8 @@ class GreedyPolicy:
             return 0.05
         boosts = data.get("boosts") or {}
         if data["target"] in SINGLE_TARGET | SPREAD_FOES and boosts and all(x < 0 for x in boosts.values()):
+            if view.trick_room and boosts.get("spe", 0) < 0:
+                return rules.speed_drop_value(True, 1, acc)      # a slower foe moves first under Trick Room
             return 0.1 * acc
         return 0.01
 
@@ -607,7 +663,14 @@ class GreedyPolicy:
         off_cur = max((self._best_frac(view, cur, f, mega=False, foe_mega=bool(f.mega_calc)) for f in foes),
                       default=0.0)
         in_cur = self._incoming(threats, probs, i)
-        return (in_cur - in_new) + 0.5 * (off_new - off_cur) - self.switch_cost
+        # the foes aiming at this slot would hit the switch-in instead: use *their* predicted damage into it
+        my_abilities = [m.calc.ability for m in view.me if m]
+        in_pred = 0.0
+        for j, foe in enumerate(view.opp):
+            if foe:
+                t = self._best_threat(view, foe, cand, my_abilities, bool(foe.mega_calc))
+                in_pred += probs.get((j, i), 0) * (t[0] + KO_BONUS * t[1])
+        return (in_cur - in_pred) + 0.5 * (off_new - off_cur) - self.switch_cost
 
     # ==================================================================== choosing
     def _joint_value(self, a: Option, b: Option, weights: dict[int, float], view: BattleView) -> float:
@@ -678,10 +741,10 @@ class GreedyPolicy:
         best_v, best = self._pick(scored)
         a, b = best
         if self.trace is not None:
-            self._record(battle, view, per_slot, best, best_v, weights)
+            self._record(battle, view, per_slot, best, best_v, weights, threats, probs)
         return DoubleBattleOrder(a.order, b.order)
 
-    def _record(self, battle, view, per_slot, best, best_v, weights) -> None:
+    def _record(self, battle, view, per_slot, best, best_v, weights, threats=None, probs=None) -> None:
         def desc(o: Option) -> str:
             if o.kind == "move":
                 t = o.order.move_target
@@ -699,6 +762,16 @@ class GreedyPolicy:
                 gain = max((other.hh_dmg.get(j, (0, 0))[1] - pk for j, (_, pk) in other.dmg.items()), default=0.0)
                 self.trace.append(f"    why helpinghand: partner KO gain {gain:+.2f}, user has no attack "
                                   f"{self._no_attack.get(o.slot)}")
+        if threats is not None:
+            for i, m in enumerate(view.me):
+                if m:
+                    self.trace.append(f"    slot{i} {m.calc.species} hp {m.hp_frac:.0%}: danger(prio 0) "
+                                      f"{self._danger(view, threats, probs, i, 0, False):.2f}, incoming "
+                                      f"{self._incoming(threats, probs, i):.2f}; threats " + ", ".join(
+                                          f"foe{j}:{t[0]:.2f}/{t[1]:.2f}{'S' if t[3] else ''}"
+                                          for (j, ii), t in sorted(threats.items()) if ii == i)
+                                      + f"; speed {m.spe} vs " + ", ".join(
+                                          f"{f.calc.species} {f.spe}({f.set.nature})" for f in view.opp if f))
         for i, opts in enumerate(per_slot):
             top = sorted(opts, key=lambda o: -(o.misc + sum(e + KO_BONUS * p for e, p in o.dmg.values())))[:4]
             self.trace.append(f"    slot{i}: " + ", ".join(
