@@ -26,11 +26,12 @@ def mc(ctx):
 
 
 def test_mcts_is_registered_and_is_a_search_policy(ctx):
-    assert {"mcts", "mcts-fast", "mcts-deep", "mcts-closed"} <= set(POLICIES)
+    assert {"mcts", "mcts-fast", "mcts-deep", "mcts-closed", "mcts-search"} <= set(POLICIES)
     p = make_policy("mcts", ctx, 1)
     assert isinstance(p, MCTSPolicy) and isinstance(p, SearchPolicy)
     assert p.top_ours == 8 and p.top_theirs == 8 and p.iterations == 100 and p.sample_sets is False
     assert make_policy("mcts-closed", ctx).sample_sets is True
+    assert make_policy("mcts-search", ctx).rollout == "search" and make_policy("mcts", ctx).rollout == "greedy"
 
 
 def test_a_sampled_turn_is_one_possible_game_and_averages_to_the_expected_value(ctx, mc):

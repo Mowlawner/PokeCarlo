@@ -112,6 +112,7 @@ POLICIES = {
     "mcts-fast": _mcts_variant(iterations=40, rollout_depth=3),
     "mcts-deep": _mcts_variant(iterations=400, rollout_depth=6),
     "mcts-closed": _mcts_variant(sample_sets=True),
+    "mcts-search": _mcts_variant(rollout="search"),       # search-d1 rollouts: finds the Tsareena line, about 5x slower
     "search-d1-mode": _search_variant(depth=1, belief="mode"),
     "search-pos": _search_variant(depth=1, leaf="position"),
     "search-minimax": _search_variant(mode="minimax"),

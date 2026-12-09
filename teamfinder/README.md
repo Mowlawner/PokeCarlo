@@ -287,6 +287,11 @@ foes' hidden sets are redrawn from the belief every iteration.
 - `benchmarks/finalist_check.py "Top 1" greedy search-d1 mcts --games 100` runs a slow policy against greedy over
   worker processes and reports Spearman with a bootstrap interval and the practice check.
 
+Options (`MCTSPolicy`): `rollout="search"` (policy `mcts-search`) plays the rollouts with a depth-1 search
+instead of greedy; it puts the Tsareena switch on top in every seed on the Pest Control position but costs about 5x
+(~30 s per decision at 600 iterations), so greedy rollouts stay the default. `opp_model="search"|"ucb"` and
+`fakeout_threat=True` change the opponent model.
+
 MCTS is **not** better than greedy or search-d1 as a finalist checker and is about 70x slower than search-d1, so it is
 kept for analysis; see `results/2026-12-10-mcts.md`.
 
