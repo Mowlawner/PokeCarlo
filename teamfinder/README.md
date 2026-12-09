@@ -6,15 +6,79 @@ Independent of the PokeCarlo simulator in `../src`.
 ## Setup
 
 ```bash
-# Showdown server (checkout is gitignored under ../vendor)
-git clone --depth 1 https://github.com/smogon/pokemon-showdown.git ../vendor/pokemon-showdown
-cd ../vendor/pokemon-showdown && cp config/config-example.js config/config.js
-npm install && node build
-node pokemon-showdown start --no-security 8000     # or let `teamfinder battle` start it
+# 1. Python env (3.13+)
+python3.13 -m venv .venv && .venv/bin/pip install -e . pytest      # Windows: .venv\Scripts\python.exe -m pip ...
 
-# Python env (3.13)
-python3.13 -m venv .venv && .venv/bin/pip install -e . pytest
+# 2. Showdown checkout - see "Local Pokemon Showdown checkout" below (about 2 minutes)
 ```
+
+## Local Pokemon Showdown checkout
+
+teamfinder needs a built Pokemon Showdown checkout for two things: the **battle server** that poke-env
+connects to (`ws://localhost:8000`), and the **dex / validator** (`tools/bridge.js` loads Showdown's own
+`dist/sim` to dump species, Megas, learnsets and bans, and to validate teams). Without it, the 61
+tests marked `needs_showdown`/`needs_server` are skipped, and `pool`, `battle`, `evaluate`, `generate` and
+`search` cannot run. The checkout lives at `../vendor/pokemon-showdown` (gitignored); set `SHOWDOWN_DIR`
+to put it elsewhere.
+
+Requirements: `git` and Node.js 18 or newer (tested on Node 24). No Python packages are involved.
+
+```bash
+# from the repository root
+mkdir -p vendor && cd vendor
+
+# A blobless clone lets you check out an exact commit; `--depth 1` cannot fetch a short hash.
+git clone --filter=blob:none --no-checkout https://github.com/smogon/pokemon-showdown.git
+cd pokemon-showdown
+git checkout 59d1ddf          # the revision this repo's verified facts were measured on (see below)
+
+cp config/config-example.js config/config.js     # Windows (cmd): copy config\config-example.js config\config.js
+npm install                   # an "esbuild install-scripts" warning is harmless
+node build                    # compiles to dist/; re-run after every checkout or pull
+```
+
+**Parallel runs.** The default config has one simulator and one validator process. For
+`ProcessBattlePool` (8 workers, about 80 to 90 battles/s), edit `config/config.js` so that
+`exports.subprocesses` has `simulator: 8` and `validator: 4`, then restart the server. With one validator, large
+generations stall on challenge validation and workers time out.
+
+```bash
+sed -i -E 's/^(\s*simulator:) 1,/\1 8,/; s/^(\s*validator:) 1,/\1 4,/' config/config.js    # or edit by hand
+```
+
+**Starting the server.** You normally don't need to: `showdown.ensure_server()` (called by `battle`,
+`evaluate`, `search`, the bench) starts it if nothing is listening on :8000 and writes its log to
+`data/cache/showdown-server.log`. To run it yourself (for example to keep it up between test runs):
+
+```bash
+cd vendor/pokemon-showdown && node pokemon-showdown start --no-security 8000
+```
+
+`--no-security` skips login and rate limits, so only run it on localhost. To stop it, end the `node` process
+that owns port 8000 (Windows PowerShell: `Get-NetTCPConnection -LocalPort 8000 -State Listen`, then `Stop-Process -Id <pid>`).
+
+**Verify.**
+
+```bash
+.venv/bin/python -m teamfinder pool --top 5      # builds the dex (cached per revision), prints a candidate pool
+.venv/bin/python -m pytest                        # with the checkout built: 128 passed, 0 skipped
+```
+
+**Pinned revision.** `59d1ddf` (Showdown master on 2026-12-08) is what the "Verified facts" section and
+`calc-check` were measured against, and it contains the Champions Reg M-C and M-D formats
+(`gen9championsvgc2026regmc`, `gen9championsvgc2026regmd`). The dex cache is keyed by revision, so moving
+to a newer commit is safe: `git fetch && git checkout <sha> && node build`, then run `calc-check -n 5000` and the
+test suite again before trusting results, since Champions rules and learnsets are still changing.
+
+**Troubleshooting.**
+
+| symptom | cause / fix |
+| --- | --- |
+| tests skipped as "built Showdown checkout not found" | `vendor/pokemon-showdown/dist/sim` is missing: run `node build` |
+| `Cannot find module` on `node build` | `npm install` did not finish: re-run it |
+| battle tests skipped as "no Showdown server on :8000" | start the server (above), or run a command that calls `ensure_server()` |
+| workers time out on large generations | raise `validator` (see Parallel runs) and restart the server |
+| stale species/learnsets after changing revision | the dex cache is per revision; `rm -r data/cache/dex*` forces a rebuild |
 
 ## Usage
 
@@ -135,7 +199,7 @@ One-turn lookahead, scored in units of "one opposing Pokémon's HP":
 
 ## Stats sources: Smogon and Pikalytics
 
-`stats_source = "smogon"` (default) or `"pikalytics"` in a config file, or `--stats-source` on any
+`stats_source = "smogon"` (default), `"pikalytics"` or `"hybrid"` in a config file, or `--stats-source` on any
 command. Pikalytics is for Champions doubles (VGC) only; Reg M-D has no Smogon stats yet. Pikalytics
 only has BSS singles for Reg M-A, so singles formats stay on Smogon M-C and the run results say so.
 
@@ -171,6 +235,31 @@ same scale as Smogon's. The M-C pages are ladder data whose move rates sum to ~1
 Each run records its source in `run_config`-adjacent results: `stats_source.json` (search runs) and the
 `stats` key of `report.json`, with the Pikalytics format name, data-updated and fetch dates, the
 Smogon fallback, how many species/formes took each field from which source, and the species that fell back.
+
+### `hybrid`: Pikalytics where it has data, the full Smogon M-C pool elsewhere
+
+Pikalytics publishes only its top 50 species, which makes a thin candidate pool. `stats_source = "hybrid"` keeps the
+Pikalytics data above for those species and then adds:
+
+- **Newcomers below the cut.** Species that appear on Pikalytics' featured M-D teams but are in neither its top 50
+  nor Smogon's M-C stats (Regirock and Cobalion in the 2026-12-09 data) get their own page fetched. Their
+  Pikalytics page rounds usage to a whole percent, so it is clamped below Pikalytics' #50.
+- **Every other Smogon M-C entry**, at its own moves/items/abilities/spreads/teammates, with usage multiplied
+  by one constant so the largest is 90% of Pikalytics' #50 species (2.21%). The relative order among them is
+  unchanged, and at species level every Pikalytics species outranks every Smogon-only one. (Forme-level `rank`
+  can interleave, because a Pikalytics species' Mega split gives its formes smaller shares.) For a species
+  Pikalytics covers, only Pikalytics' own base/Mega split is used and Smogon's forme entries for it are not
+  added, so a Mega that Pikalytics' top-10 items omit is absent.
+- **A per-forme source log.** `pool` ends each row with `[pikalytics]`, `[pikalytics (outside top 50)]` or
+  `[smogon M-C]` and prints the totals; `provenance["species_sources"]` in `stats_source.json` / `report.json`
+  lists every forme with its source, plus `source_counts` and the scale applied.
+
+```bash
+.venv/bin/python -m teamfinder pool --format doubles-md --stats-source hybrid --top 80
+```
+
+Entries Smogon M-C has that are illegal in Reg M-D are dropped by the pool with a reason, as for any source
+(`pool --show-dropped`). Singles formats ignore `pikalytics` and `hybrid` and use Smogon, and say so.
 
 ## Modes and generation
 

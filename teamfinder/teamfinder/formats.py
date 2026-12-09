@@ -11,7 +11,7 @@ from dataclasses import dataclass, replace
 DEFAULT_MONTH = "2026-11"
 DEFAULT_CUTOFF = 1630
 CUTOFFS = (0, 1500, 1630, 1760)
-STATS_SOURCES = ("smogon", "pikalytics")
+STATS_SOURCES = ("smogon", "pikalytics", "hybrid")
 
 
 @dataclass(frozen=True)

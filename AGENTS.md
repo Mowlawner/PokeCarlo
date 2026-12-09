@@ -29,8 +29,12 @@ decisions came from the user; don't reopen them:
   create other team files. Tests must not assume it holds only the fixtures.
 - **Fixtures** "Sand" and "Pest Control" (folder `Fixtures`) are canonical in stat-point
   form. The user's 512-EV versions are one point lower in maxed stats, so ignore them.
-- **Stats source:** Reg M-D runs use Reg M-C stats (2026-11, cutoff 1630) until Smogon
-  publishes M-D stats.
+- **Stats source:** the default is still Smogon: Reg M-D runs use Reg M-C stats (2026-11,
+  cutoff 1630) until Smogon publishes M-D stats. `stats_source = "pikalytics"` / `"hybrid"` use
+  Pikalytics (top 50 only, politely cached, "According to Pikalytics" attribution required) with
+  Smogon filling gaps; singles stay on Smogon. See the teamfinder README.
+- **Showdown checkout:** pinned to `59d1ddf` at `vendor/pokemon-showdown`; setup steps (including the
+  Windows notes) are in the teamfinder README. Don't test against an unpinned Showdown.
 - **Constraints/modes** are fields of `Constraints` that compose. Each is a pool
   filter plus a validity check, shared by generator, mutator and optimizer. CLI flags merge
   on top of a TOML config (`teamfinder/configs/*.toml`), and the result is at least as

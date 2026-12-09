@@ -286,6 +286,11 @@ def cmd_pool(a) -> int:
           f"stats {stats.source}, {stats.n_battles:,} battles, {len(stats.species)} entries")
     print(cite(stats.provenance))
     print(f"candidate pool: {len(pool)} formes ({len(pool.megas())} Megas), dropped {len(pool.dropped)}")
+    by_src: dict[str, int] = {}
+    for c in pool:
+        key = (c.data.field_sources.get("species", "smogon") if c.data else "dex").split(" (usage")[0]
+        by_src[key] = by_src.get(key, 0) + 1
+    print("pool formes by source: " + ", ".join(f"{n} {k}" for k, n in sorted(by_src.items(), key=lambda kv: -kv[1])))
     if pool.excluded_top:
         print(f"excluded top-{cons.exclude_top_n} species: {', '.join(sorted(pool.excluded_top))}")
     print(f"\n{'rank':>4} {'forme':22} {'usage':>7}  {'team sheet':28} {'types':18} top ability / item / moves")
@@ -294,7 +299,10 @@ def cmd_pool(a) -> int:
         ab = max(c.abilities, key=c.abilities.get)
         item = max(c.items, key=c.items.get) if not c.mega_stone else ""
         mv = ", ".join(list(c.moves)[:4])
-        print(f"{c.rank:>4} {c.forme:22} {c.usage:7.2%}  {sheet:28} {'/'.join(c.types):18} {ab} / {item or '-'} / {mv}")
+        src = c.data.field_sources.get("species", "smogon") if c.data else "dex"
+        src = src.split(" (usage")[0]
+        print(f"{c.rank:>4} {c.forme:22} {c.usage:7.2%}  {sheet:28} {'/'.join(c.types):18} {ab} / {item or '-'} / {mv}"
+              f"  [{src}]")
     if a.show_dropped and pool.dropped:
         print("\ndropped:")
         for f, why in pool.dropped:

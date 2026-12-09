@@ -280,9 +280,17 @@ def make_stone_map(dex=None, fallback: UsageStats | None = None, vocab=()):
 
     Order: the dex (authoritative), Smogon's Mega entries, Mega names seen on Pikalytics' own
     featured teams (`vocab`, e.g. Tatsugiri-Curly-Mega), then a naming guess."""
-    if dex is not None and getattr(dex, "stone_to_mega", None):
-        stones = {k: v[1] for k, v in dex.stone_to_mega.items()}
-        return (lambda item, species: stones.get(item)), "dex"
+    if dex is not None and getattr(dex, "items", None):
+        # a stone can serve several base formes (Tatsugirinite: Curly/Droopy/Stretchy), so pick the
+        # Mega of the page's own species; dex.stone_to_mega keeps only the last one
+        stones = {i["id"]: dict(i["megaStone"]) for i in dex.items.values() if i.get("megaStone")}
+
+        def from_dex(item: str, species: str) -> str | None:
+            m = stones.get(item)
+            if not m:
+                return None
+            return m.get(species) or next(iter(m.values()))
+        return from_dex, "dex"
     derived = {}
     for name, u in (fallback.species.items() if fallback else ()):
         if _MEGA_RE.search(name) and u.items:
@@ -313,6 +321,14 @@ def make_stone_map(dex=None, fallback: UsageStats | None = None, vocab=()):
 # ---- assembly ------------------------------------------------------------------------
 
 def attribution(prov: dict) -> str:
+    if prov.get("source") == "hybrid":
+        n = prov.get("source_counts", {})
+        so = prov.get("smogon_only", {})
+        return (f"According to Pikalytics ({prov['format_name']}, data updated {prov['data_updated']}, "
+                f"fetched {prov['fetched']}) for its top 50 species and newcomers; the other "
+                f"{so.get('formes', 0)} formes are Smogon {so.get('smogon')} data with usage scaled "
+                f"x{so.get('usage_scale', 1):.3f} to sit below Pikalytics' #50; spreads, pairwise teammates "
+                f"and checks also fall back to Smogon ({', '.join(f'{v} {k}' for k, v in n.items())})")
     if prov.get("source") != "pikalytics":
         return prov.get("attribution", "")
     fb = prov.get("fallback")
@@ -342,7 +358,8 @@ def _norm(d: dict[str, float]) -> dict[str, float]:
 
 
 def assemble(spec: FormatSpec, index: FormatIndex, pages: dict[str, SpeciesPage], missing: list[str],
-             fallback: UsageStats | None, stone_map, stone_desc: str) -> UsageStats:
+             fallback: UsageStats | None, stone_map, stone_desc: str,
+             outside_top50: frozenset[str] = frozenset()) -> UsageStats:
     # 1. forme split per species: {forme: (share of the species, stone id | None)}
     splits: dict[str, dict[str, tuple[float, str | None]]] = {}
     for name, pg in pages.items():
@@ -364,7 +381,7 @@ def assemble(spec: FormatSpec, index: FormatIndex, pages: dict[str, SpeciesPage]
         return out
 
     entries: dict[str, SpeciesUsage] = {}
-    counts: dict[str, dict[str, int]] = {k: {} for k in ("moves", "abilities", "items", "spreads", "teammates", "checks")}
+    counts: dict[str, dict[str, int]] = {k: {} for k in ("species", "moves", "abilities", "items", "spreads", "teammates", "checks")}
     rescaled: set[str] = set()
     fell_back: dict[str, list[str]] = {k: [] for k in ("spreads", "teammates", "checks")}
 
@@ -390,7 +407,9 @@ def assemble(spec: FormatSpec, index: FormatIndex, pages: dict[str, SpeciesPage]
             if msum < MIN_MOVE_SUM:      # revealed-move rates (ladder data), not P(move in set)
                 moves = {k: min(1.0, v * 4.0 / msum) for k, v in moves.items()}
                 rescaled.add(name)
-            sources = {"moves": "pikalytics" + (" (rescaled to P(in set))" if name in rescaled else ""), "abilities": "pikalytics (base-forme abilities)" if stone else "pikalytics",
+            sources = {"species": "pikalytics (outside top 50)" if name in outside_top50 else "pikalytics",
+                       "moves": "pikalytics" + (" (rescaled to P(in set))" if name in rescaled else ""),
+                       "abilities": "pikalytics (base-forme abilities)" if stone else "pikalytics",
                        "items": "pikalytics"}
             if fb and fb.spreads:
                 spreads, sources["spreads"] = dict(fb.spreads), "smogon"
@@ -430,8 +449,52 @@ def assemble(spec: FormatSpec, index: FormatIndex, pages: dict[str, SpeciesPage]
     return UsageStats(spec.stats, n_battles, ordered, prov)
 
 
-def load(spec: FormatSpec, *, client: Client | None = None, dex=None, only=None) -> UsageStats:
-    """Forme-level UsageStats for spec.pikalytics_format with Smogon filling the gaps."""
+HYBRID_HEADROOM = 0.9    # Smogon-only species are scaled to at most this fraction of Pikalytics' #50 usage
+
+
+def newcomer_species(index: FormatIndex, pages: dict[str, SpeciesPage], smogon: UsageStats | None) -> list[str]:
+    """Species Pikalytics shows on its featured teams that are neither in its top 50 nor in Smogon's
+    stats (e.g. Regirock in Reg M-D): the regulation's newcomers below the top-50 cut."""
+    heads = {n.split("-")[0] for n in pages} | {r.name.split("-")[0] for r in index.rows}
+    heads |= {f.split("-")[0] for f in (smogon.species if smogon else ())}
+    seen = set(index.team_formes).union(*(p.team_formes for p in pages.values()))
+    return sorted({_MEGA_RE.sub("", f) for f in seen if _MEGA_RE.sub("", f).split("-")[0] not in heads})
+
+
+def merge_hybrid(stats: UsageStats, smogon: UsageStats, index: FormatIndex, covered: set[str]) -> UsageStats:
+    """Keep every Smogon entry whose species Pikalytics did not cover, with its usage scaled
+    below Pikalytics' #50 species so the Pikalytics species always rank first."""
+    from dataclasses import replace
+    from .statscompare import species_of
+    rest = {f: u for f, u in smogon.species.items() if species_of(f, covered) not in covered}
+    n50 = min(len(index.rows), TOP_N)
+    cap = index.rows[n50 - 1].usage
+    top = max((u.usage for u in rest.values()), default=0.0)
+    k = min(1.0, HYBRID_HEADROOM * cap / top) if top else 1.0
+    label = f"smogon M-C (usage x{k:.3f}, below Pikalytics #{n50})"
+    smogon_fields = {x: "smogon" for x in ("moves", "abilities", "items", "spreads", "teammates", "checks")}
+    merged = dict(stats.species)
+    for f, u in rest.items():
+        merged[f] = replace(u, usage=u.usage * k, field_sources=smogon_fields | {"species": label})
+    ordered = dict(sorted(merged.items(), key=lambda kv: -kv[1].usage))
+    species_sources = {f: u.field_sources.get("species", "smogon") for f, u in ordered.items()}
+    counts: dict[str, int] = {}
+    for v in species_sources.values():
+        key = v.split(" (usage")[0]
+        counts[key] = counts.get(key, 0) + 1
+    prov = dict(stats.provenance)
+    prov.update(source="hybrid", formes=len(ordered), species_sources=species_sources, source_counts=counts,
+                smogon_only={"formes": len(rest), "usage_scale": k, "pikalytics_rank_cap_usage": cap,
+                             "smogon": str(smogon.source)})
+    prov["attribution"] = attribution(prov)
+    return UsageStats(stats.source, stats.n_battles, ordered, prov)
+
+
+def load(spec: FormatSpec, *, client: Client | None = None, dex=None, only=None, hybrid: bool = False) -> UsageStats:
+    """Forme-level UsageStats for spec.pikalytics_format with Smogon filling the gaps.
+
+    hybrid=True also fetches the newcomer species Pikalytics lists below its top 50 and keeps every
+    other Smogon entry in the pool at its own data, scaled below Pikalytics' #50."""
     fmt = spec.pikalytics_format
     client = client or Client()
     index, pages, missing = fetch_all(client, fmt, only)
@@ -445,6 +508,24 @@ def load(spec: FormatSpec, *, client: Client | None = None, dex=None, only=None)
             dex = Dex.load(spec.sim_format)
         except Exception:
             dex = None
+    outside: set[str] = set()
+    if hybrid and only is None:
+        cap = index.rows[min(len(index.rows), TOP_N) - 1].usage
+        for name in newcomer_species(index, pages, fallback):
+            try:
+                raw = client.species(fmt, name)
+                pg = parse_species(raw.text, raw.fetched)
+            except PikalyticsError:
+                missing.append(name)
+                continue
+            pg.usage = min(pg.usage or 0.001, HYBRID_HEADROOM * cap)    # page usage is whole-percent; stay below #50
+            pages[name] = pg
+            outside.add(name)
     vocab = set(index.team_formes).union(*(p.team_formes for p in pages.values()))
     stone_map, desc = make_stone_map(dex, fallback, vocab)
-    return assemble(spec, index, pages, missing, fallback, stone_map, desc)
+    stats = assemble(spec, index, pages, missing, fallback, stone_map, desc, frozenset(outside))
+    if hybrid and fallback is not None:
+        stats = merge_hybrid(stats, fallback, index, set(pages))
+    elif hybrid:
+        stats.provenance["note"] = "hybrid requested but the Smogon fallback was unavailable: Pikalytics only"
+    return stats

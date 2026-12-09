@@ -133,7 +133,7 @@ _load_cache: dict = {}
 
 def cite(prov: dict) -> str:
     """One line saying where the numbers came from (Pikalytics requires attribution + format)."""
-    if prov.get("source") == "pikalytics":
+    if prov.get("source") in ("pikalytics", "hybrid"):
         from .pikalytics import attribution
         return "stats: " + attribution(prov)
     note = f" ({prov['note']})" if prov.get("note") else ""
@@ -156,13 +156,13 @@ def load_usage(spec, *, client=None, dex=None) -> UsageStats:
     key = (spec.sim_format, spec.stats, spec.stats_source)
     if client is None and dex is None and key in _load_cache:
         return _load_cache[key]
-    if spec.stats_source == "pikalytics" and spec.pikalytics_format:
+    if spec.stats_source in ("pikalytics", "hybrid") and spec.pikalytics_format:
         from . import pikalytics
-        stats = pikalytics.load(spec, client=client, dex=dex)
+        stats = pikalytics.load(spec, client=client, dex=dex, hybrid=spec.stats_source == "hybrid")
     else:
         stats = UsageStats.load(spec.stats)
-        if spec.stats_source == "pikalytics":
-            stats.provenance["requested_source"] = "pikalytics"
+        if spec.stats_source != "smogon":
+            stats.provenance["requested_source"] = spec.stats_source
             stats.provenance["note"] = ("Pikalytics has no data for this format "
                                         "(BSS only exists for Reg M-A); using Smogon")
     if client is None and dex is None:

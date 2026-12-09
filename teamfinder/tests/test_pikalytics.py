@@ -217,9 +217,15 @@ def test_revealed_rate_pages_are_rescaled_and_flagged(client, spec, mini_stats):
 # ---- Mega mapping ------------------------------------------------------------------
 
 def test_stone_map_prefers_dex_then_smogon_then_team_names(mini_stats):
-    dex = SimpleNamespace(stone_to_mega={"froslassite": ("Froslass", "Froslass-Mega")})
+    dex = SimpleNamespace(items={
+        "froslassite": {"id": "froslassite", "megaStone": {"Froslass": "Froslass-Mega"}},
+        "tatsugirinite": {"id": "tatsugirinite", "megaStone": {   # one stone, three base formes
+            "Tatsugiri": "Tatsugiri-Curly-Mega", "Tatsugiri-Droopy": "Tatsugiri-Droopy-Mega",
+            "Tatsugiri-Stretchy": "Tatsugiri-Stretchy-Mega"}},
+        "leftovers": {"id": "leftovers", "megaStone": None}})
     f, desc = pk.make_stone_map(dex)
     assert desc == "dex" and f("froslassite", "Froslass") == "Froslass-Mega" and f("leftovers", "Froslass") is None
+    assert f("tatsugirinite", "Tatsugiri") == "Tatsugiri-Curly-Mega"      # the page's own species, not the last Mega
     f, _ = pk.make_stone_map(None, mini_stats)
     assert f("tyranitarite", "Tyranitar") == "Tyranitar-Mega"                   # taken from Smogon's own Mega entry
     assert f("charizarditey", "Charizard") == "Charizard-Mega-Y"
@@ -309,3 +315,92 @@ def test_newly_legal_lists_species_smogon_m_c_never_saw(client, mini_stats):
     assert {"Heatran", "Latias", "Latios"} <= set(names) and "Rillaboom" not in names
     assert nl.targets["Heatran"][0] == 3 and nl.targets["Latios"][0] == 29
     assert "Heatran-Mega" in nl.formes and "Latias-Mega" in nl.formes
+
+
+# ---- hybrid source -----------------------------------------------------------------
+
+from .conftest import needs_showdown  # noqa: E402
+
+
+def _hybrid(tmp_path, mini_stats, monkeypatch):
+    from teamfinder import stats as stats_mod
+    monkeypatch.setattr(stats_mod.UsageStats, "load", classmethod(lambda cls, src, *a, **k: mini_stats))
+    served = SPECIES + ("Regirock",)
+
+    def getter(url):
+        leaf = url.rsplit("/", 1)[1]
+        if leaf == FMT:
+            return _text("index_regmd")
+        if leaf in served:
+            return _text(leaf)
+        raise pk.PikalyticsError(f"{url}: HTTP 404")
+    c = pk.Client(tmp_path, getter=getter, sleep=lambda s: None)
+    spec = get_format("doubles-md").with_stats(source="hybrid")
+    return pk.load(spec, client=c, hybrid=True), spec
+
+
+def test_hybrid_keeps_smogon_entries_scaled_below_pikalytics_50(tmp_path, mini_stats, monkeypatch):
+    stats, _ = _hybrid(tmp_path, mini_stats, monkeypatch)
+    pv = stats.provenance
+    src = pv["species_sources"]
+    assert pv["source"] == "hybrid" and set(src) == set(stats.species)          # every forme is logged
+    assert src["Incineroar"] == "pikalytics" and src["Froslass-Mega"] == "pikalytics"
+    assert src["Regirock"] == "pikalytics (outside top 50)"                      # M-D newcomer below the cut
+    smogon_only = [f for f, v in src.items() if v.startswith("smogon M-C")]
+    assert {"Sneasler", "Tyranitar-Mega", "Gholdengo"} <= set(smogon_only) and "Incineroar" not in smogon_only
+    cap = pk.parse_index(_text("index_regmd")).rows[49].usage                    # Pikalytics #50
+    assert max(stats.get(f).usage for f in smogon_only) <= 0.9 * cap + 1e-12
+    assert stats.get("Regirock").usage <= 0.9 * cap
+    ratio = {f: stats.get(f).usage / mini_stats.get(f).usage for f in smogon_only}
+    assert max(ratio.values()) - min(ratio.values()) < 1e-9                       # one scale: order preserved
+    assert pv["smogon_only"]["usage_scale"] == pytest.approx(next(iter(ratio.values())))
+    # the Smogon data itself is untouched apart from usage
+    assert stats.get("Sneasler").moves == mini_stats.get("Sneasler").moves
+    assert stats.get("Sneasler").spreads == mini_stats.get("Sneasler").spreads
+    assert stats.get("Sneasler").field_sources["species"].startswith("smogon M-C (usage x")
+
+
+def test_hybrid_pikalytics_species_outrank_the_smogon_ones(tmp_path, mini_stats, monkeypatch):
+    stats, _ = _hybrid(tmp_path, mini_stats, monkeypatch)
+    by_species: dict[str, float] = {}
+    for f, u in stats.species.items():
+        by_species[f.split("-")[0]] = by_species.get(f.split("-")[0], 0.0) + u.usage     # species-level, Megas folded
+    pk_species = ("Incineroar", "Froslass", "Tatsugiri")
+    pk_min = min(by_species[s] for s in pk_species)
+    others = {s: v for s, v in by_species.items() if s not in pk_species + ("Regirock",)}
+    assert others and all(v < pk_min for v in others.values())
+
+
+def test_hybrid_log_attribution_and_json(tmp_path, mini_stats, monkeypatch):
+    stats, spec = _hybrid(tmp_path, mini_stats, monkeypatch)
+    pv = stats.provenance
+    json.dumps(pv)
+    text = cite(pv)
+    assert "According to Pikalytics" in text and "Pokemon Champions VGC 2026 Reg M-D" in text and "Smogon" in text
+    assert pv["source_counts"]["pikalytics (outside top 50)"] == 1
+    assert pv["source_counts"]["smogon M-C"] == pv["smogon_only"]["formes"]
+
+
+def test_hybrid_is_selectable_and_singles_still_use_smogon(monkeypatch, mini_stats):
+    from teamfinder import stats as stats_mod
+    assert RunConfig.from_dict({"stats_source": "hybrid"}).spec.stats_source == "hybrid"
+    stats_mod._load_cache.clear()
+    monkeypatch.setattr(stats_mod.UsageStats, "load", classmethod(lambda cls, src, *a, **k: mini_stats))
+    mini_stats.provenance = {"source": "smogon", "attribution": "Smogon usage stats", "fetched": "2026-12-09"}
+    got = load_usage(get_format("singles-md").with_stats(source="hybrid"))
+    assert got.provenance["source"] == "smogon" and got.provenance["requested_source"] == "hybrid"
+    stats_mod._load_cache.clear()
+
+
+def test_newcomer_species_are_those_off_both_lists(client, mini_stats):
+    index, pages, _ = pk.fetch_all(client, FMT, only=set(SPECIES))
+    new = pk.newcomer_species(index, pages, mini_stats)
+    assert {"Regirock", "Cobalion"} <= set(new)
+    assert "Heatran" not in new and "Tatsugiri" not in new and "Incineroar" not in new   # listed, or in Smogon
+
+
+@needs_showdown
+def test_tatsugiri_mega_resolves_on_the_real_dex(dex_md):
+    f, desc = pk.make_stone_map(dex_md)
+    assert desc == "dex" and f("tatsugirinite", "Tatsugiri") == "Tatsugiri-Curly-Mega"
+    assert dex_md.species["tatsugiricurlymega"]["outOfBattle"] == "Tatsugiri"
