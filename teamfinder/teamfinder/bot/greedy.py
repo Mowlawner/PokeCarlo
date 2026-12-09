@@ -28,6 +28,7 @@ from ..calc import priority_blocked
 from ..dex import Dex, to_id
 from ..pool import CandidatePool
 from ..teams import PokemonSet, Team
+from . import lead as lead_mod
 from . import rules
 from .state import BattleView, MonView, SetGuesser, is_trapped, perish_counter
 
@@ -111,7 +112,9 @@ class GreedyPolicy:
 
     def __init__(self, dex: Dex, prior: CandidatePool, *, seed: int | None = None,
                  temperature: float = TEMPERATURE, switch_cost: float = SWITCH_COST,
-                 protect_factor: float = PROTECT_FACTOR, belief: str = "sample"):
+                 protect_factor: float = PROTECT_FACTOR, belief: str = "sample",
+                 lead_aware: bool = True):
+        self.lead_aware = lead_aware            # Intimidate / Fake Out / priority / redirection terms at preview
         self.switch_cost = switch_cost          # variants used to check that teams don't exploit
         self.protect_factor = protect_factor    # the default bot's switching / Protect habits
         self.dex = dex
@@ -190,8 +193,13 @@ class GreedyPolicy:
             for w in {"sun", "rain", "sand", "snow"}:
                 if any(w in weather_of[i][0] for i in sub):
                     synergy += 0.15 * sum(1 for i in sub if w in weather_of[i][1])
-            return cover + 0.5 * avg + 0.5 * mega_term + sum(sup[:2]) + 0.5 * sum(sup[2:]) + synergy
+            extra = lead_mod.bring_extra(sub, tr, pressure) if self.lead_aware else 0.0
+            return cover + 0.5 * avg + 0.5 * mega_term + sum(sup[:2]) + 0.5 * sum(sup[2:]) + synergy + extra
 
+        pressure = lead_mod.foe_pressure(self.dex, foe_views)
+        tr = [lead_mod.traits(self.dex, v) for v in my_views]
+        offavg = [sum(off[i]) / m for i in range(n)]
+        dfnavg = [sum(dfn[i]) / m for i in range(n)]
         bring = min(bring, n)
         best = max(itertools.combinations(range(n), bring), key=subset_value)
         brought_megas = [i for i in best if i in mega_value]
@@ -205,8 +213,10 @@ class GreedyPolicy:
                 for i in pair:
                     mv = my_views[i].moves
                     v += 0.15 * ("fakeout" in mv) + 0.1 * bool({"tailwind", "trickroom"} & set(mv))
-                    if intimidators and my_views[i].calc.ability in ("competitive", "defiant"):
+                    if not self.lead_aware and intimidators and my_views[i].calc.ability in ("competitive", "defiant"):
                         v += 0.1
+                if self.lead_aware:
+                    v += lead_mod.lead_extra(pair, best, tr, pressure, offavg, dfnavg)
                 v += 0.15 * (designated in pair)
                 return v
             lead = max(itertools.combinations(best, 2), key=lead_value)

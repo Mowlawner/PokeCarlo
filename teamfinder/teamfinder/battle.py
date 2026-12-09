@@ -105,6 +105,8 @@ POLICIES = {
     "greedy-noprotect": _greedy_variant(protect_factor=0.1),
     # closed sheets: use each foe's most likely set instead of sampling one per game
     "greedy-mode": _greedy_variant(belief="mode"),
+    # the lead/bring scorer before the Intimidate / Fake Out / priority / redirection terms (for comparison)
+    "greedy-oldlead": _greedy_variant(lead_aware=False),
     # shallow search over joint actions (doubles; falls back to greedy elsewhere)
     "search": _search_variant(),
     "search-d1": _search_variant(depth=1),
