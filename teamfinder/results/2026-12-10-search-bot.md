@@ -45,3 +45,38 @@ been read yet.
 - The leaf reuses the greedy scorer's best joint value, which is noisy; that is the suspected cause of the weak
   ranking.
 - One team (Top 1) was calibrated in detail; Sand and Pest Control are single runs.
+
+## Attempt: position-evaluation leaf (`search-pos`)
+
+One attempt, as agreed: depth 1 plus a static evaluation instead of the scorer-based leaf. Features, ours minus
+theirs: HP fraction and Pokémon left, turns left on Tailwind / Trick Room (Trick Room counts for the slower
+side) and on screens, stat stages, status. `benchmarks/leaf_tuning.py` (results in
+`benchmarks/calibration/leaf_tuning.json`) tunes the weights on half of the lab opponents and tests on the rest.
+The split deals the 12 opponents out alternately by the lab's own win rate, so both halves span easy and hard:
+
+- tune: Volcarona Glimmora, Sun TR, Snow, Archaludon Rain, Tailroom, Golisopod Raichu
+- held-out: Raichu Salamence, Staraptor Raichu, Charizard Tailwind, Sand, Gengar Perish, Blastoise Salamence
+
+**Tuning** (Top 1, 100 games per opponent, a one-at-a-time sweep of 14 settings): every setting scored a
+Spearman of 0.35–0.43 on the tune half, i.e. one rank swap, so the weights are not identifiable at this sample
+size. The pick was made by a rule fixed beforehand (best tune Spearman, then lowest MAE): `boost=0.4`. A
+combined best-of-each config was no better (MAE 34.5).
+
+**Held-out** (6 opponents, 200 games each, 95% bootstrap CIs resampling both the opponents and each win rate):
+
+| bot | Spearman | 95% CI | MAE | overall |
+|---|---|---|---|---|
+| greedy | +0.66 | [-0.56, +0.97] | 46.7 | 69.2% |
+| search-d1 | -0.37 | [-0.97, +0.70] | 31.5 | 39.8% |
+| search-pos (`boost=0.4`) | -0.14 | [-0.97, +0.74] | 37.4 | 54.8% |
+
+Paired difference, search-pos minus greedy: CI [-1.85, 0.00], P(better) 0.00. Against search-d1 it is
+[-0.47, +1.00], P(better) 0.46, which is indistinguishable.
+
+**Conclusion:** the position leaf does not beat greedy's ranking on the held-out half, so the search stays what
+it was: greedy is the default, and `search-d1` re-checks finalists as a support-line checker, not as a better
+ranker. `search-pos` stays in the code as an experimental variant and is not recommended. The intervals are very
+wide (6 points), so "greedy ranks better" is only suggested, not established; what is clear is that search
+shows no ranking gain. Greedy puts Top 1 at 100% / 99% / 80% against Raichu Salamence / Staraptor Raichu /
+Gengar Perish (lab 54 / 30 / 16) but keeps the order; both search variants get Gengar Perish wrong (96-99%) and
+d1 collapses Staraptor Raichu to 2%.

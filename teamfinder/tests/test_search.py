@@ -275,3 +275,25 @@ def test_search_picks_the_tsareena_switch_over_taking_the_fake_out(ctx, sp):
     assert attacker.move in ("hydropump", "flashcannon", "icebeam"), rank           # Empoleon attacks, behind Tsareena
     best_stay = max(val for val, _, ab in ours if all(o.kind != "switch" for o in ab))
     assert ours[0][0] > best_stay + 0.3, rank
+
+
+# ---- position evaluation (leaf="position") ------------------------------------------------------------
+
+def test_position_eval_orders_hp_pokemon_left_and_speed_control(ctx):
+    pos = make_policy("search-pos", ctx, seed=0)
+    assert pos.leaf == "position" and pos.depth == 1
+    me = [mon(ctx.dex, GARCHOMP, mine=True, slot=0), None]
+    foes = [mon(ctx.dex, WALL, mine=False, slot=0), None]
+    even = state(two(ctx, me, foes))
+    assert pos._position(even) == pytest.approx(0.0)
+    hurt = state(two(ctx, me, [mon(ctx.dex, WALL, mine=False, slot=0, hp_frac=0.2), None]))
+    assert pos._position(hurt) > 0 > pos._position(state(two(
+        ctx, [mon(ctx.dex, GARCHOMP, mine=True, slot=0, hp_frac=0.2), None], foes)))
+    tw = state(two(ctx, me, foes))
+    tw.a.sc[SideCondition.TAILWIND] = tw.turn
+    assert pos._position(tw) > 0 > (lambda s: (s.b.sc.update({SideCondition.TAILWIND: s.turn}), pos._position(s))[1])(
+        state(two(ctx, me, foes)))
+    one_less = state(two(ctx, me, foes))
+    one_less.b.bench = []
+    two_foes = state(two(ctx, me, foes, bench_foe=[mon(ctx.dex, WALL, mine=False, slot=None)]))
+    assert pos._position(two_foes) < pos._position(one_less)

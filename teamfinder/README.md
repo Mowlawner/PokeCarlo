@@ -248,7 +248,9 @@ One-turn lookahead, scored in units of "one opposing Pokémon's HP":
 
 Anything the simulator doesn't model (Perish Song, status moves, recoil, Fake Out value...) keeps the
 scorer's own value. Singles, forced switches and one-option turns use the greedy choice. Variants:
-`search`, `search-d1` (no leaf: one turn plus the scorer), `search-minimax`, `search-wide` (top 8).
+`search`, `search-d1` (no leaf: one turn plus the scorer), `search-minimax`, `search-wide` (top 8), and
+`search-pos` (depth 1 plus a static position evaluation; tried, did not beat greedy's ranking on held-out
+opponents, so it is not recommended, see the results file).
 
 Use: greedy for the broad search; `search-d1` only to re-check finalists, since it plays support lines
 (Tsareena hard switch, Intimidate leads) that greedy can't. It does not rank opponents better than greedy on

@@ -99,6 +99,7 @@ POLICIES = {
     # shallow search over joint actions (doubles; falls back to greedy elsewhere)
     "search": _search_variant(),
     "search-d1": _search_variant(depth=1),
+    "search-pos": _search_variant(depth=1, leaf="position"),
     "search-minimax": _search_variant(mode="minimax"),
     "search-wide": _search_variant(top_ours=8, top_theirs=8),
 }

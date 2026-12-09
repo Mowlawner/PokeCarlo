@@ -1,0 +1,674 @@
+{
+  "tune": {
+    "default": {
+      "weights": {
+        "r": 1.0,
+        "hp": 0.5,
+        "alive": 0.8,
+        "speed": 0.4,
+        "screen": 0.2,
+        "boost": 0.15,
+        "status": 0.3
+      },
+      "games": 100,
+      "by_opponent": {
+        "Archaludon Rain": {
+          "wins": 21.0,
+          "games": 100
+        },
+        "Volcarona Glimmora": {
+          "wins": 98.0,
+          "games": 100
+        },
+        "Golisopod Raichu": {
+          "wins": 49.0,
+          "games": 100
+        },
+        "Sun TR": {
+          "wins": 7.0,
+          "games": 100
+        },
+        "Tailroom": {
+          "wins": 5.0,
+          "games": 100
+        },
+        "Snow": {
+          "wins": 87.0,
+          "games": 100
+        }
+      }
+    },
+    "hp=0": {
+      "weights": {
+        "r": 1.0,
+        "hp": 0.0,
+        "alive": 0.8,
+        "speed": 0.4,
+        "screen": 0.2,
+        "boost": 0.15,
+        "status": 0.3
+      },
+      "games": 100,
+      "by_opponent": {
+        "Archaludon Rain": {
+          "wins": 25.0,
+          "games": 100
+        },
+        "Volcarona Glimmora": {
+          "wins": 88.0,
+          "games": 100
+        },
+        "Golisopod Raichu": {
+          "wins": 49.0,
+          "games": 100
+        },
+        "Sun TR": {
+          "wins": 4.0,
+          "games": 100
+        },
+        "Tailroom": {
+          "wins": 3.0,
+          "games": 100
+        },
+        "Snow": {
+          "wins": 88.0,
+          "games": 100
+        }
+      }
+    },
+    "hp=1": {
+      "weights": {
+        "r": 1.0,
+        "hp": 1.0,
+        "alive": 0.8,
+        "speed": 0.4,
+        "screen": 0.2,
+        "boost": 0.15,
+        "status": 0.3
+      },
+      "games": 100,
+      "by_opponent": {
+        "Archaludon Rain": {
+          "wins": 15.0,
+          "games": 100
+        },
+        "Volcarona Glimmora": {
+          "wins": 97.0,
+          "games": 100
+        },
+        "Golisopod Raichu": {
+          "wins": 38.0,
+          "games": 100
+        },
+        "Sun TR": {
+          "wins": 10.0,
+          "games": 100
+        },
+        "Tailroom": {
+          "wins": 10.0,
+          "games": 100
+        },
+        "Snow": {
+          "wins": 88.0,
+          "games": 100
+        }
+      }
+    },
+    "alive=0.4": {
+      "weights": {
+        "r": 1.0,
+        "hp": 0.5,
+        "alive": 0.4,
+        "speed": 0.4,
+        "screen": 0.2,
+        "boost": 0.15,
+        "status": 0.3
+      },
+      "games": 100,
+      "by_opponent": {
+        "Archaludon Rain": {
+          "wins": 27.0,
+          "games": 100
+        },
+        "Volcarona Glimmora": {
+          "wins": 96.0,
+          "games": 100
+        },
+        "Golisopod Raichu": {
+          "wins": 50.0,
+          "games": 100
+        },
+        "Sun TR": {
+          "wins": 11.0,
+          "games": 100
+        },
+        "Tailroom": {
+          "wins": 11.0,
+          "games": 100
+        },
+        "Snow": {
+          "wins": 88.0,
+          "games": 100
+        }
+      }
+    },
+    "alive=1.5": {
+      "weights": {
+        "r": 1.0,
+        "hp": 0.5,
+        "alive": 1.5,
+        "speed": 0.4,
+        "screen": 0.2,
+        "boost": 0.15,
+        "status": 0.3
+      },
+      "games": 100,
+      "by_opponent": {
+        "Archaludon Rain": {
+          "wins": 14.0,
+          "games": 100
+        },
+        "Volcarona Glimmora": {
+          "wins": 98.0,
+          "games": 100
+        },
+        "Golisopod Raichu": {
+          "wins": 50.0,
+          "games": 100
+        },
+        "Sun TR": {
+          "wins": 7.0,
+          "games": 100
+        },
+        "Tailroom": {
+          "wins": 7.0,
+          "games": 100
+        },
+        "Snow": {
+          "wins": 87.0,
+          "games": 100
+        }
+      }
+    },
+    "speed=0": {
+      "weights": {
+        "r": 1.0,
+        "hp": 0.5,
+        "alive": 0.8,
+        "speed": 0.0,
+        "screen": 0.2,
+        "boost": 0.15,
+        "status": 0.3
+      },
+      "games": 100,
+      "by_opponent": {
+        "Archaludon Rain": {
+          "wins": 18.0,
+          "games": 100
+        },
+        "Volcarona Glimmora": {
+          "wins": 97.0,
+          "games": 100
+        },
+        "Golisopod Raichu": {
+          "wins": 48.0,
+          "games": 100
+        },
+        "Sun TR": {
+          "wins": 2.0,
+          "games": 100
+        },
+        "Tailroom": {
+          "wins": 0.0,
+          "games": 100
+        },
+        "Snow": {
+          "wins": 84.0,
+          "games": 100
+        }
+      }
+    },
+    "speed=0.8": {
+      "weights": {
+        "r": 1.0,
+        "hp": 0.5,
+        "alive": 0.8,
+        "speed": 0.8,
+        "screen": 0.2,
+        "boost": 0.15,
+        "status": 0.3
+      },
+      "games": 100,
+      "by_opponent": {
+        "Archaludon Rain": {
+          "wins": 21.0,
+          "games": 100
+        },
+        "Volcarona Glimmora": {
+          "wins": 92.0,
+          "games": 100
+        },
+        "Golisopod Raichu": {
+          "wins": 44.0,
+          "games": 100
+        },
+        "Sun TR": {
+          "wins": 9.0,
+          "games": 100
+        },
+        "Tailroom": {
+          "wins": 2.0,
+          "games": 100
+        },
+        "Snow": {
+          "wins": 89.0,
+          "games": 100
+        }
+      }
+    },
+    "screen=0": {
+      "weights": {
+        "r": 1.0,
+        "hp": 0.5,
+        "alive": 0.8,
+        "speed": 0.4,
+        "screen": 0.0,
+        "boost": 0.15,
+        "status": 0.3
+      },
+      "games": 100,
+      "by_opponent": {
+        "Archaludon Rain": {
+          "wins": 25.0,
+          "games": 100
+        },
+        "Volcarona Glimmora": {
+          "wins": 94.0,
+          "games": 100
+        },
+        "Golisopod Raichu": {
+          "wins": 43.0,
+          "games": 100
+        },
+        "Sun TR": {
+          "wins": 4.0,
+          "games": 100
+        },
+        "Tailroom": {
+          "wins": 4.0,
+          "games": 100
+        },
+        "Snow": {
+          "wins": 89.0,
+          "games": 100
+        }
+      }
+    },
+    "screen=0.5": {
+      "weights": {
+        "r": 1.0,
+        "hp": 0.5,
+        "alive": 0.8,
+        "speed": 0.4,
+        "screen": 0.5,
+        "boost": 0.15,
+        "status": 0.3
+      },
+      "games": 100,
+      "by_opponent": {
+        "Archaludon Rain": {
+          "wins": 18.0,
+          "games": 100
+        },
+        "Volcarona Glimmora": {
+          "wins": 96.0,
+          "games": 100
+        },
+        "Golisopod Raichu": {
+          "wins": 49.0,
+          "games": 100
+        },
+        "Sun TR": {
+          "wins": 9.0,
+          "games": 100
+        },
+        "Tailroom": {
+          "wins": 2.0,
+          "games": 100
+        },
+        "Snow": {
+          "wins": 92.0,
+          "games": 100
+        }
+      }
+    },
+    "boost=0": {
+      "weights": {
+        "r": 1.0,
+        "hp": 0.5,
+        "alive": 0.8,
+        "speed": 0.4,
+        "screen": 0.2,
+        "boost": 0.0,
+        "status": 0.3
+      },
+      "games": 100,
+      "by_opponent": {
+        "Archaludon Rain": {
+          "wins": 16.0,
+          "games": 100
+        },
+        "Volcarona Glimmora": {
+          "wins": 91.0,
+          "games": 100
+        },
+        "Golisopod Raichu": {
+          "wins": 46.0,
+          "games": 100
+        },
+        "Sun TR": {
+          "wins": 6.0,
+          "games": 100
+        },
+        "Tailroom": {
+          "wins": 2.0,
+          "games": 100
+        },
+        "Snow": {
+          "wins": 89.0,
+          "games": 100
+        }
+      }
+    },
+    "boost=0.4": {
+      "weights": {
+        "r": 1.0,
+        "hp": 0.5,
+        "alive": 0.8,
+        "speed": 0.4,
+        "screen": 0.2,
+        "boost": 0.4,
+        "status": 0.3
+      },
+      "games": 100,
+      "by_opponent": {
+        "Archaludon Rain": {
+          "wins": 25.0,
+          "games": 100
+        },
+        "Volcarona Glimmora": {
+          "wins": 93.0,
+          "games": 100
+        },
+        "Golisopod Raichu": {
+          "wins": 42.0,
+          "games": 100
+        },
+        "Sun TR": {
+          "wins": 11.0,
+          "games": 100
+        },
+        "Tailroom": {
+          "wins": 2.0,
+          "games": 100
+        },
+        "Snow": {
+          "wins": 85.0,
+          "games": 100
+        }
+      }
+    },
+    "status=0": {
+      "weights": {
+        "r": 1.0,
+        "hp": 0.5,
+        "alive": 0.8,
+        "speed": 0.4,
+        "screen": 0.2,
+        "boost": 0.15,
+        "status": 0.0
+      },
+      "games": 100,
+      "by_opponent": {
+        "Archaludon Rain": {
+          "wins": 20.0,
+          "games": 100
+        },
+        "Volcarona Glimmora": {
+          "wins": 91.0,
+          "games": 100
+        },
+        "Golisopod Raichu": {
+          "wins": 40.0,
+          "games": 100
+        },
+        "Sun TR": {
+          "wins": 8.0,
+          "games": 100
+        },
+        "Tailroom": {
+          "wins": 3.0,
+          "games": 100
+        },
+        "Snow": {
+          "wins": 87.0,
+          "games": 100
+        }
+      }
+    },
+    "status=0.8": {
+      "weights": {
+        "r": 1.0,
+        "hp": 0.5,
+        "alive": 0.8,
+        "speed": 0.4,
+        "screen": 0.2,
+        "boost": 0.15,
+        "status": 0.8
+      },
+      "games": 100,
+      "by_opponent": {
+        "Archaludon Rain": {
+          "wins": 14.0,
+          "games": 100
+        },
+        "Volcarona Glimmora": {
+          "wins": 96.0,
+          "games": 100
+        },
+        "Golisopod Raichu": {
+          "wins": 40.0,
+          "games": 100
+        },
+        "Sun TR": {
+          "wins": 8.0,
+          "games": 100
+        },
+        "Tailroom": {
+          "wins": 5.0,
+          "games": 100
+        },
+        "Snow": {
+          "wins": 88.0,
+          "games": 100
+        }
+      }
+    },
+    "r=0.5": {
+      "weights": {
+        "r": 0.5,
+        "hp": 0.5,
+        "alive": 0.8,
+        "speed": 0.4,
+        "screen": 0.2,
+        "boost": 0.15,
+        "status": 0.3
+      },
+      "games": 100,
+      "by_opponent": {
+        "Archaludon Rain": {
+          "wins": 21.0,
+          "games": 100
+        },
+        "Volcarona Glimmora": {
+          "wins": 95.0,
+          "games": 100
+        },
+        "Golisopod Raichu": {
+          "wins": 52.0,
+          "games": 100
+        },
+        "Sun TR": {
+          "wins": 11.0,
+          "games": 100
+        },
+        "Tailroom": {
+          "wins": 3.0,
+          "games": 100
+        },
+        "Snow": {
+          "wins": 79.0,
+          "games": 100
+        }
+      }
+    },
+    "combined": {
+      "weights": {
+        "r": 0.5,
+        "hp": 0.5,
+        "alive": 0.8,
+        "speed": 0.8,
+        "screen": 0.2,
+        "boost": 0.4,
+        "status": 0.0
+      },
+      "games": 100,
+      "by_opponent": {
+        "Archaludon Rain": {
+          "wins": 60.0,
+          "games": 100
+        },
+        "Volcarona Glimmora": {
+          "wins": 96.0,
+          "games": 100
+        },
+        "Golisopod Raichu": {
+          "wins": 61.0,
+          "games": 100
+        },
+        "Sun TR": {
+          "wins": 9.0,
+          "games": 100
+        },
+        "Tailroom": {
+          "wins": 3.0,
+          "games": 100
+        },
+        "Snow": {
+          "wins": 87.0,
+          "games": 100
+        }
+      }
+    }
+  },
+  "heldout": {
+    "boost=0.4": {
+      "games": 200,
+      "by_opponent": {
+        "Charizard Tailwind": {
+          "wins": 22.0,
+          "games": 200
+        },
+        "Raichu Salamence": {
+          "wins": 88.0,
+          "games": 200
+        },
+        "Staraptor Raichu": {
+          "wins": 127.0,
+          "games": 200
+        },
+        "Sand": {
+          "wins": 156.0,
+          "games": 200
+        },
+        "Gengar Perish": {
+          "wins": 198.0,
+          "games": 200
+        },
+        "Blastoise Salamence": {
+          "wins": 66.0,
+          "games": 200
+        }
+      },
+      "weights": {
+        "r": 1.0,
+        "hp": 0.5,
+        "alive": 0.8,
+        "speed": 0.4,
+        "screen": 0.2,
+        "boost": 0.4,
+        "status": 0.3
+      }
+    },
+    "greedy": {
+      "games": 200,
+      "by_opponent": {
+        "Charizard Tailwind": {
+          "wins": 33.0,
+          "games": 200
+        },
+        "Raichu Salamence": {
+          "wins": 200.0,
+          "games": 200
+        },
+        "Staraptor Raichu": {
+          "wins": 198.0,
+          "games": 200
+        },
+        "Sand": {
+          "wins": 165.0,
+          "games": 200
+        },
+        "Gengar Perish": {
+          "wins": 160.0,
+          "games": 200
+        },
+        "Blastoise Salamence": {
+          "wins": 74.0,
+          "games": 200
+        }
+      },
+      "weights": null
+    },
+    "search-d1": {
+      "games": 200,
+      "by_opponent": {
+        "Charizard Tailwind": {
+          "wins": 27.0,
+          "games": 200
+        },
+        "Raichu Salamence": {
+          "wins": 84.0,
+          "games": 200
+        },
+        "Staraptor Raichu": {
+          "wins": 5.0,
+          "games": 200
+        },
+        "Sand": {
+          "wins": 128.0,
+          "games": 200
+        },
+        "Gengar Perish": {
+          "wins": 192.0,
+          "games": 200
+        },
+        "Blastoise Salamence": {
+          "wins": 42.0,
+          "games": 200
+        }
+      },
+      "weights": null
+    }
+  }
+}

@@ -57,6 +57,11 @@ MODELED = set(PROTECT_MOVES) | set(REDIRECT) | set(WEATHER_MOVES) | set(TERRAIN_
     "helpinghand", "tailwind", "trickroom"}
 LEAF_CAP = 2.0           # cap on a side's best one-turn value at a leaf: 'a KO is on' matters, how big the combo is does not
 TERMINAL = 6.0           # value of having won / lost the battle in the simulation
+# Position evaluation (leaf="position"): our features minus theirs. `r` scales the simulated turn's reward; the rest
+# weight the change in position. Tuned on 6 of the 12 Battle Lab opponents, see results/2026-12-10-search-bot.md.
+POS_WEIGHTS = {"r": 1.0, "hp": 0.5, "alive": 0.8, "speed": 0.4, "screen": 0.2, "boost": 0.15, "status": 0.3}
+STATUS_COST = {"slp": 1.0, "frz": 1.0, "par": 0.6, "brn": 0.6, "psn": 0.4, "tox": 0.5}
+BOOST_STATS = ("atk", "def", "spa", "spd", "spe")
 
 
 class SimPoke:
@@ -188,9 +193,11 @@ class SearchPolicy(GreedyPolicy):
 
     def __init__(self, dex, prior, *, seed=None, top_ours: int = 5, top_theirs: int = 5, depth: int = 2,
                  gamma: float = 0.6, mode: str = "expected", reply_temp: float = 0.25, budget: float = 2.0,
-                 leaf_switches: bool = True, **kw):
+                 leaf_switches: bool = True, leaf: str = "greedy", pos_weights: dict | None = None, **kw):
         super().__init__(dex, prior, seed=seed, **kw)
-        assert mode in ("expected", "minimax") and depth in (1, 2)
+        assert mode in ("expected", "minimax") and depth in (1, 2) and leaf in ("greedy", "position")
+        self.leaf = leaf                          # "greedy": the scorer's best joint value; "position": see _position
+        self.pos_weights = {**POS_WEIGHTS, **(pos_weights or {})}
         self.top_ours, self.top_theirs, self.depth = top_ours, top_theirs, depth
         self.leaf_switches = leaf_switches        # list switch options when evaluating a leaf (slower)
         self.gamma, self.mode, self.reply_temp, self.budget = gamma, mode, reply_temp, budget
@@ -247,11 +254,17 @@ class SearchPolicy(GreedyPolicy):
         cache: dict = {}
         values = []
         rows = []
+        pos0 = self._position(st0) if self.leaf == "position" else 0.0
         for va, (a0, a1) in top_a:
             outcomes = []
             for (vbv, (b0, b1)) in top_b:
                 s1, r = self._step(st0, (a0, a1), (b0, b1))
                 self.stats.sims += 1
+                if self.leaf == "position":
+                    term = self._terminal(s1)
+                    outcomes.append(self.pos_weights["r"] * r + (term if term is not None
+                                                                  else self._position(s1) - pos0))
+                    continue
                 v2 = 0.0
                 if self.depth >= 2 and time.perf_counter() - t0 < self.budget:
                     v2 = self._leaf(s1, cache)
@@ -291,6 +304,44 @@ class SearchPolicy(GreedyPolicy):
             best.append(min(LEAF_CAP, max((x[0] for x in sc), default=0.0)))
         cache[key] = best[0] - best[1]
         return cache[key]
+
+    def _position(self, s: SimState) -> float:
+        """Static evaluation of a position for us (side a) minus them: HP fraction and Pokemon left, turns left on
+        Tailwind / Trick Room (whichever favours the side) and screens, stat stages and status. No calcs, so it is
+        far cheaper than the scorer-based leaf."""
+        w = self.pos_weights
+        tr_left = 0.0
+        if Field.TRICK_ROOM in s.fields:
+            tr_left = max(0.0, (TR_TURNS - (s.turn - s.fields[Field.TRICK_ROOM])) / TR_TURNS)
+
+        def stage_spe(m) -> float:
+            b = m.calc.boosts.get("spe", 0)
+            return m.calc.stats["spe"] * ((2 + b) / 2 if b >= 0 else 2 / (2 - b))
+
+        def feats(side: Side) -> dict:
+            mons = [m for m in side.active if m and m.calc.cur_hp > 0]
+            mons += [m for m in side.bench if not m.poke.fainted and m.calc.cur_hp > 0]
+            tw = side.sc.get(SideCondition.TAILWIND)
+            screens = sum(max(0.0, (SCREEN_TURNS - (s.turn - st)) / SCREEN_TURNS)
+                          for c, st in side.sc.items() if c in SCREEN_MOVES.values())
+            actives = [m for m in side.active if m and m.calc.cur_hp > 0]
+            return {
+                "hp": sum(m.calc.cur_hp / max(m.calc.max_hp, 1) for m in mons),
+                "alive": float(len(mons)),
+                "screen": screens,
+                "tw": 0.0 if tw is None else max(0.0, (TAILWIND_TURNS - (s.turn - tw)) / TAILWIND_TURNS),
+                "boost": sum(max(-6, min(6, sum(m.calc.boosts.get(k, 0) for k in BOOST_STATS))) for m in actives),
+                "status": sum(STATUS_COST.get(m.calc.status, 0.0) for m in mons),
+                "spe": sum(stage_spe(m) for m in actives) / len(actives) if actives else 0.0,
+            }
+
+        fa, fb = feats(s.a), feats(s.b)
+        speed = fa["tw"] - fb["tw"]
+        if tr_left and fa["spe"] and fb["spe"]:
+            speed += tr_left * (1.0 if fa["spe"] < fb["spe"] else -1.0)       # Trick Room helps the slower side
+        return (w["hp"] * (fa["hp"] - fb["hp"]) + w["alive"] * (fa["alive"] - fb["alive"]) + w["speed"] * speed
+                + w["screen"] * (fa["screen"] - fb["screen"]) + w["boost"] * (fa["boost"] - fb["boost"])
+                - w["status"] * (fa["status"] - fb["status"]))
 
     @staticmethod
     def _terminal(s: SimState) -> float | None:
