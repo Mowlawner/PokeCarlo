@@ -1,0 +1,663 @@
+"""Greedy one-turn-lookahead policy for Champions doubles (and singles).
+
+Every option for each active Pokémon is scored in units of "one opposing Pokémon's
+HP": expected damage fraction (capped at the target's remaining HP), a KO bonus, and
+rule-based values for Protect, Fake Out, redirection, Helping Hand, speed control
+(Tailwind, Trick Room, speed drops), setup, status and healing. Joint actions combine
+the two slots, so focus fire, overkill, Helping Hand and spread-move ally damage are
+handled together. The opponent is assumed to Mega Evolve when it can and to aim at
+whichever of our Pokémon it damages most; that threat model drives Protect,
+redirection and "will I survive to move" discounts.
+
+Mega policy: only one Mega per battle. Options that Mega Evolve get the permanent value
+of the Mega (better stats/ability for the rest of the game), unless a benched Mega is
+clearly the better pick against this opponent (computed at team preview), in which case
+the active one holds its stone.
+"""
+
+from __future__ import annotations
+
+import itertools
+import random
+from dataclasses import dataclass, field
+
+from poke_env.battle import AbstractBattle, DoubleBattle
+from poke_env.player import BattleOrder, DefaultBattleOrder, DoubleBattleOrder, PassBattleOrder, SingleBattleOrder
+
+from ..calc import priority_blocked
+from ..dex import Dex, to_id
+from ..pool import CandidatePool
+from ..teams import PokemonSet, Team
+from .state import BattleView, MonView, SetGuesser
+
+KO_BONUS = 0.6
+MEGA_BASE = 0.25          # value of the Mega's permanent upgrade beyond this turn
+HOLD_MARGIN = 0.25        # bench Mega must be this much better to hold the active's stone
+HOLD_PENALTY = 0.4
+SWITCH_COST = 0.25
+PROTECT_COST = 0.05
+FOE_PROTECT_P = 0.2       # chance a foe with an unused Protect protects this turn
+PROTECT_FACTOR = 0.5      # Protect delays damage rather than preventing it ...
+PROTECT_TEMPO = 0.5       # ... unless the partner removes that attacker this turn
+FOE_ATTACKS_P = 0.6       # chance a foe uses a damaging move (Sucker Punch / Thunderclap)
+WEATHER_SETTERS = {"drought": "sun", "drizzle": "rain", "sandstream": "sand", "snowwarning": "snow",
+                   "megasol": "sun"}
+WEATHER_ABUSERS = {"sun": {"chlorophyll", "solarpower", "protosynthesis", "flowergift", "harvest"},
+                   "rain": {"swiftswim", "raindish", "dryskin", "hydration"},
+                   "sand": {"sandrush", "sandforce", "sandveil"},
+                   "snow": {"slushrush", "icebody", "snowcloak"}}
+SUPPORT_MOVES = {"followme": 0.2, "ragepowder": 0.2, "tailwind": 0.15, "trickroom": 0.15, "fakeout": 0.15,
+                 "helpinghand": 0.05, "icywind": 0.08, "electroweb": 0.06, "wideguard": 0.06, "snarl": 0.05,
+                 "partingshot": 0.06, "willowisp": 0.06, "spore": 0.12, "sleeppowder": 0.08, "encore": 0.04,
+                 "auroraveil": 0.12, "reflect": 0.06, "lightscreen": 0.06, "strengthsap": 0.04, "lifedew": 0.03}
+SUPPORT_ABILITIES = {"intimidate": 0.15, "friendguard": 0.08, "prankster": 0.05, "hospitality": 0.03}
+
+SPREAD_FOES = {"allAdjacentFoes"}
+SPREAD_ALL = {"allAdjacent"}
+SINGLE_TARGET = {"normal", "any", "adjacentFoe", "randomNormal"}
+REDIRECT = {"followme", "ragepowder", "spotlight"}
+SETUP_VALUE = {"swordsdance": 0.3, "nastyplot": 0.3, "calmmind": 0.25, "dragondance": 0.35, "quiverdance": 0.35,
+               "bulkup": 0.25, "coil": 0.25, "shellsmash": 0.4, "clangoroussoul": 0.35, "irondefense": 0.1,
+               "agility": 0.15, "workup": 0.15, "growth": 0.2, "victorydance": 0.35, "tidyup": 0.3,
+               "bellydrum": 0.3, "geomancy": 0.4, "cosmicpower": 0.1, "amnesia": 0.1, "acidarmor": 0.1}
+HEAL_FRAC = {"recover": 0.5, "roost": 0.5, "slackoff": 0.5, "softboiled": 0.5, "milkdrink": 0.5,
+             "moonlight": 0.5, "morningsun": 0.5, "synthesis": 0.5, "shoreup": 0.5, "strengthsap": 0.4,
+             "lifedew": 0.25, "junglehealing": 0.25, "lunarblessing": 0.25, "wish": 0.5}
+SLEEP_IMMUNE_ABILITIES = {"insomnia", "vitalspirit", "sweetveil", "comatose", "purifyingsalt"}
+SPEED_ABUSERS = {"swiftswim", "chlorophyll", "sandrush", "slushrush"}
+
+
+@dataclass
+class Option:
+    slot: int
+    order: SingleBattleOrder
+    kind: str                               # move | switch | pass | default
+    move: str | None = None
+    mega: bool = False
+    dmg: dict[int, tuple[float, float]] = field(default_factory=dict)   # foe slot -> (E[frac], P(KO))
+    ally_dmg: float = 0.0
+    misc: float = 0.0
+    protects: bool = False
+    redirect: float = 0.0                   # value if the partner stays in and doesn't protect
+    helping: bool = False
+    switch_to: object = None
+    blocks: dict[int, float] = field(default_factory=dict)   # Protect: foe slot -> threat it blocks
+
+
+@dataclass
+class PreviewInfo:
+    mega_value: dict[str, float]            # own team-sheet species id -> Mega matchup value
+
+
+class GreedyPolicy:
+    name = "greedy"
+
+    def __init__(self, dex: Dex, prior: CandidatePool, *, seed: int | None = None, noise: float = 0.01):
+        self.dex = dex
+        self.guesser = SetGuesser(prior)
+        self.rng = random.Random(seed)
+        self.noise = noise
+        self.own_sets: dict[str, PokemonSet] = {}
+        self.preview: dict[str, PreviewInfo] = {}
+        self.failures = 0          # decisions that fell back to a random move
+        self.trace: list[str] | None = None   # set to [] to record decisions (debugging)
+
+    # ---- policy API
+    def on_team(self, team: Team) -> None:
+        self.own_sets = {to_id(s.species): s for s in team.sets}
+
+    def teampreview(self, battle: AbstractBattle, bring: int) -> str:
+        from ..battle import preview_order
+        return preview_order(battle, self._preview_choice(battle, bring))
+
+    def choose_move(self, battle: AbstractBattle) -> BattleOrder:
+        try:
+            view = BattleView.build(battle, self.dex, self.guesser, self.own_sets)
+            if isinstance(battle, DoubleBattle):
+                return self._choose_doubles(battle, view)
+            return self._choose_singles(battle, view)
+        except Exception:   # never forfeit a game over a policy bug; fall back to a legal move
+            self.failures += 1
+            import logging
+            logging.getLogger(__name__).exception("greedy policy failed; random fallback")
+            from poke_env.player import Player
+            return Player.choose_random_move(battle)
+
+    # ==================================================================== team preview
+    def _preview_choice(self, battle: AbstractBattle, bring: int) -> list[int]:
+        mine = list(battle.team.values())
+        foes = list(battle.teampreview_opponent_team)
+        view = BattleView(battle, self.dex, self.guesser, self.own_sets)
+        my_views = [view._own(p, None, can_mega=True) for p in mine]
+        foe_views = [view._opp(p, None) for p in foes]
+        n, m = len(my_views), len(foe_views)
+        off = [[0.0] * m for _ in range(n)]
+        dfn = [[0.0] * m for _ in range(n)]
+        mega_gain = [0.0] * n
+        for i, a in enumerate(my_views):
+            for j, b in enumerate(foe_views):
+                o_base = self._best_frac(view, a, b, mega=False, foe_mega=bool(b.mega_calc))
+                o_mega = self._best_frac(view, a, b, mega=True, foe_mega=bool(b.mega_calc)) if a.mega_calc else o_base
+                d_base = self._best_frac(view, b, a, mega=bool(b.mega_calc), foe_mega=False)
+                d_mega = self._best_frac(view, b, a, mega=bool(b.mega_calc), foe_mega=True) if a.mega_calc else d_base
+                speed_edge = 0.1 if (a.mega_spe if a.mega_calc else a.spe) > (b.mega_spe or b.spe) else 0.0
+                off[i][j] = max(o_base, o_mega) + speed_edge
+                dfn[i][j] = min(d_base, d_mega)
+                if a.mega_calc:
+                    mega_gain[i] += ((o_mega - o_base) + (d_base - d_mega)) / m
+        matchup = [[off[i][j] - 0.7 * dfn[i][j] for j in range(m)] for i in range(n)]
+        mega_ids = [i for i in range(n) if my_views[i].mega_calc]
+        mega_value = {i: MEGA_BASE + mega_gain[i] + sum(matchup[i]) / m for i in mega_ids}
+        tag = battle.battle_tag
+        self.preview[tag] = PreviewInfo({to_id(my_views[i].set.species): v for i, v in mega_value.items()})
+
+        support = [self._support_value(v) for v in my_views]
+        weather_of = [self._weather_roles(v) for v in my_views]
+
+        def subset_value(sub: tuple[int, ...]) -> float:
+            cover = sum(max(matchup[i][j] for i in sub) for j in range(m)) / m
+            avg = sum(sum(matchup[i]) / m for i in sub) / len(sub)
+            megas = sorted((mega_value[i] for i in sub if i in mega_value), reverse=True)
+            # Mega optionality: the best Mega counts fully, a second gives a choice, a third a little more
+            mega_term = sum(v * w for v, w in zip(megas, (1.0, 0.35, 0.15)))
+            sup = sorted((support[i] for i in sub), reverse=True)
+            synergy = 0.0
+            for w in {"sun", "rain", "sand", "snow"}:
+                if any(w in weather_of[i][0] for i in sub):
+                    synergy += 0.15 * sum(1 for i in sub if w in weather_of[i][1])
+            return cover + 0.5 * avg + 0.5 * mega_term + sum(sup[:2]) + 0.5 * sum(sup[2:]) + synergy
+
+        bring = min(bring, n)
+        best = max(itertools.combinations(range(n), bring), key=subset_value)
+        if self.dex.format.doubles and bring >= 2:
+            def lead_value(pair: tuple[int, int]) -> float:
+                v = sum(max(matchup[pair[0]][j], matchup[pair[1]][j]) for j in range(m)) / m
+                for i in pair:
+                    mv = my_views[i].moves
+                    v += 0.15 * ("fakeout" in mv) + 0.1 * bool({"tailwind", "trickroom"} & set(mv))
+                v += 0.1 * any(i in mega_value for i in pair)
+                return v
+            lead = max(itertools.combinations(best, 2), key=lead_value)
+        else:
+            lead = (max(best, key=lambda i: sum(matchup[i])),)
+        order = list(lead) + [i for i in best if i not in lead]
+        return [i + 1 for i in order]
+
+    def _support_value(self, v: MonView) -> float:
+        abilities = {v.calc.ability} | ({v.mega_calc.ability} if v.mega_calc else set())
+        return (sum(SUPPORT_MOVES.get(m, 0.0) for m in v.moves)
+                + max((SUPPORT_ABILITIES.get(a, 0.0) for a in abilities), default=0.0))
+
+    def _weather_roles(self, v: MonView) -> tuple[set[str], set[str]]:
+        abilities = {v.calc.ability} | ({v.mega_calc.ability} if v.mega_calc else set())
+        sets = {WEATHER_SETTERS[a] for a in abilities if a in WEATHER_SETTERS}
+        abuses = {w for w, abus in WEATHER_ABUSERS.items() if abilities & abus}
+        if "weatherball" in v.moves:
+            abuses |= {"sun", "rain", "sand", "snow"}
+        return sets, abuses
+
+    def _best_frac(self, view: BattleView, a: MonView, b: MonView, *, mega: bool, foe_mega: bool) -> float:
+        best = 0.0
+        tgt = b.as_calc(foe_mega)
+        for mv in a.moves:
+            data = self.dex.moves.get(mv)
+            if not data or data["category"] == "Status":
+                continue
+            res = view.dmg(a, b, mv, atk_mega=mega, dfn_mega=foe_mega,
+                           spread=self.dex.format.doubles and data["target"] in SPREAD_FOES | SPREAD_ALL)
+            if res.disguised:
+                continue
+            best = max(best, min(1.0, res.mean * _accuracy(data, a.as_calc(mega), view) / max(tgt.max_hp, 1)))
+        return best
+
+    # ==================================================================== threat model
+    def _threats(self, view: BattleView) -> dict:
+        """threat[(j, i)] = (E[frac], P(KO), priority, is_spread) of foe j's best move into my slot i."""
+        out = {}
+        for j, foe in enumerate(view.opp):
+            if not foe:
+                continue
+            foe_mega = bool(foe.mega_calc)
+            for i, me in enumerate(view.me):
+                if not me:
+                    continue
+                best = (0.0, 0.0, 0, False)
+                for mv in foe.moves:
+                    data = self.dex.moves.get(mv)
+                    if not data or data["category"] == "Status":
+                        continue
+                    spread_move = data["target"] in SPREAD_FOES | SPREAD_ALL
+                    spread = view.dex.format.doubles and spread_move and sum(1 for x in view.me if x) > 1
+                    res = view.dmg(foe, me, mv, atk_mega=foe_mega, spread=spread)
+                    if not res.rolls or res.disguised:
+                        continue
+                    acc = _accuracy(data, foe.as_calc(foe_mega), view)
+                    frac = min(1.0, res.mean * acc / max(me.calc.cur_hp, 1))
+                    ko = res.ko_chance(me.calc.cur_hp) * acc
+                    if frac + ko > best[0] + best[1]:
+                        best = (frac, ko, data.get("priority", 0), spread_move)
+                out[(j, i)] = best
+        return out
+
+    def _target_probs(self, view: BattleView, threats: dict) -> dict:
+        probs = {}
+        for j, foe in enumerate(view.opp):
+            if not foe:
+                continue
+            mine = [i for i, m in enumerate(view.me) if m]
+            if len(mine) == 1:
+                probs[(j, mine[0])] = 1.0
+                continue
+            vals = {i: threats.get((j, i), (0, 0, 0, False)) for i in mine}
+            if any(v[3] and v[0] > 0 for v in vals.values()):
+                for i in mine:
+                    probs[(j, i)] = 1.0     # spread move: hits everyone
+                continue
+            tot = sum(v[0] + v[1] for v in vals.values()) or 1.0
+            for i in mine:
+                probs[(j, i)] = max(0.2, (vals[i][0] + vals[i][1]) / tot)
+        return probs
+
+    def _danger(self, view: BattleView, threats, probs, i: int, my_prio: int, mega: bool) -> float:
+        """P(my slot i is KO'd before it acts)."""
+        me = view.me[i]
+        alive = 1.0
+        for j, foe in enumerate(view.opp):
+            if not foe:
+                continue
+            frac, ko, prio, _ = threats.get((j, i), (0, 0, 0, False))
+            first = view.moves_first(foe, me, prio, my_prio, a_mega=bool(foe.mega_calc), b_mega=mega)
+            alive *= 1 - probs.get((j, i), 0) * ko * first
+        return 1 - alive
+
+    def _incoming(self, threats, probs, i: int) -> float:
+        return sum(probs.get((j, i), 0) * (t[0] + KO_BONUS * t[1]) for (j, ii), t in threats.items() if ii == i)
+
+    def _foe_weight(self, view: BattleView, threats, probs, j: int) -> float:
+        return 0.5 + sum(probs.get((j, i), 0) * (t[0] + t[1]) for (jj, i), t in threats.items() if jj == j)
+
+    # ==================================================================== options
+    def _options(self, battle: AbstractBattle, view: BattleView, i: int, threats, probs, weights) -> list[Option]:
+        doubles = isinstance(battle, DoubleBattle)
+        me = view.me[i]
+        moves = battle.available_moves[i] if doubles else battle.available_moves
+        switches = battle.available_switches[i] if doubles else battle.available_switches
+        can_mega = (battle.can_mega_evolve[i] if doubles else battle.can_mega_evolve) and me and me.mega_calc
+        force = (battle.force_switch[i] if doubles else battle.force_switch)
+        opts: list[Option] = []
+        if me is None or force:
+            for sw in switches:
+                opts.append(Option(i, SingleBattleOrder(sw), "switch", switch_to=sw,
+                                   misc=self._switch_value(view, threats, probs, i, sw, forced=True)))
+            if not opts:
+                opts.append(Option(i, PassBattleOrder(), "pass"))
+            return opts
+        if not moves:
+            return [Option(i, DefaultBattleOrder(), "default")]
+        for mv in moves:
+            targets = battle.get_possible_showdown_targets(mv, me.poke) if doubles else [0]
+            for mega in ([False, True] if can_mega else [False]):
+                for t in targets:
+                    o = self._move_option(battle, view, i, mv.id, t, mega, threats, probs, weights)
+                    o.order = SingleBattleOrder(mv, move_target=t, mega=mega)
+                    opts.append(o)
+        if not (battle.trapped[i] if doubles else battle.trapped):
+            for sw in switches:
+                opts.append(Option(i, SingleBattleOrder(sw), "switch", switch_to=sw,
+                                   misc=self._switch_value(view, threats, probs, i, sw)))
+        return opts
+
+    def _move_option(self, battle, view: BattleView, i: int, move: str, target: int, mega: bool,
+                     threats, probs, weights) -> Option:
+        me = view.me[i]
+        data = self.dex.moves.get(move, {"category": "Status", "target": "self", "priority": 0, "id": move,
+                                         "type": "???"})
+        o = Option(i, None, "move", move=move, mega=mega)  # type: ignore[arg-type]
+        mc = me.as_calc(mega)
+        prio = data.get("priority", 0)
+        danger = self._danger(view, threats, probs, i, prio, mega)
+        act = 1 - danger
+        acc = _accuracy(data, mc, view)
+        doubles = view.dex.format.doubles
+
+        # ---- damage
+        if data["category"] != "Status":
+            tgt_kind = data["target"]
+            ally_targeted = doubles and target in (-1, -2)
+            if tgt_kind in SPREAD_FOES | SPREAD_ALL:
+                foe_slots = [j for j, f in enumerate(view.opp) if f]
+            elif doubles and target in (1, 2):
+                foe_slots = [target - 1] if view.opp[target - 1] else []
+            elif ally_targeted:
+                foe_slots = []
+            else:
+                foe_slots = [j for j, f in enumerate(view.opp) if f][:1]
+            n_targets = len(foe_slots) + (1 if tgt_kind in SPREAD_ALL and self._ally(view, i) else 0)
+            spread = doubles and n_targets > 1
+            for j in foe_slots:
+                foe = view.opp[j]
+                side_abilities = [f.calc.ability for f in view.opp if f]
+                if priority_blocked(data, mc, foe.calc, side_abilities, view.field_against(foe)):
+                    continue
+                res = view.dmg(me, foe, move, atk_mega=mega, dfn_mega=bool(foe.mega_calc), spread=spread)
+                if not res.rolls or res.disguised:
+                    continue
+                hp = max(foe.as_calc(bool(foe.mega_calc)).cur_hp, 1)
+                p_prot = FOE_PROTECT_P if (_has_protect(foe) and foe.poke.protect_counter == 0) else 0.0
+                if move in ("suckerpunch", "thunderclap"):
+                    p_prot = 1 - (1 - p_prot) * FOE_ATTACKS_P
+                exp = min(1.0, res.mean / hp) * acc * act * (1 - p_prot)
+                pko = res.ko_chance(hp) * acc * act * (1 - p_prot)
+                o.dmg[j] = (exp, pko)
+            ally = self._ally(view, i)
+            if (tgt_kind in SPREAD_ALL or ally_targeted) and ally:
+                res = view.dmg(me, ally, move, atk_mega=mega, spread=spread)
+                if res.rolls and not res.disguised:
+                    o.ally_dmg = min(1.0, res.mean / max(ally.calc.cur_hp, 1)) * 1.2 + KO_BONUS * res.ko_chance(ally.calc.cur_hp)
+            o.misc += self._damaging_extras(view, i, data, [j for j in foe_slots if j in o.dmg], mega, act,
+                                            weights, battle)
+        else:
+            o.misc += self._status_value(battle, view, i, data, target, mega, threats, probs, weights, danger)
+            o.protects = bool(data.get("stallingMove"))
+            if o.protects:
+                succ = (1 / 3) ** me.poke.protect_counter
+                o.blocks = {j: succ * probs.get((j, i), 0) * (t[0] + KO_BONUS * t[1])
+                            for (j, ii), t in threats.items() if ii == i}
+            if move in REDIRECT and self._ally(view, i):
+                o.redirect = 0.7 * self._incoming(threats, probs, 1 - i) - 0.35 * self._incoming(threats, probs, i)
+            o.helping = move == "helpinghand" and self._ally(view, i) is not None
+
+        # ---- Mega Evolution
+        if mega:
+            o.misc += self._mega_bonus(battle, view, i)
+        return o
+
+    def _ally(self, view: BattleView, i: int) -> MonView | None:
+        if len(view.me) < 2:
+            return None
+        return view.me[1 - i]
+
+    def _damaging_extras(self, view, i, data, foe_slots, mega, act, weights, battle) -> float:
+        me = view.me[i]
+        v = 0.0
+        mid = data["id"]
+        if mid == "fakeout":
+            if not me.poke.first_turn:
+                return -2.0       # fails
+            if not foe_slots:
+                return -0.5       # immune / blocked: a wasted turn
+            for j in foe_slots:
+                foe = view.opp[j]
+                if foe.calc.ability in ("innerfocus", "shielddust") or foe.calc.item == "covertcloak":
+                    continue
+                v += 0.8 * weights.get(j, 0.5)
+        sec = data.get("secondary") or {}
+        sec_boosts = sec.get("boosts") or {}
+        if sec.get("chance") == 100 and sec_boosts.get("spe", 0) < 0:
+            v += 0.08 * len(foe_slots) * act
+        if sec.get("chance") == 100 and (sec_boosts.get("spa", 0) < 0 or sec_boosts.get("atk", 0) < 0):
+            v += 0.06 * len(foe_slots) * act
+        if data.get("recoil"):
+            v -= 0.08
+        self_boosts = (data.get("self") or {}).get("boosts") or {}
+        if any(x < 0 for x in self_boosts.values()):
+            v -= 0.05
+        if data.get("selfSwitch"):
+            v += 0.05
+        if me.calc.item == "lifeorb":
+            v -= 0.03
+        if data.get("drain"):
+            v += 0.05
+        return v
+
+    def _status_value(self, battle, view: BattleView, i, data, target, mega, threats, probs, weights,
+                      danger) -> float:
+        me = view.me[i]
+        mid = data["id"]
+        ally = self._ally(view, i)
+        incoming = self._incoming(threats, probs, i)
+        if data.get("stallingMove"):
+            succ = (1 / 3) ** me.poke.protect_counter
+            return succ * (incoming + KO_BONUS * danger) * PROTECT_FACTOR - PROTECT_COST
+        if mid == "wideguard":
+            spread_threat = sum(t[0] for (j, ii), t in threats.items() if t[3])
+            return 0.6 * spread_threat - 0.05
+        if mid == "quickguard":
+            return 0.2 if any(f and "fakeout" in f.moves and f.poke.first_turn for f in view.opp) else 0.0
+        if mid in REDIRECT or mid == "helpinghand":
+            return 0.0 if ally else -0.5     # valued in the joint evaluation (see _move_option)
+        if mid == "tailwind":
+            if view.tailwind(True):
+                return -0.3
+            return self._speed_control_value(view, tailwind=True)
+        if mid == "trickroom":
+            return self._speed_control_value(view, trick_room=True)
+        if mid in ("reflect", "lightscreen", "auroraveil"):
+            sc = view.field_against(me).defender_screens
+            if mid in sc or "auroraveil" in sc:
+                return -0.2
+            if mid == "auroraveil" and view.weather != "snowscape":
+                return -0.5
+            return 0.45 if mid == "auroraveil" else 0.3
+        if mid in SETUP_VALUE:
+            stat = next(iter((data.get("boosts") or {"atk": 1})))
+            if me.calc.boosts.get(stat, 0) >= 2:
+                return 0.0
+            return SETUP_VALUE[mid] * (1 - danger) * max(0.0, 1 - incoming)
+        if mid in HEAL_FRAC:
+            missing = 1 - me.calc.cur_hp / max(me.calc.max_hp, 1)
+            v = min(missing, HEAL_FRAC[mid]) * 0.8 * (1 - danger)
+            if mid in ("lifedew", "junglehealing", "lunarblessing") and ally:
+                v += min(1 - ally.calc.cur_hp / max(ally.calc.max_hp, 1), HEAL_FRAC[mid]) * 0.8
+            return v
+        if mid == "healpulse" and ally and target in (-1, -2):
+            return min(1 - ally.calc.cur_hp / max(ally.calc.max_hp, 1), 0.5) * 0.8
+        foe = view.opp[target - 1] if target in (1, 2) and view.opp[target - 1] else \
+            next((f for f in view.opp if f), None)
+        if foe is None:
+            return 0.0
+        j = foe.slot if foe.slot is not None else 0
+        side_abilities = [f.calc.ability for f in view.opp if f]
+        if priority_blocked(data, me.as_calc(mega), foe.calc, side_abilities, view.field_against(foe)):
+            return -0.2
+        acc = _accuracy(data, me.as_calc(mega), view)
+        st = data.get("status")
+        if st or mid == "yawn":
+            if foe.calc.status or _status_immune(view, foe, st or "slp", data):
+                return -0.2
+            if st == "slp":
+                return 0.55 * acc * weights.get(j, 0.5)
+            if mid == "yawn":
+                return 0.2 * weights.get(j, 0.5)
+            if st == "brn":
+                phys = sum(1 for m in foe.moves if self.dex.moves.get(m, {}).get("category") == "Physical")
+                return 0.35 * acc * (phys / max(len(foe.moves), 1)) * weights.get(j, 0.5)
+            if st == "par":
+                return 0.3 * acc * (1.0 if foe.spe > me.spe else 0.4)
+            return 0.12 * acc
+        if mid == "taunt":
+            setup = sum(1 for m in foe.moves if self.dex.moves.get(m, {}).get("category") == "Status")
+            return 0.08 * setup
+        if mid in ("partingshot",):
+            return 0.25
+        if mid == "encore":
+            return 0.05
+        boosts = data.get("boosts") or {}
+        if data["target"] in SINGLE_TARGET | SPREAD_FOES and boosts and all(x < 0 for x in boosts.values()):
+            return 0.1 * acc
+        return 0.01
+
+    def _speed_control_value(self, view: BattleView, *, tailwind: bool = False, trick_room: bool = False) -> float:
+        mine = [m for m in view.me + view.my_bench if m]
+        foes = [f for f in view.opp if f] + view.opp_bench[:2]
+        gain = 0
+        for m in mine:
+            for f in foes:
+                now = view.moves_first(m, f)
+                if tailwind:
+                    after = 1.0 if (m.spe * 2 > f.spe) != view.trick_room else 0.0
+                else:
+                    faster = m.spe > f.spe
+                    after = 1.0 if (faster if view.trick_room else not faster) else 0.0
+                gain += after - now
+        scale = 0.6 / max(len(mine), 1)
+        return gain * scale - 0.05
+
+    def _mega_bonus(self, battle, view: BattleView, i: int) -> float:
+        me = view.me[i]
+        info = self.preview.get(battle.battle_tag)
+        mine = to_id(me.set.species)
+        if info:
+            here = info.mega_value.get(mine, MEGA_BASE)
+            bench_megas = [info.mega_value.get(to_id(b.set.species), 0.0) for b in view.my_bench if b.mega_calc]
+            if bench_megas and max(bench_megas) > here + HOLD_MARGIN:
+                return -HOLD_PENALTY
+            return MEGA_BASE + max(0.0, here - MEGA_BASE) * 0.2
+        return MEGA_BASE
+
+    def _switch_value(self, view: BattleView, threats, probs, i: int, sw, forced: bool = False) -> float:
+        cand = next((b for b in view.my_bench if b.poke is sw), None)
+        if cand is None:
+            return -1.0
+        foes = [f for f in view.opp if f]
+        off_new = max((self._best_frac(view, cand, f, mega=False, foe_mega=bool(f.mega_calc)) for f in foes),
+                      default=0.0)
+        in_new = sum(self._best_frac(view, f, cand, mega=bool(f.mega_calc), foe_mega=False) for f in foes) / max(len(foes), 1)
+        if forced:
+            return off_new - 0.8 * in_new + 0.1 * (cand.spe > max((f.spe for f in foes), default=0))
+        cur = view.me[i]
+        off_cur = max((self._best_frac(view, cur, f, mega=False, foe_mega=bool(f.mega_calc)) for f in foes),
+                      default=0.0)
+        in_cur = self._incoming(threats, probs, i)
+        return (in_cur - in_new) + 0.5 * (off_new - off_cur) - SWITCH_COST
+
+    # ==================================================================== choosing
+    def _joint_value(self, a: Option, b: Option, weights: dict[int, float], view: BattleView) -> float:
+        if a.mega and b.mega:
+            return float("-inf")
+        if a.kind == "switch" and b.kind == "switch" and a.switch_to is b.switch_to:
+            return float("-inf")
+        v = a.misc + b.misc
+        dmg_a, dmg_b = a.dmg, b.dmg
+        if a.helping and b.dmg:
+            dmg_b = {k: (min(1.0, e * 1.5), min(1.0, p * 1.6 + 0.1 * e)) for k, (e, p) in b.dmg.items()}
+        if b.helping and a.dmg:
+            dmg_a = {k: (min(1.0, e * 1.5), min(1.0, p * 1.6 + 0.1 * e)) for k, (e, p) in a.dmg.items()}
+        if (a.helping and not b.dmg) or (b.helping and not a.dmg):
+            v -= 0.2
+        for j in set(dmg_a) | set(dmg_b):
+            ea, pa = dmg_a.get(j, (0.0, 0.0))
+            eb, pb = dmg_b.get(j, (0.0, 0.0))
+            p = 1 - (1 - pa) * (1 - pb)
+            p = max(p, min(1.0, max(0.0, (ea + eb - 0.85) / 0.3)) * 0.8)
+            v += weights.get(j, 0.5) * (min(1.0, ea + eb) + KO_BONUS * p)
+        if not b.protects:
+            v -= a.ally_dmg
+        if not a.protects:
+            v -= b.ally_dmg
+        for p_opt, other in ((a, b), (b, a)):
+            if p_opt.blocks:
+                odmg = dmg_a if other is a else dmg_b
+                v += PROTECT_TEMPO * sum(blk * odmg.get(j, (0.0, 0.0))[1] for j, blk in p_opt.blocks.items())
+        if a.redirect and b.kind == "move" and not b.protects:
+            v += a.redirect
+        if b.redirect and a.kind == "move" and not a.protects:
+            v += b.redirect
+        return v
+
+    def _choose_doubles(self, battle: DoubleBattle, view: BattleView) -> BattleOrder:
+        threats = self._threats(view)
+        probs = self._target_probs(view, threats)
+        weights = {j: self._foe_weight(view, threats, probs, j) for j, f in enumerate(view.opp) if f}
+        per_slot = []
+        for i in range(2):
+            if any(battle.force_switch) and not battle.force_switch[i]:
+                per_slot.append([Option(i, PassBattleOrder(), "pass")])
+                continue
+            opts = self._options(battle, view, i, threats, probs, weights)
+            per_slot.append(opts or [Option(i, PassBattleOrder(), "pass")])
+        best, best_v = None, float("-inf")
+        for a in per_slot[0]:
+            for b in per_slot[1]:
+                v = self._joint_value(a, b, weights, view) + self.rng.uniform(0, self.noise)
+                if v > best_v:
+                    best, best_v = (a, b), v
+        if best is None:
+            return DoubleBattleOrder(DefaultBattleOrder(), DefaultBattleOrder())
+        a, b = best
+        if self.trace is not None:
+            self._record(battle, view, per_slot, best, best_v, weights)
+        return DoubleBattleOrder(a.order, b.order)
+
+    def _record(self, battle, view, per_slot, best, best_v, weights) -> None:
+        def desc(o: Option) -> str:
+            if o.kind == "move":
+                t = o.order.move_target
+                return f"{o.move}{'+mega' if o.mega else ''}{f'->{t}' if t else ''}"
+            return o.kind + (f" {o.switch_to.species}" if o.switch_to is not None else "")
+        me = [m.calc.species if m else "-" for m in view.me]
+        foes = [f"{f.calc.species}({f.hp_frac:.0%})" if f else "-" for f in view.opp]
+        self.trace.append(f"T{battle.turn} {me} vs {foes} -> {desc(best[0])} + {desc(best[1])} = {best_v:.2f}")
+        for i, opts in enumerate(per_slot):
+            top = sorted(opts, key=lambda o: -(o.misc + sum(e + KO_BONUS * p for e, p in o.dmg.values())))[:4]
+            self.trace.append(f"    slot{i}: " + ", ".join(
+                f"{desc(o)} {o.misc + sum(e + KO_BONUS * p for e, p in o.dmg.values()):.2f}" for o in top))
+
+    def _choose_singles(self, battle: AbstractBattle, view: BattleView) -> BattleOrder:
+        threats = self._threats(view)
+        probs = self._target_probs(view, threats)
+        weights = {j: self._foe_weight(view, threats, probs, j) for j, f in enumerate(view.opp) if f}
+        opts = self._options(battle, view, 0, threats, probs, weights)
+        if not opts:
+            return DefaultBattleOrder()
+        empty = Option(0, PassBattleOrder(), "pass")
+        return max(opts, key=lambda o: self._joint_value(o, empty, weights, view)
+                   + self.rng.uniform(0, self.noise)).order
+
+
+# ---- helpers ---------------------------------------------------------------------------------------
+
+def _accuracy(data: dict, mc, view: BattleView) -> float:
+    acc = data.get("accuracy", True)
+    if acc is True or mc.ability == "noguard":
+        return 1.0
+    if data["id"] in ("thunder", "hurricane") and view.weather == "raindance":
+        return 1.0
+    if data["id"] == "blizzard" and view.weather == "snowscape":
+        return 1.0
+    a = acc / 100
+    if mc.ability == "compoundeyes":
+        a *= 1.3
+    if mc.ability == "hustle" and data["category"] == "Physical":
+        a *= 0.8
+    if mc.item == "widelens":
+        a *= 1.1
+    return min(1.0, a)
+
+
+PROTECT_MOVES = {"protect", "detect", "spikyshield", "kingsshield", "banefulbunker", "silktrap", "burningbulwark"}
+
+
+def _has_protect(m: MonView) -> bool:
+    return bool(PROTECT_MOVES & set(m.moves))
+
+
+def _status_immune(view: BattleView, foe: MonView, st: str, data: dict) -> bool:
+    c = foe.calc
+    grounded = "Flying" not in c.types and c.ability != "levitate"
+    if data.get("flags", {}).get("powder") and ("Grass" in c.types or c.ability == "overcoat"
+                                                or c.item == "safetygoggles"):
+        return True
+    if c.ability == "goodasgold":
+        return True
+    if view.terrain == "mistyterrain" and grounded:
+        return True
+    if st == "slp":
+        return c.ability in SLEEP_IMMUNE_ABILITIES or (view.terrain == "electricterrain" and grounded)
+    if st == "brn":
+        return "Fire" in c.types or c.ability in ("waterveil", "waterbubble", "thermalexchange")
+    if st == "par":
+        return "Electric" in c.types or (data["type"] == "Electric" and "Ground" in c.types) or c.ability == "limber"
+    if st in ("psn", "tox"):
+        return "Poison" in c.types or "Steel" in c.types or c.ability == "immunity"
+    return False

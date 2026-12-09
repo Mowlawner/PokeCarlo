@@ -15,6 +15,7 @@ from pathlib import Path
 from . import showdown
 
 STAT_IDS = ("hp", "atk", "def", "spa", "spd", "spe")
+DEX_SCHEMA = 3   # bump when tools/bridge.js changes what `dex` returns
 
 
 def to_id(name: str | None) -> str:
@@ -54,6 +55,7 @@ class Dex:
         self.moves: dict[str, dict] = raw["moves"]
         self.abilities: dict[str, dict] = raw["abilities"]
         self.natures: dict[str, dict] = raw["natures"]
+        self.types: dict[str, dict[str, int]] = raw["types"]   # defender type -> attack type -> code
         self._learnsets = {k: frozenset(v["learnset"]) for k, v in self.species.items()}
         # stone id -> (out-of-battle species name, mega forme name)
         self.stone_to_mega: dict[str, tuple[str, str]] = {}
@@ -120,7 +122,7 @@ class Dex:
 @cache
 def _load_cached(format_id: str, cache_dir: str) -> Dex:
     rev = showdown.showdown_revision()
-    path = Path(cache_dir) / f"dex-{format_id}-{rev}.json"
+    path = Path(cache_dir) / f"dex-{format_id}-{rev}-v{DEX_SCHEMA}.json"
     if path.exists():
         raw = json.loads(path.read_text())
     else:

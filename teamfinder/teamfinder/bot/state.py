@@ -1,0 +1,279 @@
+"""A per-turn view of a poke-env battle in terms of the Champions calc.
+
+Own Pokémon come from our team sheet (exact spreads). Opponents come from what's known
+(open team sheets reveal species/item/ability/moves/nature in VGC) filled in with the
+usage-stats prior (most common spread for that forme and nature; top ability/item/moves
+when unrevealed, as in singles).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from poke_env.battle import AbstractBattle, Field, SideCondition, Status, Weather
+from poke_env.battle.pokemon import Pokemon
+
+from ..calc import CalcField, CalcMon, DamageResult, boosted, mon_from_set, total_damage
+from ..dex import Dex, to_id
+from ..pool import CandidatePool
+from ..teams import PokemonSet
+
+WEATHER = {Weather.SUNNYDAY: "sunnyday", Weather.RAINDANCE: "raindance", Weather.SANDSTORM: "sandstorm",
+           Weather.SNOWSCAPE: "snowscape", Weather.HAIL: "snowscape", Weather.DESOLATELAND: "desolateland",
+           Weather.PRIMORDIALSEA: "primordialsea"}
+TERRAIN = {Field.ELECTRIC_TERRAIN: "electricterrain", Field.GRASSY_TERRAIN: "grassyterrain",
+           Field.PSYCHIC_TERRAIN: "psychicterrain", Field.MISTY_TERRAIN: "mistyterrain"}
+STATUS = {Status.BRN: "brn", Status.PAR: "par", Status.PSN: "psn", Status.TOX: "tox", Status.SLP: "slp",
+          Status.FRZ: "frz"}
+SCREENS = {SideCondition.REFLECT: "reflect", SideCondition.LIGHT_SCREEN: "lightscreen",
+           SideCondition.AURORA_VEIL: "auroraveil"}
+WEATHER_SPEED = {"swiftswim": ("raindance", "primordialsea"), "chlorophyll": ("sunnyday", "desolateland"),
+                 "sandrush": ("sandstorm",), "slushrush": ("snowscape",)}
+AURAS = {"fairyaura", "darkaura", "aurabreak"}
+
+
+_MEGA_INDEX: dict[int, dict[str, list[dict]]] = {}
+
+
+def _megas_by_base(dex: Dex) -> dict[str, list[dict]]:
+    idx = _MEGA_INDEX.get(id(dex))
+    if idx is None:
+        idx = {}
+        for sp in dex.species.values():
+            if sp["isMega"]:
+                idx.setdefault(sp["baseSpecies"], []).append(sp)
+        _MEGA_INDEX[id(dex)] = idx
+    return idx
+
+
+class SetGuesser:
+    """Fills unknown parts of opposing sets from the usage prior."""
+
+    def __init__(self, prior: CandidatePool):
+        self.prior = prior
+        self.dex = prior.dex
+        self._cache: dict[tuple, PokemonSet] = {}
+
+    def guess(self, forme: str, *, species: str, nature: str | None, item: str | None,
+              ability: str | None, moves: tuple[str, ...]) -> PokemonSet:
+        key = (forme, nature, item, ability, moves)
+        if key in self._cache:
+            return self._cache[key]
+        c = self.prior.candidates.get(forme)
+        if c is None:   # unseen forme: try any forme of the species
+            alts = self.prior.formes_of(self.dex.base_species(forme))
+            c = alts[0] if alts else None
+        spread_nature, evs = (nature or "Serious"), (2, 32, 0, 0, 0, 32)
+        if c and c.spreads:
+            same = [s for s in c.spreads if not nature or to_id(s.nature) == to_id(nature)]
+            best = (same or list(c.spreads))[0]
+            spread_nature, evs = best.nature, best.evs
+        if not ability:
+            ability = max(c.abilities, key=c.abilities.get) if c else self.dex.get_species(species)["abilities"][0]
+        if item is None and c:
+            item = max(c.items, key=lambda k: c.items[k]) if c.items else None
+        if not moves and c:
+            moves = tuple(list(c.moves)[:4])
+        s = PokemonSet(species=species, moves=moves, ability=ability, item=item,
+                       nature=nature or spread_nature, evs=tuple(evs))
+        self._cache[key] = s
+        return s
+
+
+@dataclass
+class MonView:
+    poke: Pokemon
+    mine: bool
+    slot: int | None                  # 0/1 for actives, None for bench
+    set: PokemonSet                   # our sheet, or the guessed opposing set
+    calc: CalcMon                     # current forme with live state
+    mega_calc: CalcMon | None = None  # Mega forme with live state, if it can still Mega Evolve
+    moves: tuple[str, ...] = ()       # move ids
+    hp_frac: float = 1.0
+    spe: int = 0                      # effective speed now
+    mega_spe: int = 0
+
+    @property
+    def fainted(self) -> bool:
+        return self.poke.fainted
+
+    def as_calc(self, mega: bool) -> CalcMon:
+        return self.mega_calc if (mega and self.mega_calc) else self.calc
+
+
+@dataclass
+class BattleView:
+    battle: AbstractBattle
+    dex: Dex
+    guesser: SetGuesser
+    own_sets: dict[str, PokemonSet]
+    me: list[MonView | None] = field(default_factory=list)
+    opp: list[MonView | None] = field(default_factory=list)
+    my_bench: list[MonView] = field(default_factory=list)
+    opp_bench: list[MonView] = field(default_factory=list)
+    _dmg_cache: dict = field(default_factory=dict)
+
+    @classmethod
+    def build(cls, battle: AbstractBattle, dex: Dex, guesser: SetGuesser,
+              own_sets: dict[str, PokemonSet]) -> "BattleView":
+        v = cls(battle, dex, guesser, own_sets)
+        actives = battle.active_pokemon if isinstance(battle.active_pokemon, list) else [battle.active_pokemon]
+        opp_actives = (battle.opponent_active_pokemon if isinstance(battle.opponent_active_pokemon, list)
+                       else [battle.opponent_active_pokemon])
+        can_mega_flags = battle.can_mega_evolve if isinstance(battle.can_mega_evolve, list) else [battle.can_mega_evolve]
+        v.me = [v._own(p, i, bool(can_mega_flags[i]) if i < len(can_mega_flags) else False)
+                if p and not p.fainted else None for i, p in enumerate(actives)]
+        v.opp = [v._opp(p, i) if p and not p.fainted else None for i, p in enumerate(opp_actives)]
+        active_ids = {id(p) for p in actives if p} | {id(p) for p in opp_actives if p}
+        marked = any(p._selected_in_teampreview for p in battle.team.values())
+        brought = [p for p in battle.team.values() if not p.fainted and id(p) not in active_ids
+                   and (p._selected_in_teampreview or not marked)]
+        v.my_bench = [v._own(p, None, False) for p in brought]
+        v.opp_bench = [v._opp(p, None) for p in battle.opponent_team.values()
+                       if not p.fainted and id(p) not in active_ids]
+        return v
+
+    # ---- construction
+    def _forme_of(self, p: Pokemon) -> str:
+        sp = self.dex.species.get(to_id(p.species))
+        name = sp["name"] if sp else p.species
+        base = sp["baseSpecies"] if sp else name
+        # poke-env keeps the base name after an opposing Mega Evolution but updates base stats
+        for cand in _megas_by_base(self.dex).get(base, ()):
+            if cand["baseStats"] == p.base_stats:
+                return cand["name"]
+        return name
+
+    def _live(self, c: CalcMon, p: Pokemon, mine: bool) -> CalcMon:
+        c.boosts = {k: v for k, v in p.boosts.items() if v}
+        c.status = STATUS.get(p.status, "") if p.status else ""
+        if mine:
+            c.hp = p.current_hp
+        else:
+            c.hp = max(1, round(p.current_hp_fraction * c.max_hp)) if not p.fainted else 0
+        item = p.item
+        if item is not None and item not in ("unknown_item", ""):
+            c.item = to_id(item)
+        elif item is None and p.revealed:
+            c.item = ""
+        if p.ability and not c.species.endswith(("-Mega", "-Mega-X", "-Mega-Y", "-Mega-Z")):
+            c.ability = to_id(p.ability)
+        return c
+
+    def _own(self, p: Pokemon, slot: int | None, can_mega: bool) -> MonView:
+        forme = self._forme_of(p)
+        sheet = self.own_sets.get(to_id(self.dex.out_of_battle(forme))) if to_id(forme) in self.dex.species else None
+        if sheet is None:
+            sheet = self.own_sets.get(to_id(p.species)) or self._fallback_set(p)
+        is_mega = self.dex.get_species(forme)["isMega"]
+        calc = self._live(mon_from_set(self.dex, sheet, mega=is_mega), p, True)
+        mega_calc = None
+        if can_mega and not is_mega and sheet.mega_forme(self.dex):
+            mega_calc = self._live(mon_from_set(self.dex, sheet, mega=True), p, True)
+        mv = tuple(to_id(m) for m in sheet.moves)
+        view = MonView(p, True, slot, sheet, calc, mega_calc, mv, p.current_hp_fraction)
+        self._speeds(view, mine=True)
+        return view
+
+    def _opp(self, p: Pokemon, slot: int | None) -> MonView:
+        forme = self._forme_of(p)
+        team_species = self.dex.out_of_battle(forme)
+        known_moves = tuple(sorted(to_id(m) for m in p.moves))
+        item = p.item if p.item not in (None, "unknown_item", "") else None
+        sheet = self.guesser.guess(forme, species=team_species, nature=getattr(p, "_nature", None),
+                                   item=item, ability=p.ability if p.ability else None, moves=known_moves)
+        is_mega = self.dex.get_species(forme)["isMega"]
+        calc = self._live(mon_from_set(self.dex, sheet, mega=is_mega), p, False)
+        mega_calc = None
+        if not is_mega and not self.battle.opponent_used_mega_evolve and sheet.mega_forme(self.dex):
+            mega_calc = self._live(mon_from_set(self.dex, sheet, mega=True), p, False)
+        mv = known_moves or tuple(to_id(m) for m in sheet.moves)
+        view = MonView(p, False, slot, sheet, calc, mega_calc, mv, p.current_hp_fraction)
+        self._speeds(view, mine=False)
+        return view
+
+    def _fallback_set(self, p: Pokemon) -> PokemonSet:
+        return PokemonSet(species=self.dex.out_of_battle(self._forme_of(p)), moves=tuple(p.moves),
+                          ability=p.ability, item=p.item if p.item not in ("unknown_item",) else None)
+
+    # ---- field
+    @property
+    def weather(self) -> str:
+        return next((WEATHER[w] for w in self.battle.weather if w in WEATHER), "")
+
+    @property
+    def terrain(self) -> str:
+        return next((TERRAIN[f] for f in self.battle.fields if f in TERRAIN), "")
+
+    @property
+    def trick_room(self) -> bool:
+        return Field.TRICK_ROOM in self.battle.fields
+
+    def tailwind(self, mine: bool) -> bool:
+        sc = self.battle.side_conditions if mine else self.battle.opponent_side_conditions
+        return SideCondition.TAILWIND in sc
+
+    def actives(self) -> list[MonView]:
+        return [m for m in self.me + self.opp if m]
+
+    def field_against(self, defender: MonView) -> CalcField:
+        sc = self.battle.side_conditions if defender.mine else self.battle.opponent_side_conditions
+        abilities = {m.calc.ability for m in self.actives()}
+        ally_side = self.me if defender.mine else self.opp
+        friend_guard = any(m and m is not defender and m.calc.ability == "friendguard" for m in ally_side)
+        return CalcField(
+            doubles=self.dex.format.doubles, weather=self.weather, terrain=self.terrain,
+            weather_suppressed=bool(abilities & {"cloudnine", "airlock"}),
+            gravity=Field.GRAVITY in self.battle.fields,
+            defender_screens=frozenset(SCREENS[s] for s in sc if s in SCREENS),
+            auras=frozenset(abilities & AURAS), friend_guard=friend_guard,
+        )
+
+    # ---- speed
+    def _speed_of(self, c: CalcMon, mine: bool) -> int:
+        s = boosted(c.stats["spe"], c.boosts.get("spe", 0))
+        if c.item == "choicescarf":
+            s = s * 3 // 2
+        if c.ability in WEATHER_SPEED and self.weather in WEATHER_SPEED[c.ability]:
+            s *= 2
+        if c.ability == "unburden" and not c.item:
+            s *= 2
+        if c.status == "par" and c.ability != "quickfeet":
+            s //= 2
+        if c.ability == "quickfeet" and c.status:
+            s = s * 3 // 2
+        if self.tailwind(mine):
+            s *= 2
+        return s
+
+    def _speeds(self, v: MonView, mine: bool) -> None:
+        v.spe = self._speed_of(v.calc, mine)
+        v.mega_spe = self._speed_of(v.mega_calc, mine) if v.mega_calc else v.spe
+
+    def moves_first(self, a: MonView, b: MonView, a_prio: int = 0, b_prio: int = 0,
+                    a_mega: bool = False, b_mega: bool = False) -> float:
+        """P(a acts before b)."""
+        if a_prio != b_prio:
+            return 1.0 if a_prio > b_prio else 0.0
+        sa = a.mega_spe if a_mega else a.spe
+        sb = b.mega_spe if b_mega else b.spe
+        if sa == sb:
+            return 0.5
+        faster = sa > sb
+        if self.trick_room:
+            faster = not faster
+        return 1.0 if faster else 0.0
+
+    # ---- damage
+    def dmg(self, atk: MonView, dfn: MonView, move: str, *, atk_mega: bool = False, dfn_mega: bool = False,
+            spread: bool = False) -> DamageResult:
+        key = (id(atk), id(dfn), move, atk_mega, dfn_mega, spread)
+        hit = self._dmg_cache.get(key)
+        if hit is None:
+            if move not in self.dex.moves:
+                hit = DamageResult([], "???")
+            else:
+                hit = total_damage(self.dex, atk.as_calc(atk_mega), dfn.as_calc(dfn_mega), move,
+                                   self.field_against(dfn), spread=spread)
+            self._dmg_cache[key] = hit
+        return hit

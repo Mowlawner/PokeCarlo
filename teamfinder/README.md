@@ -24,8 +24,15 @@ python3.13 -m venv .venv && .venv/bin/pip install -e . pytest
 .venv/bin/python -m teamfinder pool --exclude-top-n 10 --allowed-types Normal --min-megas 2
 .venv/bin/python -m teamfinder battle Sand "Pest Control" -n 100
 .venv/bin/python -m teamfinder bench -n 300 --concurrency 1 4 10 20
+.venv/bin/python -m teamfinder evaluate Sand "Pest Control" sample:8 weak:4 --opponents 60 --games 6 --heldout-seed 12
+.venv/bin/python -m teamfinder calc Sand Tyranitar "Rock Slide" "Pest Control" Dragonite --mega-attacker --spread --weather sandstorm
+.venv/bin/python -m teamfinder calc-check -n 5000            # Python calc vs Showdown, roll for roll
 .venv/bin/python -m pytest                                  # battle tests need the server running
 ```
+
+`evaluate` accepts team names from the file plus baselines: `sample:N` (usage-sampled
+teams) and `weak:N` (sampled only from species outside the top 150). Policies: `greedy`
+(default) and `random`; `--policy`/`--opponent-policy` pick each side.
 
 Formats: `doubles-md` (default), `doubles-mc`, `singles-md`, `singles-mc`. The stats
 source is chosen separately: `--month 2026-11 --cutoff 1630 --stats-format ...`. M-D
@@ -43,6 +50,12 @@ reads M-C stats until Smogon publishes M-D ones.
 | `teamfinder/constraints.py` | composable modes: pool filter + team check shared by generator/mutator/optimizer |
 | `teamfinder/pool.py` | candidates (one per forme) with legal, renormalised distributions |
 | `teamfinder/battle.py` | swappable `Policy`, `PolicyPlayer`, reusable `MatchRunner` |
+| `teamfinder/calc.py` | Champions damage calc (pure Python), mirrors Showdown's rounding |
+| `teamfinder/calccheck.py` | usage-weighted scenarios compared roll-for-roll with Showdown's own `getDamage` |
+| `teamfinder/generator.py` | usage-weighted set and team sampling (teammate correlation, clauses, coherence) |
+| `teamfinder/bot/state.py` | per-turn battle view: own sheets, opposing sets from team sheets + usage prior |
+| `teamfinder/bot/greedy.py` | greedy doubles/singles policy and team preview |
+| `teamfinder/evaluate.py` | opponent pools, win rates with Wilson CIs, per-opponent breakdown, SQLite cache |
 
 Teams live in one file, `my_teams.txt`, under `=== [format] Folder/Name ===` headers.
 
@@ -70,3 +83,31 @@ Teams live in one file, `my_teams.txt`, under `=== [format] Folder/Name ===` hea
   are handled in `PolicyPlayer`).
 - Throughput, random bots: ~70 doubles battles/s (levels off from concurrency 4,
   so one Python process is the limit), ~90 singles/s.
+
+## Damage calc
+
+`calc.py` reimplements Showdown's gen-9 damage pipeline (the Champions mod uses it
+unchanged). `calc-check` samples usage-weighted attacker/defender sets and random state
+(Megas, weather, terrain, boosts, status, HP, spread, crits, screens, Helping Hand) and
+compares all 16 rolls with the simulator: 100% exact on ~25k scenarios across doubles
+and singles. A few history-dependent moves/abilities (Stomping Tantrum, Rage Fist, Beat
+Up, Rivalry, ...) are flagged `unmodeled` instead of guessed. It has not yet been
+checked against rolls from the real game.
+
+## Greedy bot
+
+One-turn lookahead, scored in units of "one opposing Pokémon's HP":
+- damage: expected fraction and KO chance from the calc, accuracy, the chance the foe
+  protects, the chance we're KO'd before moving (speed, priority, Tailwind, Trick Room)
+- joint actions: per-target damage summed and capped (focus fire, no overkill), Helping
+  Hand, spread-move ally damage, at most one Mega
+- rules: Protect (consecutive-use odds, worth more when the partner KOs the attacker),
+  Fake Out (first turn, immunities, priority blockers), Follow Me / Rage Powder,
+  Tailwind / Trick Room / speed drops, setup, status, healing, switching
+- Megas: the opponent is assumed to Mega Evolve when it can. Our Mega option gets its
+  permanent value unless a benched Mega is clearly better in this matchup
+- team preview: every 4-of-6 subset is scored on matchup coverage, Mega optionality
+  (best Mega + a smaller credit for alternatives), support moves/abilities and weather
+  synergy (setter + abusers); leads favour Fake Out, speed control and a Mega
+- opposing sets: open team sheets (VGC) reveal everything but stat points; spreads come
+  from the most common usage spread with that nature. Singles uses the usage prior
