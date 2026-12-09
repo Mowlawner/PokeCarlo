@@ -1,0 +1,128 @@
+# AGENTS.md
+
+Notes for coding agents working in this repository. Read this first, then the README of
+the part you're touching: `README.md` (the PokeCarlo simulator) or
+`teamfinder/README.md` (the team finder: usage, module layout, verified mechanics facts).
+
+## Two independent projects
+
+| path | what | env |
+| --- | --- | --- |
+| `src/`, `tests/`, `main.py` | PokeCarlo: a hand-written Pokémon Champions battle simulator | root `pyproject.toml` / `uv.lock` |
+| `teamfinder/` | Team finder: poke-env against a local Pokémon Showdown server, Smogon usage stats, a greedy bot, generator, search | own `teamfinder/.venv` (Python 3.13, poke-env 0.17) |
+| `vendor/pokemon-showdown` | Showdown checkout used by teamfinder (gitignored) | node |
+
+The team finder does **not** use the PokeCarlo sim, and work on one shouldn't touch the
+other. The brief requires poke-env against local Showdown so that mechanics come from
+Showdown itself.
+
+## Team finder: goal and fixed decisions
+
+The goal is to find strong Pokémon Champions teams by simulating battles. Doubles
+(VGC, bring 6 pick 4) is primary, with singles (BSS, pick 3) also supported. These
+decisions came from the user; don't reopen them:
+
+- **Megas are never capped.** Multi-Mega teams are a core design goal. `min_megas` is a
+  floor only, and the bot designates one Mega per battle at team preview.
+- **One team file.** Every team lives in `teamfinder/my_teams.txt` in multi-team format
+  with `=== [format] Folder/Name ===` headers. Append to it (`TeamFile.append`) and don't
+  create other team files. Tests must not assume it holds only the fixtures.
+- **Fixtures** "Sand" and "Pest Control" (folder `Fixtures`) are canonical in stat-point
+  form. The user's 512-EV versions are one point lower in maxed stats, so ignore them.
+- **Stats source:** Reg M-D runs use Reg M-C stats (2026-11, cutoff 1630) until Smogon
+  publishes M-D stats.
+- **Constraints/modes** are fields of `Constraints` that compose. Each is a pool
+  filter plus a validity check, shared by generator, mutator and optimizer. CLI flags merge
+  on top of a TOML config (`teamfinder/configs/*.toml`), and the result is at least as
+  strict as both.
+- **Damage calc:** `calc.py` matches Showdown 100% roll-for-roll (`calc-check`). The
+  user treats Showdown as matching the real game, so the real-game roll check is closed.
+  Don't ask for in-game rolls.
+- **Known limitation:** Pest Control (Follow Me / Helping Hand support) scores below
+  median with the greedy bot because it needs multi-turn planning. Re-test it if a
+  stronger bot is built, but don't tune the bot just to lift one team.
+
+## Mechanics traps (details in `teamfinder/README.md`)
+
+- Champions uses **stat points**, not EVs: 0–32 per stat, 66 total, IVs 31. HP =
+  base + 75 + SP, other stats = (base + 20 + SP) × nature. Classic EVs convert by
+  SP = (EV//4 + 1)//2, so 252 → 32 but 244/248 → 31. The sim's `evs` field and the
+  `EVs:` line already use SP.
+- Smogon stats key Megas by Mega forme (`Floette-Mega`). The pool maps them to the
+  out-of-battle species (`Floette-Eternal`) plus the stone.
+- Champions learnsets differ from SV. Always filter moves through Showdown's
+  learnset checker (`tools/bridge.js validate`), never by assumption.
+- poke-env's own stat/damage helpers assume the 252/510 formula, so don't use them.
+  After an opposing Mega Evolution, `pokemon.species` keeps the base name.
+
+## Running things
+
+```bash
+cd teamfinder
+.venv/bin/python -m pytest            # ~96 tests; battle tests need the Showdown server on :8000
+.venv/bin/python -m teamfinder search --config configs/normal_no_top10.toml --estimate
+```
+
+- **Showdown server:** `node pokemon-showdown start --no-security 8000` in
+  `vendor/pokemon-showdown`, or let `ensure_server()` start it. For parallel runs
+  (`ProcessBattlePool`, 8 workers, about 80–88 battles/s), `config/config.js` needs
+  `simulator: 8` and `validator: 4`. With one validator, large generations (thousands of
+  one-game jobs) stall on challenge validation and workers time out. That file is
+  gitignored, so a fresh checkout must be edited by hand. Restart the server after
+  changing it.
+- `BattlePool` replaces a stuck player pair and retries a job once, then counts it in
+  `failed_jobs`. A run that reports failed jobs should be investigated, not ignored.
+- Caches: `teamfinder/data/cache/` (dex per Showdown revision, Smogon stats, SQLite
+  results, `throughput.json` for `--estimate`). Run outputs go to `teamfinder/data/runs/`.
+  Both are gitignored.
+- Long runs: always show the user `--estimate` before starting anything longer than a
+  few minutes, and do a small pipeline check first. Python's stdout to a file is
+  block-buffered, so to watch a background run, use `python -u` or wait for the process
+  to exit. Don't rely on line-by-line tailing.
+- The shell is macOS bash 3.2, which can't run a heredoc inside `$(...)`. Put
+  multi-line scripts in a file (e.g. `/tmp/pc/*.py`) and run them.
+
+## How results must be reported
+
+The user cares about statistical honesty more than headline numbers:
+
+- Report final win rates **on the held-out pool only** (seed 9001, never seen by the
+  search), with 95% Wilson CIs, against the Sand and Pest Control baselines. Search
+  scores show a real winner's curse: the search's #1 came last of the finalists on
+  held-out.
+- Prefer many opponents with 1–2 games each over many games against few opponents.
+  Successive-halving rounds draw fresh opponents.
+- Say when the top teams were selected on the same pool they're reported on (a mild
+  best-of-N optimism).
+- Ablation: per member, the paired delta vs the best alternative, with a CI. Call a member
+  "pulling weight" only when the CI excludes 0.
+- Guard against exploiting the greedy bot: run the exploit check against all bot variants
+  (argmax, switchy, protective, noprotect), and read battle logs (`data/runs/<run>/logs/`).
+  Quote key turns, and separate sound play from bot quirks on both sides.
+- Results summaries go in `teamfinder/results/<date>-<mode>.md`. Top teams are appended
+  to `my_teams.txt` under a `Search <Mode>` folder with descriptive names that include the
+  held-out rate.
+
+## Git workflow
+
+- One feature branch per milestone/task (`feature/<kebab-name>`), with a PR to `master`
+  opened via `gh pr create` (`gh` is logged in as Mowlawner). PRs may be stacked, and
+  the user merges them in order with merge commits.
+- **Commit when a task is done, then ask before pushing**, unless the user has
+  explicitly said to push. Never push results the user said they want to see first.
+- Before pushing to an existing PR, check it's still open (`gh pr view N --json state`).
+  The user sometimes merges and deletes the branch first, in which case open a follow-up PR.
+- Don't commit `vendor/`, any `.venv/`, or `teamfinder/data/{cache,runs}/`.
+
+## Status (2026-12-09)
+
+- Milestones 0–5 are done: pool and battles, damage calc and greedy bot, support/Mega
+  heuristics, generator and modes, search with ablation and exploit checks (PRs #25–#29).
+- First real search, Normal + exclude top 10 + min 2 Megas
+  (`teamfinder/results/2026-12-09-normal-notop10-2megas.md`): the top teams reach
+  59.5% [55.5, 63.4] held-out. That beats Pest Control (45.0%) and matches but doesn't
+  significantly beat Sand (56.3%). The population converged to 8 species, so a future
+  run could raise `prior_free_rate` or the number of immigrants.
+- Known bot blind spots worth fixing: contact recoil (Rocky Helmet, Rough Skin) isn't
+  modeled, so Population Bomb can self-KO; Overheat is spammed despite SpA drops; a
+  second consecutive Protect is sometimes chosen when it's likely to fail.

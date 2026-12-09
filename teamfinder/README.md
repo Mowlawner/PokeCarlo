@@ -100,8 +100,8 @@ unchanged). `calc-check` samples usage-weighted attacker/defender sets and rando
 (Megas, weather, terrain, boosts, status, HP, spread, crits, screens, Helping Hand) and
 compares all 16 rolls with the simulator: 100% exact on ~25k scenarios across doubles
 and singles. A few history-dependent moves/abilities (Stomping Tantrum, Rage Fist, Beat
-Up, Rivalry, ...) are flagged `unmodeled` instead of guessed. It has not yet been
-checked against rolls from the real game.
+Up, Rivalry, ...) are flagged `unmodeled` instead of guessed. Showdown is treated as
+matching the real game, so no separate real-game roll check is planned.
 
 ## Greedy bot
 
