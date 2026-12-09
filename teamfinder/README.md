@@ -24,13 +24,15 @@ python3.13 -m venv .venv && .venv/bin/pip install -e . pytest
 .venv/bin/python -m teamfinder pool --exclude-top-n 10 --allowed-types Normal --min-megas 2
 .venv/bin/python -m teamfinder battle Sand "Pest Control" -n 100
 .venv/bin/python -m teamfinder bench -n 300 --concurrency 1 4 10 20
-.venv/bin/python -m teamfinder evaluate Sand "Pest Control" sample:8 weak:4 --opponents 60 --games 6 --heldout-seed 12
+.venv/bin/python -m teamfinder evaluate Sand "Pest Control" sample:8 weak:4 --heldout-seed 12   # 150 opponents x 2 games
 .venv/bin/python -m teamfinder calc Sand Tyranitar "Rock Slide" "Pest Control" Dragonite --mega-attacker --spread --weather sandstorm
 .venv/bin/python -m teamfinder calc-check -n 5000            # Python calc vs Showdown, roll for roll
 .venv/bin/python -m pytest                                  # battle tests need the server running
 ```
 
-`evaluate` accepts team names from the file plus baselines: `sample:N` (usage-sampled
+`evaluate` defaults to many opponents with few games each (150 x 2): the bot's games
+against one opponent are strongly correlated, so breadth buys more information than
+repeats. It accepts team names from the file plus baselines: `sample:N` (usage-sampled
 teams) and `weak:N` (sampled only from species outside the top 150). Policies: `greedy`
 (default) and `random`; `--policy`/`--opponent-policy` pick each side.
 
@@ -102,10 +104,20 @@ One-turn lookahead, scored in units of "one opposing Pokémon's HP":
 - joint actions: per-target damage summed and capped (focus fire, no overkill), Helping
   Hand, spread-move ally damage, at most one Mega
 - rules: Protect (consecutive-use odds, worth more when the partner KOs the attacker),
-  Fake Out (first turn, immunities, priority blockers), Follow Me / Rage Powder,
-  Tailwind / Trick Room / speed drops, setup, status, healing, switching
-- Megas: the opponent is assumed to Mega Evolve when it can. Our Mega option gets its
-  permanent value unless a benched Mega is clearly better in this matchup
+  Fake Out (first turn, immunities, priority blockers), Tailwind / Trick Room / speed
+  drops, setup, status, healing, switching, Feint (hits through Protect), Fell Stinger
+  (credit for +3 Atk on a KO); foes' priority moves into Queenly Majesty / Armor Tail /
+  Dazzling are removed from the threat model
+- Follow Me / Rage Powder: only when the partner is at KO risk from redirectable attacks
+  or is setting up, and the user isn't in KO range of attacks redirection can't stop
+  (spread moves, Stalwart/Propeller Tail, Snipe Shot; Grass/Overcoat/Goggles for Rage Powder)
+- Helping Hand: real boosted damage calcs; used when it turns the partner's hit into a
+  likely KO or when the user has no useful attack
+- Megas: team preview designates the brought Mega with the best Mega-forme matchup
+  against the opponent's six; the others hold their stones unless it faints. The
+  opponent is assumed to Mega Evolve when it can
+- choice: softmax (temperature 0.08) over the top 8 joint actions, so play isn't
+  deterministic and an optimizer can't learn a single fixed line
 - team preview: every 4-of-6 subset is scored on matchup coverage, Mega optionality
   (best Mega + a smaller credit for alternatives), support moves/abilities and weather
   synergy (setter + abusers); leads favour Fake Out, speed control and a Mega

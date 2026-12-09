@@ -8,7 +8,7 @@ when unrevealed, as in singles).
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from poke_env.battle import AbstractBattle, Field, SideCondition, Status, Weather
 from poke_env.battle.pokemon import Pokemon
@@ -266,14 +266,17 @@ class BattleView:
 
     # ---- damage
     def dmg(self, atk: MonView, dfn: MonView, move: str, *, atk_mega: bool = False, dfn_mega: bool = False,
-            spread: bool = False) -> DamageResult:
-        key = (id(atk), id(dfn), move, atk_mega, dfn_mega, spread)
+            spread: bool = False, helping: bool = False) -> DamageResult:
+        key = (id(atk), id(dfn), move, atk_mega, dfn_mega, spread, helping)
         hit = self._dmg_cache.get(key)
         if hit is None:
             if move not in self.dex.moves:
                 hit = DamageResult([], "???")
             else:
-                hit = total_damage(self.dex, atk.as_calc(atk_mega), dfn.as_calc(dfn_mega), move,
+                attacker = atk.as_calc(atk_mega)
+                if helping:
+                    attacker = replace(attacker, helping_hand=True)
+                hit = total_damage(self.dex, attacker, dfn.as_calc(dfn_mega), move,
                                    self.field_against(dfn), spread=spread)
             self._dmg_cache[key] = hit
         return hit
