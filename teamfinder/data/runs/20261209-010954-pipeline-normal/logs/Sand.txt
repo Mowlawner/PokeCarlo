@@ -1,0 +1,727 @@
+##### vs Maushold, Archaludon, Rillaboom, Gengar, Politoed, Incineroar - WIN
+  US  sends Tyranitar (193/193)
+  US  sends Staraptor (189/189)
+  OPP sends Rillaboom (100/100)
+  OPP sends Gengar (100/100)
+      OPP Rillaboom atk -1
+      OPP Gengar atk -1
+      weather: Sandstorm
+Grassy Terrain starts
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Gengar MEGA EVOLVED
+  OPP Rillaboom: Fake Out -> US Tyranitar
+      US  Tyranitar -> 184/193
+  US  Staraptor: Brave Bird -> OPP Rillaboom
+      OPP Rillaboom -> 0 fnt
+      OPP Rillaboom FAINTED
+      US  Staraptor -> 121/189 [Recoil]
+  OPP Gengar: Sludge Bomb -> US Staraptor
+      US  Staraptor -> 12/189
+      US  Tyranitar can't move (flinch)
+      US  Staraptor -> 1/189 [Sandstorm]
+      OPP Gengar -> 94/100 [Sandstorm]
+      OPP Gengar healed -> 100/100
+      US  Tyranitar healed -> 193/193
+  OPP sends Maushold (100/100)
+-- turn 2 --
+  OPP Maushold: Protect -> OPP Maushold
+  US  Staraptor: Protect -> US Staraptor
+  OPP Gengar: Sludge Bomb -> US Staraptor
+      US  Staraptor protected
+  US  Tyranitar: Knock Off -> OPP Gengar
+      OPP Gengar -> 24/100
+      OPP Maushold -> 94/100 [Sandstorm]
+      US  Staraptor -> 0 fnt [Sandstorm]
+      OPP Gengar -> 18/100 [Sandstorm]
+      US  Staraptor FAINTED
+      OPP Maushold healed -> 100/100
+      OPP Gengar healed -> 24/100
+  US  sends Excadrill (185/185)
+-- turn 3 --
+  OPP sends Incineroar (100/100)
+      US  Tyranitar atk -1
+      US  Excadrill atk -1
+  OPP Maushold: Follow Me -> OPP Maushold
+  US  Excadrill: Iron Head -> OPP Maushold
+      OPP Maushold -> 50/100g
+  US  Tyranitar: Rock Slide -> OPP Maushold
+      OPP Maushold -> 21/100
+      OPP Incineroar -> 73/100
+      OPP Maushold -> 15/100 [Sandstorm]
+      OPP Incineroar -> 67/100 [Sandstorm]
+      OPP Maushold healed -> 21/100
+      OPP Incineroar healed -> 73/100
+-- turn 4 --
+  OPP Maushold: Protect -> OPP Maushold
+  US  Excadrill: High Horsepower -> OPP Incineroar
+      OPP Incineroar -> 16/100
+  US  Tyranitar: Rock Slide -> OPP Maushold
+      OPP Maushold protected
+      OPP Incineroar -> 0 fnt
+      OPP Incineroar FAINTED
+      OPP Maushold -> 15/100 [Sandstorm]
+      OPP Maushold healed -> 21/100
+  OPP sends Gengar-Mega (24/100)
+-- turn 5 --
+  OPP Gengar: Protect -> OPP Gengar
+  US  Excadrill: Rock Slide -> OPP Maushold
+      OPP Gengar protected
+      OPP Maushold -> 0 fnt
+      OPP Maushold FAINTED
+  US  Tyranitar: Rock Slide -> OPP Gengar
+      OPP Gengar protected
+      OPP Gengar healed -> 30/100
+-- turn 6 --
+  US  Excadrill: Protect -> US Excadrill
+  OPP Gengar: Shadow Ball -> US Excadrill
+      US  Excadrill protected
+  US  Tyranitar: Knock Off -> OPP Gengar
+      OPP Gengar -> 0 fnt
+      OPP Gengar FAINTED
+== winner: tfa6b0e87
+
+##### vs Archaludon, Basculegion, Froslass, Meowstic-F, Charizard, Krookodile - LOSS
+  US  sends Tyranitar (193/193)
+  US  sends Staraptor (189/189)
+  OPP sends Archaludon (100/100)
+  OPP sends Charizard (100/100)
+      OPP Archaludon atk -1
+      OPP Charizard atk -1
+      weather: Sandstorm
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Charizard MEGA EVOLVED
+      weather: SunnyDay
+  US  Staraptor: Protect -> US Staraptor
+  OPP Charizard: Protect -> OPP Charizard
+  OPP Archaludon: Aura Sphere -> US Tyranitar
+      US  Tyranitar -> 37/193
+  US  Tyranitar: Rock Slide -> OPP Archaludon
+      OPP Charizard protected
+      OPP Archaludon -> 91/100
+      OPP Archaludon def +1
+-- turn 2 --
+  US  sends Excadrill (185/185)
+  OPP Archaludon: Aura Sphere -> US Excadrill
+      US  Excadrill -> 73/185
+  US  Staraptor: Tailwind -> US Staraptor
+move: Tailwind p1: tfa6b0e87 starts
+  OPP Charizard: Heat Wave -> US Excadrill
+      US  Excadrill -> 0 fnt
+      US  Staraptor -> 72/189
+      US  Excadrill FAINTED
+  US  sends Tyranitar (37/193)
+      weather: Sandstorm
+-- turn 3 --
+  US  Staraptor: Protect -> US Staraptor
+  OPP Charizard: Protect -> OPP Charizard
+  US  Tyranitar: Rock Slide -> OPP Archaludon
+      OPP Charizard protected
+      miss: US  Tyranitar
+  OPP Archaludon: Aura Sphere -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      US  Tyranitar FAINTED
+      US  Staraptor -> 61/189 [Sandstorm]
+      OPP Charizard -> 94/100 [Sandstorm]
+  US  sends Sinistcha (175/175)
+      US  Staraptor healed -> 108/189
+-- turn 4 --
+  US  Sinistcha: Rage Powder -> US Sinistcha
+  US  Staraptor: Brave Bird -> OPP Charizard
+      OPP Charizard -> 33/100
+      US  Staraptor -> 74/189 [Recoil]
+  OPP Archaludon: Aura Sphere -> US Sinistcha
+      immune: US  Sinistcha
+  OPP Charizard: Heat Wave -> US Staraptor
+      US  Sinistcha -> 35/175
+      US  Staraptor -> 4/189
+      US  Staraptor -> 0 fnt [Sandstorm]
+      US  Sinistcha -> 25/175 [Sandstorm]
+      OPP Charizard -> 27/100 [Sandstorm]
+      US  Staraptor FAINTED
+-- turn 5 --
+  US  Sinistcha: Protect -> US Sinistcha
+  OPP Archaludon: Aura Sphere -> US Sinistcha
+      US  Sinistcha protected
+  OPP Charizard: Weather Ball -> US Sinistcha
+      US  Sinistcha protected
+      US  Sinistcha -> 15/175 [Sandstorm]
+      OPP Charizard -> 21/100 [Sandstorm]
+-- turn 6 --
+  US  Sinistcha: Protect
+      fail: US  Sinistcha
+  OPP Archaludon: Aura Sphere -> US Sinistcha
+      immune: US  Sinistcha
+  OPP Charizard: Solar Beam
+      OPP Charizard -> 15/100 [Sandstorm]
+      US  Sinistcha -> 5/175 [Sandstorm]
+-- turn 7 --
+  US  Sinistcha: Protect -> US Sinistcha
+  OPP Archaludon: Aura Sphere -> US Sinistcha
+      US  Sinistcha protected
+  OPP Charizard: Solar Beam -> US Sinistcha
+      US  Sinistcha protected
+-- turn 8 --
+  US  Sinistcha: Protect
+      fail: US  Sinistcha
+  OPP Archaludon: Aura Sphere -> US Sinistcha
+      immune: US  Sinistcha
+  OPP Charizard: Solar Beam
+-- turn 9 --
+  US  Sinistcha: Protect -> US Sinistcha
+  OPP Archaludon: Aura Sphere -> US Sinistcha
+      US  Sinistcha protected
+  OPP Charizard: Solar Beam -> US Sinistcha
+      US  Sinistcha protected
+-- turn 10 --
+  US  Sinistcha: Protect
+      fail: US  Sinistcha
+  OPP Archaludon: Aura Sphere -> US Sinistcha
+      immune: US  Sinistcha
+  OPP Charizard: Solar Beam
+-- turn 11 --
+  US  Sinistcha: Protect -> US Sinistcha
+  OPP Archaludon: Aura Sphere -> US Sinistcha
+      US  Sinistcha protected
+  OPP Charizard: Solar Beam -> US Sinistcha
+      US  Sinistcha protected
+-- turn 12 --
+  US  Sinistcha: Protect
+      fail: US  Sinistcha
+  OPP Archaludon: Aura Sphere -> US Sinistcha
+      immune: US  Sinistcha
+  OPP Charizard: Heat Wave -> US Sinistcha
+      US  Sinistcha -> 0 fnt
+      US  Sinistcha FAINTED
+== winner: tfbf97cd8
+
+##### vs Basculegion, Dragonite, Incineroar, Rillaboom, Floette-Eternal, Sneasler - LOSS
+  US  sends Excadrill (185/185)
+  US  sends Staraptor (189/189)
+  OPP sends Dragonite (100/100)
+  OPP sends Rillaboom (100/100)
+      OPP Dragonite atk -1
+      OPP Rillaboom atk -1
+Grassy Terrain starts
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Dragonite MEGA EVOLVED
+  US  Excadrill: Protect -> US Excadrill
+  OPP Rillaboom: Fake Out -> US Staraptor
+      US  Staraptor -> 171/189
+      US  Staraptor can't move (flinch)
+  OPP Dragonite: Thunderbolt -> US Staraptor
+      US  Staraptor -> 39/189
+-- turn 2 --
+  US  sends Sinistcha (175/175)
+      US  Staraptor healed -> 86/189
+  OPP sends Floette-Eternal (100/100)
+  US  Staraptor: Brave Bird -> OPP Floette
+      OPP Floette -> 3/100
+      US  Staraptor -> 35/189 [Recoil]
+  OPP Dragonite: Dragon Pulse -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+      OPP Floette healed -> 8/100
+  US  sends Excadrill (185/185)
+-- turn 3 --
+  OPP sends Rillaboom (100/100)
+  OPP Dragonite: Flamethrower -> US Excadrill
+      US  Excadrill -> 1/185
+  US  Excadrill: Rock Slide -> OPP Dragonite
+      OPP Dragonite -> 78/100
+      OPP Rillaboom -> 78/100
+  US  Sinistcha: Matcha Gotcha -> OPP Rillaboom
+      OPP Dragonite -> 73/100
+      OPP Rillaboom -> 63/100
+      US  Excadrill healed -> 12/185
+      OPP Rillaboom healed -> 69/100
+-- turn 4 --
+  US  sends Tyranitar (193/193)
+      weather: Sandstorm
+  OPP Rillaboom: Fake Out -> US Tyranitar
+      US  Tyranitar -> 182/193
+  US  Sinistcha: Rage Powder -> US Sinistcha
+  OPP Dragonite: Flamethrower -> US Sinistcha
+      US  Sinistcha -> 51/175
+      OPP Dragonite -> 67/100 [Sandstorm]
+      OPP Rillaboom -> 63/100 [Sandstorm]
+      US  Sinistcha -> 41/175 [Sandstorm]
+      US  Tyranitar healed -> 193/193
+      OPP Rillaboom healed -> 69/100
+      US  Sinistcha healed -> 51/175
+-- turn 5 --
+  US  sends Excadrill (12/185)
+  OPP Dragonite: Dragon Pulse -> US Excadrill
+      US  Excadrill -> 0 fnt
+      US  Excadrill FAINTED
+  US  Tyranitar: Rock Slide -> OPP Dragonite
+      OPP Dragonite -> 21/100
+      OPP Rillaboom -> 44/100
+  OPP Rillaboom: Wood Hammer -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      US  Tyranitar FAINTED
+      OPP Rillaboom -> 11/100 [Recoil]
+      OPP Dragonite -> 15/100 [Sandstorm]
+      OPP Rillaboom -> 5/100 [Sandstorm]
+      OPP Rillaboom healed -> 11/100
+  US  sends Sinistcha (51/175)
+-- turn 6 --
+  OPP sends Incineroar (100/100)
+      US  Sinistcha atk -1
+  US  Sinistcha: Protect -> US Sinistcha
+  OPP Dragonite: Dragon Pulse -> US Sinistcha
+      US  Sinistcha protected
+      OPP Dragonite -> 9/100 [Sandstorm]
+      US  Sinistcha -> 41/175 [Sandstorm]
+      OPP Incineroar -> 94/100 [Sandstorm]
+-- turn 7 --
+  US  Sinistcha: Protect -> US Sinistcha
+  OPP Dragonite: Dragon Pulse -> US Sinistcha
+      US  Sinistcha protected
+  OPP Incineroar: Parting Shot -> OPP Dragonite
+      OPP Dragonite atk -1
+      OPP Dragonite spa -1
+  OPP sends Floette-Eternal (8/100)
+      OPP Dragonite -> 2/100 [Sandstorm]
+      OPP Floette -> 3/100 [Sandstorm]
+      US  Sinistcha -> 31/175 [Sandstorm]
+-- turn 8 --
+  OPP Dragonite: Protect -> OPP Dragonite
+  OPP Floette: Moonblast -> US Sinistcha
+      US  Sinistcha -> 0 fnt
+      US  Sinistcha FAINTED
+== winner: tfbf97cd8
+
+##### vs Metagross, Garchomp, Greninja, Incineroar, Hippowdon, Dragonite - WIN
+  US  sends Milotic (202/202)
+  US  sends Staraptor (189/189)
+  OPP sends Incineroar (100/100)
+  OPP sends Dragonite (100/100)
+      OPP Incineroar atk -1
+      fail: OPP Dragonite
+      US  Milotic atk -1
+      US  Milotic spa +2
+      US  Staraptor atk -1
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Dragonite MEGA EVOLVED
+  OPP Incineroar: Fake Out -> US Milotic
+      US  Milotic -> 188/202
+  US  Staraptor: Tailwind -> US Staraptor
+move: Tailwind p1: tfa6b0e87 starts
+      US  Milotic can't move (flinch)
+  OPP Dragonite: Tailwind -> OPP Dragonite
+move: Tailwind p2: tfbf97cd8 starts
+-- turn 2 --
+  OPP sends Metagross (100/100)
+  US  Staraptor: Close Combat -> OPP Metagross
+      OPP Metagross -> 69/100
+      US  Staraptor def +1
+      US  Staraptor spd +1
+  OPP Dragonite: Dragon Pulse -> US Milotic
+      US  Milotic -> 113/202
+  US  Milotic: Scald -> OPP Metagross
+      OPP Metagross -> 1/100
+-- turn 3 --
+  OPP sends Greninja (100/100)
+  US  Staraptor: Close Combat -> OPP Greninja
+      OPP Greninja -> 0 fnt
+      US  Staraptor def +1
+      US  Staraptor spd +1
+      OPP Greninja FAINTED
+  OPP Dragonite: Dragon Pulse -> US Milotic
+      US  Milotic -> 41/202
+      US  Milotic healed -> 91/202
+  US  Milotic: Icy Wind -> OPP Dragonite
+      OPP Dragonite -> 53/100
+      OPP Dragonite spe -1
+  OPP sends Metagross (1/100)
+-- turn 4 --
+  OPP Metagross: Protect -> OPP Metagross
+  US  Staraptor: Brave Bird -> OPP Metagross
+      OPP Metagross protected
+  US  Milotic: Icy Wind -> OPP Dragonite
+      OPP Metagross protected
+      OPP Dragonite -> 0 fnt
+      OPP Dragonite FAINTED
+  OPP sends Incineroar (100/100)
+      US  Milotic atk -1
+      US  Milotic spa +2
+      US  Staraptor atk +1
+-- turn 5 --
+  OPP Incineroar: Fake Out -> US Milotic
+      US  Milotic -> 71/202
+  US  Staraptor: Close Combat -> OPP Metagross
+      OPP Metagross -> 0 fnt
+      US  Staraptor def +1
+      US  Staraptor spd +1
+      OPP Metagross FAINTED
+      US  Milotic can't move (flinch)
+-- turn 6 --
+  US  Staraptor: Tailwind -> US Staraptor
+move: Tailwind p1: tfa6b0e87 starts
+  US  Milotic: Scald -> OPP Incineroar
+      OPP Incineroar -> 0 fnt
+      OPP Incineroar FAINTED
+== winner: tfa6b0e87
+
+##### vs Venusaur, Garchomp, Kingambit, Rotom-Heat, Metagross, Indeedee-F - LOSS
+  US  sends Tyranitar (193/193)
+  US  sends Staraptor (189/189)
+  OPP sends Venusaur (100/100)
+  OPP sends Garchomp (100/100)
+      OPP Venusaur atk -1
+      OPP Garchomp atk -1
+      weather: Sandstorm
+-- turn 1 --
+      OPP Garchomp MEGA EVOLVED
+      US  Tyranitar MEGA EVOLVED
+  OPP Venusaur: Protect -> OPP Venusaur
+  OPP Garchomp: Draco Meteor -> US Staraptor
+      US  Staraptor -> 0 fnt
+      OPP Garchomp spa -2
+      US  Staraptor FAINTED
+  US  Tyranitar: Knock Off -> OPP Venusaur
+      OPP Venusaur protected
+      OPP Garchomp -> 93/100 [Sandstorm]
+      OPP Venusaur -> 94/100 [Sandstorm]
+  US  sends Excadrill (185/185)
+-- turn 2 --
+  US  Excadrill: Iron Head -> OPP Venusaur
+      OPP Venusaur -> 33/100
+  OPP Garchomp: Earth Power -> US Excadrill
+      US  Excadrill -> 87/185
+  US  Tyranitar: Rock Slide -> OPP Garchomp
+      OPP Venusaur -> 0 fnt
+      OPP Garchomp -> 55/100
+      OPP Venusaur FAINTED
+      OPP Garchomp -> 49/100 [Sandstorm]
+  OPP sends Rotom-Heat (100/100)
+-- turn 3 --
+  OPP Garchomp: Protect -> OPP Garchomp
+  US  Excadrill: Rock Slide -> OPP Garchomp
+      OPP Garchomp protected
+      miss: US  Excadrill
+  OPP Rotom: Overheat -> US Excadrill
+      US  Excadrill -> 0 fnt
+      OPP Rotom spa -2
+      US  Excadrill FAINTED
+  US  Tyranitar: Rock Slide -> OPP Garchomp
+      OPP Garchomp protected
+      OPP Rotom -> 14/100
+      OPP Rotom -> 9/100 [Sandstorm]
+      OPP Garchomp -> 43/100 [Sandstorm]
+  US  sends Sinistcha (175/175)
+-- turn 4 --
+  OPP Rotom: Overheat -> US Sinistcha
+      US  Sinistcha -> 71/175
+      OPP Rotom spa -2
+  OPP Garchomp: Draco Meteor -> US Sinistcha
+      US  Sinistcha -> 1/175
+      OPP Garchomp spa -2
+  US  Tyranitar: Knock Off -> OPP Garchomp
+      OPP Garchomp -> 0 fnt
+      OPP Garchomp FAINTED
+  US  Sinistcha: Matcha Gotcha -> OPP Rotom
+      OPP Rotom -> 0 fnt
+      US  Sinistcha healed -> 7/175
+      OPP Rotom FAINTED
+      US  Sinistcha -> 0 fnt [Sandstorm]
+      US  Sinistcha FAINTED
+  OPP sends Kingambit (100/100)
+-- turn 5 --
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Kingambit: Sucker Punch
+      fail: OPP Kingambit
+-- turn 6 --
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Kingambit: Iron Head -> US Tyranitar
+      US  Tyranitar protected
+-- turn 7 --
+  US  Tyranitar: Knock Off -> OPP Kingambit
+      OPP Kingambit -> 80/100
+  OPP Kingambit: Iron Head -> US Tyranitar
+      US  Tyranitar -> 67/193
+-- turn 8 --
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Kingambit: Iron Head -> US Tyranitar
+      US  Tyranitar protected
+-- turn 9 --
+  US  Tyranitar: Knock Off -> OPP Kingambit
+      OPP Kingambit -> 68/100
+  OPP Kingambit: Iron Head -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      US  Tyranitar FAINTED
+== winner: tfbf97cd8
+
+##### vs Raichu, Farigiraf, Kingambit, Glimmora, Primarina, Meganium - WIN
+  US  sends Tyranitar (193/193)
+  US  sends Staraptor (189/189)
+  OPP sends Raichu (100/100)
+  OPP sends Meganium (100/100)
+      OPP Raichu atk -1
+      OPP Meganium atk -1
+      weather: Sandstorm
+-- turn 1 --
+      OPP Raichu MEGA EVOLVED
+      US  Staraptor MEGA EVOLVED
+  OPP Meganium: Protect -> OPP Meganium
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Raichu: Zap Cannon -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+      OPP Raichu -> 93/100 [Sandstorm]
+      OPP Meganium -> 94/100 [Sandstorm]
+  US  sends Excadrill (185/185)
+-- turn 2 --
+  US  Excadrill: High Horsepower -> OPP Raichu
+      OPP Raichu -> 0 fnt
+      OPP Raichu FAINTED
+  OPP Meganium: Dazzling Gleam -> US Excadrill
+      US  Tyranitar -> 155/193
+      US  Excadrill -> 163/185
+  US  Tyranitar: Rock Slide -> OPP Meganium
+      OPP Meganium -> 54/100
+      OPP Meganium -> 48/100 [Sandstorm]
+  OPP sends Kingambit (100/100)
+-- turn 3 --
+  OPP Meganium: Protect -> OPP Meganium
+  US  Tyranitar: Protect -> US Tyranitar
+  US  Excadrill: High Horsepower -> OPP Kingambit
+      OPP Kingambit -> 23/100
+  OPP Kingambit: Low Kick -> US Tyranitar
+      US  Tyranitar protected
+      OPP Meganium -> 42/100 [Sandstorm]
+-- turn 4 --
+  OPP sends Farigiraf (100/100)
+  US  Excadrill: High Horsepower -> OPP Kingambit
+      OPP Kingambit -> 0 fnt
+      OPP Kingambit FAINTED
+  US  Tyranitar: Rock Slide -> OPP Farigiraf
+      OPP Farigiraf -> 72/100
+      OPP Farigiraf -> 66/100 [Sandstorm]
+  OPP sends Meganium (42/100)
+-- turn 5 --
+  OPP Meganium: Protect -> OPP Meganium
+  US  Excadrill: Iron Head -> OPP Meganium
+      OPP Meganium protected
+  US  Tyranitar: Knock Off -> OPP Farigiraf
+      OPP Farigiraf -> 0 fnt
+      OPP Farigiraf FAINTED
+-- turn 6 --
+  OPP Meganium: Protect
+      fail: OPP Meganium
+  US  Tyranitar: Protect -> US Tyranitar
+  US  Excadrill: Iron Head -> OPP Meganium
+      OPP Meganium -> 0 fnt
+      OPP Meganium FAINTED
+== winner: tfa6b0e87
+
+##### vs Indeedee-F, Volcarona, Salamence, Basculegion, Kingambit, Sneasler - LOSS
+  US  sends Tyranitar (193/193)
+  US  sends Staraptor (189/189)
+  OPP sends Indeedee-F (100/100)
+  OPP sends Volcarona (100/100)
+      OPP Indeedee atk -1
+      OPP Volcarona atk -1
+      weather: Sandstorm
+Psychic Terrain starts
+-- turn 1 --
+  OPP sends Salamence (100/100)
+      US  Tyranitar atk -1
+      US  Staraptor atk -1
+      US  Staraptor MEGA EVOLVED
+  US  Staraptor: Tailwind -> US Staraptor
+move: Tailwind p1: tfa6b0e87 starts
+  US  Tyranitar: Rock Slide -> OPP Salamence
+      OPP Indeedee -> 81/100
+      OPP Salamence -> 54/100
+  OPP Indeedee: Trick Room -> OPP Indeedee
+Trick Room starts
+      OPP Indeedee -> 75/100 [Sandstorm]
+      OPP Salamence -> 48/100 [Sandstorm]
+      US  Staraptor -> 178/189 [Sandstorm]
+-- turn 2 --
+      OPP Salamence MEGA EVOLVED
+  OPP Indeedee: Psychic -> US Staraptor
+      US  Staraptor -> 40/189
+  OPP Salamence: Hyper Voice -> US Staraptor
+      US  Tyranitar -> 168/193
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+  US  Tyranitar: Rock Slide -> OPP Indeedee
+      OPP Indeedee -> 56/100
+      OPP Salamence -> 20/100y
+      OPP Indeedee -> 50/100g [Sandstorm]
+      OPP Salamence -> 14/100 [Sandstorm]
+  US  sends Excadrill (185/185)
+-- turn 3 --
+  OPP Indeedee: Follow Me -> OPP Indeedee
+  OPP Salamence: Flamethrower -> US Excadrill
+      US  Excadrill -> 43/185
+  US  Tyranitar: Knock Off -> OPP Indeedee
+      OPP Indeedee -> 0 fnt
+      US  Tyranitar -> 136/193 [item: Rocky Helmet]
+      OPP Indeedee FAINTED
+  US  Excadrill: Rock Slide -> OPP Salamence
+      OPP Salamence -> 0 fnt
+      OPP Salamence FAINTED
+  OPP sends Basculegion (100/100)
+  OPP sends Volcarona (100/100)
+-- turn 4 --
+  US  sends Sinistcha (175/175)
+      US  Tyranitar healed -> 184/193
+  OPP Volcarona: Heat Wave -> US Sinistcha
+      US  Tyranitar -> 162/193
+      US  Sinistcha -> 35/175
+  OPP Basculegion: Liquidation -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      US  Tyranitar FAINTED
+      OPP Volcarona -> 93/100 [Sandstorm]
+      US  Sinistcha -> 25/175 [Sandstorm]
+      OPP Basculegion -> 93/100 [Sandstorm]
+  US  sends Excadrill (43/185)
+-- turn 5 --
+  US  Excadrill: Protect -> US Excadrill
+  US  Sinistcha: Matcha Gotcha -> OPP Basculegion
+      OPP Basculegion -> 41/100
+      US  Sinistcha healed -> 77/175
+      OPP Volcarona -> 87/100
+      US  Sinistcha healed -> 82/175
+  OPP Volcarona: Heat Wave -> US Excadrill
+      US  Excadrill protected
+      US  Sinistcha -> 0 fnt
+      US  Sinistcha FAINTED
+  OPP Basculegion: Liquidation -> US Excadrill
+      US  Excadrill protected
+-- turn 6 --
+  OPP Volcarona: Protect -> OPP Volcarona
+  US  Excadrill: Protect -> US Excadrill
+  OPP Basculegion: Liquidation -> US Excadrill
+      US  Excadrill protected
+-- turn 7 --
+  OPP Volcarona: Protect
+      fail: OPP Volcarona
+  OPP Basculegion: Liquidation -> US Excadrill
+      US  Excadrill -> 0 fnt
+      US  Excadrill FAINTED
+== winner: tfbf97cd8
+
+##### vs Golisopod, Pelipper, Basculegion-F, Archaludon, Blaziken, Raichu - LOSS
+  US  sends Tyranitar (193/193)
+  US  sends Staraptor (189/189)
+  OPP sends Golisopod (100/100)
+  OPP sends Raichu (100/100)
+      OPP Golisopod atk -1
+      OPP Raichu atk -1
+      weather: Sandstorm
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Golisopod MEGA EVOLVED
+  OPP Golisopod: Protect -> OPP Golisopod
+  OPP Raichu: Fake Out -> US Staraptor
+      US  Staraptor -> 178/189
+      US  Staraptor can't move (flinch)
+  US  Tyranitar: Knock Off -> OPP Raichu
+      OPP Raichu -> 47/100
+      US  Staraptor -> 167/189 [Sandstorm]
+      OPP Raichu -> 41/100 [Sandstorm]
+-- turn 2 --
+  OPP sends Pelipper (100/100)
+      weather: RainDance
+  US  Staraptor: Tailwind -> US Staraptor
+move: Tailwind p1: tfa6b0e87 starts
+  US  Tyranitar: Knock Off -> OPP Pelipper
+      OPP Pelipper -> 41/100
+  OPP Golisopod: Leech Life -> US Tyranitar
+      US  Tyranitar -> 43/193
+-- turn 3 --
+  OPP sends Raichu (41/100)
+  US  Tyranitar: Protect -> US Tyranitar
+  US  Staraptor: Brave Bird -> OPP Raichu
+      OPP Raichu -> 0 fnt
+      OPP Raichu FAINTED
+      US  Staraptor -> 144/189 [Recoil]
+  OPP Golisopod: Iron Head -> US Tyranitar
+      US  Tyranitar protected
+  OPP sends Basculegion-F (100/100)
+-- turn 4 --
+  OPP Basculegion: Hydro Pump -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+  US  Tyranitar: Knock Off -> OPP Basculegion
+      OPP Basculegion -> 0 fnt
+      OPP Basculegion FAINTED
+  OPP Golisopod: Leech Life -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      US  Tyranitar FAINTED
+  US  sends Sinistcha (175/175)
+  OPP sends Pelipper (41/100)
+  US  sends Excadrill (185/185)
+-- turn 5 --
+  US  Sinistcha: Protect -> US Sinistcha
+  OPP Pelipper: Wide Guard -> OPP Pelipper
+  US  Excadrill: Rock Slide -> OPP Pelipper
+  OPP Golisopod: Leech Life -> US Excadrill
+      US  Excadrill -> 126/185
+-- turn 6 --
+  US  Excadrill: Protect -> US Excadrill
+  OPP Pelipper: Tailwind -> OPP Pelipper
+move: Tailwind p2: tfbf97cd8 starts
+  OPP Golisopod: Leech Life -> US Excadrill
+      US  Excadrill protected
+  US  Sinistcha: Matcha Gotcha -> OPP Golisopod
+      OPP Golisopod -> 94/100
+      OPP Pelipper -> 0 fnt
+      OPP Pelipper FAINTED
+-- turn 7 --
+  OPP Golisopod: Iron Head -> US Excadrill
+      US  Excadrill -> 71/185
+      US  Excadrill can't move (flinch)
+  US  Sinistcha: Strength Sap -> US Excadrill
+      US  Excadrill atk -1
+-- turn 8 --
+  US  Excadrill: Protect -> US Excadrill
+  OPP Golisopod: Leech Life -> US Excadrill
+      US  Excadrill protected
+  US  Sinistcha: Matcha Gotcha -> OPP Golisopod
+      OPP Golisopod -> 86/100
+-- turn 9 --
+  OPP Golisopod: Leech Life -> US Excadrill
+      US  Excadrill -> 11/185
+      OPP Golisopod healed -> 100/100
+  US  Excadrill: High Horsepower -> OPP Golisopod
+      OPP Golisopod -> 70/100
+  US  Sinistcha: Matcha Gotcha -> OPP Golisopod
+      OPP Golisopod -> 62/100
+-- turn 10 --
+  US  Sinistcha: Rage Powder -> US Sinistcha
+  US  Excadrill: High Horsepower -> OPP Golisopod
+      OPP Golisopod -> 33/100
+  OPP Golisopod: Leech Life -> US Sinistcha
+      US  Sinistcha -> 117/175
+      OPP Golisopod healed -> 52/100
+      OPP Golisopod -> 36/100 [item: Rocky Helmet]
+-- turn 11 --
+  US  Sinistcha: Rage Powder -> US Sinistcha
+  US  Excadrill: High Horsepower -> OPP Golisopod
+      OPP Golisopod -> 5/100
+  OPP Golisopod: Leech Life -> US Sinistcha
+      US  Sinistcha -> 53/175
+      OPP Golisopod healed -> 26/100
+      OPP Golisopod -> 10/100 [item: Rocky Helmet]
+-- turn 12 --
+  US  Sinistcha: Protect -> US Sinistcha
+  OPP Golisopod: Sucker Punch -> US Excadrill
+      US  Excadrill -> 0 fnt
+      US  Excadrill FAINTED
+-- turn 13 --
+  OPP Golisopod: Iron Head -> US Sinistcha
+      US  Sinistcha -> 0 fnt
+      OPP Golisopod -> 0 fnt [item: Rocky Helmet]
+      US  Sinistcha FAINTED
+      OPP Golisopod FAINTED
+== winner: tfbf97cd8
+

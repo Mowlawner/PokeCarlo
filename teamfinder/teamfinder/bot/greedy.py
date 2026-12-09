@@ -105,7 +105,10 @@ class GreedyPolicy:
     name = "greedy"
 
     def __init__(self, dex: Dex, prior: CandidatePool, *, seed: int | None = None,
-                 temperature: float = TEMPERATURE):
+                 temperature: float = TEMPERATURE, switch_cost: float = SWITCH_COST,
+                 protect_factor: float = PROTECT_FACTOR):
+        self.switch_cost = switch_cost          # variants used to check that teams don't exploit
+        self.protect_factor = protect_factor    # the default bot's switching / Protect habits
         self.dex = dex
         self.guesser = SetGuesser(prior)
         self.rng = random.Random(seed)
@@ -489,7 +492,7 @@ class GreedyPolicy:
         incoming = self._incoming(threats, probs, i)
         if data.get("stallingMove"):
             succ = (1 / 3) ** me.poke.protect_counter
-            return succ * (incoming + KO_BONUS * danger) * PROTECT_FACTOR - PROTECT_COST
+            return succ * (incoming + KO_BONUS * danger) * self.protect_factor - PROTECT_COST
         if mid == "wideguard":
             spread_threat = sum(t[0] for (j, ii), t in threats.items() if t[3])
             return 0.6 * spread_threat - 0.05
@@ -604,7 +607,7 @@ class GreedyPolicy:
         off_cur = max((self._best_frac(view, cur, f, mega=False, foe_mega=bool(f.mega_calc)) for f in foes),
                       default=0.0)
         in_cur = self._incoming(threats, probs, i)
-        return (in_cur - in_new) + 0.5 * (off_new - off_cur) - SWITCH_COST
+        return (in_cur - in_new) + 0.5 * (off_new - off_cur) - self.switch_cost
 
     # ==================================================================== choosing
     def _joint_value(self, a: Option, b: Option, weights: dict[int, float], view: BattleView) -> float:

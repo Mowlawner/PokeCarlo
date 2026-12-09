@@ -1,0 +1,72 @@
+[
+  {
+    "team": "Top 1 (g2-imm3)",
+    "heldout_rate": 0.4267,
+    "ci": [
+      0.372,
+      0.4832
+    ],
+    "games": 300,
+    "kind": "finalist"
+  },
+  {
+    "team": "Top 2 (g0-0)",
+    "heldout_rate": 0.3933,
+    "ci": [
+      0.3397,
+      0.4496
+    ],
+    "games": 300,
+    "kind": "finalist"
+  },
+  {
+    "team": "Top 3 (g0-0)",
+    "heldout_rate": 0.39,
+    "ci": [
+      0.3365,
+      0.4463
+    ],
+    "games": 300,
+    "kind": "finalist"
+  },
+  {
+    "team": "Top 4 (g2-imm3)",
+    "heldout_rate": 0.3433,
+    "ci": [
+      0.2919,
+      0.3987
+    ],
+    "games": 300,
+    "kind": "finalist"
+  },
+  {
+    "team": "Top 5 (g3-imm1)",
+    "heldout_rate": 0.4167,
+    "ci": [
+      0.3623,
+      0.4732
+    ],
+    "games": 300,
+    "kind": "finalist"
+  },
+  {
+    "team": "Sand",
+    "heldout_rate": 0.5633,
+    "ci": [
+      0.5068,
+      0.6183
+    ],
+    "games": 300,
+    "kind": "baseline"
+  },
+  {
+    "team": "Pest Control",
+    "heldout_rate": 0.44,
+    "ci": [
+      0.3849,
+      0.4966
+    ],
+    "games": 300,
+    "kind": "baseline"
+  }
+]

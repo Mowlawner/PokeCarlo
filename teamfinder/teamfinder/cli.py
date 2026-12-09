@@ -147,6 +147,113 @@ def cmd_mutate(a) -> int:
     return 0
 
 
+def _search_config(a):
+    from .search import SearchConfig
+    return SearchConfig(population=a.population, offspring=a.offspring, immigrants=a.immigrants,
+                        generations=a.generations, opponents_per_round=a.opponents_per_round, games=a.games,
+                        eta=a.eta, final_top=a.final_top, heldout_opponents=a.heldout_opponents,
+                        heldout_games=a.heldout_games, heldout_seed=a.heldout_seed,
+                        seed=a.seed if a.seed is not None else 0, workers=a.workers)
+
+
+def _print_estimate(sc, n_base, ablate_n, exploit_n) -> dict:
+    from .search import estimate
+    e = estimate(sc, n_base, ablate_n, exploit_n)
+    src = "measured on the last run" if e["measured"] else "default guess - no run measured yet"
+    print(f"compute estimate ({e['battles_per_second']:.0f} battles/s, {src}; {sc.workers} worker processes):")
+    print(f"  search      {sc.generations} generations x {sc.games_per_generation():,} games = {e['search']:,}")
+    print(f"  held-out    {sc.final_top} finalists + {n_base} baselines x {sc.heldout_games_per_team()} = {e['heldout']:,}")
+    print(f"  ablation    top {ablate_n} team(s) x 6 members = {e['ablation']:,}")
+    print(f"  exploit     top {exploit_n} + baselines vs {4} bot variants = {e['exploit_check']:,}")
+    print(f"  total       {e['total']:,} games ~ {e['minutes']:.1f} minutes")
+    return e
+
+
+def cmd_search(a) -> int:
+    import datetime
+    import json as _json
+    from .ablation import ablate
+    from .battle import policy_context
+    from .battlepool import ProcessBattlePool
+    from .evaluate import OpponentPool, policy_version
+    from .exploitcheck import collect_logs, profile, robustness
+    from .battlelog import summary_line
+    from .generator import TeamSampler
+    from .search import OpponentStream, record_throughput, run_search
+    cfg = _run_config(a)
+    sc = _search_config(a)
+    tf = TeamFile.load(a.file)
+    baselines = [tf.get(n) for n in a.baselines]
+    e = _print_estimate(sc, len(baselines), a.ablate, a.exploit_check)
+    if a.estimate:
+        return 0
+    stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    run_dir = Path(a.run_dir) if a.run_dir else showdown.PACKAGE_ROOT / "data" / "runs" / f"{stamp}-{a.name}"
+    print(f"\nmode: {cfg.source}; {cfg.constraints}\nrun dir: {run_dir}\n")
+    t0 = time.perf_counter()
+    res = run_search(cfg, sc, baselines=baselines, run_dir=run_dir)
+    print(f"\nsearch: {res.search_games:,} games; held-out: {res.heldout_games:,} new games; {res.seconds / 60:.1f} min")
+    spec, ctx = cfg.spec, policy_context(cfg.spec)
+    dex = ctx.dex
+    print(f"\nHELD-OUT results ({sc.heldout_opponents} opponents x {sc.heldout_games} games, never seen by the search):")
+    rows = sorted(res.finalists + res.baselines, key=lambda r: -r.rate)
+    for r in rows:
+        tag = "baseline" if r in res.baselines else "found   "
+        print(f"  {tag} {r.summary()}  megas={len(r.team.megas(dex))}  {_team_line(r.team, dex)}")
+    best_base = max((b.rate for b in res.baselines), default=0.0)
+    top = sorted(res.finalists, key=lambda r: -r.rate)
+    if res.baselines:
+        beat = [f for f in top if f.ci[0] > best_base]
+        print(f"\nbest baseline {best_base:.1%}; finalists whose 95% CI lies above it: {len(beat)}; "
+              f"best finalist {top[0].rate:.1%}" if top else "")
+
+    pool = _pool_for(cfg)
+    sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate)
+    heldout = OpponentPool.sample(ctx, sc.heldout_opponents, seed=sc.heldout_seed, format_id=spec.sim_format)
+    pid = f"{policy_version(sc.policy)}/vs/{policy_version(sc.policy)}"
+    report = {"heldout": [{"team": r.team.name, "rate": r.rate, "ci": r.ci} for r in rows]}
+
+    if a.ablate:
+        print(f"\nABLATION (held-out; delta = team minus team with that member swapped for the best alternative):")
+        report["ablation"] = {}
+        with ProcessBattlePool(spec, workers=sc.workers, policy=sc.policy) as bp:
+            for r in top[: a.ablate]:
+                print(f"  {r.team.name}: {r.rate:.1%} on held-out")
+                rows_a = ablate(r.team, sampler, bp, ctx, heldout.teams, pid, games=sc.heldout_games,
+                                seed=sc.seed)
+                report["ablation"][r.team.name] = [m.line() for m in rows_a]
+
+    if a.exploit_check:
+        teams = [r.team for r in top[: a.exploit_check]] + baselines
+        print(f"\nEXPLOIT CHECK 1 - held-out win rate vs opponent-bot variants ({a.robust_opponents} opponents x 2):")
+        table = robustness(spec, teams, heldout.teams[: a.robust_opponents], workers=sc.workers)
+        report["robustness"] = table
+        print("\nEXPLOIT CHECK 2 - behaviour per game (default opponent bot, fresh opponents):")
+        logs_dir = run_dir / "logs"
+        logs_dir.mkdir(parents=True, exist_ok=True)
+        stream = OpponentStream(ctx, seed=4242, exclude={t.key() for t in heldout.teams})
+        opps = stream.draw(a.log_games)
+        report["behaviour"] = {}
+        for t in teams:
+            logs = collect_logs(spec, ctx, t, opps)
+            prof = profile(logs)
+            print(f"  {t.name[:22]:22} {summary_line(prof)}")
+            report["behaviour"][t.name] = dict(prof.counts) | {"games": prof.games, "wins": prof.wins}
+            safe = "".join(ch if ch.isalnum() else "_" for ch in t.name)[:40]
+            with open(logs_dir / f"{safe}.txt", "w") as fh:
+                for g in logs:
+                    fh.write(f"##### vs {', '.join(s.species for s in g.opponent.sets)} - "
+                             f"{'WIN' if g.won else 'LOSS'}\n{g.text()}\n\n")
+        print(f"  readable logs: {logs_dir}")
+    (run_dir / "report.json").write_text(_json.dumps(report, indent=2, default=str))
+    record_throughput(res.search_games + res.heldout_games, res.seconds)
+    print(f"\ntotal wall time {(time.perf_counter() - t0) / 60:.1f} min (estimate was {e['minutes']:.1f})")
+    if a.save:
+        tf.append([type(r.team)(r.team.sets, name=r.team.name, format=spec.sim_format, folder=a.save) for r in top])
+        print(f"appended {len(top)} finalists to {tf.path} under folder {a.save!r}")
+    return 0
+
+
 def cmd_teams(a) -> int:
     spec = _spec(a)
     with warnings.catch_warnings(record=True) as caught:
@@ -464,6 +571,31 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("-n", type=int, default=8)
     p.add_argument("--kind", choices=["member", "item", "move", "spread", "ability"])
     p.set_defaults(fn=cmd_mutate)
+
+    p = sub.add_parser("search", help="evolutionary search + successive halving, held-out report, ablation, exploit check")
+    gen_common(p)
+    p.add_argument("--name", default="search", help="run name (run directory suffix)")
+    p.add_argument("--population", type=int, default=16)
+    p.add_argument("--offspring", type=int, default=24)
+    p.add_argument("--immigrants", type=int, default=4)
+    p.add_argument("--generations", type=int, default=5)
+    p.add_argument("--opponents-per-round", type=int, default=16, help="fresh opponents per halving round")
+    p.add_argument("--games", type=int, default=1, help="games per (team, opponent) during search")
+    p.add_argument("--eta", type=float, default=2.0)
+    p.add_argument("--final-top", type=int, default=5)
+    p.add_argument("--heldout-opponents", type=int, default=150)
+    p.add_argument("--heldout-games", type=int, default=2)
+    p.add_argument("--heldout-seed", type=int, default=9001)
+    p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--baselines", nargs="*", default=["Sand", "Pest Control"])
+    p.add_argument("--ablate", type=int, default=1, help="ablate the top N teams")
+    p.add_argument("--exploit-check", type=int, default=3, help="robustness + logs for the top N teams")
+    p.add_argument("--robust-opponents", type=int, default=60)
+    p.add_argument("--log-games", type=int, default=12, help="games logged per team for reading")
+    p.add_argument("--estimate", action="store_true", help="print the compute estimate and stop")
+    p.add_argument("--run-dir")
+    p.add_argument("--save", metavar="FOLDER", help="append finalists to the team file under this folder")
+    p.set_defaults(fn=cmd_search)
 
     a = ap.parse_args(argv)
     return a.fn(a)

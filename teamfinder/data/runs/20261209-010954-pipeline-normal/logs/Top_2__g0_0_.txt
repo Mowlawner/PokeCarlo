@@ -1,0 +1,774 @@
+##### vs Maushold, Archaludon, Rillaboom, Gengar, Politoed, Incineroar - WIN
+  US  sends Staraptor (192/192)
+  US  sends Farigiraf (227/227)
+  OPP sends Maushold (100/100)
+  OPP sends Gengar (100/100)
+      OPP Maushold atk -1
+      OPP Gengar atk -1
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Gengar MEGA EVOLVED
+  OPP Maushold: Population Bomb -> US Staraptor
+      US  Staraptor -> 179/192
+      US  Staraptor -> 164/192
+      US  Staraptor -> 148/192
+      US  Staraptor -> 135/192
+      US  Staraptor -> 120/192
+      US  Staraptor -> 105/192
+      US  Staraptor -> 90/192
+      US  Staraptor -> 77/192
+      US  Staraptor -> 62/192
+      US  Staraptor -> 47/192
+  US  Staraptor: Close Combat -> OPP Maushold
+      OPP Maushold -> 0 fnt
+      US  Staraptor def +1
+      US  Staraptor spd +1
+      OPP Maushold FAINTED
+  OPP Gengar: Sludge Bomb -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+  US  Farigiraf: Expanding Force -> OPP Gengar
+      OPP Gengar -> 34/100
+  OPP sends Incineroar (100/100)
+  US  sends Pyroar (168/168)
+      US  Pyroar atk -1
+      US  Farigiraf atk -1
+-- turn 2 --
+  OPP sends Politoed (100/100)
+      weather: RainDance
+  US  Pyroar: Protect -> US Pyroar
+  OPP Incineroar: Flare Blitz -> US Farigiraf
+      US  Farigiraf -> 190/227
+      OPP Incineroar -> 94/100 [Recoil]
+  US  Farigiraf: Expanding Force -> OPP Politoed
+      OPP Politoed -> 76/100
+-- turn 3 --
+  US  sends Maushold (181/181)
+  OPP Politoed: Weather Ball -> US Maushold
+      US  Maushold -> 79/181
+  OPP Incineroar: Parting Shot -> OPP Politoed
+      OPP Politoed atk -1
+      OPP Politoed spa -1
+  OPP sends Gengar-Mega (34/100)
+  US  Farigiraf: Expanding Force -> OPP Politoed
+      OPP Politoed -> 53/100
+-- turn 4 --
+  US  Maushold: Protect -> US Maushold
+  OPP Politoed: Protect -> OPP Politoed
+  OPP Gengar: Sludge Bomb -> US Maushold
+      US  Maushold protected
+  US  Farigiraf: Expanding Force -> OPP Gengar
+      OPP Gengar -> 0 fnt
+      OPP Gengar FAINTED
+  OPP sends Incineroar (94/100)
+      US  Maushold atk -1
+      US  Farigiraf atk -1
+-- turn 5 --
+  US  Maushold: Population Bomb -> OPP Politoed
+      OPP Politoed -> 48/100
+      OPP Politoed healed -> 73/100
+      OPP Politoed -> 69/100
+      OPP Politoed -> 64/100
+  OPP Politoed: Weather Ball -> US Maushold
+      US  Maushold -> 1/181
+  OPP Incineroar: Parting Shot -> US Maushold
+      US  Maushold atk -1
+      US  Maushold spa -1
+  US  Farigiraf: Expanding Force -> OPP Politoed
+      OPP Politoed -> 41/100
+-- turn 6 --
+  US  sends Pyroar (168/168)
+  OPP Politoed: Protect -> OPP Politoed
+  OPP Incineroar: Flare Blitz -> US Pyroar
+      US  Pyroar -> 143/168
+      OPP Incineroar -> 90/100 [Recoil]
+  US  Farigiraf: Expanding Force -> OPP Politoed
+      OPP Politoed protected
+-- turn 7 --
+  US  Pyroar: Overheat -> OPP Politoed
+      OPP Politoed -> 12/100
+      US  Pyroar spa -2
+  OPP Politoed: Muddy Water -> US Farigiraf
+      US  Pyroar -> 75/168
+      US  Farigiraf -> 154/227
+  OPP Incineroar: Parting Shot -> US Farigiraf
+      US  Farigiraf atk -1
+      US  Farigiraf spa -1
+  US  Farigiraf: Expanding Force -> OPP Politoed
+      OPP Politoed -> 0 fnt
+      OPP Politoed FAINTED
+-- turn 8 --
+  US  Farigiraf: Protect -> US Farigiraf
+  US  Pyroar: Scorching Sands -> OPP Incineroar
+      OPP Incineroar -> 67/100
+  OPP Incineroar: Flare Blitz -> US Pyroar
+      US  Pyroar -> 22/168
+      OPP Incineroar -> 58/100 [Recoil]
+-- turn 9 --
+  US  Farigiraf: Helping Hand -> US Pyroar
+  US  Pyroar: Scorching Sands -> OPP Incineroar
+      OPP Incineroar -> 22/100
+  OPP Incineroar: Flare Blitz -> US Pyroar
+      US  Pyroar -> 0 fnt
+      US  Pyroar FAINTED
+      OPP Incineroar -> 19/100 [Recoil]
+  US  sends Maushold (1/181)
+-- turn 10 --
+  US  Maushold: Population Bomb -> OPP Incineroar
+      OPP Incineroar -> 14/100
+      OPP Incineroar -> 10/100
+      OPP Incineroar -> 5/100
+      OPP Incineroar -> 1/100
+  OPP Incineroar: Flare Blitz -> US Maushold
+      US  Maushold -> 0 fnt
+      US  Maushold FAINTED
+      OPP Incineroar -> 1/100 [Recoil]
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+-- turn 11 --
+  US  Farigiraf: Protect -> US Farigiraf
+  OPP Incineroar: Parting Shot -> US Farigiraf
+      US  Farigiraf protected
+-- turn 12 --
+  US  Farigiraf: Protect
+      fail: US  Farigiraf
+  OPP Incineroar: Parting Shot -> US Farigiraf
+      US  Farigiraf atk -1
+      US  Farigiraf spa -1
+-- turn 13 --
+  US  Farigiraf: Protect -> US Farigiraf
+  OPP Incineroar: Parting Shot -> OPP Politoed
+      fail: OPP Incineroar
+-- turn 14 --
+  US  Farigiraf: Expanding Force -> OPP Incineroar
+      immune: OPP Incineroar
+  OPP Incineroar: Parting Shot -> US Farigiraf
+      US  Farigiraf atk -1
+      US  Farigiraf spa -1
+-- turn 15 --
+  OPP Incineroar: Parting Shot -> US Farigiraf
+      US  Farigiraf atk -1
+      US  Farigiraf spa -1
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+-- turn 16 --
+  US  Farigiraf: Expanding Force -> OPP Incineroar
+      immune: OPP Incineroar
+  OPP Incineroar: Parting Shot -> OPP Politoed
+      fail: OPP Incineroar
+-- turn 17 --
+  US  Farigiraf: Expanding Force -> OPP Incineroar
+      immune: OPP Incineroar
+  OPP Incineroar: Flare Blitz -> US Farigiraf
+      US  Farigiraf -> 79/227
+      OPP Incineroar -> 0 fnt [Recoil]
+      OPP Incineroar FAINTED
+== winner: tfa8178f5
+
+##### vs Archaludon, Basculegion, Froslass, Meowstic-F, Charizard, Krookodile - WIN
+  US  sends Pyroar (168/168)
+  US  sends Drampa (185/185)
+  OPP sends Meowstic-F (100/100)
+  OPP sends Krookodile (100/100)
+      US  Pyroar atk -1
+      US  Drampa atk -1
+-- turn 1 --
+      OPP Meowstic MEGA EVOLVED
+      US  Pyroar MEGA EVOLVED
+  US  Pyroar: Protect -> US Pyroar
+  OPP Meowstic: Fake Out -> US Pyroar
+      US  Pyroar protected
+  OPP Krookodile: High Horsepower -> US Pyroar
+      US  Pyroar protected
+  US  Drampa: Draco Meteor -> OPP Krookodile
+      OPP Krookodile -> 0 fnt
+      US  Drampa spa -2
+      OPP Krookodile FAINTED
+      US  Drampa -> 167/185 [item: Life Orb]
+  OPP sends Charizard (100/100)
+-- turn 2 --
+  OPP Meowstic: Protect -> OPP Meowstic
+  US  Pyroar: Overheat -> OPP Meowstic
+      OPP Meowstic protected
+  OPP Charizard: Heat Wave -> US Drampa
+      US  Pyroar -> 140/168
+      US  Drampa -> 143/185
+  US  Drampa: Draco Meteor -> OPP Meowstic
+      OPP Meowstic protected
+-- turn 3 --
+  OPP sends Froslass (100/100)
+  US  Pyroar: Heat Wave -> OPP Froslass
+      miss: US  Pyroar
+      miss: US  Pyroar
+  OPP Charizard: Heat Wave -> US Pyroar
+      US  Pyroar -> 110/168
+      US  Drampa -> 119/185
+  US  Drampa: Hyper Voice -> OPP Charizard
+      immune: OPP Froslass
+      OPP Charizard -> 71/100
+      US  Drampa -> 101/185 [item: Life Orb]
+-- turn 4 --
+  US  sends Maushold (181/181)
+  OPP Froslass: Protect -> OPP Froslass
+  US  Pyroar: Heat Wave -> OPP Froslass
+      OPP Froslass protected
+      OPP Charizard -> 40/100
+  OPP Charizard: Weather Ball -> US Pyroar
+      US  Pyroar -> 91/168
+-- turn 5 --
+  OPP sends Meowstic-F-Mega (100/100)
+  OPP Froslass: Protect
+      fail: OPP Froslass
+  US  Pyroar: Heat Wave -> OPP Froslass
+      OPP Froslass -> 2/100
+      OPP Meowstic -> 39/100
+      OPP Meowstic is brn
+  US  Maushold: Population Bomb -> OPP Meowstic
+      OPP Meowstic -> 31/100 brn
+      OPP Meowstic -> 23/100 brn
+      OPP Meowstic -> 14/100 brn
+      OPP Meowstic -> 5/100 brn
+      OPP Meowstic -> 0 fnt
+      OPP Meowstic FAINTED
+  OPP sends Charizard (40/100)
+-- turn 6 --
+  OPP Charizard: Protect -> OPP Charizard
+  US  Pyroar: Heat Wave -> OPP Charizard
+      OPP Charizard protected
+      OPP Froslass -> 0 fnt
+      OPP Froslass FAINTED
+  US  Maushold: Population Bomb -> OPP Charizard
+      OPP Charizard protected
+-- turn 7 --
+  US  Maushold: Protect -> US Maushold
+  OPP Charizard: Protect
+      fail: OPP Charizard
+  US  Pyroar: Overheat -> OPP Charizard
+      OPP Charizard -> 0 fnt
+      US  Pyroar spa -2
+      OPP Charizard FAINTED
+== winner: tfa8178f5
+
+##### vs Basculegion, Dragonite, Incineroar, Rillaboom, Floette-Eternal, Sneasler - WIN
+  US  sends Staraptor (192/192)
+  US  sends Drampa (185/185)
+  OPP sends Dragonite (100/100)
+  OPP sends Incineroar (100/100)
+      OPP Dragonite atk -1
+      OPP Incineroar atk -1
+      US  Staraptor atk -1
+      US  Drampa atk -1
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Dragonite MEGA EVOLVED
+  OPP Incineroar: Fake Out -> US Drampa
+      US  Drampa -> 171/185
+  US  Staraptor: Close Combat -> OPP Incineroar
+      OPP Incineroar -> 30/100
+      US  Staraptor def +1
+      US  Staraptor spd +1
+      OPP Incineroar healed -> 55/100
+  OPP Dragonite: Dragon Pulse -> US Drampa
+      US  Drampa -> 0 fnt
+      US  Drampa FAINTED
+  US  sends Maushold (181/181)
+-- turn 2 --
+  OPP sends Rillaboom (100/100)
+Grassy Terrain starts
+  US  Maushold: Protect -> US Maushold
+  US  Staraptor: Close Combat -> OPP Rillaboom
+      OPP Rillaboom -> 62/100
+      US  Staraptor def +1
+      US  Staraptor spd +1
+  OPP Dragonite: Dragon Pulse -> US Maushold
+      US  Maushold protected
+      OPP Rillaboom healed -> 68/100
+-- turn 3 --
+  US  sends Pyroar (168/168)
+  OPP Rillaboom: Fake Out -> US Pyroar
+      US  Pyroar -> 139/168
+  US  Staraptor: Brave Bird -> OPP Rillaboom
+      OPP Rillaboom -> 0 fnt
+      OPP Rillaboom FAINTED
+      US  Staraptor -> 148/192 [Recoil]
+  OPP Dragonite: Dragon Pulse -> US Pyroar
+      US  Pyroar -> 12/168
+      US  Pyroar healed -> 22/168
+  OPP sends Incineroar (55/100)
+      US  Staraptor atk +1
+      US  Pyroar atk -1
+-- turn 4 --
+  US  sends Maushold (181/181)
+  OPP Incineroar: Fake Out -> US Staraptor
+      US  Staraptor -> 141/192
+      US  Staraptor can't move (flinch)
+  OPP Dragonite: Dragon Pulse -> US Maushold
+      US  Maushold -> 64/181
+      US  Maushold healed -> 75/181
+      OPP Incineroar healed -> 61/100
+-- turn 5 --
+  OPP sends Floette-Eternal (100/100)
+  US  Maushold: Protect -> US Maushold
+  US  Staraptor: Close Combat -> OPP Floette
+      OPP Floette -> 52/100
+      US  Staraptor def +1
+      US  Staraptor spd +1
+  OPP Dragonite: Dragon Pulse -> US Maushold
+      US  Maushold protected
+      US  Maushold healed -> 86/181
+      OPP Floette healed -> 58/100
+-- turn 6 --
+  US  sends Pyroar (22/168)
+  OPP Floette: Protect -> OPP Floette
+  US  Staraptor: Brave Bird -> OPP Floette
+      OPP Floette protected
+  OPP Dragonite: Dragon Pulse -> US Pyroar
+      US  Pyroar -> 0 fnt
+      US  Pyroar FAINTED
+      OPP Floette healed -> 64/100
+  US  sends Maushold (86/181)
+-- turn 7 --
+  OPP sends Incineroar (61/100)
+      US  Staraptor atk +1
+      US  Maushold atk -1
+  US  Maushold: Protect -> US Maushold
+  US  Staraptor: Brave Bird -> OPP Incineroar
+      OPP Incineroar -> 0 fnt
+      OPP Incineroar FAINTED
+      US  Staraptor -> 101/192 [Recoil]
+  OPP Dragonite: Flamethrower -> US Maushold
+      US  Maushold protected
+  OPP sends Floette-Eternal (64/100)
+-- turn 8 --
+  OPP Floette: Protect -> OPP Floette
+  US  Staraptor: Close Combat -> OPP Floette
+      OPP Floette protected
+  US  Maushold: Super Fang -> OPP Dragonite
+      OPP Dragonite -> 50/100y
+  OPP Dragonite: Dragon Pulse -> US Maushold
+      US  Maushold -> 0 fnt
+      US  Maushold FAINTED
+-- turn 9 --
+  US  Staraptor: Brave Bird -> OPP Floette
+      OPP Floette -> 0 fnt
+      OPP Floette FAINTED
+      US  Staraptor -> 67/192 [Recoil]
+  OPP Dragonite: Thunderbolt -> US Staraptor
+      US  Staraptor -> 9/192
+-- turn 10 --
+  OPP Dragonite: Protect -> OPP Dragonite
+  US  Staraptor: Brave Bird -> OPP Dragonite
+      OPP Dragonite protected
+-- turn 11 --
+  OPP Dragonite: Protect
+      fail: OPP Dragonite
+  US  Staraptor: Brave Bird -> OPP Dragonite
+      OPP Dragonite -> 0 fnt
+      OPP Dragonite FAINTED
+      US  Staraptor -> 0 fnt [Recoil]
+      US  Staraptor FAINTED
+== winner: tfa8178f5
+
+##### vs Metagross, Garchomp, Greninja, Incineroar, Hippowdon, Dragonite - LOSS
+  US  sends Staraptor (192/192)
+  US  sends Farigiraf (227/227)
+  OPP sends Incineroar (100/100)
+  OPP sends Dragonite (100/100)
+      OPP Incineroar atk -1
+      fail: OPP Dragonite
+      US  Staraptor atk -1
+      US  Farigiraf atk -1
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Dragonite MEGA EVOLVED
+  US  Farigiraf: Helping Hand -> US Staraptor
+  US  Staraptor: Close Combat -> OPP Incineroar
+      OPP Incineroar -> 11/100
+      US  Staraptor def +1
+      US  Staraptor spd +1
+      OPP Incineroar healed -> 35/100
+  OPP Dragonite: Tailwind -> OPP Dragonite
+move: Tailwind p2: tfb1219246 starts
+  OPP Incineroar: Parting Shot -> US Farigiraf
+      US  Farigiraf atk -1
+      US  Farigiraf spa -1
+  OPP sends Metagross (100/100)
+-- turn 2 --
+  OPP Dragonite: Dragon Pulse -> US Staraptor
+      US  Staraptor -> 128/192
+  OPP Metagross: Stomping Tantrum -> US Farigiraf
+      US  Farigiraf -> 158/227
+      OPP Metagross -> 90/100 [item: Life Orb]
+  US  Staraptor: Brave Bird -> OPP Dragonite
+      OPP Dragonite -> 80/100
+      US  Staraptor -> 117/192 [Recoil]
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+-- turn 3 --
+  US  Farigiraf: Protect -> US Farigiraf
+  US  Staraptor: Roost -> US Staraptor
+      US  Staraptor healed -> 192/192
+  OPP Metagross: Ice Punch -> US Staraptor
+      US  Staraptor -> 143/192
+      OPP Metagross -> 80/100 [item: Life Orb]
+  OPP Dragonite: Dragon Pulse -> US Staraptor
+      US  Staraptor -> 70/192
+-- turn 4 --
+  US  sends Maushold (181/181)
+  US  Farigiraf: Expanding Force -> OPP Dragonite
+      OPP Dragonite -> 62/100
+  OPP Metagross: Ice Punch -> US Maushold
+      US  Maushold -> 95/181
+      OPP Metagross -> 71/100 [item: Life Orb]
+  OPP Dragonite: Dragon Pulse -> US Farigiraf
+      US  Farigiraf -> 68/227
+-- turn 5 --
+  US  sends Staraptor-Mega (70/192)
+  OPP Dragonite: Protect -> OPP Dragonite
+  OPP Metagross: Ice Punch -> US Maushold
+      US  Maushold -> 17/181
+      OPP Metagross -> 61/100 [item: Life Orb]
+  US  Maushold: Population Bomb -> OPP Dragonite
+      OPP Dragonite protected
+-- turn 6 --
+  US  sends Pyroar (168/168)
+  US  Maushold: Follow Me -> US Maushold
+  OPP Metagross: Ice Punch -> US Maushold
+      US  Maushold -> 0 fnt
+      US  Maushold FAINTED
+      OPP Metagross -> 51/100 [item: Life Orb]
+  OPP Dragonite: Flamethrower -> US Pyroar
+      US  Pyroar -> 125/168
+  US  sends Staraptor-Mega (70/192)
+-- turn 7 --
+  OPP Metagross: Protect -> OPP Metagross
+  US  Staraptor: Brave Bird -> OPP Dragonite
+      OPP Dragonite -> 11/100
+      US  Staraptor -> 42/192 [Recoil]
+  US  Pyroar: Heat Wave -> OPP Dragonite
+      OPP Metagross protected
+      OPP Dragonite -> 1/100
+  OPP Dragonite: Dragon Pulse -> US Pyroar
+      US  Pyroar -> 0 fnt
+      US  Pyroar FAINTED
+  US  sends Farigiraf (68/227)
+-- turn 8 --
+  OPP sends Incineroar (35/100)
+      US  Staraptor atk +1
+      US  Farigiraf atk -1
+  US  Staraptor: Brave Bird -> OPP Incineroar
+      OPP Incineroar -> 0 fnt
+      OPP Incineroar FAINTED
+      US  Staraptor -> 19/192 [Recoil]
+  OPP Metagross: Stomping Tantrum -> US Farigiraf
+      US  Farigiraf -> 2/227
+      OPP Metagross -> 42/100 [item: Life Orb]
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+  OPP sends Greninja (100/100)
+-- turn 9 --
+  US  Farigiraf: Protect -> US Farigiraf
+  OPP Metagross: Ice Punch -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+      OPP Metagross -> 32/100 [item: Life Orb]
+  OPP Greninja: Hydro Pump -> US Farigiraf
+      US  Farigiraf protected
+-- turn 10 --
+  OPP Metagross: Protect -> OPP Metagross
+  US  Farigiraf: Expanding Force -> OPP Metagross
+      OPP Metagross protected
+  OPP Greninja: Ice Beam -> US Farigiraf
+      US  Farigiraf -> 0 fnt
+      US  Farigiraf FAINTED
+== winner: tfb1219246
+
+##### vs Venusaur, Garchomp, Kingambit, Rotom-Heat, Metagross, Indeedee-F - LOSS
+  US  sends Pyroar (168/168)
+  US  sends Drampa (185/185)
+  OPP sends Venusaur (100/100)
+  OPP sends Garchomp (100/100)
+-- turn 1 --
+      US  Pyroar MEGA EVOLVED
+      OPP Garchomp MEGA EVOLVED
+  OPP Venusaur: Protect -> OPP Venusaur
+  OPP Garchomp: Draco Meteor -> US Drampa
+      US  Drampa -> 0 fnt
+      OPP Garchomp spa -2
+      US  Drampa FAINTED
+  US  Pyroar: Heat Wave -> OPP Venusaur
+      OPP Venusaur protected
+      OPP Garchomp -> 70/100
+  US  sends Staraptor (192/192)
+      OPP Venusaur atk -1
+      OPP Garchomp atk -1
+-- turn 2 --
+  US  Pyroar: Protect -> US Pyroar
+  OPP Venusaur: Protect -> OPP Venusaur
+  OPP Garchomp: Earth Power -> US Pyroar
+      US  Pyroar protected
+  US  Staraptor: Brave Bird -> OPP Venusaur
+      OPP Venusaur protected
+-- turn 3 --
+  OPP Garchomp: Earth Power -> US Pyroar
+      US  Pyroar -> 0 fnt
+      US  Pyroar FAINTED
+  US  Staraptor: Brave Bird -> OPP Garchomp
+      OPP Garchomp -> 17/100
+      US  Staraptor -> 160/192 [Recoil]
+  OPP Venusaur: Earth Power -> US Staraptor
+      immune: US  Staraptor
+  US  sends Maushold (181/181)
+-- turn 4 --
+  OPP Garchomp: Draco Meteor -> US Staraptor
+      US  Staraptor -> 83/192
+      OPP Garchomp spa -2
+  US  Maushold: Population Bomb -> OPP Garchomp
+      OPP Garchomp -> 10/100
+      OPP Garchomp -> 5/100
+      OPP Garchomp -> 0 fnt
+      OPP Garchomp FAINTED
+  US  Staraptor: Brave Bird -> OPP Venusaur
+      OPP Venusaur -> 0 fnt
+      OPP Venusaur FAINTED
+      US  Staraptor -> 31/192 [Recoil]
+  OPP sends Kingambit (100/100)
+  OPP sends Rotom-Heat (100/100)
+-- turn 5 --
+  US  Staraptor: Protect -> US Staraptor
+  OPP Rotom: Discharge -> US Staraptor
+      US  Staraptor protected
+      OPP Kingambit -> 71/100
+      US  Maushold -> 114/181
+      OPP Kingambit is par
+  US  Maushold: Population Bomb -> OPP Rotom
+      OPP Rotom -> 92/100
+      OPP Rotom -> 84/100
+      OPP Rotom -> 76/100
+      OPP Rotom -> 68/100
+      OPP Rotom -> 60/100
+      OPP Rotom -> 52/100
+      OPP Rotom -> 44/100
+      OPP Rotom -> 37/100
+      OPP Rotom -> 29/100
+      OPP Rotom -> 21/100
+      OPP Kingambit can't move (par)
+-- turn 6 --
+  US  Maushold: Protect -> US Maushold
+  US  Staraptor: Protect
+      fail: US  Staraptor
+  OPP Kingambit: Sucker Punch
+      fail: OPP Kingambit
+  OPP Rotom: Discharge -> US Maushold
+      US  Maushold protected
+      OPP Kingambit -> 47/100 par
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+-- turn 7 --
+  OPP Rotom: Discharge -> US Maushold
+      OPP Kingambit -> 19/100 par
+      US  Maushold -> 54/181
+      US  Maushold is par
+  US  Maushold: Population Bomb -> OPP Rotom
+      OPP Rotom -> 14/100
+  OPP Kingambit: Kowtow Cleave -> US Maushold
+      US  Maushold -> 0 fnt
+      US  Maushold FAINTED
+== winner: tfb1219246
+
+##### vs Raichu, Farigiraf, Kingambit, Glimmora, Primarina, Meganium - WIN
+  US  sends Pyroar (168/168)
+  US  sends Farigiraf (227/227)
+  OPP sends Raichu (100/100)
+  OPP sends Glimmora (100/100)
+-- turn 1 --
+      US  Pyroar MEGA EVOLVED
+      OPP Glimmora MEGA EVOLVED
+  US  Pyroar: Protect -> US Pyroar
+  OPP Raichu: Focus Blast -> US Pyroar
+      US  Pyroar protected
+  OPP Glimmora: Power Gem -> US Pyroar
+      US  Pyroar protected
+  US  Farigiraf: Expanding Force -> OPP Glimmora
+      OPP Glimmora -> 11/100
+-- turn 2 --
+  US  Pyroar: Heat Wave -> OPP Raichu
+      OPP Raichu -> 32/100
+      OPP Glimmora -> 0 fnt
+      OPP Glimmora FAINTED
+  OPP Raichu: Focus Blast -> US Pyroar
+      US  Pyroar -> 74/168
+  US  Farigiraf: Expanding Force -> OPP Raichu
+      OPP Raichu -> 0 fnt
+      OPP Raichu FAINTED
+  OPP sends Farigiraf (100/100)
+  OPP sends Meganium (100/100)
+-- turn 3 --
+  US  Farigiraf: Helping Hand -> US Pyroar
+  OPP Meganium: Protect -> OPP Meganium
+  US  Pyroar: Overheat -> OPP Farigiraf
+      OPP Farigiraf -> 0 fnt
+      US  Pyroar spa -2
+      OPP Farigiraf FAINTED
+-- turn 4 --
+  US  Pyroar: Overheat -> OPP Meganium
+      OPP Meganium -> 0 fnt
+      US  Pyroar spa -2
+      OPP Meganium FAINTED
+== winner: tfa8178f5
+
+##### vs Indeedee-F, Volcarona, Salamence, Basculegion, Kingambit, Sneasler - LOSS
+  US  sends Staraptor (192/192)
+  US  sends Drampa (185/185)
+  OPP sends Indeedee-F (100/100)
+  OPP sends Volcarona (100/100)
+      OPP Indeedee atk -1
+      OPP Volcarona atk -1
+Psychic Terrain starts
+-- turn 1 --
+  OPP sends Salamence (100/100)
+      US  Staraptor atk -1
+      US  Drampa atk -1
+      US  Staraptor MEGA EVOLVED
+  OPP Indeedee: Follow Me -> OPP Indeedee
+  US  Staraptor: Brave Bird -> OPP Indeedee
+      OPP Indeedee -> 60/100
+      US  Staraptor -> 160/192 [item: Rocky Helmet]
+      US  Staraptor -> 137/192 [Recoil]
+  US  Drampa: Draco Meteor -> OPP Indeedee
+      OPP Indeedee -> 0 fnt
+      US  Drampa spa -2
+      OPP Indeedee FAINTED
+      US  Drampa -> 167/185 [item: Life Orb]
+  OPP sends Basculegion (100/100)
+-- turn 2 --
+  US  sends Maushold (181/181)
+      OPP Salamence MEGA EVOLVED
+  OPP Basculegion: Wave Crash -> US Maushold
+      US  Maushold -> 21/181
+      OPP Basculegion -> 73/100 [Recoil]
+  OPP Salamence: Draco Meteor -> US Drampa
+      US  Drampa -> 0 fnt
+      OPP Salamence spa -2
+      US  Drampa FAINTED
+  US  sends Staraptor-Mega (137/192)
+-- turn 3 --
+  US  sends Pyroar (168/168)
+  OPP Basculegion: Wave Crash -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+      OPP Basculegion -> 50/100g [Recoil]
+  OPP Salamence: Hyper Voice -> US Pyroar
+      US  Pyroar -> 95/168
+  US  sends Maushold (21/181)
+-- turn 4 --
+  US  Maushold: Protect -> US Maushold
+  OPP Basculegion: Wave Crash -> US Pyroar
+      US  Pyroar -> 0 fnt
+      US  Pyroar FAINTED
+      OPP Basculegion -> 34/100 [Recoil]
+  OPP Salamence: Hyper Voice -> US Maushold
+      US  Maushold protected
+-- turn 5 --
+  US  Maushold: Protect -> US Maushold
+  OPP Salamence: Protect -> OPP Salamence
+  OPP Basculegion: Wave Crash -> US Maushold
+      US  Maushold protected
+-- turn 6 --
+  OPP Salamence: Protect
+      fail: OPP Salamence
+  OPP Basculegion: Wave Crash -> US Maushold
+      US  Maushold -> 0 fnt
+      US  Maushold FAINTED
+      OPP Basculegion -> 30/100 [Recoil]
+== winner: tfb1219246
+
+##### vs Golisopod, Pelipper, Basculegion-F, Archaludon, Blaziken, Raichu - LOSS
+  US  sends Staraptor (192/192)
+  US  sends Pyroar (168/168)
+  OPP sends Golisopod (100/100)
+  OPP sends Raichu (100/100)
+      OPP Golisopod atk -1
+      OPP Raichu atk -1
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Golisopod MEGA EVOLVED
+  OPP Golisopod: Protect -> OPP Golisopod
+  OPP Raichu: Fake Out -> US Pyroar
+      US  Pyroar -> 154/168
+  US  Staraptor: Close Combat -> OPP Raichu
+      OPP Raichu -> 10/100
+      US  Staraptor def +1
+      US  Staraptor spd +1
+      US  Pyroar can't move (flinch)
+-- turn 2 --
+  OPP sends Basculegion-F (100/100)
+  OPP sends Pelipper (100/100)
+      weather: RainDance
+  US  Staraptor: Close Combat -> OPP Basculegion
+      immune: OPP Basculegion
+  US  Pyroar: Heat Wave -> OPP Pelipper
+      miss: US  Pyroar
+      OPP Basculegion -> 88/100
+-- turn 3 --
+  US  sends Farigiraf (227/227)
+  OPP Basculegion: Muddy Water -> US Farigiraf
+      miss: OPP Basculegion
+      US  Staraptor -> 123/192
+  US  Staraptor: Brave Bird -> OPP Basculegion
+      OPP Basculegion -> 18/100
+      US  Staraptor -> 77/192 [Recoil]
+  OPP Pelipper: Tailwind -> OPP Pelipper
+move: Tailwind p2: tfb1219246 starts
+-- turn 4 --
+  OPP sends Golisopod-Mega (100/100)
+  US  Staraptor: Protect -> US Staraptor
+  OPP Pelipper: Hurricane -> US Staraptor
+      US  Staraptor protected
+  US  Farigiraf: Expanding Force -> OPP Golisopod
+      OPP Golisopod -> 76/100
+-- turn 5 --
+  US  sends Pyroar (154/168)
+  OPP Pelipper: Hurricane -> US Pyroar
+      US  Pyroar -> 45/168
+  OPP Golisopod: Leech Life -> US Farigiraf
+      US  Farigiraf -> 27/227
+      OPP Golisopod healed -> 100/100
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+-- turn 6 --
+  OPP Golisopod: Protect -> OPP Golisopod
+  US  Farigiraf: Expanding Force -> OPP Pelipper
+      OPP Pelipper -> 50/100g
+  US  Pyroar: Overheat -> OPP Golisopod
+      OPP Golisopod protected
+  OPP Pelipper: Muddy Water -> US Farigiraf
+      US  Pyroar -> 0 fnt
+      US  Farigiraf -> 0 fnt
+      US  Pyroar FAINTED
+      US  Farigiraf FAINTED
+  US  sends Staraptor-Mega (77/192)
+  US  sends Maushold (181/181)
+-- turn 7 --
+  US  Staraptor: Protect -> US Staraptor
+  OPP Golisopod: Leech Life -> US Maushold
+      US  Maushold -> 39/181
+  OPP Pelipper: Hurricane -> US Staraptor
+      US  Staraptor protected
+  US  Maushold: Population Bomb -> OPP Pelipper
+      OPP Pelipper -> 42/100
+      OPP Pelipper -> 35/100
+      OPP Pelipper -> 28/100
+      OPP Pelipper -> 21/100
+      OPP Pelipper -> 9/100
+      OPP Pelipper -> 1/100
+-- turn 8 --
+  US  Maushold: Follow Me -> US Maushold
+  OPP Golisopod: Leech Life -> US Maushold
+      US  Maushold -> 0 fnt
+      US  Maushold FAINTED
+  OPP Pelipper: Hurricane -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+== winner: tfb1219246
+

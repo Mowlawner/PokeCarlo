@@ -1,0 +1,723 @@
+##### vs Maushold, Archaludon, Rillaboom, Gengar, Politoed, Incineroar - WIN
+  US  sends Staraptor (189/189)
+  US  sends Kangaskhan (212/212)
+  OPP sends Maushold (100/100)
+  OPP sends Gengar (100/100)
+      OPP Maushold atk -1
+      OPP Gengar atk -1
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Gengar MEGA EVOLVED
+  US  Kangaskhan: Fake Out -> OPP Maushold
+      OPP Maushold -> 72/100
+      OPP Maushold can't move (flinch)
+  US  Staraptor: Close Combat -> OPP Maushold
+      OPP Maushold -> 0 fnt
+      US  Staraptor def +1
+      US  Staraptor spd +1
+      OPP Maushold FAINTED
+  OPP Gengar: Sludge Bomb -> US Kangaskhan
+      US  Kangaskhan -> 101/212
+  OPP sends Incineroar (100/100)
+      US  Staraptor atk +1
+      fail: US  Kangaskhan
+-- turn 2 --
+  OPP Incineroar: Fake Out -> US Staraptor
+      US  Staraptor -> 175/189
+      US  Staraptor can't move (flinch)
+  OPP Gengar: Sludge Bomb -> US Kangaskhan
+      US  Kangaskhan -> 0 fnt
+      US  Kangaskhan FAINTED
+  US  sends Drampa (185/185)
+-- turn 3 --
+  OPP Gengar: Protect -> OPP Gengar
+  US  Staraptor: Close Combat -> OPP Incineroar
+      OPP Incineroar -> 0 fnt
+      US  Staraptor def +1
+      US  Staraptor spd +1
+      OPP Incineroar FAINTED
+  US  Drampa: Earth Power -> OPP Gengar
+      OPP Gengar protected
+  OPP sends Politoed (100/100)
+      weather: RainDance
+-- turn 4 --
+  US  Staraptor: Brave Bird -> OPP Gengar
+      OPP Gengar -> 2/100
+      US  Staraptor -> 121/189 [Recoil]
+  OPP Gengar: Sludge Bomb -> US Drampa
+      US  Drampa -> 77/185
+  OPP Politoed: Ice Beam -> US Drampa
+      US  Drampa -> 3/185
+  US  Drampa: Thunderbolt -> OPP Politoed
+      OPP Politoed -> 35/100
+      OPP Politoed is par
+      OPP Politoed healed -> 60/100 par
+      US  Drampa -> 0 fnt [item: Life Orb]
+      US  Drampa FAINTED
+  US  sends Farigiraf (224/224)
+-- turn 5 --
+  OPP Gengar: Protect -> OPP Gengar
+  US  Staraptor: Brave Bird -> OPP Politoed
+      OPP Politoed -> 0 fnt
+      OPP Politoed FAINTED
+      US  Staraptor -> 82/189 [Recoil]
+  US  Farigiraf: Psychic -> OPP Gengar
+      OPP Gengar protected
+-- turn 6 --
+  US  Staraptor: Protect -> US Staraptor
+  OPP Gengar: Protect
+      fail: OPP Gengar
+  US  Farigiraf: Psychic -> OPP Gengar
+      OPP Gengar -> 0 fnt
+      OPP Gengar FAINTED
+== winner: tfa5eb673
+
+##### vs Archaludon, Basculegion, Froslass, Meowstic-F, Charizard, Krookodile - WIN
+  US  sends Kangaskhan (212/212)
+  US  sends Farigiraf (224/224)
+  OPP sends Archaludon (100/100)
+  OPP sends Froslass (100/100)
+-- turn 1 --
+      OPP Froslass MEGA EVOLVED
+      weather: Snowscape
+      US  Kangaskhan MEGA EVOLVED
+  OPP Froslass: Blizzard -> US Kangaskhan
+      US  Kangaskhan -> 140/212
+      US  Farigiraf -> 152/224
+  OPP Archaludon: Flash Cannon -> US Kangaskhan
+      US  Kangaskhan -> 47/212
+  US  Kangaskhan: Crunch -> OPP Froslass
+      OPP Froslass -> 48/100
+      OPP Froslass -> 34/100
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+-- turn 2 --
+  US  sends Drampa (185/185)
+  OPP sends Krookodile (100/100)
+      US  Drampa atk -1
+      US  Farigiraf atk -1
+  US  Farigiraf: Psychic -> OPP Krookodile
+      immune: OPP Krookodile
+  OPP Archaludon: Flash Cannon -> US Drampa
+      US  Drampa -> 122/185
+-- turn 3 --
+  US  sends Kangaskhan-Mega (47/212)
+  US  Drampa: Draco Meteor -> OPP Krookodile
+      OPP Krookodile -> 0 fnt
+      US  Drampa spa -2
+      OPP Krookodile FAINTED
+      US  Drampa -> 104/185 [item: Life Orb]
+  OPP Archaludon: Flash Cannon -> US Drampa
+      US  Drampa -> 40/185
+  OPP sends Froslass-Mega (34/100)
+-- turn 4 --
+  US  Drampa: Protect -> US Drampa
+  OPP Froslass: Protect -> OPP Froslass
+  US  Kangaskhan: Crunch -> OPP Froslass
+      OPP Froslass protected
+  OPP Archaludon: Flash Cannon -> US Kangaskhan
+      US  Kangaskhan -> 0 fnt
+      US  Kangaskhan FAINTED
+  US  sends Farigiraf (152/224)
+-- turn 5 --
+  US  sends Staraptor (189/189)
+      OPP Archaludon atk -1
+      OPP Froslass atk -1
+  OPP sends Charizard (100/100)
+  US  Farigiraf: Psychic -> OPP Charizard
+      OPP Charizard -> 60/100
+  OPP Archaludon: Flash Cannon -> US Staraptor
+      US  Staraptor -> 110/189
+-- turn 6 --
+  OPP Archaludon: Flash Cannon -> US Staraptor
+      US  Staraptor -> 22/189
+  US  Staraptor: Brave Bird -> OPP Charizard
+      OPP Charizard -> 11/100
+      US  Staraptor -> 0 fnt [Recoil]
+      US  Staraptor FAINTED
+  OPP Charizard: Heat Wave -> US Farigiraf
+      US  Farigiraf -> 92/224
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+  US  sends Drampa (40/185)
+-- turn 7 --
+  OPP sends Froslass-Mega (34/100)
+      weather: Snowscape
+  US  Drampa: Earth Power -> OPP Archaludon
+      OPP Archaludon -> 0 fnt
+      OPP Archaludon FAINTED
+      US  Drampa -> 22/185 [item: Life Orb]
+  US  Farigiraf: Psychic -> OPP Froslass
+      OPP Froslass -> 2/100
+  OPP sends Charizard (11/100)
+-- turn 8 --
+  OPP Charizard: Protect -> OPP Charizard
+  US  Drampa: Earth Power -> OPP Froslass
+      OPP Froslass -> 0 fnt
+      OPP Froslass FAINTED
+      US  Drampa -> 4/185 [item: Life Orb]
+  US  Farigiraf: Psychic -> OPP Charizard
+      OPP Charizard protected
+-- turn 9 --
+  US  Drampa: Protect -> US Drampa
+  OPP Charizard: Protect
+      fail: OPP Charizard
+  US  Farigiraf: Psychic -> OPP Charizard
+      OPP Charizard -> 0 fnt
+      OPP Charizard FAINTED
+== winner: tfa5eb673
+
+##### vs Basculegion, Dragonite, Incineroar, Rillaboom, Floette-Eternal, Sneasler - LOSS
+  US  sends Staraptor (189/189)
+  US  sends Kangaskhan (212/212)
+  OPP sends Dragonite (100/100)
+  OPP sends Incineroar (100/100)
+      OPP Dragonite atk -1
+      OPP Incineroar atk -1
+      US  Staraptor atk -1
+      fail: US  Kangaskhan
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Dragonite MEGA EVOLVED
+  US  Staraptor: Protect -> US Staraptor
+  US  Kangaskhan: Fake Out -> OPP Dragonite
+      OPP Dragonite -> 92/100
+  OPP Incineroar: Fake Out -> US Kangaskhan
+      US  Kangaskhan -> 198/212
+      OPP Dragonite can't move (flinch)
+-- turn 2 --
+  US  Staraptor: Close Combat -> OPP Incineroar
+      OPP Incineroar -> 37/100
+      US  Staraptor def +1
+      US  Staraptor spd +1
+      OPP Incineroar healed -> 62/100
+  OPP Dragonite: Thunderbolt -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+  US  Kangaskhan: Double-Edge -> OPP Incineroar
+      OPP Incineroar -> 14/100
+      US  Kangaskhan -> 166/212 [Recoil]
+  OPP Incineroar: Close Combat -> US Kangaskhan
+      US  Kangaskhan -> 72/212
+      OPP Incineroar def -1
+      OPP Incineroar spd -1
+  US  sends Drampa (185/185)
+-- turn 3 --
+  US  sends Farigiraf (224/224)
+  OPP sends Floette-Eternal (100/100)
+  OPP Dragonite: Dragon Pulse -> US Farigiraf
+      US  Farigiraf -> 137/224
+  US  Drampa: Earth Power -> OPP Floette
+      OPP Floette -> 56/100
+      US  Drampa -> 167/185 [item: Life Orb]
+-- turn 4 --
+  US  sends Kangaskhan (72/212)
+  OPP Dragonite: Protect -> OPP Dragonite
+  OPP Floette: Moonblast -> US Kangaskhan
+      US  Kangaskhan -> 0 fnt
+      US  Kangaskhan FAINTED
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+  US  sends Drampa (167/185)
+-- turn 5 --
+  OPP sends Incineroar (14/100)
+      US  Drampa atk -1
+      US  Farigiraf atk -1
+  US  Drampa: Draco Meteor -> OPP Incineroar
+      OPP Incineroar -> 0 fnt
+      US  Drampa spa -2
+      OPP Incineroar FAINTED
+      US  Drampa -> 149/185 [item: Life Orb]
+  US  Farigiraf: Psychic -> OPP Floette
+      OPP Floette -> 25/100
+  OPP Floette: Moonblast -> US Drampa
+      US  Drampa -> 0 fnt
+      US  Drampa FAINTED
+  OPP sends Dragonite-Mega (92/100)
+-- turn 6 --
+  OPP sends Rillaboom (100/100)
+Grassy Terrain starts
+  US  Farigiraf: Psychic -> OPP Rillaboom
+      OPP Rillaboom -> 65/100
+      OPP Rillaboom spd -1
+  OPP Dragonite: Dragon Pulse -> US Farigiraf
+      US  Farigiraf -> 43/224
+      US  Farigiraf healed -> 57/224
+      OPP Rillaboom healed -> 72/100
+-- turn 7 --
+  US  Farigiraf: Psychic -> OPP Rillaboom
+      OPP Rillaboom -> 23/100
+  OPP Rillaboom: High Horsepower -> US Farigiraf
+      US  Farigiraf -> 0 fnt
+      US  Farigiraf FAINTED
+== winner: tfb1708864
+
+##### vs Metagross, Garchomp, Greninja, Incineroar, Hippowdon, Dragonite - LOSS
+  US  sends Kangaskhan (212/212)
+  US  sends Farigiraf (224/224)
+  OPP sends Incineroar (100/100)
+  OPP sends Dragonite (100/100)
+      fail: US  Kangaskhan
+      US  Farigiraf atk -1
+-- turn 1 --
+      OPP Dragonite MEGA EVOLVED
+      US  Kangaskhan MEGA EVOLVED
+  US  Kangaskhan: Fake Out -> OPP Incineroar
+      OPP Incineroar -> 80/100
+      OPP Incineroar -> 76/100
+  OPP Dragonite: Dragon Pulse -> US Kangaskhan
+      US  Kangaskhan -> 115/212
+      OPP Incineroar can't move (flinch)
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+-- turn 2 --
+  US  Farigiraf: Helping Hand -> US Kangaskhan
+  OPP Incineroar: Throat Chop -> US Kangaskhan
+      US  Kangaskhan -> 55/212
+  US  Kangaskhan: Hammer Arm -> OPP Incineroar
+      OPP Incineroar -> 0 fnt
+      US  Kangaskhan spe -1
+      OPP Incineroar FAINTED
+  OPP Dragonite: Dragon Pulse -> US Kangaskhan
+      US  Kangaskhan -> 0 fnt
+      US  Kangaskhan FAINTED
+  OPP sends Greninja (100/100)
+  US  sends Drampa (185/185)
+-- turn 3 --
+  US  Farigiraf: Helping Hand -> US Drampa
+  OPP Greninja: Protect -> OPP Greninja
+  US  Drampa: Draco Meteor -> OPP Dragonite
+      OPP Dragonite -> 0 fnt
+      US  Drampa spa -2
+      OPP Dragonite FAINTED
+      US  Drampa -> 167/185 [item: Life Orb]
+  OPP sends Metagross (100/100)
+-- turn 4 --
+  US  Farigiraf: Helping Hand -> US Drampa
+  US  Drampa: Thunderbolt -> OPP Greninja
+      OPP Greninja -> 49/100
+      US  Drampa -> 149/185 [item: Life Orb]
+  OPP Metagross: Ice Punch -> US Drampa
+      US  Drampa -> 0 fnt
+      US  Drampa FAINTED
+      OPP Metagross -> 90/100 [item: Life Orb]
+  OPP Greninja: Ice Beam -> US Farigiraf
+      US  Farigiraf -> 177/224
+  US  sends Staraptor (189/189)
+      OPP Greninja atk -1
+      fail: OPP Metagross
+-- turn 5 --
+  US  Farigiraf: Protect -> US Farigiraf
+  OPP Greninja: Protect -> OPP Greninja
+  OPP Metagross: Ice Punch -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+      OPP Metagross -> 80/100 [item: Life Orb]
+-- turn 6 --
+  OPP Greninja: Dark Pulse -> US Farigiraf
+      US  Farigiraf -> 95/224
+  OPP Metagross: Ice Punch -> US Farigiraf
+      US  Farigiraf -> 24/224
+      OPP Metagross -> 71/100 [item: Life Orb]
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+-- turn 7 --
+  US  Farigiraf: Protect -> US Farigiraf
+  OPP Metagross: Stomping Tantrum -> US Farigiraf
+      US  Farigiraf protected
+  OPP Greninja: Dark Pulse -> US Farigiraf
+      US  Farigiraf protected
+-- turn 8 --
+  US  Farigiraf: Protect -> US Farigiraf
+  OPP Metagross: Trick
+      fail: OPP Metagross
+  OPP Greninja: Dark Pulse -> US Farigiraf
+      US  Farigiraf protected
+-- turn 9 --
+  OPP Metagross: Protect -> OPP Metagross
+  US  Farigiraf: Psychic -> OPP Metagross
+      OPP Metagross protected
+  OPP Greninja: Ice Beam -> US Farigiraf
+      US  Farigiraf -> 0 fnt
+      US  Farigiraf FAINTED
+== winner: tfb1708864
+
+##### vs Venusaur, Garchomp, Kingambit, Rotom-Heat, Metagross, Indeedee-F - LOSS
+  US  sends Kangaskhan (212/212)
+  US  sends Drampa (185/185)
+  OPP sends Venusaur (100/100)
+  OPP sends Garchomp (100/100)
+-- turn 1 --
+      OPP Garchomp MEGA EVOLVED
+      US  Kangaskhan MEGA EVOLVED
+  OPP Venusaur: Protect -> OPP Venusaur
+  US  Kangaskhan: Fake Out -> OPP Garchomp
+      OPP Garchomp -> 73/100
+      OPP Garchomp -> 66/100
+      OPP Garchomp can't move (flinch)
+  US  Drampa: Draco Meteor -> OPP Garchomp
+      OPP Garchomp -> 0 fnt
+      US  Drampa spa -2
+      OPP Garchomp FAINTED
+      US  Drampa -> 167/185 [item: Life Orb]
+  OPP sends Rotom-Heat (100/100)
+-- turn 2 --
+  OPP Rotom: Overheat -> US Kangaskhan
+      US  Kangaskhan -> 107/212
+      OPP Rotom spa -2
+  OPP Venusaur: Leaf Storm -> US Kangaskhan
+      US  Kangaskhan -> 0 fnt
+      OPP Venusaur spa -2
+      US  Kangaskhan FAINTED
+      OPP Venusaur -> 90/100 [item: Life Orb]
+  US  Drampa: Earth Power -> OPP Venusaur
+      OPP Venusaur -> 66/100
+      US  Drampa -> 149/185 [item: Life Orb]
+  US  sends Farigiraf (224/224)
+-- turn 3 --
+  OPP Venusaur: Protect -> OPP Venusaur
+  OPP Rotom: Overheat -> US Farigiraf
+      US  Farigiraf -> 170/224
+      OPP Rotom spa -2
+  US  Farigiraf: Psychic -> OPP Venusaur
+      OPP Venusaur protected
+  US  Drampa: Draco Meteor -> OPP Rotom
+      miss: US  Drampa
+-- turn 4 --
+  OPP Rotom: Overheat -> US Farigiraf
+      US  Farigiraf -> 137/224
+      OPP Rotom spa -2
+  OPP Venusaur: Leaf Storm -> US Farigiraf
+      US  Farigiraf -> 66/224
+      OPP Venusaur spa -2
+      OPP Venusaur -> 56/100 [item: Life Orb]
+  US  Farigiraf: Psychic -> OPP Venusaur
+      OPP Venusaur -> 0 fnt
+      OPP Venusaur FAINTED
+  US  Drampa: Draco Meteor -> OPP Rotom
+      OPP Rotom -> 29/100
+      US  Drampa spa -2
+      US  Drampa -> 131/185 [item: Life Orb]
+  OPP sends Kingambit (100/100)
+-- turn 5 --
+  US  sends Staraptor (189/189)
+      OPP Kingambit atk -1
+      OPP Kingambit atk +2
+      OPP Rotom atk -1
+  OPP Rotom: Overheat -> US Drampa
+      US  Drampa -> 116/185
+  OPP Kingambit: Iron Head -> US Staraptor
+      US  Staraptor -> 32/189
+  US  Drampa: Draco Meteor -> OPP Rotom
+      OPP Rotom -> 0 fnt
+      US  Drampa spa -2
+      OPP Rotom FAINTED
+      US  Drampa -> 98/185 [item: Life Orb]
+-- turn 6 --
+  US  Drampa: Protect -> US Drampa
+  US  Staraptor: Close Combat -> OPP Kingambit
+      OPP Kingambit -> 14/100
+      US  Staraptor def -1
+      US  Staraptor spd -1
+  OPP Kingambit: Iron Head -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+  US  sends Farigiraf (66/224)
+-- turn 7 --
+  OPP Kingambit: Kowtow Cleave -> US Drampa
+      US  Drampa -> 0 fnt
+      US  Drampa FAINTED
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+-- turn 8 --
+  US  Farigiraf: Protect -> US Farigiraf
+  OPP Kingambit: Kowtow Cleave -> US Farigiraf
+      US  Farigiraf protected
+-- turn 9 --
+  OPP Kingambit: Iron Head -> US Farigiraf
+      US  Farigiraf -> 0 fnt
+      US  Farigiraf FAINTED
+== winner: tfb1708864
+
+##### vs Raichu, Farigiraf, Kingambit, Glimmora, Primarina, Meganium - LOSS
+  US  sends Kangaskhan (212/212)
+  US  sends Farigiraf (224/224)
+  OPP sends Raichu (100/100)
+  OPP sends Glimmora (100/100)
+-- turn 1 --
+  OPP sends Farigiraf (100/100)
+      OPP Glimmora MEGA EVOLVED
+      US  Kangaskhan MEGA EVOLVED
+  US  Kangaskhan: Fake Out
+      OPP Farigiraf can't move (ability: Armor Tail)
+  OPP Glimmora: Power Gem -> US Kangaskhan
+      US  Kangaskhan -> 108/212
+  US  Farigiraf: Psychic -> OPP Glimmora
+      OPP Glimmora -> 25/100
+-- turn 2 --
+  US  sends Drampa (185/185)
+  OPP Farigiraf: Protect -> OPP Farigiraf
+  OPP Glimmora: Sludge Bomb -> US Drampa
+      US  Drampa -> 51/185
+  US  Farigiraf: Psychic -> OPP Glimmora
+      OPP Glimmora -> 0 fnt
+      OPP Glimmora FAINTED
+  OPP sends Meganium (100/100)
+-- turn 3 --
+  US  sends Staraptor (189/189)
+      OPP Farigiraf atk -1
+      OPP Meganium atk -1
+  OPP Meganium: Protect -> OPP Meganium
+  OPP Farigiraf: Expanding Force -> US Staraptor
+      US  Staraptor -> 92/189
+      OPP Farigiraf -> 90/100 [item: Life Orb]
+  US  Farigiraf: Psychic -> OPP Meganium
+      OPP Meganium protected
+-- turn 4 --
+  OPP sends Raichu (100/100)
+  US  Staraptor: Brave Bird -> OPP Raichu
+      OPP Raichu -> 61/100
+      US  Staraptor -> 72/189 [Recoil]
+  OPP Farigiraf: Expanding Force -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+      OPP Farigiraf -> 80/100 [item: Life Orb]
+  US  Farigiraf: Psychic -> OPP Farigiraf
+      OPP Farigiraf -> 63/100
+  US  sends Drampa (51/185)
+-- turn 5 --
+  US  sends Kangaskhan-Mega (108/212)
+  OPP Raichu: Protect -> OPP Raichu
+  US  Farigiraf: Psychic -> OPP Raichu
+      OPP Raichu protected
+  OPP Farigiraf: Psychic -> US Kangaskhan
+      US  Kangaskhan -> 29/212
+      OPP Farigiraf -> 54/100 [item: Life Orb]
+-- turn 6 --
+  OPP sends Meganium (100/100)
+  US  sends Drampa (51/185)
+  OPP Farigiraf: Expanding Force -> US Drampa
+      US  Drampa -> 0 fnt
+      US  Drampa FAINTED
+      OPP Farigiraf -> 44/100 [item: Life Orb]
+  US  Farigiraf: Psychic -> OPP Meganium
+      OPP Meganium -> 59/100
+  US  sends Kangaskhan-Mega (29/212)
+-- turn 7 --
+  OPP Farigiraf: Protect -> OPP Farigiraf
+  OPP Meganium: Solar Beam
+  US  Kangaskhan: Crunch -> OPP Farigiraf
+      OPP Farigiraf protected
+  US  Farigiraf: Psychic -> OPP Meganium
+      OPP Meganium -> 23/100
+-- turn 8 --
+  OPP Meganium: Solar Beam -> US Kangaskhan
+      US  Kangaskhan -> 0 fnt
+      US  Kangaskhan FAINTED
+  OPP Farigiraf: Expanding Force -> US Farigiraf
+      US  Farigiraf -> 188/224
+      OPP Farigiraf -> 34/100 [item: Life Orb]
+  US  Farigiraf: Psychic -> OPP Meganium
+      OPP Meganium -> 0 fnt
+      OPP Meganium FAINTED
+  OPP sends Raichu (61/100)
+-- turn 9 --
+  OPP Raichu: Protect -> OPP Raichu
+  OPP Farigiraf: Expanding Force -> US Farigiraf
+      US  Farigiraf -> 153/224
+      OPP Farigiraf -> 24/100 [item: Life Orb]
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+-- turn 10 --
+  US  Farigiraf: Psychic -> OPP Raichu
+      OPP Raichu -> 12/100
+  OPP Raichu: Focus Blast -> US Farigiraf
+      US  Farigiraf -> 109/224
+  OPP Farigiraf: Trick Room -> OPP Farigiraf
+-- turn 11 --
+  OPP Raichu: Protect -> OPP Raichu
+  OPP Farigiraf: Psychic -> US Farigiraf
+      US  Farigiraf -> 70/224
+      OPP Farigiraf -> 14/100 [item: Life Orb]
+  US  Farigiraf: Psychic -> OPP Raichu
+      OPP Raichu protected
+-- turn 12 --
+  OPP Raichu: Zap Cannon -> US Farigiraf
+      miss: OPP Raichu
+  OPP Farigiraf: Psychic -> US Farigiraf
+      US  Farigiraf -> 31/224
+      OPP Farigiraf -> 4/100 [item: Life Orb]
+  US  Farigiraf: Psychic -> OPP Raichu
+      OPP Raichu -> 0 fnt
+      OPP Raichu FAINTED
+-- turn 13 --
+  OPP Farigiraf: Expanding Force -> US Farigiraf
+      US  Farigiraf -> 0 fnt
+      US  Farigiraf FAINTED
+      OPP Farigiraf -> 0 fnt [item: Life Orb]
+      OPP Farigiraf FAINTED
+== winner: tfb1708864
+
+##### vs Indeedee-F, Volcarona, Salamence, Basculegion, Kingambit, Sneasler - WIN
+  US  sends Staraptor (189/189)
+  US  sends Kangaskhan (212/212)
+  OPP sends Indeedee-F (100/100)
+  OPP sends Volcarona (100/100)
+      OPP Indeedee atk -1
+      OPP Volcarona atk -1
+Psychic Terrain starts
+-- turn 1 --
+  OPP sends Basculegion (100/100)
+      US  Staraptor MEGA EVOLVED
+  OPP Indeedee: Follow Me -> OPP Indeedee
+  US  Staraptor: Brave Bird -> OPP Indeedee
+      OPP Indeedee -> 38/100
+      US  Staraptor -> 158/189 [item: Rocky Helmet]
+      US  Staraptor -> 122/189 [Recoil]
+  US  Kangaskhan: Double-Edge -> OPP Indeedee
+      OPP Indeedee -> 0 fnt
+      US  Kangaskhan -> 177/212 [item: Rocky Helmet]
+      OPP Indeedee FAINTED
+      US  Kangaskhan -> 155/212 [Recoil]
+  OPP sends Salamence (100/100)
+      US  Staraptor atk +1
+      fail: US  Kangaskhan
+-- turn 2 --
+      OPP Salamence MEGA EVOLVED
+  OPP Basculegion: Wave Crash -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+      OPP Basculegion -> 79/100 [Recoil]
+  OPP Salamence: Hyper Voice -> US Kangaskhan
+      US  Kangaskhan -> 32/212
+  US  Kangaskhan: Double-Edge -> OPP Basculegion
+      OPP Basculegion -> 12/100
+      US  Kangaskhan -> 0 fnt [Recoil]
+      US  Kangaskhan FAINTED
+  US  sends Drampa (185/185)
+  US  sends Farigiraf (224/224)
+      US  Farigiraf spd +1
+-- turn 3 --
+  US  Drampa: Protect -> US Drampa
+  OPP Basculegion: Wave Crash -> US Farigiraf
+      US  Farigiraf -> 84/224
+      OPP Basculegion -> 0 fnt [Recoil]
+      OPP Basculegion FAINTED
+  OPP Salamence: Draco Meteor -> US Drampa
+      US  Drampa protected
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+  OPP sends Volcarona (100/100)
+-- turn 4 --
+  US  Drampa: Draco Meteor -> OPP Salamence
+      OPP Salamence -> 0 fnt
+      US  Drampa spa -2
+      OPP Salamence FAINTED
+      US  Drampa -> 167/185 [item: Life Orb]
+  US  Farigiraf: Psychic -> OPP Volcarona
+      OPP Volcarona -> 52/100
+  OPP Volcarona: Struggle Bug -> US Drampa
+      US  Drampa -> 128/185
+      US  Farigiraf -> 36/224
+      US  Drampa spa -1
+      US  Farigiraf spa -1
+-- turn 5 --
+  US  Drampa: Draco Meteor -> OPP Volcarona
+      OPP Volcarona -> 11/100
+      US  Drampa spa -2
+      US  Drampa -> 110/185 [item: Life Orb]
+  US  Farigiraf: Psychic -> OPP Volcarona
+      OPP Volcarona -> 0 fnt
+      OPP Volcarona FAINTED
+== winner: tfa5eb673
+
+##### vs Golisopod, Pelipper, Basculegion-F, Archaludon, Blaziken, Raichu - WIN
+  US  sends Staraptor (189/189)
+  US  sends Kangaskhan (212/212)
+  OPP sends Golisopod (100/100)
+  OPP sends Raichu (100/100)
+      OPP Golisopod atk -1
+      OPP Raichu atk -1
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Golisopod MEGA EVOLVED
+  OPP Golisopod: Protect -> OPP Golisopod
+  OPP Raichu: Fake Out -> US Kangaskhan
+      US  Kangaskhan -> 199/212
+      US  Kangaskhan can't move (flinch)
+  US  Staraptor: Close Combat -> OPP Raichu
+      OPP Raichu -> 9/100
+      US  Staraptor def +1
+      US  Staraptor spd +1
+-- turn 2 --
+  OPP sends Pelipper (100/100)
+      weather: RainDance
+  US  Staraptor: Brave Bird -> OPP Golisopod
+      OPP Golisopod -> 60/100
+      US  Staraptor -> 169/189 [Recoil]
+  US  Kangaskhan: Crunch -> OPP Pelipper
+      OPP Pelipper -> 63/100
+  OPP Golisopod: Leech Life -> US Kangaskhan
+      US  Kangaskhan -> 106/212
+      OPP Golisopod healed -> 91/100
+-- turn 3 --
+  OPP sends Basculegion-F (100/100)
+  US  sends Drampa (185/185)
+  US  Staraptor: Brave Bird -> OPP Basculegion
+      OPP Basculegion -> 34/100
+      US  Staraptor -> 126/189 [Recoil]
+  OPP Golisopod: Iron Head -> US Drampa
+      US  Drampa -> 92/185
+-- turn 4 --
+  OPP sends Pelipper (63/100)
+  US  Drampa: Protect -> US Drampa
+  US  Staraptor: Brave Bird -> OPP Pelipper
+      OPP Pelipper -> 0 fnt
+      OPP Pelipper FAINTED
+      US  Staraptor -> 98/189 [Recoil]
+  OPP Golisopod: Leech Life -> US Drampa
+      US  Drampa protected
+  OPP sends Basculegion-F (34/100)
+-- turn 5 --
+  US  sends Kangaskhan (106/212)
+  OPP Basculegion: Ice Beam -> US Kangaskhan
+      US  Kangaskhan -> 50/212
+  US  Staraptor: Brave Bird -> OPP Basculegion
+      OPP Basculegion -> 0 fnt
+      OPP Basculegion FAINTED
+      US  Staraptor -> 76/189 [Recoil]
+  OPP Golisopod: Iron Head -> US Staraptor
+      US  Staraptor -> 25/189
+  OPP sends Raichu (9/100)
+-- turn 6 --
+  US  Staraptor: Protect -> US Staraptor
+  OPP Raichu: Fake Out -> US Staraptor
+      US  Staraptor protected
+  US  Kangaskhan: Fake Out -> OPP Raichu
+      OPP Raichu -> 0 fnt
+      OPP Raichu FAINTED
+  OPP Golisopod: Leech Life -> US Kangaskhan
+      US  Kangaskhan -> 0 fnt
+      OPP Golisopod healed -> 100/100
+      US  Kangaskhan FAINTED
+  US  sends Drampa (92/185)
+-- turn 7 --
+  US  Staraptor: Brave Bird -> OPP Golisopod
+      OPP Golisopod -> 58/100
+      US  Staraptor -> 4/189 [Recoil]
+  OPP Golisopod: Iron Head -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+  US  Drampa: Earth Power -> OPP Golisopod
+      OPP Golisopod -> 9/100
+      US  Drampa -> 74/185 [item: Life Orb]
+  US  sends Farigiraf (224/224)
+-- turn 8 --
+  US  Drampa: Protect -> US Drampa
+  OPP Golisopod: Iron Head -> US Drampa
+      US  Drampa protected
+  US  Farigiraf: Psychic -> OPP Golisopod
+      OPP Golisopod -> 0 fnt
+      OPP Golisopod FAINTED
+== winner: tfa5eb673
+

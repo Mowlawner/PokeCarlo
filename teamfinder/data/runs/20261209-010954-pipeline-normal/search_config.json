@@ -1,0 +1,19 @@
+{
+  "population": 12,
+  "offspring": 16,
+  "immigrants": 4,
+  "generations": 3,
+  "opponents_per_round": 12,
+  "games": 1,
+  "eta": 2.0,
+  "neighbor_share": 0.4,
+  "tournament": 3,
+  "final_top": 5,
+  "heldout_opponents": 150,
+  "heldout_games": 2,
+  "heldout_seed": 9001,
+  "seed": 0,
+  "workers": 8,
+  "pairs": 6,
+  "policy": "greedy"
+}

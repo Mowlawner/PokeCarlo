@@ -1,0 +1,281 @@
+"""Evolutionary team search with successive halving against fresh opponents.
+
+Each generation:
+  * offspring from tournament-selected parents, via `neighbor` or `mutate`, plus a few
+    fresh immigrants from the generator;
+  * successive halving: every round draws *fresh* usage-sampled opponents (never the
+    held-out pool), all surviving candidates play the same opponents 1-2 games each,
+    the top 1/eta survive, until the population size is reached.
+Scores accumulate over every game a team has played (opponents are i.i.d. draws from the
+usage distribution, so records from different rounds are comparable). Final results
+are reported on a held-out pool that the search never saw.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import random
+import time
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+from . import showdown
+from .battle import PolicyContext, policy_context
+from .battlepool import Job, ProcessBattlePool
+from .config import RunConfig
+from .constraints import NO_CONSTRAINTS
+from .evaluate import EvalResult, MatchupStat, OpponentPool, ResultCache, policy_version, team_hash
+from .generator import GenerationError, TeamSampler
+from .pool import CandidatePool
+from .stats import UsageStats
+from .teams import Team, format_team_file
+
+
+@dataclass
+class SearchConfig:
+    population: int = 16
+    offspring: int = 24
+    immigrants: int = 4
+    generations: int = 5
+    opponents_per_round: int = 16     # fresh opponents per halving round
+    games: int = 1                    # games per (team, opponent) during search
+    eta: float = 2.0                  # halving factor
+    neighbor_share: float = 0.4       # offspring via neighbor (rest via mutate)
+    tournament: int = 3
+    final_top: int = 5
+    heldout_opponents: int = 150
+    heldout_games: int = 2
+    heldout_seed: int = 9001
+    seed: int = 0
+    workers: int = 8
+    pairs: int = 6
+    policy: str = "greedy"
+
+    def games_per_generation(self) -> int:
+        n = self.population + self.offspring + self.immigrants
+        total = 0
+        while True:
+            total += n * self.opponents_per_round * self.games
+            if n <= self.population:
+                return total
+            n = max(self.population, math.ceil(n / self.eta))
+
+    def heldout_games_per_team(self) -> int:
+        return self.heldout_opponents * self.heldout_games
+
+
+@dataclass
+class Record:
+    team: Team
+    wins: float = 0.0
+    games: int = 0
+    born: int = 0
+    origin: str = "init"
+
+    @property
+    def score(self) -> float:
+        return (self.wins + 1) / (self.games + 2)      # Beta(1,1) posterior mean
+
+
+class OpponentStream:
+    """Fresh legal opponents from the unconstrained usage prior (top Pokémon included)."""
+
+    def __init__(self, ctx: PolicyContext, seed: int, exclude: set = frozenset()):
+        self.sampler = TeamSampler(ctx.prior, NO_CONSTRAINTS)
+        self.rng = random.Random(seed)
+        self.exclude = set(exclude)
+        self.drawn = 0
+
+    def draw(self, n: int) -> list[Team]:
+        out = []
+        while len(out) < n:
+            t = self.sampler.sample(self.rng, name=f"stream-{self.drawn}")
+            if t.key() in self.exclude:
+                continue
+            self.exclude.add(t.key())
+            self.drawn += 1
+            out.append(t)
+        return out
+
+
+@dataclass
+class SearchResult:
+    finalists: list[EvalResult]
+    baselines: list[EvalResult]
+    history: list[dict]
+    search_games: int
+    heldout_games: int
+    seconds: float
+    records: dict = field(default_factory=dict, repr=False)
+
+
+def batch_evaluate(bp: ProcessBattlePool, teams: list[Team], opponents: list[Team], games: int,
+                   fmt: str, policy_id: str, cache: ResultCache | None = None) -> tuple[list[EvalResult], int]:
+    """Every team vs every opponent, `games` each, in parallel; cached per (team, opponent)."""
+    cache = cache or ResultCache()
+    jobs, have = [], {}
+    for ti, t in enumerate(teams):
+        th = team_hash(t)
+        for oi, o in enumerate(opponents):
+            w, l, tie = cache.get(fmt, policy_id, th, team_hash(o))
+            have[(ti, oi)] = [w, l, tie]
+            need = games - (w + l + tie)
+            if need > 0:
+                jobs.append(Job(t, o, need, (ti, oi)))
+    for r in bp.run(jobs) if jobs else []:
+        ti, oi = r.tag
+        cache.add(fmt, policy_id, team_hash(teams[ti]), team_hash(opponents[oi]), r.wins, r.losses, r.ties)
+        h = have[(ti, oi)]
+        h[0] += r.wins
+        h[1] += r.losses
+        h[2] += r.ties
+    out = []
+    for ti, t in enumerate(teams):
+        ms = [MatchupStat(o, have[(ti, oi)][0] + 0.5 * have[(ti, oi)][2], sum(have[(ti, oi)]))
+              for oi, o in enumerate(opponents)]
+        out.append(EvalResult(t, ms, new_games=0))
+    return out, sum(j.games for j in jobs)
+
+
+def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), baselines: list[Team] = (),
+               log=print, run_dir: Path | None = None, cache: ResultCache | None = None) -> SearchResult:
+    t_start = time.perf_counter()
+    spec = cfg.spec
+    showdown.ensure_server()
+    ctx = policy_context(spec)
+    dex = ctx.dex
+    pool = CandidatePool.build(UsageStats.load(spec.stats), dex, cfg.constraints, include_unused=cfg.include_unused)
+    sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate)
+    rng = random.Random(sc.seed)
+    heldout = OpponentPool.sample(ctx, sc.heldout_opponents, seed=sc.heldout_seed, format_id=spec.sim_format)
+    stream = OpponentStream(ctx, seed=sc.seed * 7919 + 17, exclude={t.key() for t in heldout.teams})
+    policy_id = f"{policy_version(sc.policy)}/vs/{policy_version(sc.policy)}"
+
+    records: dict[tuple, Record] = {}
+
+    def add(team: Team, gen: int, origin: str) -> Record:
+        r = records.get(team.key())
+        if r is None:
+            r = records[team.key()] = Record(team, born=gen, origin=origin)
+        return r
+
+    population: list[Record] = []
+    for s in seeds:
+        if not sampler.is_legal(s):
+            population.append(add(s, 0, "seed"))
+        else:
+            log(f"seed {s.name!r} skipped: {sampler.is_legal(s)[:2]}")
+    while len(population) < sc.population:
+        population.append(add(sampler.sample(rng, name=f"g0-{len(population)}"), 0, "init"))
+
+    history: list[dict] = []
+    search_games = 0
+    with ProcessBattlePool(spec, workers=sc.workers, pairs=sc.pairs, policy=sc.policy, seed=sc.seed) as bp:
+        for gen in range(1, sc.generations + 1):
+            t_gen = time.perf_counter()
+            children: list[Record] = []
+            tries = 0
+            while len(children) < sc.offspring and tries < sc.offspring * 5:
+                tries += 1
+                parent = max(rng.sample(population, min(sc.tournament, len(population))), key=lambda r: r.score)
+                try:
+                    if rng.random() < sc.neighbor_share:
+                        child, op = sampler.neighbor(parent.team, rng, name=f"g{gen}-{len(children)}"), "neighbor"
+                    else:
+                        child, desc = sampler.mutate(parent.team, rng, name=f"g{gen}-{len(children)}")
+                        op = "mutate " + desc
+                except GenerationError:
+                    continue
+                if child.key() in records:
+                    continue
+                children.append(add(child, gen, f"{op} of {parent.team.name}"))
+            immigrants = [add(sampler.sample(rng, name=f"g{gen}-imm{i}"), gen, "immigrant")
+                          for i in range(sc.immigrants)]
+            survivors = list({r.team.key(): r for r in population + children + immigrants}.values())
+            rounds = []
+            while True:
+                opps = stream.draw(sc.opponents_per_round)
+                jobs = [Job(r.team, o, sc.games, r.team.key()) for r in survivors for o in opps]
+                for res in bp.run(jobs):
+                    rec = records[res.tag]
+                    rec.wins += res.wins + 0.5 * res.ties
+                    rec.games += res.games
+                search_games += len(jobs) * sc.games
+                rounds.append(len(survivors))
+                survivors.sort(key=lambda r: -r.score)
+                if len(survivors) <= sc.population:
+                    break
+                survivors = survivors[:max(sc.population, math.ceil(len(survivors) / sc.eta))]
+            population = survivors[:sc.population]
+            best = population[0]
+            species = {s.species for r in population for s in r.team.sets}
+            h = {"generation": gen, "rounds": rounds, "best": best.team.name, "best_score": round(best.score, 3),
+                 "best_games": best.games, "mean_score": round(sum(r.score for r in population) / len(population), 3),
+                 "new_in_population": sum(r.born == gen for r in population), "distinct_species": len(species),
+                 "games": search_games, "seconds": round(time.perf_counter() - t_gen, 1)}
+            history.append(h)
+            log(f"gen {gen}: rounds {rounds} | best {best.team.name} {best.score:.3f} over {best.games} games | "
+                f"mean {h['mean_score']:.3f} | {h['new_in_population']} new | {len(species)} species | "
+                f"{h['seconds']}s")
+
+        # finalists: best by score among teams with a meaningful number of games
+        min_games = sc.opponents_per_round * sc.games * 2
+        ranked = sorted((r for r in records.values() if r.games >= min_games), key=lambda r: -r.score)
+        finalists = [r.team for r in ranked[:sc.final_top]]
+        named = [Team(t.sets, name=f"Top {i + 1} ({t.name})", format=spec.sim_format, folder="Search")
+                 for i, t in enumerate(finalists)]
+        log(f"held-out evaluation: {len(named)} finalists + {len(baselines)} baselines x "
+            f"{sc.heldout_opponents} opponents x {sc.heldout_games} games")
+        evals, new = batch_evaluate(bp, named + list(baselines), heldout.teams, sc.heldout_games,
+                                    spec.sim_format, policy_id, cache)
+    result = SearchResult(evals[:len(named)], evals[len(named):], history, search_games, new,
+                          time.perf_counter() - t_start, records)
+    if run_dir:
+        save_run(run_dir, cfg, sc, result)
+    return result
+
+
+THROUGHPUT_FILE = showdown.CACHE_DIR / "throughput.json"
+
+
+def measured_throughput(default: float = 80.0) -> tuple[float, bool]:
+    """Battles/s from the last run (True) or a default guess (False)."""
+    try:
+        return float(json.loads(THROUGHPUT_FILE.read_text())["battles_per_second"]), True
+    except (OSError, ValueError, KeyError):
+        return default, False
+
+
+def record_throughput(games: int, seconds: float) -> None:
+    if games and seconds > 0:
+        THROUGHPUT_FILE.write_text(json.dumps({"battles_per_second": round(games / seconds, 1)}))
+
+
+def estimate(sc: SearchConfig, n_baselines: int, ablate: int, exploit: int,
+             selection_opponents: int = 40, n_alts: int = 10, robust_opponents: int = 60,
+             robust_variants: int = 4) -> dict:
+    search = sc.generations * sc.games_per_generation()
+    heldout = (sc.final_top + n_baselines) * sc.heldout_games_per_team()
+    abl = ablate * 6 * (n_alts * selection_opponents + sc.heldout_games_per_team())
+    expl = exploit_games(exploit + n_baselines, robust_opponents, robust_variants) if exploit else 0
+    rate, measured = measured_throughput()
+    total = search + heldout + abl + expl
+    return {"search": search, "heldout": heldout, "ablation": abl, "exploit_check": expl, "total": total,
+            "battles_per_second": rate, "measured": measured, "minutes": total / rate / 60}
+
+
+def exploit_games(teams: int, opponents: int, variants: int, games: int = 2) -> int:
+    return teams * opponents * games * (variants + 1)
+
+
+def save_run(run_dir: Path, cfg: RunConfig, sc: SearchConfig, result: SearchResult) -> None:
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "search_config.json").write_text(json.dumps(asdict(sc), indent=2))
+    (run_dir / "run_config.txt").write_text(repr(cfg))
+    (run_dir / "history.json").write_text(json.dumps(result.history, indent=2))
+    (run_dir / "finalists.txt").write_text(format_team_file([e.team for e in result.finalists]))
+    rows = [{"team": e.team.name, "heldout_rate": round(e.rate, 4), "ci": [round(x, 4) for x in e.ci],
+             "games": e.games, "kind": kind}
+            for kind, es in (("finalist", result.finalists), ("baseline", result.baselines)) for e in es]
+    (run_dir / "heldout.json").write_text(json.dumps(rows, indent=2))
