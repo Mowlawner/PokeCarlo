@@ -92,3 +92,84 @@ def illusion_weight(displayed: Sequence[str], hidden_users: int, n_brought_left:
         else:
             out.append(min(1.0, hidden_users / max(n_brought_left, 1)))
     return [0.0 if not sp else w for sp, w in zip(displayed, out)]
+
+
+# ---- archetype play: heuristics shared by both sides, not per-team scripts -------------------------------
+
+TRAP_ABILITIES = {"shadowtag", "arenatrap", "magnetpull"}
+TRAP_MOVES = {"meanlook", "block", "spiritshackle", "anchorshot", "jawlock", "thousandwaves", "octolock"}
+MOVE_TRAP_P = 0.7                   # a trapping move that is still to be used lands this often
+SCREEN_TURNS = 2.0                  # screens last 5 turns; count the first couple as ours
+SCREEN_REDUCTION = 1 / 3            # doubles: damage x2/3
+PERISH_COST = 0.15                  # per Pokemon of ours that also gets the counter, if it can leave
+PERISH_STUCK_COST = 0.5             # ... if it cannot
+SETUP_COVER = 0.7                   # share of a setup move's unrealised value a redirector secures
+SETTER_COVER_FAKE_OUT = 0.3         # Fake Out beside a Tailwind / Trick Room setter
+STALL_PERISH = 0.35                 # Protect value per trapped foe that is counting down
+STALL_FIELD = 0.18                  # Protect while a hostile Trick Room / Tailwind runs out
+
+
+def _trap_immune(foe) -> bool:
+    return "Ghost" in foe.types or foe.item == "shedshell"
+
+
+def trap_chance(trappers: Sequence[tuple[str, Sequence[str]]], foe) -> float:
+    """P(`foe` cannot switch out) given our actives as (ability, moves). Ghosts and Shed Shell always
+    escape. Shadow Tag / Arena Trap (grounded) / Magnet Pull (Steel) trap at once, a trapping move only
+    if we still get to use it."""
+    if _trap_immune(foe):
+        return 0.0
+    grounded = "Flying" not in foe.types and foe.ability != "levitate" and foe.item != "airballoon"
+    best = 0.0
+    for ability, moves in trappers:
+        if ability == "shadowtag" and foe.ability != "shadowtag":
+            best = 1.0
+        elif ability == "arenatrap" and grounded:
+            best = 1.0
+        elif ability == "magnetpull" and "Steel" in foe.types:
+            best = 1.0
+        elif TRAP_MOVES & set(moves):
+            best = max(best, MOVE_TRAP_P)
+    return best
+
+
+def perish_song_value(trap: Sequence[float], already: Sequence[bool], n_mine: int, can_leave: bool) -> float:
+    """Value of Perish Song: foes that cannot switch die in three turns, while our own Pokemon must
+    switch out or stall. `trap` is the trap chance per active foe, `already` whether it already counts down."""
+    fresh = [t for t, a in zip(trap, already) if not a]
+    if not fresh:
+        return -0.3
+    cost = (PERISH_COST if can_leave else PERISH_STUCK_COST) * n_mine
+    return 0.6 * sum(fresh) + 0.04 * len(fresh) - cost
+
+
+def perish_leave_value(my_counter: int | None, my_expiring: int, foe_expiring_trapped: int) -> float:
+    """Bonus for switching out a Pokemon whose Perish count is about to hit zero, unless we trade favourably:
+    more trapped foes expire this turn than Pokemon of ours."""
+    if my_counter is None or my_counter > 1:
+        return 0.0
+    return 0.0 if foe_expiring_trapped > my_expiring else 1.2
+
+
+def perish_stall_value(foe_counters: Sequence[int | None], trap: Sequence[float], succ: float) -> float:
+    """Protect while trapped foes count down: we only need to survive the turns."""
+    return succ * STALL_PERISH * sum(t for c, t in zip(foe_counters, trap) if c is not None and c > 0)
+
+
+def hostile_field_stall(hurts_us: bool, turns_left: int, succ: float) -> float:
+    """Protect to burn turns of an opposing Trick Room / Tailwind that favours the other side."""
+    if not hurts_us or turns_left <= 1:
+        return 0.0
+    return succ * STALL_FIELD * min(turns_left, 4) / 4
+
+
+def screens_value(incoming_total: float, category_share: float) -> float:
+    """Reflect / Light Screen / Aurora Veil are worth the damage they shave off the next few turns.
+    `incoming_total` is the foes' predicted damage on our actives, `category_share` the share of it the
+    screen covers (1.0 for Aurora Veil)."""
+    return min(0.8, max(0.1, SCREEN_REDUCTION * SCREEN_TURNS * incoming_total * category_share))
+
+
+def setup_cover_bonus(setup_raw: float, setup_taken: float) -> float:
+    """A redirector protects the setter, so the part of the setup value that danger discounting removed comes back."""
+    return SETUP_COVER * max(0.0, setup_raw - setup_taken)

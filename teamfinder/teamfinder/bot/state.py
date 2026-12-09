@@ -239,6 +239,16 @@ class BattleView:
         sc = self.battle.side_conditions if mine else self.battle.opponent_side_conditions
         return SideCondition.TAILWIND in sc
 
+    def field_turns_left(self, kind: str) -> int:
+        """Turns left (this one included) of Trick Room (5 turns) or Tailwind (4); both sides' Tailwind count."""
+        turn = self.battle.turn
+        if kind == "trickroom":
+            started = getattr(self.battle.fields, "get", lambda k: None)(Field.TRICK_ROOM)
+            return 0 if started is None else max(0, started + 5 - turn)
+        started = [t for sc in (self.battle.side_conditions, self.battle.opponent_side_conditions)
+                   for k, t in sc.items() if k == SideCondition.TAILWIND]
+        return max((max(0, t + 4 - turn) for t in started), default=0)
+
     def actives(self) -> list[MonView]:
         return [m for m in self.me + self.opp if m]
 
@@ -306,3 +316,17 @@ class BattleView:
                                    self.field_against(dfn), spread=spread)
             self._dmg_cache[key] = hit
         return hit
+
+
+def perish_counter(p: Pokemon) -> int | None:
+    """Turns of Perish Song left on a Pokemon (3, 2, 1: faints at the end of this turn if it stays), else None."""
+    from poke_env.battle import Effect
+    for n, e in ((0, Effect.PERISH0), (1, Effect.PERISH1), (2, Effect.PERISH2), (3, Effect.PERISH3)):
+        if e in getattr(p, "effects", {}):
+            return n
+    return None
+
+
+def is_trapped(p: Pokemon) -> bool:
+    from poke_env.battle import Effect
+    return bool({Effect.TRAPPED, Effect.PARTIALLY_TRAPPED, Effect.BIND, Effect.SNAP_TRAP} & set(getattr(p, "effects", {})))

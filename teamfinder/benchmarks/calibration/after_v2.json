@@ -1,0 +1,83 @@
+{
+  "format": "gen9championsvgc2026regmc",
+  "games_per_opponent": 100,
+  "policy": "greedy-7d86f73203/vs/greedy-7d86f73203",
+  "teams": {
+    "Search/Top 1": {
+      "overall": 63.416666666666664,
+      "ci": [
+        0.6065260215129751,
+        0.6609510286238536
+      ],
+      "games": 1200,
+      "by_opponent": {
+        "Charizard Tailwind": 13.0,
+        "Raichu Salamence": 95.0,
+        "Archaludon Rain": 87.0,
+        "Staraptor Raichu": 98.0,
+        "Volcarona Glimmora": 89.0,
+        "Sand": 81.0,
+        "Gengar Perish": 86.0,
+        "Blastoise Salamence": 40.0,
+        "Golisopod Raichu": 59.0,
+        "Sun TR": 97.0,
+        "Tailroom": 10.0,
+        "Snow": 6.0
+      },
+      "vs_lab": {
+        "overall_ours": 63.416666666666664,
+        "overall_lab": 30.9,
+        "gap": 32.516666666666666,
+        "mae": 39.666666666666664,
+        "spearman": 0.5709290716957521,
+        "pearson": 0.45597338285911526
+      }
+    },
+    "Fixtures/Sand": {
+      "overall": 49.833333333333336,
+      "ci": [
+        0.4700938197741917,
+        0.5265834839508166
+      ],
+      "games": 1200,
+      "by_opponent": {
+        "Charizard Tailwind": 11.0,
+        "Raichu Salamence": 53.0,
+        "Archaludon Rain": 28.0,
+        "Staraptor Raichu": 35.0,
+        "Volcarona Glimmora": 74.0,
+        "Sand": 92.0,
+        "Gengar Perish": 67.0,
+        "Blastoise Salamence": 42.0,
+        "Golisopod Raichu": 48.0,
+        "Sun TR": 77.0,
+        "Tailroom": 54.0,
+        "Snow": 17.0
+      },
+      "vs_lab": null
+    },
+    "Fixtures/Pest Control": {
+      "overall": 27.416666666666668,
+      "ci": [
+        0.24967721989646957,
+        0.3000974348421604
+      ],
+      "games": 1200,
+      "by_opponent": {
+        "Charizard Tailwind": 8.0,
+        "Raichu Salamence": 27.0,
+        "Archaludon Rain": 23.0,
+        "Staraptor Raichu": 22.0,
+        "Volcarona Glimmora": 3.0,
+        "Sand": 30.0,
+        "Gengar Perish": 3.0,
+        "Blastoise Salamence": 56.0,
+        "Golisopod Raichu": 98.0,
+        "Sun TR": 30.0,
+        "Tailroom": 14.0,
+        "Snow": 15.0
+      },
+      "vs_lab": null
+    }
+  }
+}

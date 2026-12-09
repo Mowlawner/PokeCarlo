@@ -29,7 +29,7 @@ from ..dex import Dex, to_id
 from ..pool import CandidatePool
 from ..teams import PokemonSet, Team
 from . import rules
-from .state import BattleView, MonView, SetGuesser
+from .state import BattleView, MonView, SetGuesser, is_trapped, perish_counter
 
 KO_BONUS = 0.6
 MEGA_BASE = 0.25          # value of the Mega's permanent upgrade beyond this turn
@@ -94,6 +94,9 @@ class Option:
     hh_dmg: dict[int, tuple[float, float]] = field(default_factory=dict)  # dmg if the partner Helping Hands
     switch_to: object = None
     blocks: dict[int, float] = field(default_factory=dict)   # Protect: foe slot -> threat it blocks
+    speed_setter: bool = False              # Tailwind / Trick Room that changes the turn order
+    setup_raw: float = 0.0                  # setup move's value if the user were safe
+    setup_got: float = 0.0                  # ... and what was counted after the danger discount
 
 
 @dataclass
@@ -104,6 +107,7 @@ class PreviewInfo:
 
 class GreedyPolicy:
     name = "greedy"
+    _setup_seen = None
 
     def __init__(self, dex: Dex, prior: CandidatePool, *, seed: int | None = None,
                  temperature: float = TEMPERATURE, switch_cost: float = SWITCH_COST,
@@ -493,6 +497,11 @@ class GreedyPolicy:
                 o.redirect_move = move
             o.helping = move == "helpinghand" and self._ally(view, i) is not None
             o.setup = move in SETUP_VALUE
+            if o.setup and self._setup_seen:
+                o.setup_raw, o.setup_got = self._setup_seen
+            if move in ("tailwind", "trickroom") and o.misc > 0.1:
+                o.speed_setter = o.setup = True
+            self._setup_seen = None
 
         # ---- Mega Evolution
         if mega:
@@ -546,7 +555,9 @@ class GreedyPolicy:
         if data.get("stallingMove"):
             succ = (1 / 3) ** me.poke.protect_counter
             return (succ * (incoming + KO_BONUS * danger) * self.protect_factor - PROTECT_COST
-                    + rules.low_hp_protect(me.hp_frac, danger, succ))
+                    + rules.low_hp_protect(me.hp_frac, danger, succ) + self._stall_value(view, i, succ))
+        if mid == "perishsong":
+            return self._perish_song_value(view, i, mega)
         if mid == "wideguard":
             spread_threat = sum(t[0] for (j, ii), t in threats.items() if t[3])
             return 0.6 * spread_threat - 0.05
@@ -566,12 +577,15 @@ class GreedyPolicy:
                 return -0.2
             if mid == "auroraveil" and view.weather != "snowscape":
                 return -0.5
-            return 0.45 if mid == "auroraveil" else 0.3
+            return self._screen_value(view, mid, threats, probs)
         if mid in SETUP_VALUE:
             stat = next(iter((data.get("boosts") or {"atk": 1})))
             if me.calc.boosts.get(stat, 0) >= 2:
                 return 0.0
-            return SETUP_VALUE[mid] * (1 - danger) * max(0.0, 1 - incoming)
+            raw = SETUP_VALUE[mid]
+            got = raw * (1 - danger) * max(0.0, 1 - incoming)
+            self._setup_seen = (raw, got)
+            return got
         if mid in HEAL_FRAC:
             missing = 1 - me.calc.cur_hp / max(me.calc.max_hp, 1)
             v = min(missing, HEAL_FRAC[mid]) * 0.8 * (1 - danger)
@@ -616,6 +630,60 @@ class GreedyPolicy:
                 return rules.speed_drop_value(True, 1, acc)      # a slower foe moves first under Trick Room
             return 0.1 * acc
         return 0.01
+
+    # ---- archetype play (general heuristics, shared by both sides) ---------------------------------
+    def _trappers(self, view: BattleView, i: int, mega: bool) -> list[tuple[str, tuple[str, ...]]]:
+        out = []
+        for k, m in enumerate(view.me):
+            if m:
+                out.append((m.as_calc(mega and k == i).ability, m.moves))
+        return out
+
+    def _foe_trap(self, view: BattleView, foe: MonView, trappers) -> float:
+        return 1.0 if is_trapped(foe.poke) else rules.trap_chance(trappers, foe.as_calc(bool(foe.mega_calc)))
+
+    def _perish_song_value(self, view: BattleView, i: int, mega: bool) -> float:
+        trappers = self._trappers(view, i, mega)
+        foes = [f for f in view.opp if f]
+        trap = [self._foe_trap(view, f, trappers) for f in foes]
+        already = [perish_counter(f.poke) is not None for f in foes]
+        can_leave = bool(view.my_bench)
+        return rules.perish_song_value(trap, already, sum(1 for m in view.me if m), can_leave)
+
+    def _stall_value(self, view: BattleView, i: int, succ: float) -> float:
+        """Extra Protect value when waiting is the plan: trapped foes counting down, or a hostile speed field."""
+        trappers = self._trappers(view, i, False)
+        foes = [f for f in view.opp if f]
+        v = rules.perish_stall_value([perish_counter(f.poke) for f in foes],
+                                     [self._foe_trap(view, f, trappers) for f in foes], succ)
+        mine = [m.spe for m in view.me if m]
+        theirs = [f.spe for f in foes]
+        if mine and theirs:
+            avg_m, avg_f = sum(mine) / len(mine), sum(theirs) / len(theirs)
+            if view.trick_room:
+                v += rules.hostile_field_stall(avg_m > avg_f, view.field_turns_left("trickroom"), succ)
+            elif view.tailwind(False) and not view.tailwind(True):
+                v += rules.hostile_field_stall(avg_m < avg_f, view.field_turns_left("tailwind"), succ)
+        return v
+
+    def _screen_value(self, view: BattleView, mid: str, threats, probs) -> float:
+        incoming = sum(self._incoming(threats, probs, i) for i, m in enumerate(view.me) if m)
+        share = 1.0
+        if mid != "auroraveil":
+            cat = "Physical" if mid == "reflect" else "Special"
+            moves = [self.dex.moves.get(m, {}) for f in view.opp if f for m in f.moves]
+            dmg = [d for d in moves if d.get("category") in ("Physical", "Special")]
+            share = (sum(1 for d in dmg if d["category"] == cat) / len(dmg)) if dmg else 0.5
+        return rules.screens_value(incoming, share)
+
+    def _perish_switch_bonus(self, view: BattleView, i: int) -> float:
+        cur = view.me[i]
+        mine = perish_counter(cur.poke)
+        expiring = sum(1 for m in view.me if m and perish_counter(m.poke) is not None and perish_counter(m.poke) <= 1)
+        trappers = self._trappers(view, i, False)
+        foes_exp = sum(1 for f in view.opp if f and (perish_counter(f.poke) or 9) <= 1
+                       and self._foe_trap(view, f, trappers) >= 0.99)
+        return rules.perish_leave_value(mine, expiring, foes_exp)
 
     def _speed_control_value(self, view: BattleView, *, tailwind: bool = False, trick_room: bool = False) -> float:
         mine = [m for m in view.me + view.my_bench if m]
@@ -670,7 +738,8 @@ class GreedyPolicy:
             if foe:
                 t = self._best_threat(view, foe, cand, my_abilities, bool(foe.mega_calc))
                 in_pred += probs.get((j, i), 0) * (t[0] + KO_BONUS * t[1])
-        return (in_cur - in_pred) + 0.5 * (off_new - off_cur) - self.switch_cost
+        return ((in_cur - in_pred) + 0.5 * (off_new - off_cur) - self.switch_cost
+                + self._perish_switch_bonus(view, i))
 
     # ==================================================================== choosing
     def _joint_value(self, a: Option, b: Option, weights: dict[int, float], view: BattleView) -> float:
@@ -699,9 +768,13 @@ class GreedyPolicy:
             if red.redirect_move and other.kind in ("move", "switch") and not other.protects:
                 partner_ko, threat_p, self_ko = self._redir.get((red.slot, red.redirect_move), (0, 0, 1))
                 if (partner_ko >= REDIRECT_KO or other.setup) and self_ko < REDIRECT_SELF_KO:
-                    v += 0.8 * threat_p + (0.3 if other.setup else 0.0)
+                    v += 0.8 * threat_p + (0.3 if other.setup else 0.0) + rules.setup_cover_bonus(
+                        other.setup_raw, other.setup_got)
                 else:
                     v -= 0.15
+        for setter, other in ((a, b), (b, a)):
+            if setter.speed_setter and other.move == "fakeout" and other.dmg:
+                v += rules.SETTER_COVER_FAKE_OUT      # Fake Out keeps the setter safe while it sets
         for j in set(dmg_a) | set(dmg_b):
             ea, pa = dmg_a.get(j, (0.0, 0.0))
             eb, pb = dmg_b.get(j, (0.0, 0.0))

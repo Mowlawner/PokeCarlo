@@ -217,6 +217,18 @@ One-turn lookahead, scored in units of "one opposing Pokémon's HP":
     its moves. poke-env reports the disguise as the active Pokémon, so without this the bot trusts it
   - one Mega per side is enforced by the team-preview designation and the joint-action check, and
     the opponent is not assumed to Mega again once it has
+  - *archetype play* (general rules in `bot/rules.py`, the same for both sides, no per-team scripts):
+    - **Perish Song** is worth its value only against foes that cannot switch (Shadow Tag, Arena
+      Trap, Magnet Pull, or a trapping move; Ghosts and Shed Shell escape). A Pokémon at Perish 1
+      switches out unless more trapped foes than ours expire that turn, and Protect gains value
+      while trapped foes count down
+    - **Protect stalling** also applies to an opposing Trick Room or Tailwind that favours the
+      other side while turns remain
+    - **Screens** are valued by the damage they would shave off the foes' predicted attacks (Reflect
+      by the share of physical moves, Light Screen by special)
+    - **Tailwind / Trick Room** setters are flagged: Fake Out beside one earns a cover bonus, and a
+      redirector beside a setter or setup sweeper (Shell Smash, Dragon Dance) gets the danger-discounted
+      part of the setup value back
 
 ## Battle Lab benchmark
 
@@ -233,7 +245,7 @@ sheets with stat points (Blastoise Salamence, Sun TR) and ten open team sheets w
   Charizard Blaze and Gardevoir Trace on team 10) stay as listed and are recorded as `"placeholder"`
 
 ```bash
-.venv/bin/python -m teamfinder eval --pool battle-lab Sand "Pest Control" "Top 1 (reconstructed)" --games 100 \
+.venv/bin/python -m teamfinder eval --pool battle-lab Sand "Pest Control" "Search/Top 1" --games 100 \
     --json benchmarks/calibration/run.json
 ```
 

@@ -106,7 +106,7 @@ def test_fill_prefers_the_sheet_nature_then_the_forme_then_pikalytics():
 # ---- comparison with the lab ---------------------------------------------------------------------------
 
 def test_lab_reference_matches_the_users_numbers():
-    ref = bm.lab_reference("Search/Top 1 (reconstructed)")
+    ref = bm.lab_reference("Search/Top 1")
     assert ref["overall"] == 30.9
     assert sum(ref["by_opponent"].values()) / 12 == pytest.approx(30.9, abs=0.05)   # the lab overall is the mean
     assert bm.lab_reference("Fixtures/Sand") is None
