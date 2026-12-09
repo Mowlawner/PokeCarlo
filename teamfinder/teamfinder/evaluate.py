@@ -150,7 +150,7 @@ class EvalResult:
 
 class Evaluator:
     def __init__(self, spec: FormatSpec, ctx: PolicyContext, opponents: OpponentPool, *,
-                 policy: str = "greedy", opponent_policy: str | None = None, games_per_opponent: int = 4,
+                 policy: str = "greedy", opponent_policy: str | None = None, games_per_opponent: int = 2,
                  concurrency: int = 10, cache: ResultCache | None = None, seed: int = 0):
         self.spec = spec
         self.ctx = ctx

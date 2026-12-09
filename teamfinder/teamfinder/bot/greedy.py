@@ -32,14 +32,23 @@ from .state import BattleView, MonView, SetGuesser
 
 KO_BONUS = 0.6
 MEGA_BASE = 0.25          # value of the Mega's permanent upgrade beyond this turn
-HOLD_MARGIN = 0.25        # bench Mega must be this much better to hold the active's stone
-HOLD_PENALTY = 0.4
+HOLD_PENALTY = 1.0        # a non-designated Mega holds its stone while the designated one can still use it
 SWITCH_COST = 0.25
 PROTECT_COST = 0.05
 FOE_PROTECT_P = 0.2       # chance a foe with an unused Protect protects this turn
 PROTECT_FACTOR = 0.5      # Protect delays damage rather than preventing it ...
 PROTECT_TEMPO = 0.5       # ... unless the partner removes that attacker this turn
 FOE_ATTACKS_P = 0.6       # chance a foe uses a damaging move (Sucker Punch / Thunderclap)
+TEMPERATURE = 0.08        # softmax temperature over joint-action values (HP-fraction units)
+TOP_K = 8                 # softmax only over the best K joint actions
+REDIRECT_KO = 0.3         # partner KO risk (redirectable attacks) that justifies redirection
+REDIRECT_SELF_KO = 0.5    # don't redirect if this likely to be KO'd by attacks redirection can't stop
+HH_KO_GAIN = 0.25         # Helping Hand must raise the partner's KO chance by this much ...
+NO_ATTACK = 0.15          # ... unless the user's best attack is worth less than this
+FELL_STINGER_KO = 0.35    # value of +3 Atk on a KO
+FEINT_BREAK = 0.4         # value per unit of protect probability Feint breaks through
+UNREDIRECTABLE_ABILITIES = {"stalwart", "propellertail"}
+UNREDIRECTABLE_MOVES = {"snipeshot"}
 WEATHER_SETTERS = {"drought": "sun", "drizzle": "rain", "sandstream": "sand", "snowwarning": "snow",
                    "megasol": "sun"}
 WEATHER_ABUSERS = {"sun": {"chlorophyll", "solarpower", "protosynthesis", "flowergift", "harvest"},
@@ -78,8 +87,10 @@ class Option:
     ally_dmg: float = 0.0
     misc: float = 0.0
     protects: bool = False
-    redirect: float = 0.0                   # value if the partner stays in and doesn't protect
+    redirect_move: str | None = None        # Follow Me / Rage Powder (valued with the partner's option)
     helping: bool = False
+    setup: bool = False
+    hh_dmg: dict[int, tuple[float, float]] = field(default_factory=dict)  # dmg if the partner Helping Hands
     switch_to: object = None
     blocks: dict[int, float] = field(default_factory=dict)   # Protect: foe slot -> threat it blocks
 
@@ -87,19 +98,23 @@ class Option:
 @dataclass
 class PreviewInfo:
     mega_value: dict[str, float]            # own team-sheet species id -> Mega matchup value
+    designated: str | None = None           # the one Mega to use this battle (team-sheet species id)
 
 
 class GreedyPolicy:
     name = "greedy"
 
-    def __init__(self, dex: Dex, prior: CandidatePool, *, seed: int | None = None, noise: float = 0.01):
+    def __init__(self, dex: Dex, prior: CandidatePool, *, seed: int | None = None,
+                 temperature: float = TEMPERATURE):
         self.dex = dex
         self.guesser = SetGuesser(prior)
         self.rng = random.Random(seed)
-        self.noise = noise
+        self.temperature = temperature
         self.own_sets: dict[str, PokemonSet] = {}
         self.preview: dict[str, PreviewInfo] = {}
         self.failures = 0          # decisions that fell back to a random move
+        self._no_attack: dict[int, bool] = {}
+        self._redir: dict[tuple[int, str], tuple[float, float, float]] = {}
         self.trace: list[str] | None = None   # set to [] to record decisions (debugging)
 
     # ---- policy API
@@ -134,6 +149,7 @@ class GreedyPolicy:
         off = [[0.0] * m for _ in range(n)]
         dfn = [[0.0] * m for _ in range(n)]
         mega_gain = [0.0] * n
+        mega_match = [0.0] * n      # Mega forme's matchup vs the opponent's six
         for i, a in enumerate(my_views):
             for j, b in enumerate(foe_views):
                 o_base = self._best_frac(view, a, b, mega=False, foe_mega=bool(b.mega_calc))
@@ -145,11 +161,12 @@ class GreedyPolicy:
                 dfn[i][j] = min(d_base, d_mega)
                 if a.mega_calc:
                     mega_gain[i] += ((o_mega - o_base) + (d_base - d_mega)) / m
+                    mega_speed = 0.1 if a.mega_spe > (b.mega_spe or b.spe) else 0.0
+                    mega_match[i] += (o_mega + mega_speed - 0.7 * d_mega) / m
         matchup = [[off[i][j] - 0.7 * dfn[i][j] for j in range(m)] for i in range(n)]
         mega_ids = [i for i in range(n) if my_views[i].mega_calc]
-        mega_value = {i: MEGA_BASE + mega_gain[i] + sum(matchup[i]) / m for i in mega_ids}
-        tag = battle.battle_tag
-        self.preview[tag] = PreviewInfo({to_id(my_views[i].set.species): v for i, v in mega_value.items()})
+        mega_value = {i: MEGA_BASE + mega_match[i] for i in mega_ids}
+        intimidators = any(f.calc.ability == "intimidate" for f in foe_views)
 
         support = [self._support_value(v) for v in my_views]
         weather_of = [self._weather_roles(v) for v in my_views]
@@ -169,13 +186,20 @@ class GreedyPolicy:
 
         bring = min(bring, n)
         best = max(itertools.combinations(range(n), bring), key=subset_value)
+        brought_megas = [i for i in best if i in mega_value]
+        designated = max(brought_megas, key=lambda i: mega_value[i]) if brought_megas else None
+        self.preview[battle.battle_tag] = PreviewInfo(
+            {to_id(my_views[i].set.species): v for i, v in mega_value.items()},
+            to_id(my_views[designated].set.species) if designated is not None else None)
         if self.dex.format.doubles and bring >= 2:
             def lead_value(pair: tuple[int, int]) -> float:
                 v = sum(max(matchup[pair[0]][j], matchup[pair[1]][j]) for j in range(m)) / m
                 for i in pair:
                     mv = my_views[i].moves
                     v += 0.15 * ("fakeout" in mv) + 0.1 * bool({"tailwind", "trickroom"} & set(mv))
-                v += 0.1 * any(i in mega_value for i in pair)
+                    if intimidators and my_views[i].calc.ability in ("competitive", "defiant"):
+                        v += 0.1
+                v += 0.15 * (designated in pair)
                 return v
             lead = max(itertools.combinations(best, 2), key=lead_value)
         else:
@@ -214,6 +238,7 @@ class GreedyPolicy:
     def _threats(self, view: BattleView) -> dict:
         """threat[(j, i)] = (E[frac], P(KO), priority, is_spread) of foe j's best move into my slot i."""
         out = {}
+        my_abilities = [m.calc.ability for m in view.me if m]
         for j, foe in enumerate(view.opp):
             if not foe:
                 continue
@@ -228,6 +253,8 @@ class GreedyPolicy:
                         continue
                     spread_move = data["target"] in SPREAD_FOES | SPREAD_ALL
                     spread = view.dex.format.doubles and spread_move and sum(1 for x in view.me if x) > 1
+                    if priority_blocked(data, foe.as_calc(foe_mega), me.calc, my_abilities, view.field_against(me)):
+                        continue    # Queenly Majesty / Armor Tail / Dazzling on our side
                     res = view.dmg(foe, me, mv, atk_mega=foe_mega, spread=spread)
                     if not res.rolls or res.disguised:
                         continue
@@ -269,6 +296,37 @@ class GreedyPolicy:
             first = view.moves_first(foe, me, prio, my_prio, a_mega=bool(foe.mega_calc), b_mega=mega)
             alive *= 1 - probs.get((j, i), 0) * ko * first
         return 1 - alive
+
+    def _redirect_ctx(self, view: BattleView, threats, probs, r: int, move: str) -> tuple[float, float, float]:
+        """For redirector slot r: (partner's KO risk from redirectable attacks, partner's redirectable
+        incoming threat, redirector's KO risk from attacks redirection can't stop)."""
+        p = 1 - r
+        partner_alive, threat_p = 1.0, 0.0
+        self_alive = 1.0
+        me = view.me[r]
+        for j, foe in enumerate(view.opp):
+            if not foe:
+                continue
+            fc = foe.as_calc(bool(foe.mega_calc))
+            immune = fc.ability in UNREDIRECTABLE_ABILITIES or (
+                move == "ragepowder" and ("Grass" in fc.types or fc.ability == "overcoat" or fc.item == "safetygoggles"))
+            tp = threats.get((j, p))
+            if tp and not tp[3] and not immune:
+                partner_alive *= 1 - probs.get((j, p), 0) * tp[1]
+                threat_p += probs.get((j, p), 0) * (tp[0] + KO_BONUS * tp[1])
+            # attacks that still reach the redirector's partner don't matter here; what can KO *me* anyway?
+            for mv in foe.moves:
+                data = self.dex.moves.get(mv)
+                if not data or data["category"] == "Status":
+                    continue
+                spread_move = data["target"] in SPREAD_FOES | SPREAD_ALL
+                if not (spread_move or immune or mv in UNREDIRECTABLE_MOVES):
+                    continue
+                res = view.dmg(foe, me, mv, atk_mega=bool(foe.mega_calc),
+                               spread=spread_move and sum(1 for x in view.me if x) > 1)
+                if res.rolls and not res.disguised:
+                    self_alive *= 1 - res.ko_chance(me.calc.cur_hp) * _accuracy(data, fc, view) * 0.5
+        return 1 - partner_alive, threat_p, 1 - self_alive
 
     def _incoming(self, threats, probs, i: int) -> float:
         return sum(probs.get((j, i), 0) * (t[0] + KO_BONUS * t[1]) for (j, ii), t in threats.items() if ii == i)
@@ -344,11 +402,23 @@ class GreedyPolicy:
                     continue
                 hp = max(foe.as_calc(bool(foe.mega_calc)).cur_hp, 1)
                 p_prot = FOE_PROTECT_P if (_has_protect(foe) and foe.poke.protect_counter == 0) else 0.0
+                if move == "feint":
+                    o.misc += FEINT_BREAK * p_prot * weights.get(j, 0.5)   # goes through and lifts Protect
+                    p_prot = 0.0
                 if move in ("suckerpunch", "thunderclap"):
                     p_prot = 1 - (1 - p_prot) * FOE_ATTACKS_P
                 exp = min(1.0, res.mean / hp) * acc * act * (1 - p_prot)
                 pko = res.ko_chance(hp) * acc * act * (1 - p_prot)
                 o.dmg[j] = (exp, pko)
+                if move == "fellstinger":
+                    o.misc += FELL_STINGER_KO * pko
+                ally_hh = self._ally(view, i)
+                if ally_hh and "helpinghand" in ally_hh.moves:
+                    hh = view.dmg(me, foe, move, atk_mega=mega, dfn_mega=bool(foe.mega_calc), spread=spread,
+                                  helping=True)
+                    if hh.rolls and not hh.disguised:
+                        o.hh_dmg[j] = (min(1.0, hh.mean / hp) * acc * act * (1 - p_prot),
+                                       hh.ko_chance(hp) * acc * act * (1 - p_prot))
             ally = self._ally(view, i)
             if (tgt_kind in SPREAD_ALL or ally_targeted) and ally:
                 res = view.dmg(me, ally, move, atk_mega=mega, spread=spread)
@@ -364,8 +434,9 @@ class GreedyPolicy:
                 o.blocks = {j: succ * probs.get((j, i), 0) * (t[0] + KO_BONUS * t[1])
                             for (j, ii), t in threats.items() if ii == i}
             if move in REDIRECT and self._ally(view, i):
-                o.redirect = 0.7 * self._incoming(threats, probs, 1 - i) - 0.35 * self._incoming(threats, probs, i)
+                o.redirect_move = move
             o.helping = move == "helpinghand" and self._ally(view, i) is not None
+            o.setup = move in SETUP_VALUE
 
         # ---- Mega Evolution
         if mega:
@@ -504,16 +575,20 @@ class GreedyPolicy:
         return gain * scale - 0.05
 
     def _mega_bonus(self, battle, view: BattleView, i: int) -> float:
+        """Only the Mega designated at team preview Mega Evolves while it can still do so."""
         me = view.me[i]
         info = self.preview.get(battle.battle_tag)
+        if not info or not info.designated:
+            return MEGA_BASE
         mine = to_id(me.set.species)
-        if info:
-            here = info.mega_value.get(mine, MEGA_BASE)
-            bench_megas = [info.mega_value.get(to_id(b.set.species), 0.0) for b in view.my_bench if b.mega_calc]
-            if bench_megas and max(bench_megas) > here + HOLD_MARGIN:
-                return -HOLD_PENALTY
-            return MEGA_BASE + max(0.0, here - MEGA_BASE) * 0.2
-        return MEGA_BASE
+        if mine == info.designated:
+            return MEGA_BASE + 0.2
+        alive = {to_id(v.set.species) for v in view.me + view.my_bench if v and v.mega_calc}
+        if info.designated in alive:
+            return -HOLD_PENALTY
+        # the designated Mega is gone: the best remaining one takes over
+        best = max(alive, key=lambda sp: info.mega_value.get(sp, 0.0), default=mine)
+        return MEGA_BASE if best == mine else -HOLD_PENALTY
 
     def _switch_value(self, view: BattleView, threats, probs, i: int, sw, forced: bool = False) -> float:
         cand = next((b for b in view.my_bench if b.poke is sw), None)
@@ -539,12 +614,28 @@ class GreedyPolicy:
             return float("-inf")
         v = a.misc + b.misc
         dmg_a, dmg_b = a.dmg, b.dmg
-        if a.helping and b.dmg:
-            dmg_b = {k: (min(1.0, e * 1.5), min(1.0, p * 1.6 + 0.1 * e)) for k, (e, p) in b.dmg.items()}
-        if b.helping and a.dmg:
-            dmg_a = {k: (min(1.0, e * 1.5), min(1.0, p * 1.6 + 0.1 * e)) for k, (e, p) in a.dmg.items()}
-        if (a.helping and not b.dmg) or (b.helping and not a.dmg):
-            v -= 0.2
+        for helper, other in ((a, b), (b, a)):
+            if not helper.helping:
+                continue
+            if not other.dmg:
+                v -= 0.2
+                continue
+            gain = max((other.hh_dmg.get(j, (0, 0))[1] - pk for j, (_, pk) in other.dmg.items()), default=0.0)
+            if gain >= HH_KO_GAIN or self._no_attack.get(helper.slot, False):
+                boosted = {j: other.hh_dmg.get(j, d) for j, d in other.dmg.items()}
+                if other is b:
+                    dmg_b = boosted
+                else:
+                    dmg_a = boosted
+            else:
+                v -= 0.15    # the boost doesn't change a KO and we have a real attack
+        for red, other in ((a, b), (b, a)):
+            if red.redirect_move and other.kind in ("move", "switch") and not other.protects:
+                partner_ko, threat_p, self_ko = self._redir.get((red.slot, red.redirect_move), (0, 0, 1))
+                if (partner_ko >= REDIRECT_KO or other.setup) and self_ko < REDIRECT_SELF_KO:
+                    v += 0.8 * threat_p + (0.3 if other.setup else 0.0)
+                else:
+                    v -= 0.15
         for j in set(dmg_a) | set(dmg_b):
             ea, pa = dmg_a.get(j, (0.0, 0.0))
             eb, pb = dmg_b.get(j, (0.0, 0.0))
@@ -559,10 +650,6 @@ class GreedyPolicy:
             if p_opt.blocks:
                 odmg = dmg_a if other is a else dmg_b
                 v += PROTECT_TEMPO * sum(blk * odmg.get(j, (0.0, 0.0))[1] for j, blk in p_opt.blocks.items())
-        if a.redirect and b.kind == "move" and not b.protects:
-            v += a.redirect
-        if b.redirect and a.kind == "move" and not a.protects:
-            v += b.redirect
         return v
 
     def _choose_doubles(self, battle: DoubleBattle, view: BattleView) -> BattleOrder:
@@ -576,14 +663,16 @@ class GreedyPolicy:
                 continue
             opts = self._options(battle, view, i, threats, probs, weights)
             per_slot.append(opts or [Option(i, PassBattleOrder(), "pass")])
-        best, best_v = None, float("-inf")
-        for a in per_slot[0]:
-            for b in per_slot[1]:
-                v = self._joint_value(a, b, weights, view) + self.rng.uniform(0, self.noise)
-                if v > best_v:
-                    best, best_v = (a, b), v
-        if best is None:
+        self._no_attack = {i: max((o.misc + sum(e + KO_BONUS * p for e, p in o.dmg.values())
+                                   for o in opts if o.dmg and not o.mega), default=0.0) < NO_ATTACK
+                           for i, opts in enumerate(per_slot)}
+        self._redir = {(o.slot, o.redirect_move): self._redirect_ctx(view, threats, probs, o.slot, o.redirect_move)
+                       for opts in per_slot for o in opts if o.redirect_move}
+        scored = [(self._joint_value(a, b, weights, view), (a, b)) for a in per_slot[0] for b in per_slot[1]]
+        scored = [x for x in scored if x[0] > float("-inf")]
+        if not scored:
             return DoubleBattleOrder(DefaultBattleOrder(), DefaultBattleOrder())
+        best_v, best = self._pick(scored)
         a, b = best
         if self.trace is not None:
             self._record(battle, view, per_slot, best, best_v, weights)
@@ -598,6 +687,15 @@ class GreedyPolicy:
         me = [m.calc.species if m else "-" for m in view.me]
         foes = [f"{f.calc.species}({f.hp_frac:.0%})" if f else "-" for f in view.opp]
         self.trace.append(f"T{battle.turn} {me} vs {foes} -> {desc(best[0])} + {desc(best[1])} = {best_v:.2f}")
+        for o, other in ((best[0], best[1]), (best[1], best[0])):
+            if o.redirect_move:
+                pk, th, sk = self._redir.get((o.slot, o.redirect_move), (0, 0, 0))
+                self.trace.append(f"    why {o.redirect_move}: partner KO risk {pk:.2f}, partner setup {other.setup}, "
+                                  f"self KO risk from unredirectable {sk:.2f}")
+            if o.helping:
+                gain = max((other.hh_dmg.get(j, (0, 0))[1] - pk for j, (_, pk) in other.dmg.items()), default=0.0)
+                self.trace.append(f"    why helpinghand: partner KO gain {gain:+.2f}, user has no attack "
+                                  f"{self._no_attack.get(o.slot)}")
         for i, opts in enumerate(per_slot):
             top = sorted(opts, key=lambda o: -(o.misc + sum(e + KO_BONUS * p for e, p in o.dmg.values())))[:4]
             self.trace.append(f"    slot{i}: " + ", ".join(
@@ -611,8 +709,19 @@ class GreedyPolicy:
         if not opts:
             return DefaultBattleOrder()
         empty = Option(0, PassBattleOrder(), "pass")
-        return max(opts, key=lambda o: self._joint_value(o, empty, weights, view)
-                   + self.rng.uniform(0, self.noise)).order
+        self._no_attack, self._redir = {}, {}
+        _, best = self._pick([(self._joint_value(o, empty, weights, view), o) for o in opts])
+        return best.order
+
+    def _pick(self, scored: list[tuple[float, object]]) -> tuple[float, object]:
+        """Softmax over the top-K scored actions (temperature 0 = argmax)."""
+        scored = sorted(scored, key=lambda x: -x[0])[:TOP_K]
+        if self.temperature <= 0 or len(scored) == 1:
+            return scored[0]
+        import math
+        top = scored[0][0]
+        weights = [math.exp((v - top) / self.temperature) for v, _ in scored]
+        return self.rng.choices(scored, weights=weights, k=1)[0]
 
 
 # ---- helpers ---------------------------------------------------------------------------------------
