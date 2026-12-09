@@ -273,6 +273,23 @@ with fewer options. Timings are in `results/2026-12-10-search-bot.md`.
   Pest Control lines (Empoleon into Intimidate, Tsareena vs Fake Out) from battle logs. Results and caveats:
   `results/2026-12-10-cross-play-closed-sheets.md`.
 
+## MCTS policy and the analysis tool
+
+`--policy mcts` (also `mcts-fast`, `mcts-deep`, `mcts-closed`) is a determinized Monte-Carlo search (`bot/mcts.py`): the
+greedy scorer's top 8 joint actions per side, UCB over ours, sampled one-turn simulations, greedy rollouts to the end
+or a depth cap, and our action with the best win rate. Iterations, depth and a wall-clock budget are configurable;
+about 1.2 decisions/s per process at 100 iterations (search-d1: about 80). With `--sheets closed` / `mcts-closed` the
+foes' hidden sets are redrawn from the belief every iteration.
+
+- `python -m teamfinder analyse benchmarks/positions/NAME.json --policies greedy search-d1 mcts [--iterations N]
+  [--sheets closed]` prints each policy's best joint actions in a saved position (JSON schema in `position.py`),
+  with win rates and standard errors for MCTS. Three Pest Control positions are included.
+- `benchmarks/finalist_check.py "Top 1" greedy search-d1 mcts --games 100` runs a slow policy against greedy over
+  worker processes and reports Spearman with a bootstrap interval and the practice check.
+
+MCTS is **not** better than greedy or search-d1 as a finalist checker and is about 70x slower than search-d1, so it is
+kept for analysis; see `results/2026-12-10-mcts.md`.
+
 ## Battle Lab benchmark
 
 `benchmarks/battle-lab-team-sheets.md` holds the 12 PokéSynergy Battle Lab opponents (Reg M-C): two exact
