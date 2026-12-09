@@ -1,0 +1,724 @@
+##### vs Maushold, Archaludon, Rillaboom, Gengar, Politoed, Incineroar - LOSS
+  US  sends Staraptor (189/189)
+  US  sends Kangaskhan (212/212)
+  OPP sends Maushold (100/100)
+  OPP sends Gengar (100/100)
+      OPP Maushold atk -1
+      OPP Gengar atk -1
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Gengar MEGA EVOLVED
+  US  Kangaskhan: Fake Out -> OPP Maushold
+      OPP Maushold -> 67/100
+      OPP Maushold can't move (flinch)
+  US  Staraptor: Close Combat -> OPP Maushold
+      OPP Maushold -> 0 fnt
+      US  Staraptor def +1
+      US  Staraptor spd +1
+      OPP Maushold FAINTED
+  OPP Gengar: Sludge Bomb -> US Kangaskhan
+      US  Kangaskhan -> 88/212
+  OPP sends Incineroar (100/100)
+      US  Staraptor atk +1
+      fail: US  Kangaskhan
+-- turn 2 --
+  OPP Incineroar: Fake Out -> US Staraptor
+      US  Staraptor -> 175/189
+      US  Staraptor can't move (flinch)
+  OPP Gengar: Sludge Bomb -> US Kangaskhan
+      US  Kangaskhan -> 0 fnt
+      US  Kangaskhan FAINTED
+  US  sends Farigiraf (227/227)
+-- turn 3 --
+  OPP Gengar: Protect -> OPP Gengar
+  US  Staraptor: Close Combat -> OPP Incineroar
+      OPP Incineroar -> 0 fnt
+      US  Staraptor def +1
+      US  Staraptor spd +1
+      OPP Incineroar FAINTED
+  US  Farigiraf: Expanding Force -> OPP Gengar
+      OPP Gengar protected
+  OPP sends Politoed (100/100)
+      weather: RainDance
+-- turn 4 --
+  US  Farigiraf: Protect -> US Farigiraf
+  US  Staraptor: Brave Bird -> OPP Gengar
+      OPP Gengar -> 2/100
+      US  Staraptor -> 121/189 [Recoil]
+  OPP Gengar: Sludge Bomb -> US Staraptor
+      US  Staraptor -> 63/189
+  OPP Politoed: Weather Ball -> US Staraptor
+      US  Staraptor -> 12/189
+-- turn 5 --
+  US  Staraptor: Protect -> US Staraptor
+  OPP Gengar: Protect -> OPP Gengar
+  OPP Politoed: Muddy Water -> US Staraptor
+      US  Staraptor protected
+      US  Farigiraf -> 154/227
+  US  Farigiraf: Expanding Force -> OPP Gengar
+      OPP Gengar protected
+-- turn 6 --
+  US  Staraptor: Close Combat -> OPP Politoed
+      OPP Politoed -> 22/100
+      US  Staraptor def +1
+      US  Staraptor spd +1
+      OPP Politoed healed -> 47/100
+  OPP Gengar: Sludge Bomb -> US Farigiraf
+      US  Farigiraf -> 36/227
+      US  Farigiraf healed -> 92/227
+  OPP Politoed: Muddy Water -> US Farigiraf
+      US  Staraptor -> 0 fnt
+      US  Farigiraf -> 25/227
+      US  Staraptor FAINTED
+  US  Farigiraf: Expanding Force -> OPP Gengar
+      OPP Gengar -> 0 fnt
+      OPP Gengar FAINTED
+  US  sends Pyroar (163/163)
+-- turn 7 --
+  US  Pyroar: Solar Beam
+  OPP Politoed: Muddy Water -> US Farigiraf
+      US  Pyroar -> 0 fnt
+      US  Farigiraf -> 0 fnt
+      US  Pyroar FAINTED
+      US  Farigiraf FAINTED
+== winner: tfba4ee32
+
+##### vs Archaludon, Basculegion, Froslass, Meowstic-F, Charizard, Krookodile - LOSS
+  US  sends Kangaskhan (212/212)
+  US  sends Pyroar (163/163)
+  OPP sends Meowstic-F (100/100)
+  OPP sends Krookodile (100/100)
+      fail: US  Kangaskhan
+      US  Pyroar atk -1
+-- turn 1 --
+      US  Pyroar MEGA EVOLVED
+      OPP Meowstic MEGA EVOLVED
+  OPP Meowstic: Fake Out -> US Pyroar
+      US  Pyroar -> 154/163
+  US  Kangaskhan: Fake Out -> OPP Krookodile
+      OPP Krookodile -> 70/100
+      US  Pyroar can't move (flinch)
+      OPP Krookodile can't move (flinch)
+-- turn 2 --
+  OPP Meowstic: Protect -> OPP Meowstic
+  US  Pyroar: Heat Wave -> OPP Krookodile
+      OPP Meowstic protected
+      miss: US  Pyroar
+  OPP Krookodile: High Horsepower -> US Pyroar
+      US  Pyroar -> 0 fnt
+      US  Pyroar FAINTED
+  US  Kangaskhan: Brick Break -> OPP Meowstic
+      OPP Meowstic protected
+  US  sends Staraptor (189/189)
+      OPP Meowstic atk -1
+      OPP Krookodile atk -1
+-- turn 3 --
+  OPP sends Froslass (100/100)
+  OPP Meowstic: Thunderbolt -> US Staraptor
+      US  Staraptor -> 3/189
+  US  Staraptor: Close Combat -> OPP Froslass
+      immune: OPP Froslass
+  US  Kangaskhan: Brick Break -> OPP Meowstic
+      OPP Meowstic -> 84/100
+-- turn 4 --
+  US  sends Farigiraf (227/227)
+  OPP Meowstic: Thunderbolt -> US Farigiraf
+      US  Farigiraf -> 157/227
+  OPP Froslass: Blizzard -> US Kangaskhan
+      US  Kangaskhan -> 160/212
+      US  Farigiraf -> 108/227
+      US  Farigiraf healed -> 164/227
+  US  Kangaskhan: Brick Break -> OPP Froslass
+      OPP Froslass -> 32/100
+-- turn 5 --
+  OPP sends Krookodile (70/100)
+      fail: US  Kangaskhan
+      US  Farigiraf atk -1
+  OPP Meowstic: Expanding Force -> US Kangaskhan
+      US  Kangaskhan -> 72/212
+  US  Kangaskhan: Brick Break -> OPP Krookodile
+      OPP Krookodile -> 8/100
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+-- turn 6 --
+  US  Farigiraf: Protect -> US Farigiraf
+  US  Kangaskhan: Low Kick -> OPP Krookodile
+      OPP Krookodile -> 0 fnt
+      OPP Krookodile FAINTED
+  OPP Meowstic: Expanding Force -> US Kangaskhan
+      US  Kangaskhan -> 0 fnt
+      US  Kangaskhan FAINTED
+  US  sends Staraptor (3/189)
+  OPP sends Charizard (100/100)
+      OPP Meowstic atk -1
+      OPP Charizard atk -1
+-- turn 7 --
+  US  Staraptor: Protect -> US Staraptor
+  OPP Meowstic: Protect -> OPP Meowstic
+  US  Farigiraf: Expanding Force -> OPP Charizard
+      OPP Charizard -> 65/100
+  OPP Charizard: Heat Wave -> US Staraptor
+      US  Staraptor protected
+      US  Farigiraf -> 112/227
+-- turn 8 --
+  OPP Charizard: Protect -> OPP Charizard
+  US  Farigiraf: Expanding Force -> OPP Charizard
+      OPP Charizard protected
+  US  Staraptor: Brave Bird -> OPP Meowstic
+      OPP Meowstic -> 15/100
+      US  Staraptor -> 0 fnt [Recoil]
+      US  Staraptor FAINTED
+  OPP Meowstic: Expanding Force -> US Farigiraf
+      US  Farigiraf -> 63/227
+-- turn 9 --
+  OPP Meowstic: Protect -> OPP Meowstic
+  US  Farigiraf: Expanding Force -> OPP Charizard
+      OPP Charizard -> 27/100
+  OPP Charizard: Heat Wave -> US Farigiraf
+      US  Farigiraf -> 0 fnt
+      US  Farigiraf FAINTED
+== winner: tfba4ee32
+
+##### vs Basculegion, Dragonite, Incineroar, Rillaboom, Floette-Eternal, Sneasler - LOSS
+  US  sends Staraptor (189/189)
+  US  sends Kangaskhan (212/212)
+  OPP sends Dragonite (100/100)
+  OPP sends Rillaboom (100/100)
+      OPP Dragonite atk -1
+      OPP Rillaboom atk -1
+Grassy Terrain starts
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Dragonite MEGA EVOLVED
+  OPP Rillaboom: Fake Out -> US Staraptor
+      US  Staraptor -> 171/189
+  US  Kangaskhan: Fake Out -> OPP Dragonite
+      OPP Dragonite -> 88/100
+      US  Staraptor can't move (flinch)
+      OPP Dragonite can't move (flinch)
+-- turn 2 --
+  OPP sends Floette-Eternal (100/100)
+  US  Staraptor: Brave Bird -> OPP Floette
+      OPP Floette -> 39/100
+      US  Staraptor -> 139/189 [Recoil]
+  OPP Dragonite: Thunderbolt -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+  US  Kangaskhan: Low Kick -> OPP Dragonite
+      OPP Dragonite -> 73/100
+      OPP Floette healed -> 45/100
+  US  sends Pyroar (163/163)
+-- turn 3 --
+  OPP sends Incineroar (100/100)
+      US  Pyroar atk -1
+      fail: US  Kangaskhan
+  US  Pyroar: Solar Beam
+  OPP Dragonite: Dragon Pulse -> US Pyroar
+      US  Pyroar -> 24/163
+  US  Kangaskhan: Brick Break -> OPP Dragonite
+      OPP Dragonite -> 62/100
+      US  Pyroar healed -> 34/163
+-- turn 4 --
+  OPP Incineroar: Fake Out -> US Kangaskhan
+      US  Kangaskhan -> 188/212
+  US  Pyroar: Solar Beam -> OPP Incineroar
+      OPP Incineroar -> 75/100
+  OPP Dragonite: Dragon Pulse -> US Kangaskhan
+      US  Kangaskhan -> 74/212
+      US  Kangaskhan can't move (flinch)
+      US  Pyroar healed -> 44/163
+      US  Kangaskhan healed -> 87/212
+      OPP Incineroar healed -> 81/100
+-- turn 5 --
+  US  sends Farigiraf (227/227)
+  OPP Dragonite: Dragon Pulse -> US Farigiraf
+      US  Farigiraf -> 121/227
+  US  Kangaskhan: Last Resort -> OPP Dragonite
+      OPP Dragonite -> 0 fnt
+      OPP Dragonite FAINTED
+  OPP Incineroar: Flare Blitz -> US Kangaskhan
+      US  Kangaskhan -> 0 fnt
+      US  Kangaskhan FAINTED
+      OPP Incineroar -> 67/100 [Recoil]
+      OPP Incineroar healed -> 73/100
+      US  Farigiraf healed -> 135/227
+  OPP sends Rillaboom (100/100)
+  US  sends Pyroar (44/163)
+Grassy Terrain starts
+-- turn 6 --
+  OPP sends Floette-Eternal (45/100)
+  US  Farigiraf: Protect -> US Farigiraf
+  US  Pyroar: Overheat -> OPP Floette
+      OPP Floette -> 5/100
+      US  Pyroar spa -2
+  OPP Incineroar: Close Combat -> US Pyroar
+      US  Pyroar -> 0 fnt
+      OPP Incineroar def -1
+      OPP Incineroar spd -1
+      US  Pyroar FAINTED
+      OPP Floette healed -> 11/100
+      OPP Incineroar healed -> 79/100
+      US  Farigiraf healed -> 149/227
+-- turn 7 --
+  OPP Floette: Moonblast -> US Farigiraf
+      US  Farigiraf -> 55/227
+      US  Farigiraf healed -> 111/227
+  OPP Incineroar: Flare Blitz -> US Farigiraf
+      US  Farigiraf -> 26/227
+      OPP Incineroar -> 65/100 [Recoil]
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+      US  Farigiraf healed -> 40/227
+      OPP Incineroar healed -> 71/100
+      OPP Floette healed -> 16/100
+-- turn 8 --
+  OPP Floette: Protect -> OPP Floette
+  US  Farigiraf: Expanding Force -> OPP Floette
+      OPP Floette protected
+  OPP Incineroar: Close Combat -> US Farigiraf
+      US  Farigiraf -> 0 fnt
+      OPP Incineroar def -1
+      OPP Incineroar spd -1
+      US  Farigiraf FAINTED
+== winner: tfba4ee32
+
+##### vs Metagross, Garchomp, Greninja, Incineroar, Hippowdon, Dragonite - LOSS
+  US  sends Staraptor (189/189)
+  US  sends Kangaskhan (212/212)
+  OPP sends Incineroar (100/100)
+  OPP sends Dragonite (100/100)
+      OPP Incineroar atk -1
+      fail: OPP Dragonite
+      US  Staraptor atk -1
+      fail: US  Kangaskhan
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Dragonite MEGA EVOLVED
+  US  Staraptor: Protect -> US Staraptor
+  OPP Incineroar: Fake Out -> US Kangaskhan
+      US  Kangaskhan -> 197/212
+      US  Kangaskhan can't move (flinch)
+  OPP Dragonite: Tailwind -> OPP Dragonite
+move: Tailwind p2: tfba4ee32 starts
+-- turn 2 --
+  OPP sends Metagross (100/100)
+  OPP Dragonite: Dragon Pulse -> US Kangaskhan
+      US  Kangaskhan -> 85/212
+  US  Staraptor: Close Combat -> OPP Metagross
+      OPP Metagross -> 71/100
+      US  Staraptor def +1
+      US  Staraptor spd +1
+  US  Kangaskhan: Brick Break -> OPP Metagross
+      OPP Metagross -> 51/100
+-- turn 3 --
+  US  sends Farigiraf (227/227)
+  OPP Metagross: Protect -> OPP Metagross
+  OPP Dragonite: Dragon Pulse -> US Farigiraf
+      US  Farigiraf -> 110/227
+      US  Farigiraf healed -> 166/227
+  US  Staraptor: Close Combat -> OPP Metagross
+      OPP Metagross protected
+-- turn 4 --
+  OPP Dragonite: Dragon Pulse -> US Farigiraf
+      US  Farigiraf -> 51/227
+  OPP Metagross: Ice Punch -> US Staraptor
+      US  Staraptor -> 103/189
+      US  Staraptor is frz
+      OPP Metagross -> 42/100 [item: Life Orb]
+      US  Staraptor can't move (frz)
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+-- turn 5 --
+  US  sends Kangaskhan (85/212)
+  OPP Metagross: Ice Punch -> US Staraptor
+      US  Staraptor -> 9/189 frz
+      OPP Metagross -> 32/100 [item: Life Orb]
+  OPP Dragonite: Dragon Pulse -> US Kangaskhan
+      US  Kangaskhan -> 0 fnt
+      US  Kangaskhan FAINTED
+  US  Staraptor: Close Combat -> OPP Metagross
+      OPP Metagross -> 4/100
+      US  Staraptor def +1
+      US  Staraptor spd +1
+  US  sends Pyroar (163/163)
+-- turn 6 --
+  US  sends Farigiraf (51/227)
+  OPP Metagross: Stomping Tantrum -> US Pyroar
+      US  Pyroar -> 0 fnt
+      US  Pyroar FAINTED
+      OPP Metagross -> 0 fnt [item: Life Orb]
+      OPP Metagross FAINTED
+  OPP Dragonite: Dragon Pulse -> US Farigiraf
+      US  Farigiraf -> 0 fnt
+      US  Farigiraf FAINTED
+  US  sends Staraptor-Mega (9/189)
+  OPP sends Incineroar (100/100)
+      US  Staraptor atk +1
+-- turn 7 --
+  US  Staraptor: Protect -> US Staraptor
+  OPP Incineroar: Fake Out -> US Staraptor
+      US  Staraptor protected
+  OPP Dragonite: Dragon Pulse -> US Staraptor
+      US  Staraptor protected
+-- turn 8 --
+  US  Staraptor: Protect -> US Staraptor
+  OPP Incineroar: Parting Shot -> OPP Dragonite
+      OPP Dragonite atk -1
+      OPP Dragonite spa -1
+  OPP sends Greninja (100/100)
+  OPP Dragonite: Dragon Pulse -> US Staraptor
+      US  Staraptor protected
+-- turn 9 --
+  OPP Greninja: Protect -> OPP Greninja
+  US  Staraptor: Protect
+      fail: US  Staraptor
+  OPP Dragonite: Flamethrower -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+== winner: tfba4ee32
+
+##### vs Venusaur, Garchomp, Kingambit, Rotom-Heat, Metagross, Indeedee-F - WIN
+  US  sends Kangaskhan (212/212)
+  US  sends Pyroar (163/163)
+  OPP sends Venusaur (100/100)
+  OPP sends Garchomp (100/100)
+-- turn 1 --
+      US  Pyroar MEGA EVOLVED
+      OPP Garchomp MEGA EVOLVED
+  US  Pyroar: Protect -> US Pyroar
+  OPP Venusaur: Protect -> OPP Venusaur
+  US  Kangaskhan: Fake Out -> OPP Garchomp
+      OPP Garchomp -> 74/100
+      OPP Garchomp can't move (flinch)
+-- turn 2 --
+  OPP Venusaur: Protect
+      fail: OPP Venusaur
+  OPP Garchomp: Draco Meteor -> US Pyroar
+      US  Pyroar -> 0 fnt
+      OPP Garchomp spa -2
+      US  Pyroar FAINTED
+  US  Kangaskhan: Brick Break -> OPP Garchomp
+      OPP Garchomp -> 50/100g
+  US  sends Staraptor (189/189)
+      OPP Venusaur atk -1
+      OPP Garchomp atk -1
+-- turn 3 --
+  OPP Garchomp: Draco Meteor -> US Staraptor
+      miss: OPP Garchomp
+  US  Staraptor: Brave Bird -> OPP Venusaur
+      OPP Venusaur -> 0 fnt
+      OPP Venusaur FAINTED
+      US  Staraptor -> 137/189 [Recoil]
+  US  Kangaskhan: Low Kick -> OPP Garchomp
+      OPP Garchomp -> 20/100y
+  OPP sends Rotom-Heat (100/100)
+-- turn 4 --
+  OPP Garchomp: Protect -> OPP Garchomp
+  US  Staraptor: Protect -> US Staraptor
+  OPP Rotom: Discharge -> US Staraptor
+      OPP Garchomp protected
+      US  Staraptor protected
+      US  Kangaskhan -> 157/212
+      US  Kangaskhan is par
+  US  Kangaskhan: Last Resort -> OPP Rotom
+      OPP Rotom -> 0 fnt
+      OPP Rotom FAINTED
+  OPP sends Kingambit (100/100)
+-- turn 5 --
+  OPP Garchomp: Draco Meteor -> US Kangaskhan
+      miss: OPP Garchomp
+  US  Staraptor: Close Combat -> OPP Kingambit
+      OPP Kingambit -> 14/100
+      US  Staraptor def -1
+      US  Staraptor spd -1
+  OPP Kingambit: Kowtow Cleave -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+  US  Kangaskhan: Low Kick -> OPP Garchomp
+      OPP Garchomp -> 0 fnt
+      OPP Garchomp FAINTED
+  US  sends Farigiraf (227/227)
+-- turn 6 --
+  OPP Kingambit: Kowtow Cleave -> US Kangaskhan
+      US  Kangaskhan -> 22/212 par
+      US  Kangaskhan can't move (par)
+  US  Farigiraf: Trick Room -> US Farigiraf
+Trick Room starts
+-- turn 7 --
+  OPP Kingambit: Protect -> OPP Kingambit
+  US  Farigiraf: Protect -> US Farigiraf
+  US  Kangaskhan: Brick Break -> OPP Kingambit
+      OPP Kingambit protected
+-- turn 8 --
+  US  Farigiraf: Protect
+      fail: US  Farigiraf
+  US  Kangaskhan: Low Kick -> OPP Kingambit
+      OPP Kingambit -> 0 fnt
+      OPP Kingambit FAINTED
+== winner: tfab144a1
+
+##### vs Raichu, Farigiraf, Kingambit, Glimmora, Primarina, Meganium - LOSS
+  US  sends Kangaskhan (212/212)
+  US  sends Pyroar (163/163)
+  OPP sends Raichu (100/100)
+  OPP sends Glimmora (100/100)
+-- turn 1 --
+      US  Pyroar MEGA EVOLVED
+      OPP Glimmora MEGA EVOLVED
+  US  Pyroar: Protect -> US Pyroar
+  OPP Raichu: Fake Out -> US Pyroar
+      US  Pyroar protected
+  US  Kangaskhan: Fake Out -> OPP Raichu
+      OPP Raichu -> 66/100
+  OPP Glimmora: Power Gem -> US Pyroar
+      US  Pyroar protected
+-- turn 2 --
+  OPP Raichu: Protect -> OPP Raichu
+  US  Pyroar: Heat Wave -> OPP Glimmora
+      OPP Raichu protected
+      OPP Glimmora -> 70/100
+  OPP Glimmora: Power Gem -> US Pyroar
+      US  Pyroar -> 0 fnt
+      US  Pyroar FAINTED
+  US  Kangaskhan: Low Kick -> OPP Glimmora
+      OPP Glimmora -> 44/100
+  US  sends Farigiraf (227/227)
+-- turn 3 --
+  OPP Raichu: Focus Blast -> US Kangaskhan
+      US  Kangaskhan -> 112/212
+  OPP Glimmora: Sludge Bomb -> US Kangaskhan
+      US  Kangaskhan -> 0 fnt
+      US  Kangaskhan FAINTED
+  US  Farigiraf: Expanding Force -> OPP Glimmora
+      OPP Glimmora -> 0 fnt
+      OPP Glimmora FAINTED
+  OPP sends Meganium (100/100)
+  US  sends Staraptor (189/189)
+      OPP Raichu atk -1
+      OPP Meganium atk -1
+-- turn 4 --
+  OPP sends Farigiraf (100/100)
+  OPP Raichu: Zap Cannon -> US Staraptor
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+  US  Farigiraf: Expanding Force -> OPP Raichu
+      OPP Raichu -> 25/100
+-- turn 5 --
+  OPP sends Meganium (100/100)
+  US  Farigiraf: Expanding Force -> OPP Meganium
+      OPP Meganium -> 50/100g
+  OPP Farigiraf: Psychic -> US Farigiraf
+      US  Farigiraf -> 180/227
+      OPP Farigiraf -> 90/100 [item: Life Orb]
+-- turn 6 --
+  OPP Meganium: Solar Beam
+  US  Farigiraf: Expanding Force -> OPP Meganium
+      OPP Meganium -> 14/100
+  OPP Farigiraf: Psychic -> US Farigiraf
+      US  Farigiraf -> 133/227
+      OPP Farigiraf -> 80/100 [item: Life Orb]
+-- turn 7 --
+  US  Farigiraf: Protect -> US Farigiraf
+  OPP Meganium: Solar Beam -> US Farigiraf
+      US  Farigiraf protected
+  OPP Farigiraf: Expanding Force -> US Farigiraf
+      US  Farigiraf protected
+-- turn 8 --
+  OPP Meganium: Solar Beam
+  US  Farigiraf: Expanding Force -> OPP Meganium
+      OPP Meganium -> 0 fnt
+      OPP Meganium FAINTED
+  OPP Farigiraf: Psychic -> US Farigiraf
+      US  Farigiraf -> 90/227
+      US  Farigiraf healed -> 146/227
+      OPP Farigiraf -> 70/100 [item: Life Orb]
+  OPP sends Raichu (25/100)
+-- turn 9 --
+  OPP Raichu: Protect -> OPP Raichu
+  US  Farigiraf: Expanding Force -> OPP Raichu
+      OPP Raichu protected
+  OPP Farigiraf: Expanding Force -> US Farigiraf
+      US  Farigiraf -> 107/227
+      OPP Farigiraf -> 60/100 [item: Life Orb]
+-- turn 10 --
+  OPP Raichu: Zap Cannon -> US Farigiraf
+      US  Farigiraf -> 26/227
+      US  Farigiraf is par
+  OPP Farigiraf: Psychic -> US Farigiraf
+      US  Farigiraf -> 0 fnt
+      US  Farigiraf FAINTED
+      OPP Farigiraf -> 50/100g [item: Life Orb]
+== winner: tfba4ee32
+
+##### vs Indeedee-F, Volcarona, Salamence, Basculegion, Kingambit, Sneasler - LOSS
+  US  sends Staraptor (189/189)
+  US  sends Kangaskhan (212/212)
+  OPP sends Indeedee-F (100/100)
+  OPP sends Volcarona (100/100)
+      OPP Indeedee atk -1
+      OPP Volcarona atk -1
+Psychic Terrain starts
+-- turn 1 --
+  OPP sends Basculegion (100/100)
+      US  Staraptor MEGA EVOLVED
+  OPP Indeedee: Follow Me -> OPP Indeedee
+  US  Staraptor: Brave Bird -> OPP Indeedee
+      OPP Indeedee -> 37/100
+      US  Staraptor -> 158/189 [item: Rocky Helmet]
+      US  Staraptor -> 121/189 [Recoil]
+  US  Kangaskhan: Brick Break -> OPP Indeedee
+      OPP Indeedee -> 12/100
+      US  Kangaskhan -> 177/212 [item: Rocky Helmet]
+-- turn 2 --
+  US  sends Farigiraf (227/227)
+  OPP Indeedee: Protect -> OPP Indeedee
+  OPP Basculegion: Wave Crash -> US Farigiraf
+      US  Farigiraf -> 99/227
+      US  Farigiraf healed -> 155/227
+      OPP Basculegion -> 78/100 [Recoil]
+  US  Kangaskhan: Brick Break -> OPP Indeedee
+      OPP Indeedee protected
+-- turn 3 --
+  OPP Basculegion: Wave Crash -> US Kangaskhan
+      US  Kangaskhan -> 15/212
+      OPP Basculegion -> 51/100 [Recoil]
+  US  Kangaskhan: Brick Break -> OPP Indeedee
+      OPP Indeedee -> 0 fnt
+      US  Kangaskhan -> 0 fnt [item: Rocky Helmet]
+      OPP Indeedee FAINTED
+      US  Kangaskhan FAINTED
+  US  Farigiraf: Expanding Force -> OPP Basculegion
+      OPP Basculegion -> 0 fnt
+      OPP Basculegion FAINTED
+  OPP sends Volcarona (100/100)
+  US  sends Pyroar (163/163)
+  OPP sends Salamence (100/100)
+      US  Farigiraf atk -1
+      US  Pyroar atk -1
+-- turn 4 --
+      OPP Salamence MEGA EVOLVED
+  US  Pyroar: Overheat -> OPP Salamence
+      OPP Salamence -> 75/100
+      US  Pyroar spa -2
+  OPP Salamence: Hyper Voice -> US Farigiraf
+      US  Farigiraf -> 29/227
+      US  Pyroar -> 52/163
+  OPP Volcarona: Struggle Bug -> US Farigiraf
+      US  Farigiraf -> 0 fnt
+      US  Pyroar -> 28/163
+      US  Pyroar spa -1
+      US  Farigiraf FAINTED
+  US  sends Staraptor-Mega (121/189)
+-- turn 5 --
+  US  Pyroar: Protect -> US Pyroar
+  OPP Volcarona: Protect -> OPP Volcarona
+  US  Staraptor: Brave Bird -> OPP Volcarona
+      OPP Volcarona protected
+  OPP Salamence: Hyper Voice -> US Pyroar
+      US  Pyroar protected
+      US  Staraptor -> 0 fnt
+      US  Staraptor FAINTED
+-- turn 6 --
+  US  Pyroar: Protect -> US Pyroar
+  OPP Salamence: Flamethrower -> US Pyroar
+      US  Pyroar protected
+  OPP Volcarona: Quiver Dance -> OPP Volcarona
+      OPP Volcarona spa +1
+      OPP Volcarona spd +1
+      OPP Volcarona spe +1
+-- turn 7 --
+  US  Pyroar: Protect
+      fail: US  Pyroar
+  OPP Volcarona: Quiver Dance -> OPP Volcarona
+      OPP Volcarona spa +1
+      OPP Volcarona spd +1
+      OPP Volcarona spe +1
+  OPP Salamence: Hyper Voice -> US Pyroar
+      US  Pyroar -> 0 fnt
+      US  Pyroar FAINTED
+== winner: tfba4ee32
+
+##### vs Golisopod, Pelipper, Basculegion-F, Archaludon, Blaziken, Raichu - LOSS
+  US  sends Staraptor (189/189)
+  US  sends Kangaskhan (212/212)
+  OPP sends Golisopod (100/100)
+  OPP sends Raichu (100/100)
+      OPP Golisopod atk -1
+      OPP Raichu atk -1
+-- turn 1 --
+      US  Staraptor MEGA EVOLVED
+      OPP Golisopod MEGA EVOLVED
+  OPP Raichu: Fake Out -> US Kangaskhan
+      US  Kangaskhan -> 199/212
+      US  Kangaskhan can't move (flinch)
+  US  Staraptor: Close Combat -> OPP Raichu
+      OPP Raichu -> 16/100
+      US  Staraptor def +1
+      US  Staraptor spd +1
+  OPP Golisopod: Leech Life -> US Kangaskhan
+      US  Kangaskhan -> 100/212
+-- turn 2 --
+  OPP sends Pelipper (100/100)
+      weather: RainDance
+  US  sends Pyroar (163/163)
+  US  Staraptor: Close Combat -> OPP Pelipper
+      OPP Pelipper -> 65/100
+      US  Staraptor def +1
+      US  Staraptor spd +1
+  OPP Golisopod: Leech Life -> US Pyroar
+      US  Pyroar -> 109/163
+-- turn 3 --
+  OPP sends Basculegion-F (100/100)
+  US  Pyroar: Protect -> US Pyroar
+  US  Staraptor: Brave Bird -> OPP Pelipper
+      OPP Pelipper -> 0 fnt
+      OPP Pelipper FAINTED
+      US  Staraptor -> 160/189 [Recoil]
+  OPP sends Raichu (16/100)
+-- turn 4 --
+  US  sends Kangaskhan (100/212)
+  OPP Raichu: Fake Out -> US Kangaskhan
+      US  Kangaskhan -> 81/212
+  OPP Basculegion: Muddy Water -> US Staraptor
+      miss: OPP Basculegion
+      US  Kangaskhan -> 0 fnt
+      US  Kangaskhan FAINTED
+  US  Staraptor: Close Combat -> OPP Raichu
+      OPP Raichu -> 0 fnt
+      US  Staraptor def +1
+      US  Staraptor spd +1
+      OPP Raichu FAINTED
+  OPP sends Golisopod-Mega (100/100)
+  US  sends Farigiraf (227/227)
+-- turn 5 --
+  US  sends Pyroar (109/163)
+  OPP Basculegion: Muddy Water -> US Pyroar
+      US  Staraptor -> 124/189
+      US  Pyroar -> 0 fnt
+      US  Staraptor accuracy +1
+      US  Pyroar FAINTED
+  US  Staraptor: Brave Bird -> OPP Basculegion
+      OPP Basculegion -> 26/100
+      US  Staraptor -> 76/189 [Recoil]
+  OPP Golisopod: Leech Life -> US Staraptor
+      US  Staraptor -> 64/189
+  US  sends Farigiraf (227/227)
+-- turn 6 --
+  US  Staraptor: Protect -> US Staraptor
+  OPP Basculegion: Muddy Water -> US Farigiraf
+      US  Staraptor protected
+      US  Farigiraf -> 133/227
+      US  Farigiraf accuracy -1
+  OPP Golisopod: Leech Life -> US Farigiraf
+      US  Farigiraf -> 0 fnt
+      US  Farigiraf FAINTED
+-- turn 7 --
+  OPP Basculegion: Muddy Water -> US Staraptor
+      US  Staraptor -> 15/189
+  US  Staraptor: Brave Bird -> OPP Basculegion
+      OPP Basculegion -> 0 fnt
+      OPP Basculegion FAINTED
+      US  Staraptor -> 0 fnt [Recoil]
+      US  Staraptor FAINTED
+== winner: tfba4ee32
+

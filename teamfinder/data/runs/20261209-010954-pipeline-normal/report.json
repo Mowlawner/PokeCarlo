@@ -1,0 +1,209 @@
+{
+  "heldout": [
+    {
+      "team": "Sand",
+      "rate": 0.5633333333333334,
+      "ci": [
+        0.5067581755681922,
+        0.6183069899654279
+      ]
+    },
+    {
+      "team": "Pest Control",
+      "rate": 0.44,
+      "ci": [
+        0.3849382095794712,
+        0.49657900202025707
+      ]
+    },
+    {
+      "team": "Top 1 (g2-imm3)",
+      "rate": 0.4266666666666667,
+      "ci": [
+        0.37197260006995525,
+        0.4832151029963794
+      ]
+    },
+    {
+      "team": "Top 5 (g3-imm1)",
+      "rate": 0.4166666666666667,
+      "ci": [
+        0.36227512359534986,
+        0.4731654480709394
+      ]
+    },
+    {
+      "team": "Top 2 (g0-0)",
+      "rate": 0.3933333333333333,
+      "ci": [
+        0.33973815664027024,
+        0.44962577509258
+      ]
+    },
+    {
+      "team": "Top 3 (g0-0)",
+      "rate": 0.39,
+      "ci": [
+        0.3365290761052125,
+        0.44625247849428934
+      ]
+    },
+    {
+      "team": "Top 4 (g2-imm3)",
+      "rate": 0.3433333333333333,
+      "ci": [
+        0.291887036388584,
+        0.3987412383440398
+      ]
+    }
+  ],
+  "ablation": {
+    "Top 1 (g2-imm3)": [
+      "Staraptor           +1.0 pts  [ -7.5,  +9.5]  best swap: Maushold (41.7%)  -> no clear difference",
+      "Drampa              -5.0 pts  [-13.4,  +3.4]  best swap: Maushold (47.7%)  -> no clear difference",
+      "Kangaskhan          +4.7 pts  [ -3.1, +12.4]  best swap: Heliolisk (38.0%)  -> no clear difference",
+      "Lopunny             +1.0 pts  [ -5.8,  +7.8]  best swap: Zoroark-Hisui (41.7%)  -> no clear difference",
+      "Farigiraf           +6.7 pts  [ -0.4, +13.7]  best swap: Maushold (36.0%)  -> no clear difference",
+      "Pyroar              -0.3 pts  [ -8.2,  +7.5]  best swap: Maushold (43.0%)  -> no clear difference"
+    ]
+  },
+  "robustness": {
+    "Top 1 (g2-imm3)": {
+      "greedy": 0.4083333333333333,
+      "greedy-argmax": 0.3416666666666667,
+      "greedy-switchy": 0.36666666666666664,
+      "greedy-protective": 0.3333333333333333,
+      "greedy-noprotect": 0.39166666666666666
+    },
+    "Top 5 (g3-imm1)": {
+      "greedy": 0.39166666666666666,
+      "greedy-argmax": 0.45,
+      "greedy-switchy": 0.425,
+      "greedy-protective": 0.5,
+      "greedy-noprotect": 0.45
+    },
+    "Top 2 (g0-0)": {
+      "greedy": 0.425,
+      "greedy-argmax": 0.475,
+      "greedy-switchy": 0.4166666666666667,
+      "greedy-protective": 0.4083333333333333,
+      "greedy-noprotect": 0.44166666666666665
+    },
+    "Sand": {
+      "greedy": 0.6583333333333333,
+      "greedy-argmax": 0.625,
+      "greedy-switchy": 0.7166666666666667,
+      "greedy-protective": 0.6666666666666666,
+      "greedy-noprotect": 0.6333333333333333
+    },
+    "Pest Control": {
+      "greedy": 0.4083333333333333,
+      "greedy-argmax": 0.425,
+      "greedy-switchy": 0.425,
+      "greedy-protective": 0.4666666666666667,
+      "greedy-noprotect": 0.44166666666666665
+    }
+  },
+  "behaviour": {
+    "Top 1 (g2-imm3)": {
+      "US mega turn": 8,
+      "OPP mega turn": 11,
+      "US moves": 89,
+      "US boost stages": 19,
+      "OPP fainted": 17,
+      "OPP moves": 104,
+      "OPP failed moves": 2,
+      "US fainted": 30,
+      "OPP protect": 17,
+      "US protect": 20,
+      "OPP voluntary switches": 12,
+      "US moves into immunity": 1,
+      "US voluntary switches": 9,
+      "US failed moves": 5,
+      "US failed protects": 3,
+      "OPP failed protects": 1,
+      "OPP boost stages": 6,
+      "games": 8,
+      "wins": 1
+    },
+    "Top 5 (g3-imm1)": {
+      "US mega turn": 8,
+      "OPP mega turn": 9,
+      "US moves": 97,
+      "US boost stages": 11,
+      "OPP fainted": 26,
+      "OPP moves": 96,
+      "OPP failed moves": 5,
+      "US fainted": 24,
+      "OPP protect": 19,
+      "US protect": 13,
+      "OPP failed protects": 2,
+      "US voluntary switches": 12,
+      "OPP voluntary switches": 13,
+      "US moves into immunity": 1,
+      "OPP boost stages": 2,
+      "US failed moves": 1,
+      "games": 8,
+      "wins": 4
+    },
+    "Top 2 (g0-0)": {
+      "US mega turn": 8,
+      "OPP mega turn": 9,
+      "OPP moves": 108,
+      "US moves": 101,
+      "US boost stages": 15,
+      "OPP fainted": 20,
+      "US fainted": 23,
+      "OPP voluntary switches": 13,
+      "US protect": 22,
+      "US voluntary switches": 13,
+      "OPP protect": 21,
+      "US failed moves": 2,
+      "US failed protects": 2,
+      "OPP failed moves": 7,
+      "US moves into immunity": 5,
+      "OPP failed protects": 4,
+      "OPP moves into immunity": 1,
+      "games": 8,
+      "wins": 4
+    },
+    "Sand": {
+      "US mega turn": 8,
+      "OPP mega turn": 9,
+      "OPP moves": 100,
+      "US moves": 95,
+      "OPP fainted": 21,
+      "OPP protect": 16,
+      "US protect": 28,
+      "US fainted": 22,
+      "OPP voluntary switches": 11,
+      "OPP boost stages": 1,
+      "US voluntary switches": 5,
+      "OPP moves into immunity": 5,
+      "US failed moves": 4,
+      "US failed protects": 4,
+      "US boost stages": 11,
+      "OPP failed moves": 3,
+      "OPP failed protects": 2,
+      "games": 8,
+      "wins": 3
+    },
+    "Pest Control": {
+      "US voluntary switches": 11,
+      "OPP mega turn": 7,
+      "US mega turn": 8,
+      "OPP moves": 80,
+      "US fainted": 20,
+      "US moves": 79,
+      "OPP voluntary switches": 13,
+      "US protect": 8,
+      "OPP protect": 11,
+      "OPP boost stages": 4,
+      "OPP fainted": 21,
+      "US failed moves": 1,
+      "US failed protects": 1,
+      "games": 8,
+      "wins": 4
+    }
+  }
+}

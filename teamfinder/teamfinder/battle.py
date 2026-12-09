@@ -74,7 +74,22 @@ def _greedy(ctx: PolicyContext, seed: int | None = None):
     return GreedyPolicy(ctx.dex, ctx.prior, seed=seed)
 
 
-POLICIES = {"random": lambda ctx, seed=None: RandomPolicy(seed), "greedy": _greedy}
+def _greedy_variant(**kw):
+    def make(ctx: PolicyContext, seed: int | None = None):
+        from .bot.greedy import GreedyPolicy
+        return GreedyPolicy(ctx.dex, ctx.prior, seed=seed, **kw)
+    return make
+
+
+POLICIES = {
+    "random": lambda ctx, seed=None: RandomPolicy(seed),
+    "greedy": _greedy,
+    # opponent variants for robustness checks (does a team only beat the default bot's habits?)
+    "greedy-argmax": _greedy_variant(temperature=0.0),
+    "greedy-switchy": _greedy_variant(switch_cost=0.0),
+    "greedy-protective": _greedy_variant(protect_factor=0.9),
+    "greedy-noprotect": _greedy_variant(protect_factor=0.1),
+}
 
 
 def make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Policy:

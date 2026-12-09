@@ -454,5 +454,5 @@ class TeamSampler:
             desc = f"ability: {s.species} {s.ability} -> {ability}{tag}"
         else:
             raise ValueError(f"unknown mutation kind {kind!r}; known: {MUTATION_KINDS}")
-        return team.with_set(i, new), desc
+        return replace(team.with_set(i, new), name=name), desc
 

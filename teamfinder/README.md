@@ -31,6 +31,8 @@ python3.13 -m venv .venv && .venv/bin/pip install -e . pytest
 .venv/bin/python -m teamfinder generate --build-around Sand/Tyranitar --min-megas 2 --ban-items "Focus Sash"
 .venv/bin/python -m teamfinder neighbors "Pest Control" -k 4 -n 5
 .venv/bin/python -m teamfinder mutate "Pest Control" -n 10 --prior-free-rate 0.3
+.venv/bin/python -m teamfinder search --config configs/normal_no_top10.toml --estimate   # cost first
+.venv/bin/python -m teamfinder search --config configs/normal_no_top10.toml --generations 15
 .venv/bin/python -m pytest                                  # battle tests need the server running
 ```
 
@@ -159,3 +161,21 @@ P(Excadrill | Mega Tyranitar) 0.61 (stats 0.74; averaging teammate weights gave 
 different, legal team that still satisfies the constraints. Species required by a
 constraint but missing from the stats (e.g. Heatran, legal in M-D but banned in M-C)
 get a dex-derived candidate automatically.
+
+## Search, ablation and exploit checks
+
+`teamfinder search` runs, in order:
+1. evolutionary search: tournament-selected parents produce offspring via `neighbor` /
+   `mutate`, plus fresh immigrants; each generation is pruned by successive halving where
+   *every round draws fresh opponents* (1-2 games each, all candidates face the same
+   ones), so the search can't overfit a fixed pool;
+2. held-out report: finalists and baselines on a pool the search never saw (150 x 2);
+3. ablation: per member, the held-out win-rate change when it's swapped for the best
+   alternative (chosen on a separate selection stream), with a paired 95% CI;
+4. exploit check: held-out win rate vs opponent-bot variants (argmax, switches freely,
+   protects more, protects rarely) plus behaviour counts and readable logs in
+   `data/runs/<run>/logs/`.
+
+`--estimate` prints the cost from the last measured throughput. Battles run in 8 worker
+processes (`battlepool.py`): ~80 battles/s vs ~22 in one process. This needs the
+Showdown server's `simulator` subprocess count raised in `config/config.js` (8 here).
