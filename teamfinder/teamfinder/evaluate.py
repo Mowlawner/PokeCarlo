@@ -151,7 +151,9 @@ class EvalResult:
 class Evaluator:
     def __init__(self, spec: FormatSpec, ctx: PolicyContext, opponents: OpponentPool, *,
                  policy: str = "greedy", opponent_policy: str | None = None, games_per_opponent: int = 2,
-                 concurrency: int = 10, cache: ResultCache | None = None, seed: int = 0):
+                 concurrency: int = 10, cache: ResultCache | None = None, seed: int = 0,
+                 sheets: str = "open"):
+        self.sheets = sheets
         self.spec = spec
         self.ctx = ctx
         self.opponents = opponents
@@ -162,6 +164,8 @@ class Evaluator:
         self.cache = cache if cache is not None else ResultCache()
         self.seed = seed
         self.policy_id = f"{policy_version(self.policy)}/vs/{policy_version(self.opponent_policy)}"
+        if sheets != "open":
+            self.policy_id += f"/{sheets}"
         self._runner: MatchRunner | None = None
 
     async def _get_runner(self) -> MatchRunner:
@@ -169,7 +173,7 @@ class Evaluator:
             self._runner = MatchRunner(self.spec.sim_format,
                                        make_policy(self.policy, self.ctx, self.seed),
                                        make_policy(self.opponent_policy, self.ctx, self.seed + 1),
-                                       concurrency=self.concurrency)
+                                       concurrency=self.concurrency, sheets=self.sheets)
         return self._runner
 
     async def evaluate(self, team: Team) -> EvalResult:

@@ -8,6 +8,7 @@ when unrevealed, as in singles).
 
 from __future__ import annotations
 
+import random
 from dataclasses import dataclass, field, replace
 
 from poke_env.battle import AbstractBattle, Field, SideCondition, Status, Weather
@@ -49,13 +50,90 @@ def _megas_by_base(dex: Dex) -> dict[str, list[dict]]:
 class SetGuesser:
     """Fills unknown parts of opposing sets from the usage prior."""
 
-    def __init__(self, prior: CandidatePool):
+    def __init__(self, prior: CandidatePool, *, belief: str = "sample", seed: int | None = None):
+        assert belief in ("sample", "mode")
         self.prior = prior
         self.dex = prior.dex
+        self.belief = belief             # closed sheets: "sample" a set per game (determinization) or take the "mode"
+        self.rng = random.Random(seed)
         self._cache: dict[tuple, PokemonSet] = {}
+        self._beliefs: dict[tuple, dict] = {}       # (battle tag, foe species) -> the sampled set's parts
+        self._by_species: dict[str, list] | None = None
+
+    # ---- closed sheets: a belief over each foe's set, sampled once per game and updated by reveals
+    def _group(self, species: str) -> list:
+        if self._by_species is None:
+            self._by_species = {}
+            for c in self.prior.candidates.values():
+                self._by_species.setdefault(to_id(c.species), []).append(c)
+        return self._by_species.get(to_id(species), [])
+
+    def _pick(self, weights: dict):
+        keys = list(weights)
+        return self.rng.choices(keys, weights=[max(weights[k], 1e-9) for k in keys])[0]
+
+    def _draw_moves(self, c, known: tuple[str, ...]) -> list[str]:
+        """Up to four moves, known ones first, the rest drawn without replacement by usage."""
+        out = list(known)
+        pool = {m: p for m, p in c.moves.items() if to_id(m) not in known}
+        while len(out) < 4 and pool:
+            m = self._pick(pool)
+            out.append(to_id(m))
+            pool.pop(m)
+        return out
+
+    def _sample_parts(self, c, b: dict, keep: set) -> None:
+        if "spread" not in keep:
+            b["spread"] = self._pick(c.spreads) if c.spreads else None
+        if "ability" not in keep:
+            b["ability"] = self._pick(c.abilities) if c.abilities else None
+        if "item" not in keep:
+            b["item"] = c.mega_stone if c.mega_stone else (self._pick(c.items) if c.items else None)
+        if "extras" not in keep:
+            b["extras"] = self._draw_moves(c, ())
+
+    def _sampled(self, key: tuple, forme: str, species: str, item, ability, moves: tuple[str, ...],
+                 mega_used: bool) -> PokemonSet | None:
+        """The foe's set for this game: sampled from the usage prior on first sight (including whether it holds
+        its Mega stone), then kept and corrected as moves, an item or an ability are revealed."""
+        base = self.prior.candidates.get(forme)
+        group = self._group(species)
+        if base is None or not group:
+            return None
+        mega_forme = bool(base.is_mega)
+        options = [base] if mega_forme else [c for c in group if not c.is_mega][:1]
+        if not mega_forme and not mega_used:
+            options += [c for c in group if c.is_mega]
+        if item is not None:                    # a revealed item rules candidates out: its stone, or no Mega at all
+            stone = [c for c in options if c.is_mega and to_id(c.mega_stone) == to_id(item)]
+            options = stone or [c for c in options if not c.is_mega] or options
+        b = self._beliefs.get(key)
+        if b is None or b["cand"] not in {c.forme for c in options}:
+            c = self.rng.choices(options, weights=[max(o.usage, 1e-9) for o in options])[0]
+            b = {"cand": c.forme}
+            self._sample_parts(c, b, set())
+            self._beliefs[key] = b
+            if len(self._beliefs) > 4000:       # forget the oldest games
+                for k in list(self._beliefs)[:1000]:
+                    del self._beliefs[k]
+        c = self.prior.candidates[b["cand"]]
+        if item is not None:
+            b["item"] = item
+        if ability:
+            b["ability"] = ability
+        known = tuple(moves)
+        mv = list(known) + [m for m in b["extras"] if m not in known]
+        sp = b["spread"]
+        return PokemonSet(species=species, moves=tuple(mv[:4]), ability=b["ability"], item=b["item"],
+                          nature=sp.nature if sp else "Serious", evs=tuple(sp.evs) if sp else (2, 32, 0, 0, 0, 32))
 
     def guess(self, forme: str, *, species: str, nature: str | None, item: str | None,
-              ability: str | None, moves: tuple[str, ...]) -> PokemonSet:
+              ability: str | None, moves: tuple[str, ...], key: tuple | None = None,
+              mega_used: bool = False) -> PokemonSet:
+        if self.belief == "sample" and key is not None and nature is None:     # nature is only known from an open sheet
+            s = self._sampled(key, forme, species, item, ability, moves, mega_used)
+            if s is not None:
+                return s
         key = (forme, nature, item, ability, moves)
         if key in self._cache:
             return self._cache[key]
@@ -134,8 +212,16 @@ class BattleView:
         v.my_bench = [v._own(p, None, False) for p in brought]
         v.opp_bench = [v._opp(p, None) for p in battle.opponent_team.values()
                        if not p.fainted and id(p) not in active_ids]
+        v.opp_bench += [v._opp(p, None) for p in v._unseen_preview()]
         v._find_illusion(opp_actives)
         return v
+
+    def _unseen_preview(self) -> list[Pokemon]:
+        """Foes known only from team preview (closed sheets: the battle lists a foe once it has been on the field)."""
+        team = self.battle.opponent_team
+        seen = {to_id(p.species) for p in team.values()}
+        return [p for p in getattr(self.battle, "teampreview_opponent_team", None) or ()
+                if to_id(p.species) not in seen]
 
     def _find_illusion(self, opp_actives) -> None:
         """An opposing Zoroark/Zorua (Illusion, visible on the open team sheet) that has never been seen
@@ -144,6 +230,7 @@ class BattleView:
         hidden = [p for p in self.battle.opponent_team.values()
                   if to_id(p.species) in ILLUSION_USERS and not p.fainted and not p.revealed
                   and to_id(p.ability or "") == "illusion"]
+        hidden += [p for p in self._unseen_preview() if to_id(p.species) in ILLUSION_USERS]   # closed sheets
         if not hidden or not isinstance(opp_actives, list):
             return
         self.illusion = self._opp(hidden[0], None)
@@ -208,7 +295,9 @@ class BattleView:
         known_moves = tuple(sorted(to_id(m) for m in p.moves))
         item = p.item if p.item not in (None, "unknown_item", "") else None
         sheet = self.guesser.guess(forme, species=team_species, nature=getattr(p, "_nature", None),
-                                   item=item, ability=p.ability if p.ability else None, moves=known_moves)
+                                   item=item, ability=p.ability if p.ability else None, moves=known_moves,
+                                   key=(getattr(self.battle, "battle_tag", None), to_id(team_species)),
+                                   mega_used=bool(getattr(self.battle, "opponent_used_mega_evolve", False)))
         is_mega = self.dex.get_species(forme)["isMega"]
         calc = self._live(mon_from_set(self.dex, sheet, mega=is_mega), p, False)
         mega_calc = None

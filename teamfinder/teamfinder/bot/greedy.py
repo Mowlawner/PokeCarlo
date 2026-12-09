@@ -111,11 +111,11 @@ class GreedyPolicy:
 
     def __init__(self, dex: Dex, prior: CandidatePool, *, seed: int | None = None,
                  temperature: float = TEMPERATURE, switch_cost: float = SWITCH_COST,
-                 protect_factor: float = PROTECT_FACTOR):
+                 protect_factor: float = PROTECT_FACTOR, belief: str = "sample"):
         self.switch_cost = switch_cost          # variants used to check that teams don't exploit
         self.protect_factor = protect_factor    # the default bot's switching / Protect habits
         self.dex = dex
-        self.guesser = SetGuesser(prior)
+        self.guesser = SetGuesser(prior, belief=belief, seed=None if seed is None else seed + 7919)
         self.rng = random.Random(seed)
         self.temperature = temperature
         self.own_sets: dict[str, PokemonSet] = {}

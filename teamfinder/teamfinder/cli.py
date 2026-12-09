@@ -399,17 +399,20 @@ def _evaluate_pool(a, spec, ctx, teams) -> int:
     from .evaluate import Evaluator, OpponentPool
     opps, raw = benchmark.load_pool()
     games = a.games or 100
+    if a.matrix:
+        return _evaluate_matrix(a, spec, ctx, teams, opps, games)
     ev = Evaluator(spec, ctx, OpponentPool(opps, seed=0), policy=a.policy, opponent_policy=a.opponent_policy,
-                   games_per_opponent=games, concurrency=a.concurrency)
+                   games_per_opponent=games, concurrency=a.concurrency, sheets=a.sheets)
     t0 = time.perf_counter()
     results = ev.evaluate_sync(teams)
     new = sum(r.new_games for r in results)
     dt = time.perf_counter() - t0
     print(f"\nBattle Lab benchmark ({spec.sim_format}): {len(teams)} team(s) x 12 opponents x {games} games, "
-          f"{a.policy} vs {a.opponent_policy or a.policy}; {new} new games in {dt:.0f}s")
+          f"{a.policy} vs {a.opponent_policy or a.policy}, {a.sheets} sheets; {new} new games in {dt:.0f}s")
     print(f"{benchmark.guessed_fields(raw)} of {sum(len(t['sets']) for t in raw['teams'])} opponent spreads are "
           f"guessed from {raw['smogon']} (see benchmarks/battle_lab_mc.json)")
-    out = {"format": spec.sim_format, "games_per_opponent": games, "policy": ev.policy_id, "teams": {}}
+    out = {"format": spec.sim_format, "games_per_opponent": games, "policy": ev.policy_id, "sheets": a.sheets,
+           "teams": {}}
     for r in sorted(results, key=lambda r: -r.rate):
         full = f"{r.team.folder}/{r.team.name}" if r.team.folder else r.team.name
         lo, hi = r.ci
@@ -433,6 +436,55 @@ def _evaluate_pool(a, spec, ctx, teams) -> int:
         out["teams"][full] = {"overall": mean, "ci": [lo, hi], "games": r.games,
                               "by_opponent": {n: round(v * 100, 1) for n, v in ours.items()}, "vs_lab": summary,
                               "practice": practice}
+    if a.json:
+        a.json.write_text(json.dumps(out, indent=2), encoding="utf-8")
+        print(f"\nsaved {a.json}")
+    return 0
+
+
+def _evaluate_matrix(a, spec, ctx, teams, opps, games) -> int:
+    """`--matrix P1 P2 ..`: every team with our policy x their policy for all pairs, on the Battle Lab."""
+    from . import benchmark
+    from .evaluate import Evaluator, OpponentPool
+    pols = a.matrix
+    cells: dict[tuple[str, str], list] = {}
+    t0 = time.perf_counter()
+    for ours in pols:
+        for theirs in pols:
+            ev = Evaluator(spec, ctx, OpponentPool(opps, seed=0), policy=ours, opponent_policy=theirs,
+                           games_per_opponent=games, concurrency=a.concurrency, sheets=a.sheets)
+            cells[(ours, theirs)] = ev.evaluate_sync(teams)
+            print(f"  {ours} vs {theirs} done ({time.perf_counter() - t0:.0f}s)", flush=True)
+    print(f"\nPolicy matrix, Battle Lab ({spec.sim_format}), {a.sheets} sheets, {games} games per opponent "
+          f"(overall win rate, mean over the 12 opponents)")
+    out = {"format": spec.sim_format, "games_per_opponent": games, "sheets": a.sheets, "policies": pols, "teams": {}}
+    for k, team in enumerate(teams):
+        full = f"{team.folder}/{team.name}" if team.folder else team.name
+        overall = {}
+        by_opp = {}
+        for (o, th), res in cells.items():
+            r = res[k]
+            by_opp[(o, th)] = benchmark.per_opponent(r)
+            overall[(o, th)] = sum(by_opp[(o, th)].values()) / len(by_opp[(o, th)]) * 100
+        print(f"\n{full}")
+        print("\n".join(benchmark.matrix_lines(pols, pols, overall)))
+        rob = benchmark.robust_scores(overall)
+        print(f"  robust score (across opponent policies): mean {rob['all']['mean']:.1f}%, min {rob['all']['min']:.1f}%")
+        lab = benchmark.lab_reference(full)
+        rows = {}
+        for (o, th), ours_rates in by_opp.items():
+            sp = None
+            if lab:
+                _, summ = benchmark.lab_table(full, ours_rates, lab)
+                sp = summ["spearman"]
+            bs = ours_rates.get("Blastoise Salamence")
+            rows[f"{o}|{th}"] = {"overall": overall[(o, th)], "spearman": sp, "blastoise_salamence": bs,
+                                 "by_opponent": {n: round(v * 100, 1) for n, v in ours_rates.items()}}
+        if lab:
+            print("  Spearman vs lab / Blastoise Salamence win rate:")
+            for key, r in rows.items():
+                print(f"    {key:26} {r['spearman']:+.2f}   {r['blastoise_salamence'] * 100:4.0f}%")
+        out["teams"][full] = {"cells": rows, "robust": rob}
     if a.json:
         a.json.write_text(json.dumps(out, indent=2), encoding="utf-8")
         print(f"\nsaved {a.json}")
@@ -608,6 +660,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--heldout-seed", type=int, help="also evaluate on a held-out pool with this seed")
     p.add_argument("--policy", default="greedy")
     p.add_argument("--opponent-policy")
+    p.add_argument("--matrix", nargs="+", metavar="POLICY",
+                   help="with --pool: cross-play, our policy x their policy for every pair of these policies")
+    p.add_argument("--sheets", choices=["open", "closed"], default="open",
+                   help="open: both sides see each other's team sheets (the VGC default); closed: species only, "
+                        "the bots keep a belief over the rest from the usage stats")
     p.add_argument("--breakdown", type=int, default=0, help="show N worst/best matchups per team")
     p.add_argument("--file", type=Path, default=DEFAULT_TEAMS)
     p.add_argument("--concurrency", type=int, default=10)

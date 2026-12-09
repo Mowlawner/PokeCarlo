@@ -96,9 +96,12 @@ POLICIES = {
     "greedy-switchy": _greedy_variant(switch_cost=0.0),
     "greedy-protective": _greedy_variant(protect_factor=0.9),
     "greedy-noprotect": _greedy_variant(protect_factor=0.1),
+    # closed sheets: use each foe's most likely set instead of sampling one per game
+    "greedy-mode": _greedy_variant(belief="mode"),
     # shallow search over joint actions (doubles; falls back to greedy elsewhere)
     "search": _search_variant(),
     "search-d1": _search_variant(depth=1),
+    "search-d1-mode": _search_variant(depth=1, belief="mode"),
     "search-pos": _search_variant(depth=1, leaf="position"),
     "search-minimax": _search_variant(mode="minimax"),
     "search-wide": _search_variant(top_ours=8, top_theirs=8),
@@ -233,14 +236,16 @@ class MatchRunner:
 
     def __init__(self, sim_format: str, policy_a: Policy | None = None, policy_b: Policy | None = None,
                  *, concurrency: int = 10, server: ServerConfiguration = LocalhostServerConfiguration,
-                 validate: bool = True, log_level: int = logging.WARNING):
+                 validate: bool = True, log_level: int = logging.WARNING, sheets: str = "open"):
+        assert sheets in ("open", "closed")
+        self.sheets = sheets      # "closed": both players reject open team sheets, so a bot sees only species at preview
         self.format = sim_format
         self.validate = validate
         self.dex = Dex.load(sim_format)
         common = dict(battle_format=sim_format, server_configuration=server, bring=self.dex.format.picked_team_size,
                       dex=self.dex,
                       max_concurrent_battles=concurrency, log_level=log_level,
-                      accept_open_team_sheet="vgc" in sim_format)
+                      accept_open_team_sheet="vgc" in sim_format and sheets == "open")
         self.player_a = PolicyPlayer(policy_a or RandomPolicy(), account_configuration=_account("tfa"), **common)
         self.player_b = PolicyPlayer(policy_b or RandomPolicy(), account_configuration=_account("tfb"), **common)
         self._validated: dict[tuple, list[str]] = {}

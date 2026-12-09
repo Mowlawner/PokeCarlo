@@ -230,3 +230,47 @@ def practice_check(team_name: str, ours: dict[str, float], records: list[dict] |
                     "p_this_good": high, "verdict": verdict,
                     "loglik": w * math.log(p) + l * math.log(1 - p), "notes": rec.get("notes", "")})
     return out
+
+
+# ---- cross-play: our policy x their policy, and the robust score --------------------------------------------
+
+def robust_scores(cells: dict[tuple[str, str], float]) -> dict:
+    """`cells[(ours, theirs)]` = overall win rate (percent) of our policy against the opponent policy.
+
+    Per our policy: the mean and the minimum over the opponent policies (and which one is the worst). `"all"`
+    summarises every cell. The robust score is the minimum: a team that only wins against the policy it was
+    tuned against is not robust."""
+    out: dict = {}
+    for ours in sorted({o for o, _ in cells}):
+        row = {t: v for (o, t), v in cells.items() if o == ours}
+        worst = min(row, key=row.get)
+        out[ours] = {"mean": sum(row.values()) / len(row), "min": row[worst], "worst_vs": worst}
+    vals = list(cells.values())
+    out["all"] = {"mean": sum(vals) / len(vals), "min": min(vals)}
+    return out
+
+
+def matrix_lines(policies_ours: list[str], policies_theirs: list[str], cells: dict[tuple[str, str], float]) -> list[str]:
+    w = max(len(p) for p in policies_theirs + policies_ours) + 2
+    head = f"  {'ours / theirs':{w + 4}}" + "".join(f"{t:>{w}}" for t in policies_theirs) + f"{'mean':>8}{'min':>8}"
+    rob = robust_scores(cells)
+    rows = [head]
+    for o in policies_ours:
+        rows.append(f"  {o:{w + 4}}" + "".join(f"{cells[(o, t)]:>{w - 1}.1f}%" for t in policies_theirs)
+                    + f"{rob[o]['mean']:>7.1f}%{rob[o]['min']:>7.1f}%")
+    return rows
+
+
+def sheets_change(open_by_opp: dict[str, float], closed_by_opp: dict[str, float], games: int = 100) -> dict:
+    """How one cell moves from open to closed sheets: overall change, rank correlation of the two per-opponent
+    profiles, and the opponents whose rate moved by more than 2 standard errors of the difference."""
+    names = [n for n in LAB_NAMES if n in open_by_opp and n in closed_by_opp]
+    o = [open_by_opp[n] * 100 for n in names]
+    c = [closed_by_opp[n] * 100 for n in names]
+    big = []
+    for n, a, b in zip(names, o, c):
+        se = math.sqrt((a * (100 - a) + b * (100 - b)) / games) if games else 0
+        if abs(b - a) > 2 * max(se, 1e-9):
+            big.append((n, b - a))
+    return {"overall": sum(c) / len(c) - sum(o) / len(o), "rank_corr": spearman(o, c) if len(set(o)) > 1 and len(set(c)) > 1
+            else float("nan"), "moved": big}
