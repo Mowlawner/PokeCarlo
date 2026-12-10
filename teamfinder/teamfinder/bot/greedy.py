@@ -463,6 +463,11 @@ class GreedyPolicy:
             targets = battle.get_possible_showdown_targets(mv, me.poke) if doubles else [0]
             if doubles and not self.ally_status and self.dex.moves.get(mv.id, {}).get("category") == "Status" and mv.id not in ALLY_STATUS_OK:
                 targets = [t for t in targets if t > 0] or targets
+            elif doubles and self.ally_cost and self.dex.moves.get(mv.id, {}).get("category") == "Status":
+                # a fainted partner is no target (the move just fails); harmful single-target status moves at a live partner
+                # only make sense for Parting Shot, which is priced (see _ally_drop_cost); the rest are for the partner
+                live = self._ally(view, i) is not None
+                targets = [t for t in targets if t > 0 or (live and (mv.id == "partingshot" or mv.id in ALLY_STATUS_OK))] or targets
             for mega in ([False, True] if can_mega else [False]):
                 for t in targets:
                     o = self._move_option(battle, view, i, mv.id, t, mega, threats, probs, weights)
