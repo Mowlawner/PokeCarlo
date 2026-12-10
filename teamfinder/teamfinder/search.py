@@ -24,7 +24,8 @@ from . import showdown
 from .battle import PolicyContext, policy_context
 from .battlepool import Job, ProcessBattlePool
 from .config import RunConfig
-from .constraints import NO_CONSTRAINTS
+from .constraints import NO_CONSTRAINTS, Constraints
+from .diversity import archetype_anchors, clusters, core_species, diverse_select
 from .evaluate import EvalResult, MatchupStat, OpponentPool, ResultCache, policy_version, team_hash
 from .generator import GenerationError, TeamSampler
 from .pool import CandidatePool
@@ -51,6 +52,10 @@ class SearchConfig:
     workers: int = 8
     pairs: int = 6
     policy: str = "greedy"
+    diversity_penalty: float = 0.0    # score points per better kept team sharing a core (0 = plain truncation)
+    diversity_overlap: int = 4        # species two teams must share to count as the same core
+    distinct_finalists: bool = False  # finalists: no two share a core while alternatives remain
+    archetype_share: float = 0.0      # share of fresh opponents built around a Snow or Trick Room setter
 
     def games_per_generation(self) -> int:
         n = self.population + self.offspring + self.immigrants
@@ -81,20 +86,43 @@ class Record:
 class OpponentStream:
     """Fresh legal opponents from the unconstrained usage prior (top Pokémon included)."""
 
-    def __init__(self, ctx: PolicyContext, seed: int, exclude: set = frozenset()):
+    def __init__(self, ctx: PolicyContext, seed: int, exclude: set = frozenset(), archetype_share: float = 0.0):
         self.sampler = TeamSampler(ctx.prior, NO_CONSTRAINTS)
         self.rng = random.Random(seed)
         self.exclude = set(exclude)
         self.drawn = 0
+        self.archetype_share = archetype_share
+        self.anchors = archetype_anchors(ctx.prior) if archetype_share > 0 else {}
+        self._anchored: dict[str, TeamSampler] = {}
+        self.counts: dict[str, int] = {}
+
+    def _archetype_team(self) -> tuple[Team, str] | None:
+        """A team that must contain a Snow or Trick Room setter (alternating archetypes, random setter)."""
+        kind = self.rng.choice(sorted(self.anchors))
+        sid = self.rng.choice(self.anchors[kind])
+        if sid not in self._anchored:
+            self._anchored[sid] = TeamSampler(self.sampler.pool, Constraints(required_species=frozenset({sid})))
+        try:
+            return self._anchored[sid].sample(self.rng, name=f"stream-{self.drawn}-{kind.split('-')[0]}"), kind
+        except GenerationError:
+            return None
 
     def draw(self, n: int) -> list[Team]:
         out = []
         while len(out) < n:
-            t = self.sampler.sample(self.rng, name=f"stream-{self.drawn}")
+            kind = "usage"
+            t = None
+            if self.anchors and self.rng.random() < self.archetype_share:
+                got = self._archetype_team()
+                if got:
+                    t, kind = got
+            if t is None:
+                t = self.sampler.sample(self.rng, name=f"stream-{self.drawn}")
             if t.key() in self.exclude:
                 continue
             self.exclude.add(t.key())
             self.drawn += 1
+            self.counts[kind] = self.counts.get(kind, 0) + 1
             out.append(t)
         return out
 
@@ -149,7 +177,14 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
     sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate)
     rng = random.Random(sc.seed)
     heldout = OpponentPool.sample(ctx, sc.heldout_opponents, seed=sc.heldout_seed, format_id=spec.sim_format)
-    stream = OpponentStream(ctx, seed=sc.seed * 7919 + 17, exclude={t.key() for t in heldout.teams})
+    stream = OpponentStream(ctx, seed=sc.seed * 7919 + 17, exclude={t.key() for t in heldout.teams},
+                            archetype_share=sc.archetype_share)
+    if cfg.constraints.exclude_top_n:
+        log(f"excluded top-{cfg.constraints.exclude_top_n} species by usage ({cfg.spec.stats.month} {cfg.spec.stats.format} "
+            f"stats): {', '.join(sorted(pool.excluded_top))}")
+    if stream.anchors:
+        log("archetype opponents: " + "; ".join(f"{k}: {', '.join(v)}" for k, v in stream.anchors.items())
+            + f" ({sc.archetype_share:.0%} of fresh opponents)")
     policy_id = f"{policy_version(sc.policy)}/vs/{policy_version(sc.policy)}"
 
     records: dict[tuple, Record] = {}
@@ -210,24 +245,33 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
                 survivors.sort(key=lambda r: -r.score)
                 if len(survivors) <= sc.population:
                     break
-                survivors = survivors[:max(sc.population, math.ceil(len(survivors) / sc.eta))]
+                survivors = diverse_select(survivors, max(sc.population, math.ceil(len(survivors) / sc.eta)),
+                                           overlap=sc.diversity_overlap, penalty=sc.diversity_penalty)
             population = survivors[:sc.population]
             best = population[0]
             species = {s.species for r in population for s in r.team.sets}
             h = {"generation": gen, "rounds": rounds, "best": best.team.name, "best_score": round(best.score, 3),
                  "best_games": best.games, "mean_score": round(sum(r.score for r in population) / len(population), 3),
                  "new_in_population": sum(r.born == gen for r in population), "distinct_species": len(species),
+                 "cores": len(clusters([r.team for r in population], sc.diversity_overlap)),
                  "games": search_games, "failed_jobs": failed_jobs,
                  "seconds": round(time.perf_counter() - t_gen, 1)}
             history.append(h)
             log(f"gen {gen}: rounds {rounds} | best {best.team.name} {best.score:.3f} over {best.games} games | "
-                f"mean {h['mean_score']:.3f} | {h['new_in_population']} new | {len(species)} species | "
+                f"mean {h['mean_score']:.3f} | {h['new_in_population']} new | {len(species)} species, "
+                f"{h['cores']} cores | "
                 f"{h['seconds']}s" + (f" | {failed_jobs} failed jobs so far" if failed_jobs else ""))
 
         # finalists: best by score among teams with a meaningful number of games
         min_games = sc.opponents_per_round * sc.games * 2
         ranked = sorted((r for r in records.values() if r.games >= min_games), key=lambda r: -r.score)
-        finalists = [r.team for r in ranked[:sc.final_top]]
+        chosen = diverse_select(ranked, sc.final_top, overlap=sc.diversity_overlap, penalty=sc.diversity_penalty,
+                                hard=sc.distinct_finalists)
+        finalists = [r.team for r in chosen]
+        if sc.distinct_finalists or sc.diversity_penalty > 0:
+            groups = clusters(finalists, sc.diversity_overlap)
+            log(f"finalists: {len(groups)} distinct cores among {len(finalists)} "
+                f"(share >= {sc.diversity_overlap} species = same core)")
         named = [Team(t.sets, name=f"Top {i + 1} ({t.name})", format=spec.sim_format, folder="Search")
                  for i, t in enumerate(finalists)]
         log(f"held-out evaluation: {len(named)} finalists + {len(baselines)} baselines x "

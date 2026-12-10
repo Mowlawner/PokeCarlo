@@ -28,7 +28,7 @@ POLICY_TAGS = {"greedy": "gr", "search-d1": "sd1", "search": "sr", "mcts": "mcts
                "greedy-argmax": "gra", "greedy-switchy": "grs", "greedy-protective": "grp",
                "greedy-noprotect": "grn", "greedy-mode": "grm", "search-d1-mode": "sdm"}
 NOT_MEGA_STONES = {"eviolite"}
-CANDIDATE = re.compile(r"^(g\d+-\d+|opp\d+-\d+|stream-\d+|cand\w*|\s*)$", re.I)
+CANDIDATE = re.compile(r"^(g\d+-\d+|opp\d+-\d+|stream-\d+(?:-[a-z]+)?|cand\w*|\s*)$", re.I)
 
 
 def b36(n: int, width: int = 2) -> str:

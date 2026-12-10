@@ -160,7 +160,9 @@ def _search_config(a):
                         generations=a.generations, opponents_per_round=a.opponents_per_round, games=a.games,
                         eta=a.eta, final_top=a.final_top, heldout_opponents=a.heldout_opponents,
                         heldout_games=a.heldout_games, heldout_seed=a.heldout_seed,
-                        seed=a.seed if a.seed is not None else 0, workers=a.workers)
+                        seed=a.seed if a.seed is not None else 0, workers=a.workers,
+                        diversity_penalty=a.diversity_penalty, diversity_overlap=a.diversity_overlap,
+                        distinct_finalists=a.distinct_finalists, archetype_share=a.archetype_share)
 
 
 def _print_estimate(sc, n_base, ablate_n, exploit_n) -> dict:
@@ -847,6 +849,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--games", type=int, default=1, help="games per (team, opponent) during search")
     p.add_argument("--eta", type=float, default=2.0)
     p.add_argument("--final-top", type=int, default=5)
+    p.add_argument("--diversity-penalty", type=float, default=0.0,
+                   help="keep the population from collapsing onto one core: score points subtracted per better kept "
+                        "team that shares a core (default 0 = off; 0.04 is a reasonable start)")
+    p.add_argument("--diversity-overlap", type=int, default=4, help="species two teams share to count as one core")
+    p.add_argument("--distinct-finalists", action="store_true",
+                   help="finalists: no two share a core while other teams remain")
+    p.add_argument("--archetype-share", type=float, default=0.0,
+                   help="share of fresh opponents built around a Snow or Trick Room setter (default 0 = off)")
     p.add_argument("--heldout-opponents", type=int, default=150)
     p.add_argument("--heldout-games", type=int, default=2)
     p.add_argument("--heldout-seed", type=int, default=9001)

@@ -258,7 +258,11 @@ class TeamFile:
         return cls(p, parse_team_file(p.read_text(encoding="utf-8")) if p.exists() else [])
 
     def get(self, name: str) -> Team:
-        hits = [t for t in self.teams if t.name.lower() == name.lower()]
+        if "/" in name:        # "Folder/Name" disambiguates teams with the same name in different folders
+            folder, _, short = name.rpartition("/")
+            hits = [t for t in self.teams if t.name.lower() == short.lower() and (t.folder or "").lower() == folder.lower()]
+        else:
+            hits = [t for t in self.teams if t.name.lower() == name.lower()]
         if not hits:
             raise KeyError(f"No team named {name!r} in {self.path} (have: {[t.name for t in self.teams]})")
         if len(hits) > 1:
