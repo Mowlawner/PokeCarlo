@@ -11,7 +11,7 @@
 
 ```bash
 cd teamfinder
-python -m venv .venv && .venv/bin/pip install -e .      # Windows: .venv\Scripts\pip
+python -m venv .venv && .venv/bin/pip install -e ".[dev]"   # Windows: .venv\Scripts\pip; [dev] adds pytest
 source .venv/bin/activate                                # Windows PowerShell: .venv\Scripts\Activate.ps1
 python scripts/setup.py                                  # server, client, config; idempotent
 ```
@@ -20,6 +20,9 @@ python scripts/setup.py                                  # server, client, confi
 `npm install` and `node build` in each, and writes the server's `config/config.js` with the worker counts from
 `local.toml` and `forcewin` on the default group (needed for `/editbattle reseed`, which common random numbers use).
 `--no-client` skips the client; `--no-install` only checks out and configures.
+
+A second checkout on a machine that already runs a Showdown server must use other ports: set `port` and `client_port`
+in its `local.toml` before the tests or any run.
 
 ## Tests and a smoke benchmark
 
