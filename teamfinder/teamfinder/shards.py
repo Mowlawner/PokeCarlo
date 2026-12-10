@@ -88,8 +88,17 @@ def shard_cells(n_pairs: int, n_teams: int, n_opps: int, games: int, shard: tupl
     return out
 
 
+LAB, MD = "battle-lab", "md"
+GROUP_TITLE = {LAB: "Battle Lab", MD: "M-D smoke pool (held out: never used for tuning or selection)"}
+
+
+def opp_entry(o, group: str) -> list:
+    return [o.name if group == LAB else f"M-D: {o.name}", team_hash(o), group]
+
+
 def meta_for(*, spec_format: str, pairs: list[tuple[str, str]], teams, opponents, games: int, crn: int, sheets: str,
-             shard: tuple[int, int], by: str, label: str = "") -> dict:
+             shard: tuple[int, int], by: str, label: str = "", groups: list[str] | None = None) -> dict:
+    groups = groups or [LAB] * len(opponents)
     names = sorted({p for pair in pairs for p in pair})
     return {
         "kind": "eval-shard", "version": FORMAT_VERSION, **git_state(),
@@ -98,7 +107,7 @@ def meta_for(*, spec_format: str, pairs: list[tuple[str, str]], teams, opponents
             "pairs": [list(p) for p in pairs], "by": by, "label": label,
             "policy_versions": {n: policy_version(n) for n in names},
             "teams": [[full_name(t), team_hash(t)] for t in teams],
-            "opponents": [[o.name, team_hash(o)] for o in opponents],
+            "opponents": [opp_entry(o, g) for o, g in zip(opponents, groups)],
         },
         "shard": list(shard),
     }
@@ -129,10 +138,10 @@ def shard_path(out_dir: Path, meta: dict) -> Path:
 
 def run_shard(spec, ctx, teams, opponents, *, pairs: list[tuple[str, str]], games: int, crn: int, sheets: str,
               shard: tuple[int, int], by: str, out_dir: Path, concurrency: int = 10, label: str = "",
-              budget_minutes: float | None = None, log=print) -> tuple[Path, int]:
+              budget_minutes: float | None = None, groups: list[str] | None = None, log=print) -> tuple[Path, int]:
     """Play this shard's cells, appending each to the shard file. Returns (path, cells still to do)."""
     meta = meta_for(spec_format=spec.sim_format, pairs=pairs, teams=teams, opponents=opponents, games=games, crn=crn,
-                    sheets=sheets, shard=shard, by=by, label=label)
+                    sheets=sheets, shard=shard, by=by, label=label, groups=groups)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = shard_path(out_dir, meta)
     done: set[tuple] = set()
@@ -278,52 +287,70 @@ def summarize(m: Merged) -> dict:
         rows = {}
         for t, (tname, _) in enumerate(cfg["teams"]):
             by_opp = {}
-            wins = games = 0.0
-            for o, (oname, _) in enumerate(cfg["opponents"]):
+            acc: dict[str, list] = {}
+            for o, ent in enumerate(cfg["opponents"]):
+                oname, group = ent[0], (ent[2] if len(ent) > 2 else LAB)
                 c = m.cells.get((p, t, o))
                 if not c:
                     continue
                 w, l, ti = c
                 n = w + l + ti
                 by_opp[oname] = round((w + 0.5 * ti) / n * 100, 1) if n else 0.0
-                wins += w + 0.5 * ti
-                games += n
+                a = acc.setdefault(group, [[], 0.0, 0])
+                a[0].append(by_opp[oname]); a[1] += w + 0.5 * ti; a[2] += n
             if by_opp:
-                lo, hi = wilson(wins, int(games))
-                rows[tname] = {"overall": sum(by_opp.values()) / len(by_opp), "ci": [lo, hi], "games": int(games),
-                               "by_opponent": by_opp, "opponents": len(by_opp)}
+                groups = {}
+                for g, (rates, wins, games) in acc.items():
+                    lo, hi = wilson(wins, int(games))
+                    groups[g] = {"overall": sum(rates) / len(rates), "ci": [lo, hi], "games": int(games), "opponents": len(rates)}
+                main = groups.get(LAB) or next(iter(groups.values()))      # headline = Battle Lab (or the only group)
+                rows[tname] = {"overall": main["overall"], "ci": main["ci"], "games": main["games"],
+                               "by_opponent": by_opp, "opponents": main["opponents"], "groups": groups}
         out[f"{pair[0]} vs {pair[1]}"] = rows
     return out
 
 
-def robust(summary: dict, ours: str) -> dict[str, dict]:
-    """Mean and min of the overall over the opponent policies, for pairs whose our-policy is `ours`."""
+def robust(summary: dict, ours: str, group: str | None = None) -> dict[str, dict]:
+    """Mean and min of the overall over the opponent policies, for pairs whose our-policy is `ours` (`group`: one opponent
+    group, e.g. "md"; default the headline group)."""
+    def val(r):
+        return r["groups"][group]["overall"] if group and group in r.get("groups", {}) else (None if group else r["overall"])
     pairs = [k for k in summary if k.split(" vs ")[0] == ours]
     teams = {t for k in pairs for t in summary[k]}
     out = {}
     for t in sorted(teams):
-        vals = [summary[k][t]["overall"] for k in pairs if t in summary[k]]
-        out[t] = {"mean": sum(vals) / len(vals), "min": min(vals), "cells": {k.split(" vs ")[1]: summary[k][t]["overall"]
-                                                                          for k in pairs if t in summary[k]}}
+        cells = {k.split(" vs ")[1]: val(summary[k][t]) for k in pairs if t in summary[k]}
+        cells = {k: v for k, v in cells.items() if v is not None}
+        if cells:
+            vals = list(cells.values())
+            out[t] = {"mean": sum(vals) / len(vals), "min": min(vals), "cells": cells}
     return out
 
 
 def table_lines(m: Merged) -> list[str]:
     s = summarize(m)
     cfg = m.meta["config"]
-    lines = [f"{m.meta['commit'][:10]} {cfg['format']}: {len(cfg['teams'])} team(s) x {len(cfg['opponents'])} opponents x "
-             f"{cfg['games']} games, crn {cfg['crn']}, {cfg['sheets']} sheets, split {m.meta['shard'][1]} ways by {cfg['by']}"]
-    for pair, rows in s.items():
-        lines.append(f"\n{pair}")
-        for t, r in sorted(rows.items(), key=lambda kv: -kv[1]["overall"]):
-            lo, hi = r["ci"]
-            lines.append(f"  {t}: overall {r['overall']:.1f}%  [{lo:.1%}, {hi:.1%}]  n={r['games']}"
-                         + ("" if r["opponents"] == len(cfg["opponents"]) else f"  (only {r['opponents']} opponents)"))
-    ours = sorted({p[0] for p in cfg["pairs"]})
-    for o in ours:
+    sizes: dict[str, int] = {}
+    for ent in cfg["opponents"]:
+        g = ent[2] if len(ent) > 2 else LAB
+        sizes[g] = sizes.get(g, 0) + 1
+    lines = [f"{m.meta['commit'][:10]} {cfg['format']}: {len(cfg['teams'])} team(s) x "
+             + " + ".join(f"{n} {GROUP_TITLE.get(g, g).split(' (')[0]} opponents" for g, n in sizes.items())
+             + f" x {cfg['games']} games, crn {cfg['crn']}, {cfg['sheets']} sheets, split {m.meta['shard'][1]} ways by {cfg['by']}"]
+    for g in sizes:
+        for pair, rows in s.items():
+            lines.append(f"\n{GROUP_TITLE.get(g, g)}: {pair}")
+            ranked = sorted(((t, r["groups"][g]) for t, r in rows.items() if g in r["groups"]), key=lambda kv: -kv[1]["overall"])
+            for t, r in ranked:
+                lo, hi = r["ci"]
+                lines.append(f"  {t}: overall {r['overall']:.1f}%  [{lo:.1%}, {hi:.1%}]  n={r['games']}"
+                             + ("" if r["opponents"] == sizes[g] else f"  (only {r['opponents']} of {sizes[g]} opponents)"))
+    for o in sorted({p[0] for p in cfg["pairs"]}):
         opp_policies = [p[1] for p in cfg["pairs"] if p[0] == o]
         if len(opp_policies) > 1:
-            lines.append(f"\nrobust score ({o} as our pilot; mean and min over opponent policies {', '.join(opp_policies)})")
-            for t, r in sorted(robust(s, o).items(), key=lambda kv: -kv[1]["mean"]):
-                lines.append(f"  {t}: mean {r['mean']:.1f}  min {r['min']:.1f}")
+            for g in sizes:
+                lines.append(f"\nrobust score, {GROUP_TITLE.get(g, g)} ({o} as our pilot; mean and min over opponent "
+                             f"policies {', '.join(opp_policies)})")
+                for t, r in sorted(robust(s, o, g).items(), key=lambda kv: -kv[1]["mean"]):
+                    lines.append(f"  {t}: mean {r['mean']:.1f}  min {r['min']:.1f}")
     return lines

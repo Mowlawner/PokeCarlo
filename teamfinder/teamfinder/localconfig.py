@@ -17,7 +17,8 @@ LOCAL_TOML = Path(os.environ.get("TEAMFINDER_LOCAL", PACKAGE_ROOT / "local.toml"
 DEFAULTS: dict[str, dict] = {
     "showdown": {"dir": "vendor/pokemon-showdown", "port": 8000, "host": "localhost", "simulators": 8, "validators": 4},
     "spectator": {"client_dir": "vendor/pokemon-showdown-client", "client_port": 8080, "server_host": "auto"},
-    "paths": {"cache_dir": "teamfinder/data/cache", "runs_dir": "teamfinder/data/runs"},
+    "paths": {"cache_dir": "teamfinder/data/cache", "runs_dir": "teamfinder/data/runs",
+              "md_opponents_dir": "teamfinder/md_opponents"},
     "run": {"workers": 8},
 }
 

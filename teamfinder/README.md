@@ -459,3 +459,17 @@ Long benchmark jobs (robust re-checks, matrices) are split into shards with `pyt
 (see SETUP.md, "Long jobs"). With `--crn` a (policy pair, team, opponent, game range) cell gives the same wins on any
 machine, so a 2-way split merges to exactly the single-run result (checked on 48 cells, and against a plain
 `eval --pool` run); each finished cell is appended to the shard file at once, so a killed run resumes where it stopped.
+
+## Tech discovery and the M-D opponent pool
+
+- **Tech mutation:** the search draws, at `--tech-rate` (default 0.05), a move or ability of a species from its full legal
+  M-D learnset/abilities with under 5% usage. Legality (learnset, item clause, species clause) is decided by Showdown's
+  validator like every other candidate. `python -m teamfinder tech report TEAM...` lists a team's rare options and writes the
+  same team with the standard (most-used) option instead to a scratch file under `<runs_dir>/tech/`; run both through
+  `shard run` (robust check) and `tech verdict` calls an option tech only if the paired-by-opponent interval of the
+  difference excludes 0 on the positive side and no policy pair gets worse. Species with under 1% usage are skipped
+  (too few sets to call an option rare) unless `--min-species-usage` is lowered; `--force NAME` ablates a named option
+  whatever its usage. The bot has no model of some moves (e.g. Topsy-Turvy), so "no gain" can mean the bot can't use it.
+- **M-D smoke pool:** your own Reg M-D teams in `md_opponents/` (see its README; stat points, validated on load). Score
+  with `eval --pool md` or `shard run --pool md|both`; the merged table reports it next to the Battle Lab, always as a
+  separate held-out column (never tuned or selected on; the search code never reads it).

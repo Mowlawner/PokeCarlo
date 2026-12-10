@@ -17,6 +17,7 @@ server_host = "auto"                 # host browsers use to reach the Showdown s
 [paths]
 cache_dir = "teamfinder/data/cache"
 runs_dir = "teamfinder/data/runs"
+md_opponents_dir = "teamfinder/md_opponents"   # your own Reg M-D teams, used as a held-out opponent pool
 
 [run]
 workers = 8

@@ -421,7 +421,12 @@ def _evaluate_pool(a, spec, ctx, teams) -> int:
     """`evaluate --pool battle-lab`: each team vs all 12 fixed Battle Lab teams, per-opponent win rates."""
     from . import benchmark
     from .evaluate import Evaluator, OpponentPool
-    opps, raw = benchmark.load_pool()
+    if a.pool == "md":
+        opps, raw = _md_opponents(spec)
+        if not opps:
+            return 1
+    else:
+        opps, raw = benchmark.load_pool()
     games = a.games or 100
     if a.matrix:
         return _evaluate_matrix(a, spec, ctx, teams, opps, games)
@@ -431,10 +436,12 @@ def _evaluate_pool(a, spec, ctx, teams) -> int:
     results = ev.evaluate_sync(teams)
     new = sum(r.new_games for r in results)
     dt = time.perf_counter() - t0
-    print(f"\nBattle Lab benchmark ({spec.sim_format}): {len(teams)} team(s) x 12 opponents x {games} games, "
+    title = "Battle Lab benchmark" if raw else "M-D smoke pool (held out: never tune or select on it)"
+    print(f"\n{title} ({spec.sim_format}): {len(teams)} team(s) x {len(opps)} opponents x {games} games, "
           f"{a.policy} vs {a.opponent_policy or a.policy}, {a.sheets} sheets; {new} new games in {dt:.0f}s")
-    print(f"{benchmark.guessed_fields(raw)} of {sum(len(t['sets']) for t in raw['teams'])} opponent spreads are "
-          f"guessed from {raw['smogon']} (see benchmarks/battle_lab_mc.json)")
+    if raw:
+        print(f"{benchmark.guessed_fields(raw)} of {sum(len(t['sets']) for t in raw['teams'])} opponent spreads are "
+              f"guessed from {raw['smogon']} (see benchmarks/battle_lab_mc.json)")
     out = {"format": spec.sim_format, "games_per_opponent": games, "policy": ev.policy_id, "sheets": a.sheets,
            "teams": {}}
     for r in sorted(results, key=lambda r: -r.rate):
@@ -448,7 +455,7 @@ def _evaluate_pool(a, spec, ctx, teams) -> int:
             lines, summary = benchmark.lab_table(full, ours, lab)
             print("\n".join(lines))
         else:
-            for n in benchmark.LAB_NAMES:
+            for n in ours:
                 print(f"  {n:20} {ours[n] * 100:5.0f}%")
             summary = None
         practice = benchmark.practice_check(full, ours)
@@ -466,6 +473,26 @@ def _evaluate_pool(a, spec, ctx, teams) -> int:
         a.json.write_text(json.dumps(out, indent=2), encoding="utf-8")
         print(f"\nsaved {a.json}")
     return 0
+
+
+def _md_opponents(spec):
+    """(teams, None) from the user's M-D opponent folder; prints what was left out and why."""
+    from . import mdpool
+    loaded = mdpool.load(spec.sim_format)
+    print("\n".join(loaded.lines()))
+    if not loaded.teams:
+        print(f"no legal teams: put Showdown pastes or multi-team files (.txt, EVs lines = stat points) in {loaded.directory}")
+    return loaded.teams, None
+
+
+def cmd_md_pool(a) -> int:
+    from . import mdpool
+    if not a.format:
+        a.format = "doubles-md"
+    spec = _spec(a)
+    loaded = mdpool.load(spec.sim_format)
+    print("\n".join(loaded.lines()))
+    return 1 if loaded.rejected else 0
 
 
 def _print_usernames(users: dict) -> None:
@@ -633,7 +660,18 @@ def _shard_setup(a):
     spec = _spec(a)
     ctx = policy_context(spec)
     teams = _resolve_teams(a.teams, TeamFile.load(a.file), ctx, spec)
-    opps, _ = benchmark.load_pool()
+    opps, groups = [], []
+    if a.pool in ("battle-lab", "both"):
+        lab, _ = benchmark.load_pool()
+        opps += lab
+        groups += ["battle-lab"] * len(lab)
+    if a.pool in ("md", "both"):
+        md, _ = _md_opponents(spec)
+        if not md:
+            raise SystemExit(1)
+        opps += md
+        groups += ["md"] * len(md)
+    a.groups = groups
     pairs = [tuple(p.split(":", 1)) for p in a.pairs]
     for p in pairs:
         if len(p) != 2:
@@ -682,7 +720,7 @@ def cmd_shard(a) -> int:
             n = a.ways or need
             base = (f"python -m teamfinder shard run {' '.join(repr(t) if ' ' in t else t for t in a.teams)} "
                     f"{'' if a.file == DEFAULT_TEAMS else f'--file {a.file} '}"
-                    f"--format {a.format} --games {a.games} --crn {a.crn} --pairs {' '.join(a.pairs)} --by {a.by}{f' --out {a.out_given}' if a.out_given else ''}")
+                    f"--format {a.format} --games {a.games} --crn {a.crn} --pairs {' '.join(a.pairs)}{'' if a.pool == 'battle-lab' else f' --pool {a.pool}'} --by {a.by}{f' --out {a.out_given}' if a.out_given else ''}")
             print(f"\nOne command per machine (any order; re-running resumes where it stopped):")
             for i in range(1, n + 1):
                 print(f"  {base} --shard {i}/{n}")
@@ -692,7 +730,7 @@ def cmd_shard(a) -> int:
         res_path, left = shards.run_shard(
             spec, ctx, teams, opps, pairs=pairs, games=a.games, crn=a.crn, sheets=a.sheets,
             shard=shards.parse_shard(a.shard), by=a.by, out_dir=Path(a.out), concurrency=a.concurrency,
-            label=a.label, budget_minutes=a.budget_minutes)
+            label=a.label, budget_minutes=a.budget_minutes, groups=a.groups)
         print(f"{'finished' if not left else f'{left} cells left, run the same command again to continue'}: {res_path}")
         return 0
     except shards.ShardError as e:
@@ -870,7 +908,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("evaluate", aliases=["eval"],
                        help="win rates vs usage-sampled opponents (with CI and held-out pool)")
     _format_args(p)
-    p.add_argument("--pool", choices=["battle-lab"],
+    p.add_argument("--pool", choices=["battle-lab", "md"],
                    help="play a fixed benchmark pool instead (12 Battle Lab teams, Reg M-C; 100 games each by default)")
     p.add_argument("--json", type=Path, help="with --pool: save per-opponent rates here")
     p.add_argument("teams", nargs="+", help="team names from the file, or sample:N / weak:N baselines")
@@ -923,6 +961,8 @@ def main(argv: list[str] | None = None) -> int:
         q.add_argument("--pairs", nargs="+", default=["greedy:greedy"], metavar="OURS:THEIRS",
                        help="policy pairs, e.g. search-d1:greedy search-d1:search-d1 (robust score)")
         q.add_argument("--sheets", choices=["open", "closed"], default="open")
+        q.add_argument("--pool", choices=["battle-lab", "md", "both"], default="battle-lab",
+                       help="opponents: the Battle Lab, your M-D smoke pool (held out), or both (reported separately)")
         q.add_argument("--by", choices=["cell", "team", "opponent", "pair", "games"], default="cell",
                        help="what a shard is a slice of (default cell: every n-th team x opponent x pair cell)")
         q.add_argument("--out", help="folder for the shard files (default: <runs_dir>/shards from local.toml)")
@@ -963,6 +1003,10 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--label", default="tech")
     q.add_argument("--allow-dirty", action="store_true")
     p.set_defaults(fn=cmd_tech)
+
+    p = sub.add_parser("md-pool", help="validate the user's Reg M-D opponent pool (held-out smoke test teams)")
+    _format_args(p)
+    p.set_defaults(fn=cmd_md_pool)
 
     p = sub.add_parser("spectate", help="serve the self-hosted Showdown client on the LAN to watch bot battles")
     p.add_argument("--port", type=int, help="client http port (default: local.toml [spectator] client_port)")
