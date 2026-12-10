@@ -618,6 +618,79 @@ def cmd_evaluate(a) -> int:
     return 0
 
 
+SHARD_RATES = {0: None, 1: 12.0, 2: 8.0}      # games/s by number of search-d1 sides in a pair (rough, 8 workers, quiet machine)
+
+
+def _shard_setup(a):
+    """Common setup of `shard run` and `shard plan`: spec, teams, Battle Lab opponents, policy pairs."""
+    from . import benchmark
+    from .battle import policy_context
+    if not a.format:
+        a.format = "doubles-md"
+    spec = _spec(a)
+    ctx = policy_context(spec)
+    teams = _resolve_teams(a.teams, TeamFile.load(a.file), ctx, spec)
+    opps, _ = benchmark.load_pool()
+    pairs = [tuple(p.split(":", 1)) for p in a.pairs]
+    for p in pairs:
+        if len(p) != 2:
+            raise SystemExit(f"--pairs wants ours:theirs, e.g. search-d1:greedy (got {p})")
+    return spec, ctx, teams, opps, pairs
+
+
+def cmd_shard(a) -> int:
+    from . import shards
+    from .search import measured_throughput
+    try:
+        if a.shard_cmd == "merge":
+            m = shards.merge_files([Path(p) for p in a.files], allow_dirty=a.allow_dirty)
+            print("\n".join(shards.table_lines(m)))
+            for n in m.notes:
+                print("note:", n)
+            if a.json:
+                cfg = m.meta["config"]
+                a.json.write_text(json.dumps({"commit": m.meta["commit"], "config": cfg, "summary": shards.summarize(m),
+                                              "complete": m.ok, "problems": m.problems}, indent=2), encoding="utf-8")
+                print(f"saved {a.json}")
+            if m.problems:
+                print("\nINCOMPLETE MERGE:")
+                for pr in m.problems:
+                    print("  -", pr)
+                return 1
+            return 0
+        spec, ctx, teams, opps, pairs = _shard_setup(a)
+        if a.shard_cmd == "plan":
+            n_cells = len(pairs) * len(teams) * len(opps)
+            rate0, _ = measured_throughput()
+            tot_min = 0.0
+            for p in pairs:
+                d1 = sum(x == "search-d1" for x in p)
+                rate = a.rate or (SHARD_RATES[d1] or rate0)
+                m = len(teams) * len(opps) * a.games / rate / 60
+                tot_min += m
+                print(f"  {p[0]} vs {p[1]}: {len(teams) * len(opps) * a.games:,} games at ~{rate:.0f}/s = ~{m:.0f} min")
+            need = max(1, -(-int(tot_min) // a.max_minutes))
+            print(f"{n_cells} cells, ~{tot_min:.0f} min of play in total; to keep every piece under {a.max_minutes} min "
+                  f"split at least {need} ways (rough rates; override with --rate GAMES_PER_SEC)")
+            n = a.ways or need
+            base = (f"python -m teamfinder shard run {' '.join(repr(t) if ' ' in t else t for t in a.teams)} --file {a.file} "
+                    f"--format {a.format} --games {a.games} --crn {a.crn} --pairs {' '.join(a.pairs)} --by {a.by} --out {a.out}")
+            print(f"\nOne command per machine (any order; re-running resumes where it stopped):")
+            for i in range(1, n + 1):
+                print(f"  {base} --shard {i}/{n}")
+            print(f"then, with all {n} files in one folder:\n  python -m teamfinder shard merge {a.out}/shard-*.jsonl")
+            return 0
+        res_path, left = shards.run_shard(
+            spec, ctx, teams, opps, pairs=pairs, games=a.games, crn=a.crn, sheets=a.sheets,
+            shard=shards.parse_shard(a.shard), by=a.by, out_dir=Path(a.out), concurrency=a.concurrency,
+            label=a.label, budget_minutes=a.budget_minutes)
+        print(f"{'finished' if not left else f'{left} cells left, run the same command again to continue'}: {res_path}")
+        return 0
+    except shards.ShardError as e:
+        print(f"error: {e}")
+        return 2
+
+
 def cmd_stats_compare(a) -> int:
     """Pikalytics vs Smogon on M-C (how far to trust it), then what Reg M-D adds. Network on a cold cache."""
     from . import pikalytics, statscompare
@@ -776,6 +849,41 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("benchmark-build", help="(re)build benchmarks/battle_lab_mc.json from the team sheets")
     p.set_defaults(fn=cmd_benchmark_build)
+
+    p = sub.add_parser("shard", help="sharded, resumable benchmark runs for splitting long jobs across machines")
+    ssub = p.add_subparsers(dest="shard_cmd", required=True)
+
+    def _shard_common(q):
+        _format_args(q)
+        q.add_argument("teams", nargs="+", help="team names from the file (Folder/Name), sample:N or weak:N")
+        q.add_argument("--file", type=Path, default=DEFAULT_TEAMS)
+        q.add_argument("--games", type=int, default=100, help="games per (team, opponent) cell")
+        q.add_argument("--crn", type=int, default=1, help="common random numbers seed (required: it is what makes shards "
+                                                           "machine-independent)")
+        q.add_argument("--pairs", nargs="+", default=["greedy:greedy"], metavar="OURS:THEIRS",
+                       help="policy pairs, e.g. search-d1:greedy search-d1:search-d1 (robust score)")
+        q.add_argument("--sheets", choices=["open", "closed"], default="open")
+        q.add_argument("--by", choices=["cell", "team", "opponent", "pair", "games"], default="cell",
+                       help="what a shard is a slice of (default cell: every n-th team x opponent x pair cell)")
+        q.add_argument("--out", default="shards", help="folder for the shard files")
+        q.add_argument("--port", type=int, default=8000)
+
+    q = ssub.add_parser("run", help="play one shard (i/n); re-run the same command to resume")
+    _shard_common(q)
+    q.add_argument("--shard", default="1/1", metavar="I/N")
+    q.add_argument("--concurrency", type=int, default=10)
+    q.add_argument("--label", default="", help="name in the shard file names (default: a config hash)")
+    q.add_argument("--budget-minutes", type=float, help="stop cleanly after this long; finished cells are kept")
+    q = ssub.add_parser("plan", help="how long the run takes, how many shards keep each piece short, and the command per machine")
+    _shard_common(q)
+    q.add_argument("--max-minutes", type=int, default=90, help="longest acceptable piece (default 90)")
+    q.add_argument("--ways", type=int, help="number of shards (default: just enough for --max-minutes)")
+    q.add_argument("--rate", type=float, help="games per second to assume (default: measured / rough per-policy rates)")
+    q = ssub.add_parser("merge", help="combine shard files into the usual per-team table (refuses mixed commits/configs)")
+    q.add_argument("files", nargs="+")
+    q.add_argument("--json", type=Path)
+    q.add_argument("--allow-dirty", action="store_true", help="accept shard files made from a modified working tree")
+    p.set_defaults(fn=cmd_shard)
 
     p = sub.add_parser("spectate", help="serve the self-hosted Showdown client on the LAN to watch bot battles")
     p.add_argument("--port", type=int, help="client http port (default: local.toml [spectator] client_port)")
