@@ -535,6 +535,8 @@ class SearchPolicy(GreedyPolicy):
                 self._status_effect(s, V, cur, hp, mx, boosts, helped, redirect, key, m, o, data, pa, refresh)
                 if mid == "partingshot":
                     t = (side_y, target - 1) if target > 0 else next(((side_y, j) for j in (0, 1) if cur[(side_y, j)]), None)
+                    if self.ally_cost and target < 0:             # aimed at the partner: its stats drop, not a foe's
+                        t = (side_x, 1 - slot_x)
                     if t is not None and cur.get(t) is not None:
                         drops = {"atk": -1, "spa": -1}
                         for stat, n in {**drops, **rules.stat_drop_reaction(cur[t].calc.ability, drops)}.items():

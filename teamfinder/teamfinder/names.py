@@ -23,10 +23,14 @@ TEAM_TAGS = {
     "archaludon rain": "ArchRain", "staraptor raichu": "StarRaich", "volcarona glimmora": "VolcGlim",
     "golisopod raichu": "GoliRaich", "sun tr": "SunTR", "tailroom": "Tailroom", "snow": "Snow",
 }
-POLICY_TAGS = {"greedy": "gr", "search-d1": "sd1", "search": "sr", "mcts": "mcts", "random": "rnd",
-               "mcts-search": "mcs", "mcts-fast": "mcf", "mcts-deep": "mcd", "greedy-oldlead": "gro",
-               "greedy-argmax": "gra", "greedy-switchy": "grs", "greedy-protective": "grp",
-               "greedy-noprotect": "grn", "greedy-mode": "grm", "search-d1-mode": "sdm"}
+POLICY_TAGS = {
+    # every policy has its own tag (tests/test_names.py fails on a collision); tags are at most 4 characters
+    "random": "rnd", "greedy": "gr", "greedy-argmax": "gra", "greedy-switchy": "grs", "greedy-protective": "grp",
+    "greedy-noprotect": "grn", "greedy-mode": "grm", "greedy-oldlead": "gro", "greedy-rp": "grr",
+    "search": "sr", "search-d1": "sd1", "search-d1-mode": "sdm", "search-d1-rp": "sdr", "search-d1-labopp": "sdl",
+    "search-d1-lab": "sdb", "search-d1-noally": "sdn", "search-d1-allycost": "sdc",
+    "search-pos": "sp", "search-minimax": "sm", "search-wide": "sw",
+    "mcts": "mcts", "mcts-fast": "mcf", "mcts-deep": "mcd", "mcts-search": "mcs", "mcts-closed": "mcc"}
 NOT_MEGA_STONES = {"eviolite"}
 CANDIDATE = re.compile(r"^(g\d+-\d+|opp\d+-\d+|stream-\d+(?:-[a-z]+)?|cand\w*|\s*)$", re.I)
 

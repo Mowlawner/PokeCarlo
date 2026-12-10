@@ -71,6 +71,9 @@ SPREAD_ALL = {"allAdjacent"}
 SINGLE_TARGET = {"normal", "any", "adjacentFoe", "randomNormal"}
 # single-target status moves that are meant for the partner (the others, e.g. Parting Shot or Hypnosis, are enemy moves)
 ALLY_STATUS_OK = {"healpulse", "floralhealing", "instruct", "helpinghand", "coaching", "acupressure", "aromaticmist", "lifedew", "junglehealing", "lunarblessing", "decorate", "afteryou", "allyswitch"}
+PARTING_FOE_SHARE = 0.10   # of Parting Shot's 0.25 flat value, what the foe's -1 Atk/SpA is worth (the rest is the pivot)
+DROP_PERSIST = 1.5         # turns a stat drop on the staying partner is expected to matter
+DROP_BLOCKED = {"clearbody", "whitesmoke", "fullmetalbody", "mirrorarmor"}   # no drop lands (Mirror Armor bounces it)
 REDIRECT = {"followme", "ragepowder", "spotlight"}
 SETUP_VALUE = {"swordsdance": 0.3, "nastyplot": 0.3, "calmmind": 0.25, "dragondance": 0.35, "quiverdance": 0.35,
                "bulkup": 0.25, "coil": 0.25, "shellsmash": 0.4, "clangoroussoul": 0.35, "irondefense": 0.1,
@@ -103,6 +106,7 @@ class Option:
     speed_setter: bool = False              # Tailwind / Trick Room that changes the turn order
     setup_raw: float = 0.0                  # setup move's value if the user were safe
     setup_got: float = 0.0                  # ... and what was counted after the danger discount
+    ally_drop: tuple | None = None          # Parting Shot at the partner: (persistent cost, lost share per attack category, user moves first)
 
 
 @dataclass
@@ -118,8 +122,10 @@ class GreedyPolicy:
     def __init__(self, dex: Dex, prior: CandidatePool, *, seed: int | None = None,
                  temperature: float = TEMPERATURE, switch_cost: float = SWITCH_COST,
                  protect_factor: float = PROTECT_FACTOR, belief: str = "sample",
-                 lead_aware: bool = True, preview_mode: str = "best", ally_status: bool = True):
+                 lead_aware: bool = True, preview_mode: str = "best", ally_status: bool = True,
+                 ally_cost: bool = False):
         assert preview_mode in ("best", "robust")
+        self.ally_cost = ally_cost              # price Parting Shot at the partner: it loses the foe drop and the partner takes -1 Atk/SpA (see _ally_drop_cost)
         self.ally_status = ally_status          # False: never aim a harmful single-target status move (Parting Shot, Hypnosis ...) at the partner
         self.preview_mode = preview_mode        # "robust": score brings, leads and the Mega against several plausible brings of the other side
         self.lead_aware = lead_aware            # Intimidate / Fake Out / priority / redirection terms at preview
@@ -570,6 +576,9 @@ class GreedyPolicy:
                                             weights, battle)
         else:
             o.misc += self._status_value(battle, view, i, data, target, mega, threats, probs, weights, danger)
+            if self.ally_cost and doubles and move == "partingshot" and target in (-1, -2) and self._ally(view, i):
+                o.misc -= PARTING_FOE_SHARE                       # the foe isn't the one that gets lowered
+                o.ally_drop = self._ally_drop_cost(view, i, self._ally(view, i))
             o.protects = bool(data.get("stallingMove"))
             if o.protects:
                 succ = (1 / 3) ** me.poke.protect_counter
@@ -904,6 +913,9 @@ class GreedyPolicy:
             p = 1 - (1 - pa) * (1 - pb)
             p = max(p, min(1.0, max(0.0, (ea + eb - 0.85) / 0.3)) * 0.8)
             v += weights.get(j, 0.5) * (min(1.0, ea + eb) + KO_BONUS * p)
+        for hitter, partner in ((a, b), (b, a)):
+            if hitter.ally_drop is not None:
+                v -= self._ally_drop_joint(hitter, partner, weights)
         if not b.protects:
             v -= a.ally_dmg
         if not a.protects:
@@ -934,6 +946,44 @@ class GreedyPolicy:
         scored = [(self._joint_value(a, b, weights, view), (a, b)) for a in per_slot[0] for b in per_slot[1]]
         scored = [x for x in scored if x[0] > float("-inf")]
         return scored, per_slot, weights, threats, probs
+
+    def _ally_drop_cost(self, view: BattleView, i: int, ally: MonView) -> tuple:
+        """What Parting Shot at the partner costs: (persistent cost, share of damage lost per category, user moves first).
+
+        The partner takes -1 Atk and -1 SpA (an ability can bounce, block or reverse that). It keeps the drop until it switches,
+        so the loss is its offence (best damage fraction per category vs the foes) times the lost share, for about DROP_PERSIST turns."""
+        drops = {"atk": -1, "spa": -1}
+        ab = ally.calc.ability
+        if ab in DROP_BLOCKED:
+            return (0.0, {"Physical": 0.0, "Special": 0.0}, False)
+        delta = {k: v + rules.stat_drop_reaction(ab, drops).get(k, 0) for k, v in drops.items()}
+        if ab == "contrary":
+            delta = {k: -v for k, v in delta.items()}
+        mult = {k: ((2 + d) / 2 if d >= 0 else 2 / (2 - d)) for k, d in delta.items()}
+        loss = {"Physical": 1 - mult["atk"], "Special": 1 - mult["spa"]}
+        off = {"Physical": 0.0, "Special": 0.0}
+        foes = [f for f in view.opp if f]
+        for mv in ally.moves:
+            data = self.dex.moves.get(mv)
+            if not data or data["category"] == "Status" or not foes:
+                continue
+            frac = sum(min(1.0, view.dmg(ally, f, mv, atk_mega=False, dfn_mega=bool(f.mega_calc),
+                                         spread=False).mean / max(f.as_calc(bool(f.mega_calc)).max_hp, 1)) for f in foes) / len(foes)
+            off[data["category"]] = max(off[data["category"]], frac)
+        before = max(off.values())
+        after = max(off[c] * (1 - loss[c]) for c in off)
+        faster = (me_spe := view.me[i].spe) != ally.spe and ((me_spe > ally.spe) != bool(view.trick_room))
+        return (DROP_PERSIST * (before - after), loss, faster)
+
+    def _ally_drop_joint(self, hitter: Option, partner: Option, weights: dict[int, float]) -> float:
+        persist, loss, faster = hitter.ally_drop
+        if partner.kind == "switch":
+            return 0.0                                  # the partner leaves; the drop doesn't stay on it
+        now = 0.0
+        if faster and partner.dmg and not partner.protects:
+            cat = (self.dex.moves.get(partner.move) or {}).get("category")
+            now = loss.get(cat, 0.0) * sum(weights.get(j, 0.5) * e for j, (e, _) in partner.dmg.items())
+        return persist + now
 
     def _choose_doubles(self, battle: DoubleBattle, view: BattleView) -> BattleOrder:
         scored, per_slot, weights, threats, probs = self._joint_scored(battle, view)
