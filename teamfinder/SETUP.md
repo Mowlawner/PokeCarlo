@@ -1,0 +1,57 @@
+# Setup
+
+## Requirements
+
+- Python 3.13+ (the teamfinder venv: `teamfinder/.venv`), Git, and Node.js 24.12+ (the Showdown client build needs it;
+  the server alone needs 20+).
+- Machine-local settings live in `teamfinder/local.toml` (gitignored; created from `local.example.toml` by the setup
+  script): Showdown checkout, server port and worker counts, client port, cache and output directories.
+
+## One-command setup
+
+```bash
+cd teamfinder
+python -m venv .venv && .venv/bin/pip install -e .      # Windows: .venv\Scripts\pip
+python scripts/setup.py                                  # server, client, config; idempotent
+```
+
+`scripts/setup.py` clones the pinned Showdown (`59d1ddf`) and client (`ce010f8`) into `vendor/` (gitignored), runs
+`npm install` and `node build` in each, and writes the server's `config/config.js` with the worker counts from
+`local.toml` and `forcewin` on the default group (needed for `/editbattle reseed`, which common random numbers use).
+`--no-client` skips the client; `--no-install` only checks out and configures.
+
+## Tests and a smoke benchmark
+
+```bash
+.venv/bin/python -m pytest -q                                              # starts the server if none is running
+.venv/bin/python -m teamfinder eval --pool battle-lab "Sand" --games 4 --crn 1 --rooms
+```
+
+## Watching bot battles from another machine
+
+Bot battles are public, so they appear under "Watch a battle". The public client (https) can't talk to our plain
+ws:// server, so we serve our own build of the client over http:
+
+```bash
+.venv/bin/python -m teamfinder spectate        # starts the Showdown server if needed and serves the client
+```
+
+It prints the URL to open on any machine on the network, of the form
+
+    http://<server LAN IP>:8080/testclient-new.html?~~<server LAN IP>:8000
+
+(`server_host = "auto"` in `local.toml` uses this machine's LAN address; set an IP or name to override, and
+`client_port` to change 8080). Then click "Watch a battle", or type `/join <room id>`; `eval --rooms` prints each
+battle's room id as it starts. You don't need to log in to spectate; the "Choose name" prompt is optional.
+
+**Windows firewall:** allow inbound TCP on the client and server ports once, from an administrator PowerShell
+(Private profile; adjust the ports if you changed them in `local.toml`):
+
+```powershell
+New-NetFirewallRule -DisplayName 'PokeCarlo spectator' -Direction Inbound -Protocol TCP -LocalPort 8080,8000 -Action Allow -Profile Private
+```
+
+Notes: the client page gets a small `crypto.randomUUID` polyfill from our static server (browsers hide that function
+on plain-http, non-localhost origins, and the client crashes at start-up without it). Account actions on the test
+client (logging in to registered accounts) don't work; spectating doesn't need them. Don't expose these ports beyond
+your LAN: the server runs with `--no-security`.

@@ -1,0 +1,22 @@
+# Copy to teamfinder/local.toml (gitignored) and edit. Every key is optional; these are the defaults.
+# Relative paths are relative to the repository root. Environment variables SHOWDOWN_DIR and TEAMFINDER_CACHE
+# still override the matching keys.
+
+[showdown]
+dir = "vendor/pokemon-showdown"      # the pinned Showdown checkout
+port = 8000
+host = "localhost"                   # where our bots connect
+simulators = 8                       # config/config.js `simulator` (parallel runs)
+validators = 4                       # config/config.js `validator`
+
+[spectator]
+client_dir = "vendor/pokemon-showdown-client"
+client_port = 8080                   # static HTTP port for the self-hosted client
+server_host = "auto"                 # host browsers use to reach the Showdown server: an IP/name, or "auto" (LAN IP)
+
+[paths]
+cache_dir = "teamfinder/data/cache"
+runs_dir = "teamfinder/data/runs"
+
+[run]
+workers = 8

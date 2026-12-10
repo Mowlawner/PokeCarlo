@@ -10,7 +10,7 @@ import time
 import warnings
 from pathlib import Path
 
-from . import showdown
+from . import localconfig, showdown
 from .constraints import Constraints
 from .dex import Dex
 from .formats import CUTOFFS, DEFAULT_FORMAT, FORMATS, STATS_SOURCES, get_format
@@ -194,7 +194,7 @@ def cmd_search(a) -> int:
     if a.estimate:
         return 0
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    run_dir = Path(a.run_dir) if a.run_dir else showdown.PACKAGE_ROOT / "data" / "runs" / f"{stamp}-{a.name}"
+    run_dir = Path(a.run_dir) if a.run_dir else localconfig.path("paths", "runs_dir") / f"{stamp}-{a.name}"
     print(f"\nmode: {cfg.source}; {cfg.constraints}\n{stats_record(cfg.spec)['citation']}\nrun dir: {run_dir}\n")
     t0 = time.perf_counter()
     res = run_search(cfg, sc, baselines=baselines, run_dir=run_dir)
@@ -393,6 +393,13 @@ def _resolve_teams(names: list[str], tf: TeamFile, ctx, spec) -> list:
     return out
 
 
+def _room_printer(a):
+    """`--rooms`: print each battle's room id as it starts, so it can be opened with /join in the spectator client."""
+    if not getattr(a, "rooms", False):
+        return None
+    return lambda tag, ours, theirs: print(f"  room {tag}  {ours} vs {theirs}", flush=True)
+
+
 def _evaluate_pool(a, spec, ctx, teams) -> int:
     """`evaluate --pool battle-lab`: each team vs all 12 fixed Battle Lab teams, per-opponent win rates."""
     from . import benchmark
@@ -402,7 +409,7 @@ def _evaluate_pool(a, spec, ctx, teams) -> int:
     if a.matrix:
         return _evaluate_matrix(a, spec, ctx, teams, opps, games)
     ev = Evaluator(spec, ctx, OpponentPool(opps, seed=0), policy=a.policy, opponent_policy=a.opponent_policy,
-                   games_per_opponent=games, concurrency=a.concurrency, sheets=a.sheets, crn=a.crn)
+                   games_per_opponent=games, concurrency=a.concurrency, sheets=a.sheets, crn=a.crn, announce=_room_printer(a))
     t0 = time.perf_counter()
     results = ev.evaluate_sync(teams)
     new = sum(r.new_games for r in results)
@@ -452,7 +459,7 @@ def _evaluate_matrix(a, spec, ctx, teams, opps, games) -> int:
     for ours in pols:
         for theirs in pols:
             ev = Evaluator(spec, ctx, OpponentPool(opps, seed=0), policy=ours, opponent_policy=theirs,
-                           games_per_opponent=games, concurrency=a.concurrency, sheets=a.sheets, crn=a.crn)
+                           games_per_opponent=games, concurrency=a.concurrency, sheets=a.sheets, crn=a.crn, announce=_room_printer(a))
             cells[(ours, theirs)] = ev.evaluate_sync(teams)
             print(f"  {ours} vs {theirs} done ({time.perf_counter() - t0:.0f}s)", flush=True)
     print(f"\nPolicy matrix, Battle Lab ({spec.sim_format}), {a.sheets} sheets, {games} games per opponent "
@@ -489,6 +496,23 @@ def _evaluate_matrix(a, spec, ctx, teams, opps, games) -> int:
         a.json.write_text(json.dumps(out, indent=2), encoding="utf-8")
         print(f"\nsaved {a.json}")
     return 0
+
+
+def cmd_spectate(a) -> int:
+    """`spectate`: serve the self-hosted Showdown client over plain http for browsers on the LAN."""
+    import subprocess
+    client_dir = localconfig.path("spectator", "client_dir")
+    port = a.port or localconfig.get("spectator", "client_port")
+    host = localconfig.server_host()
+    sd_port = localconfig.get("showdown", "port")
+    showdown.ensure_server(sd_port)
+    print(f"Showdown server on :{sd_port}. Open on any machine on the network:")
+    print(f"  http://{host}:{port}/testclient-new.html?~~{host}:{sd_port}")
+    print("  then 'Watch a battle' (the battle list), or /join <room id> with the ids printed by eval --rooms.")
+    print("  Windows firewall (admin PowerShell, once): "
+          f"New-NetFirewallRule -DisplayName 'PokeCarlo spectator' -Direction Inbound -Protocol TCP "
+          f"-LocalPort {port},{sd_port} -Action Allow -Profile Private")
+    return subprocess.call(["node", str(showdown.PACKAGE_ROOT / "tools" / "serve_client.js"), str(client_dir), str(port)])
 
 
 def cmd_analyse(a) -> int:
@@ -693,6 +717,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--heldout-seed", type=int, help="also evaluate on a held-out pool with this seed")
     p.add_argument("--policy", default="greedy")
     p.add_argument("--opponent-policy")
+    p.add_argument("--rooms", action="store_true",
+                   help="print each battle's room id as it starts (watch it with `spectate`: /join <room id>)")
     p.add_argument("--crn", type=int, metavar="SEED",
                    help="common random numbers: game k of each matchup gets the same battle PRNG and policy seeds under "
                         "every policy (needs forcewin for the default group in Showdown's config.js; see the README)")
@@ -720,6 +746,10 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("benchmark-build", help="(re)build benchmarks/battle_lab_mc.json from the team sheets")
     p.set_defaults(fn=cmd_benchmark_build)
+
+    p = sub.add_parser("spectate", help="serve the self-hosted Showdown client on the LAN to watch bot battles")
+    p.add_argument("--port", type=int, help="client http port (default: local.toml [spectator] client_port)")
+    p.set_defaults(fn=cmd_spectate)
 
     p = sub.add_parser("stats-compare", help="Pikalytics vs Smogon on Reg M-C, then list what Reg M-D adds")
     p.add_argument("--month", help="Smogon month for the M-C comparison (default 2026-11)")

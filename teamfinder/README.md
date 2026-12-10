@@ -3,6 +3,8 @@
 Pokémon Champions team search using poke-env against a local Showdown server.
 Independent of the PokeCarlo simulator in `../src`.
 
+See [SETUP.md](SETUP.md) for setup (one command) and for watching bot battles from other machines.
+
 ## Setup
 
 ```bash

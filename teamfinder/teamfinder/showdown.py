@@ -11,10 +11,12 @@ import threading
 import time
 from pathlib import Path
 
+from . import localconfig
+
 PACKAGE_ROOT = Path(__file__).resolve().parent.parent
-SHOWDOWN_DIR = Path(os.environ.get("SHOWDOWN_DIR", PACKAGE_ROOT.parent / "vendor" / "pokemon-showdown"))
+SHOWDOWN_DIR = Path(os.environ.get("SHOWDOWN_DIR") or localconfig.path("showdown", "dir"))
 BRIDGE_JS = PACKAGE_ROOT / "tools" / "bridge.js"
-CACHE_DIR = Path(os.environ.get("TEAMFINDER_CACHE", PACKAGE_ROOT / "data" / "cache"))
+CACHE_DIR = Path(os.environ.get("TEAMFINDER_CACHE") or localconfig.path("paths", "cache_dir"))
 
 
 class ShowdownError(RuntimeError):

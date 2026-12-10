@@ -148,6 +148,7 @@ class _Tracking:
     switched_in: dict[str, dict[str, list[str]]] = field(default_factory=dict)  # tag -> side -> species
     log: dict[str, list[list[str]]] | None = None   # raw protocol per battle, when enabled
     seeded: set[str] = field(default_factory=set)
+    announced: set[str] = field(default_factory=set)
 
 
 class PolicyPlayer(Player):
@@ -160,6 +161,7 @@ class PolicyPlayer(Player):
         self.crn = None            # tag -> int seed, set by MatchRunner.play for common random numbers
         self.crn_salt = 0          # keeps the two sides' policy generators apart
         self.crn_reseed = False    # this player sends the /editbattle reseed
+        self.on_room = None        # called with the battle's room id the first time we see it
 
     def choose_move(self, battle: AbstractBattle):
         return self.policy.choose_move(battle)
@@ -178,6 +180,9 @@ class PolicyPlayer(Player):
 
     async def _handle_battle_message(self, split_messages):
         tag = split_messages[0][0][1:] if split_messages and split_messages[0] else ""
+        if self.on_room is not None and tag and tag not in self.tracking.announced:
+            self.tracking.announced.add(tag)
+            self.on_room(tag)
         crn = self.crn
         if crn is not None and tag and tag not in self.tracking.seeded:
             self.tracking.seeded.add(tag)
@@ -277,6 +282,7 @@ class MatchRunner:
         self.player_a = PolicyPlayer(policy_a or RandomPolicy(), account_configuration=_account("tfa"), **common)
         self.player_b = PolicyPlayer(policy_b or RandomPolicy(), account_configuration=_account("tfb"), **common)
         self._validated: dict[tuple, list[str]] = {}
+        self.announce = None      # callable(room id, team a name, team b name): print a battle's room as it starts
 
     def check_teams(self, *teams: Team) -> None:
         todo = [t for t in teams if t.key() not in self._validated]
@@ -311,6 +317,8 @@ class MatchRunner:
                 return int(hashlib.sha256(f"{key}|{k}".encode()).hexdigest()[:12], 16)
             for player, salt in ((self.player_a, 0x5A5A5A), (self.player_b, 0xA5A5A5)):
                 player.crn, player.crn_salt, player.crn_reseed = seed_for, salt, player is self.player_a
+        self.player_a.on_room = None if self.announce is None else (
+            lambda tag: self.announce(tag, team_a.name or "A", team_b.name or "B"))
         before = set(self.player_a.battles)
         coro = self.player_a.battle_against(self.player_b, n_battles=n_games)
         await asyncio.wait_for(coro, timeout or 60 + 5 * n_games)

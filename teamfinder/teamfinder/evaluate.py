@@ -152,7 +152,9 @@ class Evaluator:
     def __init__(self, spec: FormatSpec, ctx: PolicyContext, opponents: OpponentPool, *,
                  policy: str = "greedy", opponent_policy: str | None = None, games_per_opponent: int = 2,
                  concurrency: int = 10, cache: ResultCache | None = None, seed: int = 0,
-                 sheets: str = "open", seconds_per_game: float = 5.0, crn: int | None = None):
+                 sheets: str = "open", seconds_per_game: float = 5.0, crn: int | None = None,
+                 announce=None):
+        self.announce = announce     # callable(room id, our team, their team) for every battle as it starts
         self.crn = crn      # common random numbers: game k of a matchup gets the same dice under every policy
         self.sheets = sheets
         self.seconds_per_game = seconds_per_game      # slow policies (MCTS) need a longer per-matchup timeout
@@ -178,6 +180,7 @@ class Evaluator:
                                        make_policy(self.policy, self.ctx, self.seed),
                                        make_policy(self.opponent_policy, self.ctx, self.seed + 1),
                                        concurrency=self.concurrency, sheets=self.sheets)
+            self._runner.announce = self.announce
         return self._runner
 
     async def evaluate(self, team: Team) -> EvalResult:
