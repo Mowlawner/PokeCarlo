@@ -9,11 +9,12 @@ import os
 import sys
 import time
 import warnings
+from dataclasses import replace
 from pathlib import Path
 
 from . import localconfig, showdown
 from .constraints import Constraints
-from .dex import Dex
+from .dex import Dex, to_id
 from .formats import CUTOFFS, DEFAULT_FORMAT, FORMATS, STATS_SOURCES, get_format
 from .pool import CandidatePool
 from .stats import UsageStats, cite, load_rank_stats, load_usage, stats_record
@@ -166,7 +167,7 @@ def _search_config(a):
                         seed=a.seed if a.seed is not None else 0, workers=a.workers,
                         diversity_penalty=a.diversity_penalty, diversity_overlap=a.diversity_overlap,
                         distinct_finalists=a.distinct_finalists, archetype_share=a.archetype_share,
-                        dead_slot_threshold=a.dead_slot_threshold)
+                        dead_slot_threshold=a.dead_slot_threshold, tech_rate=a.tech_rate)
 
 
 def _print_estimate(sc, n_base, ablate_n, exploit_n) -> dict:
@@ -699,6 +700,57 @@ def cmd_shard(a) -> int:
         return 2
 
 
+def cmd_tech(a) -> int:
+    """`tech report TEAM...` lists rare options and writes ablation teams; `tech verdict DIR` judges merged shard results."""
+    from . import shards, tech
+    from .generator import TeamSampler
+    out_dir = localconfig.path("paths", "runs_dir") / "tech"
+    if a.tech_cmd == "verdict":
+        plan = json.loads((out_dir / f"{a.label}.json").read_text(encoding="utf-8"))
+        m = shards.merge_files(sorted(Path(a.dir).glob("shard-*.jsonl")), allow_dirty=a.allow_dirty)
+        if m.problems:
+            print("INCOMPLETE:", "; ".join(m.problems))
+            return 1
+        for row in plan:
+            v = tech.verdict(m, row["base"], row["ablated"])
+            lo, hi = v["ci"]
+            pp = ", ".join(f"{k} {d:+.1f}" for k, d in v["per_pair"].items())
+            print(f"{row['base']}: {row['option']}\n   vs standard {row['standard']}: {v['delta']:+.1f} points "
+                  f"[{lo:+.1f}, {hi:+.1f}] ({pp}) -> {v['label']}")
+        return 0
+    cfg = _run_config(a)
+    pool = _pool_for(cfg)
+    sampler = TeamSampler(pool, validate=False)
+    tf = TeamFile.load(a.file)
+    plan, teams = [], []
+    for name in a.teams:
+        team = tf.get(name)
+        full = f"{team.folder}/{team.name}" if team.folder else team.name
+        team = replace(team, name=f"{team.folder} {team.name}" if team.folder else team.name, folder="Tech")
+        opts = tech.find_tech(team, sampler, a.threshold, a.min_species_usage,
+                              frozenset(to_id(x) for x in a.force))
+        print(f"{full}: " + ("no rare move or ability" if not opts else ""))
+        if opts:
+            teams.append(team)
+        for o in opts:
+            ab = tech.ablation(team, o)
+            print("  -", o.describe())
+            teams.append(ab)
+            plan.append({"base": f"Tech/{team.name}", "ablated": f"Tech/{ab.name}", "option": f"{o.kind} {o.name}",
+                         "standard": o.standard})
+    if plan:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        scratch = out_dir / f"{a.label}.txt"
+        scratch.write_text("", encoding="utf-8")
+        uniq = {(t.folder, t.name): t for t in teams}
+        TeamFile.load(scratch).append(list(uniq.values()))
+        (out_dir / f"{a.label}.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
+        names = " ".join(repr(n) for n in sorted({r['base'] for r in plan} | {r['ablated'] for r in plan}))
+        print(f"\nscratch team file (not my_teams.txt): {scratch}\nrobust check, e.g.:\n  python -m teamfinder shard plan {names} "
+              f"--file {scratch} --games 400 --pairs search-d1:greedy search-d1:search-d1\nthen `tech verdict <shard folder> --label {a.label}`")
+    return 0
+
+
 def cmd_stats_compare(a) -> int:
     """Pikalytics vs Smogon on M-C (how far to trust it), then what Reg M-D adds. Network on a cold cache."""
     from . import pikalytics, statscompare
@@ -893,6 +945,25 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--allow-dirty", action="store_true", help="accept shard files made from a modified working tree")
     p.set_defaults(fn=cmd_shard)
 
+    p = sub.add_parser("tech", help="rare moves/abilities (<5%% usage) of a team: list them, ablate to the standard option, judge")
+    tsub = p.add_subparsers(dest="tech_cmd", required=True)
+    q = tsub.add_parser("report", help="list the team's rare options and write the ablation teams to a scratch file")
+    _format_args(q)
+    q.add_argument("teams", nargs="+")
+    q.add_argument("--file", type=Path, default=DEFAULT_TEAMS)
+    q.add_argument("--config", type=Path)
+    q.add_argument("--threshold", type=float, default=0.05)
+    q.add_argument("--force", nargs="*", default=[], metavar="NAME",
+                   help="also ablate these moves/abilities whatever their usage (e.g. --force 'Topsy-Turvy')")
+    q.add_argument("--min-species-usage", type=float, default=0.01,
+                   help="skip species used less than this (too few sets in the stats to call an option rare)")
+    q.add_argument("--label", default="tech")
+    q = tsub.add_parser("verdict", help="judge the options from merged shard results of the report's teams")
+    q.add_argument("dir")
+    q.add_argument("--label", default="tech")
+    q.add_argument("--allow-dirty", action="store_true")
+    p.set_defaults(fn=cmd_tech)
+
     p = sub.add_parser("spectate", help="serve the self-hosted Showdown client on the LAN to watch bot battles")
     p.add_argument("--port", type=int, help="client http port (default: local.toml [spectator] client_port)")
     p.set_defaults(fn=cmd_spectate)
@@ -962,7 +1033,7 @@ def main(argv: list[str] | None = None) -> int:
     gen_common(p)
     p.add_argument("team")
     p.add_argument("-n", type=int, default=8)
-    p.add_argument("--kind", choices=["member", "item", "move", "spread", "ability"])
+    p.add_argument("--kind", choices=["member", "item", "move", "spread", "ability", "tech"])
     p.set_defaults(fn=cmd_mutate)
 
     p = sub.add_parser("search", help="evolutionary search + successive halving, held-out report, ablation, exploit check")
@@ -982,6 +1053,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--diversity-overlap", type=int, default=4, help="species two teams share to count as one core")
     p.add_argument("--distinct-finalists", action="store_true",
                    help="finalists: no two share a core while other teams remain")
+    p.add_argument("--tech-rate", type=float, default=0.05,
+                   help="share of mutations that draw a rare (<5%% usage) move or ability from the species' full legal "
+                        "learnset (default 0.05; 0 = off)")
     p.add_argument("--dead-slot-threshold", type=float, default=0.0,
                    help="mutate members brought in fewer than this share of their games first (default 0 = off; 0.10 "
                         "is a reasonable start)")

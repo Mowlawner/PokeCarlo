@@ -30,6 +30,8 @@ LOCKED_ITEMS = {"choiceband", "choicespecs", "choicescarf", "assaultvest"}
 ALWAYS_MOVE_P = 0.9      # moves at least this common are always included
 LIFT_SMOOTHING = 0.02    # smoothing for teammate lifts P(x|m) / P(x)
 MUTATION_KINDS = ("member", "item", "move", "spread", "ability")
+TECH_KIND = "tech"          # drawn at `tech_rate`, not uniformly with the kinds above
+TECH_USAGE = 0.05           # an option used by less than this share of a species is a "tech" option
 
 
 class GenerationError(ValueError):
@@ -157,6 +159,7 @@ class TeamSampler:
     max_tries: int = 60
     validate: bool = True                    # Showdown-validate before returning
     sanity: bool = True                      # repair nonsense sets (setsanity.py) in new/changed slots
+    tech_rate: float = 0.0                   # share of mutations that draw a rare move/ability from the full legal learnset
     _legal: dict = field(default_factory=dict, repr=False)
 
     def __post_init__(self):
@@ -394,6 +397,8 @@ class TeamSampler:
 
     def _mutate_once(self, team: Team, rng: random.Random, kind: str | None, name: str,
                      targets: list[int] | None = None) -> tuple[Team, str]:
+        if kind is None and self.tech_rate and rng.random() < self.tech_rate:
+            kind = TECH_KIND
         kind = kind or rng.choice(MUTATION_KINDS)
         pf = bool(self.prior_free_rate) and rng.random() < self.prior_free_rate
         tag = " (prior-free)" if pf else ""
@@ -461,6 +466,8 @@ class TeamSampler:
                 raise GenerationError("same spread")
             new = replace(s, nature=nature, evs=tuple(evs))
             desc = f"spread: {s.species} {s.nature}:{'/'.join(map(str, s.evs))} -> {nature}:{'/'.join(map(str, evs))}{tag}"
+        elif kind == TECH_KIND:
+            new, desc = self._tech_change(s, c, rng)
         elif kind == "ability":
             options = [a for a in dex.get_species(s.species)["abilities"] if to_id(a) != to_id(s.ability)]
             if not options:
@@ -472,6 +479,34 @@ class TeamSampler:
             raise ValueError(f"unknown mutation kind {kind!r}; known: {MUTATION_KINDS}")
         sets = self._sanitize(list(team.with_set(i, new).sets), [i], rng)
         return replace(team.with_set(i, new), sets=tuple(sets), name=name), desc
+
+    def _tech_change(self, s: PokemonSet, c: Candidate, rng: random.Random) -> tuple[PokemonSet, str]:
+        """A rare move or ability from the species' full legal M-D learnset/abilities (usage below TECH_USAGE). Whether
+        the result is legal (learnset, item clause, species clause) is decided by the usual Showdown validation."""
+        from .setsanity import bad_set
+        dex, cons = self.dex, self.constraints
+        if rng.random() < 0.7 or self._info(s).is_mega:
+            required = {to_id(m) for m in cons.required_moves}
+            victims = [m for m in s.moves if to_id(m) not in required]
+            if not victims:
+                raise GenerationError("every move is required")
+            locked = to_id(s.item) in LOCKED_ITEMS
+            held = {to_id(m) for m in s.moves}
+            options = [m for m in legal_moves(dex, s.species, cons)
+                       if to_id(m) not in held and (c.moves or {}).get(m, 0.0) < TECH_USAGE
+                       and to_id(m) not in bad_set(dex) and not (locked and _is_status(dex, m))
+                       and not (to_id(m) in PROTECT_LIKE and held & PROTECT_LIKE)]
+            if not options:
+                raise GenerationError("no rare move to draw")
+            mv, out = rng.choice(options), rng.choice(victims)
+            moves = [mv if m == out else m for m in s.moves]
+            return replace(s, moves=tuple(moves)), f"tech move: {s.species} {out} -> {mv}"
+        options = [a for a in dex.get_species(s.species)["abilities"] if to_id(a) != to_id(s.ability)
+                   and not dex.abilities.get(to_id(a), {}).get("banned") and c.abilities.get(a, 0.0) < TECH_USAGE]
+        if not options:
+            raise GenerationError("no rare ability to draw")
+        ability = rng.choice(options)
+        return replace(s, ability=ability), f"tech ability: {s.species} {s.ability} -> {ability}"
 
     def _sanitize(self, sets: list[PokemonSet], idxs, rng: random.Random) -> list[PokemonSet]:
         """Repair moves, stat points, nature and items of the given slots (never required moves/items)."""

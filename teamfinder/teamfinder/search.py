@@ -59,6 +59,7 @@ class SearchConfig:
     diversity_overlap: int = 4        # species two teams must share to count as the same core
     distinct_finalists: bool = False  # finalists: no two share a core while alternatives remain
     archetype_share: float = 0.0      # share of fresh opponents built around a Snow or Trick Room setter
+    tech_rate: float = 0.05           # share of mutations drawing a rare move/ability from the full legal M-D learnset
 
     def games_per_generation(self) -> int:
         n = self.population + self.offspring + self.immigrants
@@ -180,7 +181,7 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
     dex = ctx.dex
     pool = CandidatePool.build(load_usage(spec), dex, cfg.constraints, include_unused=cfg.include_unused,
                                rank_stats=load_rank_stats(spec, cfg.constraints))
-    sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate)
+    sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate, tech_rate=sc.tech_rate)
     rng = random.Random(sc.seed)
     heldout = OpponentPool.sample(ctx, sc.heldout_opponents, seed=sc.heldout_seed, format_id=spec.sim_format)
     stream = OpponentStream(ctx, seed=sc.seed * 7919 + 17, exclude={t.key() for t in heldout.teams},
