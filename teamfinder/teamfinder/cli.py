@@ -673,7 +673,8 @@ def cmd_shard(a) -> int:
             print(f"{n_cells} cells, ~{tot_min:.0f} min of play in total; to keep every piece under {a.max_minutes} min "
                   f"split at least {need} ways (rough rates; override with --rate GAMES_PER_SEC)")
             n = a.ways or need
-            base = (f"python -m teamfinder shard run {' '.join(repr(t) if ' ' in t else t for t in a.teams)} --file {a.file} "
+            base = (f"python -m teamfinder shard run {' '.join(repr(t) if ' ' in t else t for t in a.teams)} "
+                    f"{'' if a.file == DEFAULT_TEAMS else f'--file {a.file} '}"
                     f"--format {a.format} --games {a.games} --crn {a.crn} --pairs {' '.join(a.pairs)} --by {a.by} --out {a.out}")
             print(f"\nOne command per machine (any order; re-running resumes where it stopped):")
             for i in range(1, n + 1):
