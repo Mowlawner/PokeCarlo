@@ -504,3 +504,11 @@ machine, so a 2-way split merges to exactly the single-run result (checked on 48
 - **M-D smoke pool:** your own Reg M-D teams in `md_opponents/` (see its README; stat points, validated on load). Score
   with `eval --pool md` or `shard run --pool md|both`; the merged table reports it next to the Battle Lab, always as a
   separate held-out column (never tuned or selected on; the search code never reads it).
+
+### Real Battle Lab reports, lineup replay
+
+`python benchmarks/labcompare.py audit|build` parses the exported lab reports in `benchmarks/lab_reports/` and derives each matchup's 2-3 fixed
+lineups (`benchmarks/lab_lineups.json`). `search-d1-labopp` replays them for the lab's opponents, `search-d1-lab` for both sides (only for the
+teams the reports cover; elsewhere the normal preview is used). `benchmarks/labmeasure.py` measures brought/led/Mega rates and credited KOs per
+matchup. See `results/2026-12-10-lab-lineups.md`. `search-d1-noally` stops harmful single-target status moves being aimed at the partner
+(`ally_status=False`; the default stays `True`).
