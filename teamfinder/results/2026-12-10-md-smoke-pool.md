@@ -37,3 +37,23 @@ Reading:
 - Caveats: five opponents only (the intervals above are over games, not over opponents, so they understate the real
   uncertainty about "how good against the user's metagame"); the teams share members (Sneasler on four, Rillaboom on three,
   Raichu on three), so they are not independent; the spreads are my fills, not the user's.
+
+## Anti25 Top 2 Repaired on the M-D pool (added later)
+
+Same check (search-d1 pilot, 400 games per opponent, CRN 1, sharded 2 ways, held out).
+
+| team | vs greedy | vs search-d1 | robust mean / min |
+| --- | --- | --- | --- |
+| Top 7 Glimmora | 85.5 | 68.7 | 77.1 / 68.7 |
+| Top 7 (Sneasler) | 82.1 | 66.9 | 74.5 / 66.9 |
+| Sand | 82.3 | 62.9 | 72.6 / 62.9 |
+| Anti25 Top 2 Repaired | 82.9 [81.2, 84.5] | 59.8 [57.7, 62.0] | 71.4 / 59.8 |
+| Pest Control | 67.3 | 50.3 | 58.8 / 50.3 |
+
+Anti25 Top 2 Repaired per opponent (greedy / search-d1): Tourney Winner 69.5 / 43.5, Regirock Floette 74.5 / 34.5,
+Psychic Terrain 100 / 98.2, Regieleki Sylveon 82.2 / 38.5, Rain 88.5 / 84.5.
+
+It ranks below Top 7 Glimmora here, reversing its Battle Lab order (78.6 vs 76.7). It is the weakest of the
+three leading teams against Regirock Floette and Regieleki Sylveon under search-d1. Intervals are over games only;
+with five opponents sharing members, opponent-level uncertainty is larger. Hypotheses for the losses are in
+`2026-12-10-md-losses-hypotheses.md`.
