@@ -6,15 +6,79 @@ Independent of the PokeCarlo simulator in `../src`.
 ## Setup
 
 ```bash
-# Showdown server (checkout is gitignored under ../vendor)
-git clone --depth 1 https://github.com/smogon/pokemon-showdown.git ../vendor/pokemon-showdown
-cd ../vendor/pokemon-showdown && cp config/config-example.js config/config.js
-npm install && node build
-node pokemon-showdown start --no-security 8000     # or let `teamfinder battle` start it
+# 1. Python env (3.13+)
+python3.13 -m venv .venv && .venv/bin/pip install -e . pytest      # Windows: .venv\Scripts\python.exe -m pip ...
 
-# Python env (3.13)
-python3.13 -m venv .venv && .venv/bin/pip install -e . pytest
+# 2. Showdown checkout - see "Local Pokemon Showdown checkout" below (about 2 minutes)
 ```
+
+## Local Pokemon Showdown checkout
+
+teamfinder needs a built Pokemon Showdown checkout for two things: the **battle server** that poke-env
+connects to (`ws://localhost:8000`), and the **dex / validator** (`tools/bridge.js` loads Showdown's own
+`dist/sim` to dump species, Megas, learnsets and bans, and to validate teams). Without it, the 61
+tests marked `needs_showdown`/`needs_server` are skipped, and `pool`, `battle`, `evaluate`, `generate` and
+`search` cannot run. The checkout lives at `../vendor/pokemon-showdown` (gitignored); set `SHOWDOWN_DIR`
+to put it elsewhere.
+
+Requirements: `git` and Node.js 18 or newer (tested on Node 24). No Python packages are involved.
+
+```bash
+# from the repository root
+mkdir -p vendor && cd vendor
+
+# A blobless clone lets you check out an exact commit; `--depth 1` cannot fetch a short hash.
+git clone --filter=blob:none --no-checkout https://github.com/smogon/pokemon-showdown.git
+cd pokemon-showdown
+git checkout 59d1ddf          # the revision this repo's verified facts were measured on (see below)
+
+cp config/config-example.js config/config.js     # Windows (cmd): copy config\config-example.js config\config.js
+npm install                   # an "esbuild install-scripts" warning is harmless
+node build                    # compiles to dist/; re-run after every checkout or pull
+```
+
+**Parallel runs.** The default config has one simulator and one validator process. For
+`ProcessBattlePool` (8 workers, about 80 to 90 battles/s), edit `config/config.js` so that
+`exports.subprocesses` has `simulator: 8` and `validator: 4`, then restart the server. With one validator, large
+generations stall on challenge validation and workers time out.
+
+```bash
+sed -i -E 's/^(\s*simulator:) 1,/\1 8,/; s/^(\s*validator:) 1,/\1 4,/' config/config.js    # or edit by hand
+```
+
+**Starting the server.** You normally don't need to: `showdown.ensure_server()` (called by `battle`,
+`evaluate`, `search`, the bench) starts it if nothing is listening on :8000 and writes its log to
+`data/cache/showdown-server.log`. To run it yourself (for example to keep it up between test runs):
+
+```bash
+cd vendor/pokemon-showdown && node pokemon-showdown start --no-security 8000
+```
+
+`--no-security` skips login and rate limits, so only run it on localhost. To stop it, end the `node` process
+that owns port 8000 (Windows PowerShell: `Get-NetTCPConnection -LocalPort 8000 -State Listen`, then `Stop-Process -Id <pid>`).
+
+**Verify.**
+
+```bash
+.venv/bin/python -m teamfinder pool --top 5      # builds the dex (cached per revision), prints a candidate pool
+.venv/bin/python -m pytest                        # with the checkout built: 128 passed, 0 skipped
+```
+
+**Pinned revision.** `59d1ddf` (Showdown master on 2026-12-08) is what the "Verified facts" section and
+`calc-check` were measured against, and it contains the Champions Reg M-C and M-D formats
+(`gen9championsvgc2026regmc`, `gen9championsvgc2026regmd`). The dex cache is keyed by revision, so moving
+to a newer commit is safe: `git fetch && git checkout <sha> && node build`, then run `calc-check -n 5000` and the
+test suite again before trusting results, since Champions rules and learnsets are still changing.
+
+**Troubleshooting.**
+
+| symptom | cause / fix |
+| --- | --- |
+| tests skipped as "built Showdown checkout not found" | `vendor/pokemon-showdown/dist/sim` is missing: run `node build` |
+| `Cannot find module` on `node build` | `npm install` did not finish: re-run it |
+| battle tests skipped as "no Showdown server on :8000" | start the server (above), or run a command that calls `ensure_server()` |
+| workers time out on large generations | raise `validator` (see Parallel runs) and restart the server |
+| stale species/learnsets after changing revision | the dex cache is per revision; `rm -r data/cache/dex*` forces a rebuild |
 
 ## Usage
 
@@ -52,7 +116,9 @@ reads M-C stats until Smogon publishes M-D ones.
 | --- | --- |
 | `tools/bridge.js` | persistent node process: dex dump + team validation using Showdown's own code |
 | `teamfinder/dex.py` | format data from Showdown (species, Megas, learnsets, bans), cached per revision |
-| `teamfinder/stats.py` | Smogon chaos stats → per-species probability tables |
+| `teamfinder/stats.py` | Smogon chaos stats → per-species probability tables; `load_usage` picks the source |
+| `teamfinder/pikalytics.py` | Pikalytics `/ai/` markdown → the same tables (cached, rate-limited), Smogon filling gaps |
+| `teamfinder/statscompare.py` | Pikalytics vs Smogon agreement, and what a new regulation adds |
 | `teamfinder/teams.py` | sets/teams, Showdown import/export, the multi-team file |
 | `teamfinder/formats.py` | sim format ↔ stats source registry |
 | `teamfinder/constraints.py` | composable modes: pool filter + team check shared by generator/mutator/optimizer |
@@ -130,6 +196,160 @@ One-turn lookahead, scored in units of "one opposing Pokémon's HP":
   synergy (setter + abusers); leads favour Fake Out, speed control and a Mega
 - opposing sets: open team sheets (VGC) reveal everything but stat points; spreads come
   from the most common usage spread with that nature. Singles uses the usage prior
+- rules added from Battle Lab calibration (`bot/rules.py`, tests in `tests/test_bot_rules.py`):
+  - *foes' Follow Me / Rage Powder*: a single-target move aimed past a known redirector is split
+    between its target and the redirector (55%), so spread moves and moves aimed at the redirector
+    win; Rage Powder is ignored by Grass types, Overcoat and Safety Goggles, Stalwart / Propeller Tail /
+    Snipe Shot ignore both
+  - *contact recoil*: Rocky Helmet (1/6 of the attacker's HP), Rough Skin and Iron Barbs (1/8) are
+    charged per hit, so Population Bomb into a Helmet is expensive; Long Reach and Protective Pads
+    are exempt
+  - *speed drops* (Icy Wind, Electroweb, Bulldoze ...) are worth less than nothing under Trick Room,
+    where a slowed foe moves first
+  - *Psychic Terrain* stops priority moves, including Prankster status moves, on grounded targets
+    (Fake Out into it is scored as a wasted turn)
+  - *Protect when low*: a Pokémon under 40% HP that is probably KO'd before it moves gets extra
+    Protect value
+  - *switching* compares the damage the slot is predicted to take now with what the switch-in
+    would take from the same foes, using the foes' best move into it (it used to average over all foes)
+  - *Illusion*: an enemy Zoroark/Zorua on the open team sheet that has never been seen as itself may be
+    any displayed foe (1/3 each, 1/2 when a species shows twice); threat and damage estimates blend in
+    its moves. poke-env reports the disguise as the active Pokémon, so without this the bot trusts it
+  - one Mega per side is enforced by the team-preview designation and the joint-action check, and
+    the opponent is not assumed to Mega again once it has
+  - *archetype play* (general rules in `bot/rules.py`, the same for both sides, no per-team scripts):
+    - **Perish Song** is worth its value only against foes that cannot switch (Shadow Tag, Arena
+      Trap, Magnet Pull, or a trapping move; Ghosts and Shed Shell escape). A Pokémon at Perish 1
+      switches out unless more trapped foes than ours expire that turn, and Protect gains value
+      while trapped foes count down
+    - **Protect stalling** also applies to an opposing Trick Room or Tailwind that favours the
+      other side while turns remain
+    - **Screens** are valued by the damage they would shave off the foes' predicted attacks (Reflect
+      by the share of physical moves, Light Screen by special)
+    - **Tailwind / Trick Room** setters are flagged: Fake Out beside one earns a cover bonus, and a
+      redirector beside a setter or setup sweeper (Shell Smash, Dragon Dance) gets the danger-discounted
+      part of the setup value back
+
+## Search bot
+
+`--policy search` (default stays `greedy`) wraps the greedy scorer in a shallow search over joint actions
+(`bot/search.py`). Per turn, in doubles:
+
+1. the scorer ranks every joint action for us and, through a mirrored view of the same battle, for the
+   opponent; each side keeps its top 5;
+2. every (ours, theirs) pair is simulated for one turn with the damage calc: priority and speed order
+   (Trick Room, Tailwind), Protect, Follow Me / Rage Powder, Helping Hand, screens, weather and terrain,
+   setup boosts, healing, switches, and one Mega per side. Damage is applied as expected values, and each
+   Pokémon carries an alive probability so a KO'd attacker doesn't move;
+3. the resulting position is scored by the greedy scorer's best joint value for us minus the opponent's
+   (leaf, each side's value capped at 2 and discounted by `gamma` 0.6), which makes it two turns deep;
+4. our action is the one with the best expected value over the opponent's replies, weighted by their scorer
+   rating (`mode="expected"`), or by the worst reply (`search-minimax`), then the usual softmax.
+
+Anything the simulator doesn't model (Perish Song, status moves, recoil, Fake Out value...) keeps the
+scorer's own value. Singles, forced switches and one-option turns use the greedy choice. Variants:
+`search`, `search-d1` (no leaf: one turn plus the scorer), `search-minimax`, `search-wide` (top 8), and
+`search-pos` (depth 1 plus a static position evaluation; tried, did not beat greedy's ranking on held-out
+opponents, so it is not recommended, see the results file).
+
+Use: greedy for the broad search; `search-d1` only to re-check finalists, since it plays support lines
+(Tsareena hard switch, Intimidate leads) that greedy can't. It does not rank opponents better than greedy on
+the Battle Lab (Spearman -0.08 vs 0.59), and `search` (depth 2) is ~6x slower with no gain.
+
+Speed: calcs are memoised across the positions of one search, and leaves are scored by the same scorer
+with fewer options. Timings are in `results/2026-12-10-search-bot.md`.
+
+## Battle Lab benchmark
+
+`benchmarks/battle-lab-team-sheets.md` holds the 12 PokéSynergy Battle Lab opponents (Reg M-C): two exact
+sheets with stat points (Blastoise Salamence, Sun TR) and ten open team sheets without spreads.
+`benchmarks/battle_lab_mc.json` is the fixed pool built from them (`benchmark-build` rebuilds it):
+
+- spreads for the ten partial teams are filled from **Smogon 2026-11 M-C** for that forme (a Mega's own
+  entry for stone holders), taking the most common spread with the *sheet's nature*, which is never
+  changed; if Smogon had none it would use Pikalytics' top M-C spread. All 60 filled spreads came from
+  Smogon with matching natures, and each is marked `"status": "guessed"` with its source, probability and
+  natures in the JSON; the 12 exact sets are `"exact"`
+- abilities the sheet flags as placeholders (Salamence Intimidate and Blastoise Torrent on team 8,
+  Charizard Blaze and Gardevoir Trace on team 10) stay as listed and are recorded as `"placeholder"`
+
+```bash
+.venv/bin/python -m teamfinder eval --pool battle-lab Sand "Pest Control" "Search/Top 1" --games 100 \
+    --json benchmarks/calibration/run.json
+```
+
+Each team plays `--games` games (default 100) against each of the 12, and the output uses the lab's layout:
+the overall rate (the mean over the 12 opponents, as the lab computes it) and a win rate per opponent. When
+`benchmarks/battle_lab_results.json` holds the real lab numbers for a team (currently `Search/Top 1`), they are
+printed alongside with the gap, mean absolute difference and the Spearman / Pearson correlation of the
+per-opponent ranking. `benchmarks/calibration/` keeps before/after runs of the bot changes.
+
+## Stats sources: Smogon and Pikalytics
+
+`stats_source = "smogon"` (default), `"pikalytics"` or `"hybrid"` in a config file, or `--stats-source` on any
+command. Pikalytics is for Champions doubles (VGC) only; Reg M-D has no Smogon stats yet. Pikalytics
+only has BSS singles for Reg M-A, so singles formats stay on Smogon M-C and the run results say so.
+
+```bash
+.venv/bin/python -m teamfinder pool --format doubles-md --stats-source pikalytics
+.venv/bin/python -m teamfinder generate --config configs/pikalytics_md.toml -n 10
+.venv/bin/python -m teamfinder stats-compare        # Pikalytics vs Smogon M-C, then what Reg M-D adds
+```
+
+Data comes from Pikalytics' markdown endpoints for automated clients (`/ai/pokedex/{format}` and
+`/ai/pokedex/{format}/{Species}`; `robots.txt` allows them, no terms page restricts scraping). It is
+polite by construction: one request per page, at least 1.5 s between requests, a generic
+User-Agent, and every response cached under `data/cache/pikalytics/` with its fetch date, so
+re-runs never refetch (delete the directory to refresh). **Anything that cites this data says
+"According to Pikalytics" and names the format.**
+
+How it maps onto the Smogon tables, and what it lacks:
+
+| field | from Pikalytics | where it lacks, falls back to |
+| --- | --- | --- |
+| species usage | share of teams (top 50 species only; the rest are not imported) | - |
+| moves, items, abilities | top 10 each, normalised to ids | - (Mega formes get the base species' abilities) |
+| Mega formes | species split into base + one forme per Mega stone, usage x stone share | stone -> forme from the dex, else Smogon's Mega entries, else team-list names, else a guess (flagged) |
+| spreads | the single most common spread | Smogon's spreads for that forme; if Smogon has none, the Pikalytics spread alone |
+| teammates | flat top 6 (no pairwise table) | Smogon's table for that forme with Pikalytics' six values laid over it |
+| checks | not published | Smogon's, else none |
+| Tera | not applicable in Champions | - |
+
+The M-D pages are built from tournament team sheets, so move probabilities are P(move in set), the
+same scale as Smogon's. The M-C pages are ladder data whose move rates sum to ~1.7 instead of ~4
+(moves only count once revealed); the importer rescales any page under 2.5 and flags it.
+
+Each run records its source in `run_config`-adjacent results: `stats_source.json` (search runs) and the
+`stats` key of `report.json`, with the Pikalytics format name, data-updated and fetch dates, the
+Smogon fallback, how many species/formes took each field from which source, and the species that fell back.
+
+### `hybrid`: Pikalytics where it has data, the full Smogon M-C pool elsewhere
+
+Pikalytics publishes only its top 50 species, which makes a thin candidate pool. `stats_source = "hybrid"` keeps the
+Pikalytics data above for those species and then adds:
+
+- **Newcomers below the cut.** Species that appear on Pikalytics' featured M-D teams but are in neither its top 50
+  nor Smogon's M-C stats (Regirock and Cobalion in the 2026-12-09 data) get their own page fetched. Their
+  Pikalytics page rounds usage to a whole percent, so it is clamped below Pikalytics' #50.
+- **Every other Smogon M-C entry**, at its own moves/items/abilities/spreads/teammates, with usage multiplied
+  by one constant so the largest is 90% of Pikalytics' #50 species (2.21%). The relative order among them is
+  unchanged, and at species level every Pikalytics species outranks every Smogon-only one. (Forme-level `rank`
+  can interleave, because a Pikalytics species' Mega split gives its formes smaller shares.) For a species
+  Pikalytics covers, only Pikalytics' own base/Mega split is used and Smogon's forme entries for it are not
+  added, except Smogon *Mega* formes missing from Pikalytics' stone split (its pages list only the top 10
+  items, so a rarely held stone can drop out). Those are added at the same scale as the other Smogon-only
+  entries, far below the species' own formes, and tagged `[smogon M-C]` with `mega_fill` in the provenance.
+  In the 2026-12-09 M-D data none are missing.
+- **A per-forme source log.** `pool` ends each row with `[pikalytics]`, `[pikalytics (outside top 50)]` or
+  `[smogon M-C]` and prints the totals; `provenance["species_sources"]` in `stats_source.json` / `report.json`
+  lists every forme with its source, plus `source_counts` and the scale applied.
+
+```bash
+.venv/bin/python -m teamfinder pool --format doubles-md --stats-source hybrid --top 80
+```
+
+Entries Smogon M-C has that are illegal in Reg M-D are dropped by the pool with a reason, as for any source
+(`pool --show-dropped`). Singles formats ignore `pikalytics` and `hybrid` and use Smogon, and say so.
 
 ## Modes and generation
 

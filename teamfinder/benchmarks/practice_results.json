@@ -1,0 +1,7 @@
+{
+  "about": "The user's real games against the Battle Lab teams (or other opponents): ground truth for bot calibration. Add a record per team and opponent; wins and losses are cumulative over the listed games. Names are 'Folder/Team' as in my_teams.txt and the lab names in battle_lab_mc.json.",
+  "results": [
+    {"team": "Search/Top 1", "opponent": "Blastoise Salamence", "wins": 0, "losses": 3,
+     "date": "2026-12-09", "notes": "close games, piloted by the user"}
+  ]
+}

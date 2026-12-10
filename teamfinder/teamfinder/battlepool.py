@@ -129,7 +129,7 @@ class ProcessBattlePool:
             return
         ctx = mp.get_context("spawn")
         self._jobs, self._results = ctx.Queue(), ctx.Queue()
-        stats = (spec.stats.month, spec.stats.cutoff, spec.stats.format)
+        stats = (spec.stats.month, spec.stats.cutoff, spec.stats.format, spec.stats_source)
         for w in range(self.workers):
             p = ctx.Process(target=_serve, args=(spec.key, stats, policy, opponent_policy, pairs,
                                                  seed + 1000 * w, self._jobs, self._results), daemon=True)

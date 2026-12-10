@@ -218,7 +218,11 @@ def effective_priority(mv: dict, attacker: CalcMon, f: CalcField) -> int:
 def priority_blocked(mv: dict, attacker: CalcMon, defender: CalcMon, defender_side_abilities, f: CalcField) -> bool:
     """Armor Tail / Queenly Majesty / Dazzling on the target's side stop priority moves
     aimed at that side (an onFoeTryMove effect, outside the damage formula)."""
-    if effective_priority(mv, attacker, f) <= 0 or attacker.ability in MOLD_BREAKERS:
+    if effective_priority(mv, attacker, f) <= 0:
+        return False
+    if f.terrain == "psychicterrain" and grounded(defender, f, attacker.ability in MOLD_BREAKERS):
+        return True     # Psychic Terrain: priority moves fail against grounded targets (Mold Breaker does not help)
+    if attacker.ability in MOLD_BREAKERS:
         return False
     return bool(set(defender_side_abilities) & {"armortail", "queenlymajesty", "dazzling"})
 

@@ -112,6 +112,9 @@ class BattleView:
     my_bench: list[MonView] = field(default_factory=list)
     opp_bench: list[MonView] = field(default_factory=list)
     _dmg_cache: dict = field(default_factory=dict)
+    shared_cache: dict | None = None       # content-keyed calc memo shared by the views of one search
+    illusion: MonView | None = None        # an enemy Zoroark/Zorua that has not been revealed yet
+    _illusion_q: list[float] = field(default_factory=lambda: [0.0, 0.0])
 
     @classmethod
     def build(cls, battle: AbstractBattle, dex: Dex, guesser: SetGuesser,
@@ -131,7 +134,31 @@ class BattleView:
         v.my_bench = [v._own(p, None, False) for p in brought]
         v.opp_bench = [v._opp(p, None) for p in battle.opponent_team.values()
                        if not p.fainted and id(p) not in active_ids]
+        v._find_illusion(opp_actives)
         return v
+
+    def _find_illusion(self, opp_actives) -> None:
+        """An opposing Zoroark/Zorua (Illusion, visible on the open team sheet) that has never been seen
+        as itself may be any displayed foe: poke-env reports the disguise as the active Pokemon."""
+        from .rules import ILLUSION_USERS, illusion_weight
+        hidden = [p for p in self.battle.opponent_team.values()
+                  if to_id(p.species) in ILLUSION_USERS and not p.fainted and not p.revealed
+                  and to_id(p.ability or "") == "illusion"]
+        if not hidden or not isinstance(opp_actives, list):
+            return
+        self.illusion = self._opp(hidden[0], None)
+        shown = [to_id(p.species) if p and not p.fainted else "" for p in opp_actives]
+        self._illusion_q = illusion_weight(shown, len(hidden)) + [0.0] * (2 - len(shown))
+
+    def illusion_q(self, slot: int) -> float:
+        return self._illusion_q[slot] if self.illusion is not None and slot < len(self._illusion_q) else 0.0
+
+    def illusion_view(self, slot: int) -> MonView:
+        """The hidden Illusion user, at the displayed foe's HP fraction."""
+        z = self.illusion
+        shown = self.opp[slot]
+        calc = replace(z.calc, hp=max(1, round((shown.hp_frac if shown else 1.0) * z.calc.max_hp)))
+        return replace(z, calc=calc, slot=slot, hp_frac=shown.hp_frac if shown else 1.0)
 
     # ---- construction
     def _forme_of(self, p: Pokemon) -> str:
@@ -213,6 +240,16 @@ class BattleView:
         sc = self.battle.side_conditions if mine else self.battle.opponent_side_conditions
         return SideCondition.TAILWIND in sc
 
+    def field_turns_left(self, kind: str) -> int:
+        """Turns left (this one included) of Trick Room (5 turns) or Tailwind (4); both sides' Tailwind count."""
+        turn = self.battle.turn
+        if kind == "trickroom":
+            started = getattr(self.battle.fields, "get", lambda k: None)(Field.TRICK_ROOM)
+            return 0 if started is None else max(0, started + 5 - turn)
+        started = [t for sc in (self.battle.side_conditions, self.battle.opponent_side_conditions)
+                   for k, t in sc.items() if k == SideCondition.TAILWIND]
+        return max((max(0, t + 4 - turn) for t in started), default=0)
+
     def actives(self) -> list[MonView]:
         return [m for m in self.me + self.opp if m]
 
@@ -267,6 +304,8 @@ class BattleView:
     # ---- damage
     def dmg(self, atk: MonView, dfn: MonView, move: str, *, atk_mega: bool = False, dfn_mega: bool = False,
             spread: bool = False, helping: bool = False) -> DamageResult:
+        if self.shared_cache is not None:
+            return self._dmg_shared(atk, dfn, move, atk_mega, dfn_mega, spread, helping)
         key = (id(atk), id(dfn), move, atk_mega, dfn_mega, spread, helping)
         hit = self._dmg_cache.get(key)
         if hit is None:
@@ -280,3 +319,40 @@ class BattleView:
                                    self.field_against(dfn), spread=spread)
             self._dmg_cache[key] = hit
         return hit
+
+    def _dmg_shared(self, atk, dfn, move, atk_mega, dfn_mega, spread, helping) -> DamageResult:
+        """Same as `dmg`, memoised on the *contents* of both Pokemon and the field, so the many positions of a
+        search tree (which differ in a few HP values and boosts) reuse each other's calcs."""
+        attacker, defender = atk.as_calc(atk_mega), dfn.as_calc(dfn_mega)
+        f = self.field_against(dfn)
+        key = (_calc_key(attacker), _calc_key(defender), move, spread, helping, f.weather, f.terrain,
+               f.weather_suppressed, f.gravity, f.defender_screens, f.auras, f.friend_guard)
+        hit = self.shared_cache.get(key)
+        if hit is None:
+            if move not in self.dex.moves:
+                hit = DamageResult([], "???")
+            else:
+                if helping:
+                    attacker = replace(attacker, helping_hand=True)
+                hit = total_damage(self.dex, attacker, defender, move, f, spread=spread)
+            self.shared_cache[key] = hit
+        return hit
+
+
+def _calc_key(c: CalcMon) -> tuple:
+    return (id(c.stats), c.species, c.hp, tuple(sorted(c.boosts.items())), c.status, c.item, c.ability,
+            c.helping_hand, c.fainted_allies, c.flash_fire, c.can_mega)
+
+
+def perish_counter(p: Pokemon) -> int | None:
+    """Turns of Perish Song left on a Pokemon (3, 2, 1: faints at the end of this turn if it stays), else None."""
+    from poke_env.battle import Effect
+    for n, e in ((0, Effect.PERISH0), (1, Effect.PERISH1), (2, Effect.PERISH2), (3, Effect.PERISH3)):
+        if e in getattr(p, "effects", {}):
+            return n
+    return None
+
+
+def is_trapped(p: Pokemon) -> bool:
+    from poke_env.battle import Effect
+    return bool({Effect.TRAPPED, Effect.PARTIALLY_TRAPPED, Effect.BIND, Effect.SNAP_TRAP} & set(getattr(p, "effects", {})))

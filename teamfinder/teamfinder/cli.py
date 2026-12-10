@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import sys
 import time
 import warnings
@@ -12,9 +13,9 @@ from pathlib import Path
 from . import showdown
 from .constraints import Constraints
 from .dex import Dex
-from .formats import CUTOFFS, DEFAULT_FORMAT, FORMATS, get_format
+from .formats import CUTOFFS, DEFAULT_FORMAT, FORMATS, STATS_SOURCES, get_format
 from .pool import CandidatePool
-from .stats import UsageStats
+from .stats import UsageStats, cite, load_usage, stats_record
 from .teams import ScaleWarning, TeamFile
 
 DEFAULT_TEAMS = showdown.PACKAGE_ROOT / "my_teams.txt"
@@ -26,6 +27,8 @@ def _format_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--month", help="stats month YYYY-MM")
     p.add_argument("--cutoff", type=int, choices=CUTOFFS, help="stats rating cutoff")
     p.add_argument("--stats-format", help="override the Smogon metagame id used for stats")
+    p.add_argument("--stats-source", choices=STATS_SOURCES,
+                   help="usage stats source (default smogon, or the config file's)")
 
 
 def _constraint_args(p: argparse.ArgumentParser) -> None:
@@ -59,7 +62,8 @@ def _constraints(a) -> Constraints:
 def _spec(a):
     if getattr(a, "config", None):
         return _run_config(a).spec
-    return get_format(a.format or DEFAULT_FORMAT).with_stats(a.month, a.cutoff, a.stats_format)
+    return get_format(a.format or DEFAULT_FORMAT).with_stats(a.month, a.cutoff, a.stats_format,
+                                                             getattr(a, "stats_source", None))
 
 
 def _run_config(a):
@@ -69,7 +73,8 @@ def _run_config(a):
     tf = TeamFile.load(getattr(a, "file", None) or DEFAULT_TEAMS)
     cfg = RunConfig.load(a.config, tf) if getattr(a, "config", None) else RunConfig()
     over = {k: v for k, v in (("format", a.format), ("month", a.month), ("cutoff", a.cutoff),
-                              ("stats_format", a.stats_format)) if v is not None}
+                              ("stats_format", a.stats_format),
+                              ("stats_source", getattr(a, "stats_source", None))) if v is not None}
     if getattr(a, "seed", None) is not None and hasattr(a, "prior_free_rate"):
         over["seed"] = a.seed
     if getattr(a, "prior_free_rate", None) is not None:
@@ -84,7 +89,7 @@ def _run_config(a):
 
 def _pool_for(cfg):
     dex = Dex.load(cfg.spec.sim_format)
-    return CandidatePool.build(UsageStats.load(cfg.spec.stats), dex, cfg.constraints,
+    return CandidatePool.build(load_usage(cfg.spec), dex, cfg.constraints,
                                include_unused=cfg.include_unused)
 
 
@@ -106,6 +111,7 @@ def cmd_generate(a) -> int:
     dex = pool.dex
     print(f"{len(teams)} teams for {cfg.spec.sim_format} (config: {cfg.source}; pool {len(pool)} formes) "
           f"in {dt:.1f}s - all pass constraints and Showdown validation.  * = Mega")
+    print(cite(pool.stats.provenance))
     from collections import Counter
     print("Megas per team:", dict(sorted(Counter(len(t.megas(dex)) for t in teams).items())))
     for t in teams:
@@ -189,7 +195,7 @@ def cmd_search(a) -> int:
         return 0
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir = Path(a.run_dir) if a.run_dir else showdown.PACKAGE_ROOT / "data" / "runs" / f"{stamp}-{a.name}"
-    print(f"\nmode: {cfg.source}; {cfg.constraints}\nrun dir: {run_dir}\n")
+    print(f"\nmode: {cfg.source}; {cfg.constraints}\n{stats_record(cfg.spec)['citation']}\nrun dir: {run_dir}\n")
     t0 = time.perf_counter()
     res = run_search(cfg, sc, baselines=baselines, run_dir=run_dir)
     print(f"\nsearch: {res.search_games:,} games; held-out: {res.heldout_games:,} new games; {res.seconds / 60:.1f} min")
@@ -211,7 +217,8 @@ def cmd_search(a) -> int:
     sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate)
     heldout = OpponentPool.sample(ctx, sc.heldout_opponents, seed=sc.heldout_seed, format_id=spec.sim_format)
     pid = f"{policy_version(sc.policy)}/vs/{policy_version(sc.policy)}"
-    report = {"heldout": [{"team": r.team.name, "rate": r.rate, "ci": r.ci} for r in rows]}
+    report = {"stats": stats_record(cfg.spec),
+              "heldout": [{"team": r.team.name, "rate": r.rate, "ci": r.ci} for r in rows]}
 
     if a.ablate:
         print(f"\nABLATION (held-out; delta = team minus team with that member swapped for the best alternative):")
@@ -278,7 +285,13 @@ def cmd_pool(a) -> int:
     dex, stats = pool.dex, pool.stats
     print(f"format {spec.sim_format} ({dex.format.game_type}, bring {dex.format.picked_team_size}); "
           f"stats {stats.source}, {stats.n_battles:,} battles, {len(stats.species)} entries")
+    print(cite(stats.provenance))
     print(f"candidate pool: {len(pool)} formes ({len(pool.megas())} Megas), dropped {len(pool.dropped)}")
+    by_src: dict[str, int] = {}
+    for c in pool:
+        key = (c.data.field_sources.get("species", "smogon") if c.data else "dex").split(" (usage")[0]
+        by_src[key] = by_src.get(key, 0) + 1
+    print("pool formes by source: " + ", ".join(f"{n} {k}" for k, n in sorted(by_src.items(), key=lambda kv: -kv[1])))
     if pool.excluded_top:
         print(f"excluded top-{cons.exclude_top_n} species: {', '.join(sorted(pool.excluded_top))}")
     print(f"\n{'rank':>4} {'forme':22} {'usage':>7}  {'team sheet':28} {'types':18} top ability / item / moves")
@@ -287,7 +300,10 @@ def cmd_pool(a) -> int:
         ab = max(c.abilities, key=c.abilities.get)
         item = max(c.items, key=c.items.get) if not c.mega_stone else ""
         mv = ", ".join(list(c.moves)[:4])
-        print(f"{c.rank:>4} {c.forme:22} {c.usage:7.2%}  {sheet:28} {'/'.join(c.types):18} {ab} / {item or '-'} / {mv}")
+        src = c.data.field_sources.get("species", "smogon") if c.data else "dex"
+        src = src.split(" (usage")[0]
+        print(f"{c.rank:>4} {c.forme:22} {c.usage:7.2%}  {sheet:28} {'/'.join(c.types):18} {ab} / {item or '-'} / {mv}"
+              f"  [{src}]")
     if a.show_dropped and pool.dropped:
         print("\ndropped:")
         for f, why in pool.dropped:
@@ -377,23 +393,82 @@ def _resolve_teams(names: list[str], tf: TeamFile, ctx, spec) -> list:
     return out
 
 
+def _evaluate_pool(a, spec, ctx, teams) -> int:
+    """`evaluate --pool battle-lab`: each team vs all 12 fixed Battle Lab teams, per-opponent win rates."""
+    from . import benchmark
+    from .evaluate import Evaluator, OpponentPool
+    opps, raw = benchmark.load_pool()
+    games = a.games or 100
+    ev = Evaluator(spec, ctx, OpponentPool(opps, seed=0), policy=a.policy, opponent_policy=a.opponent_policy,
+                   games_per_opponent=games, concurrency=a.concurrency)
+    t0 = time.perf_counter()
+    results = ev.evaluate_sync(teams)
+    new = sum(r.new_games for r in results)
+    dt = time.perf_counter() - t0
+    print(f"\nBattle Lab benchmark ({spec.sim_format}): {len(teams)} team(s) x 12 opponents x {games} games, "
+          f"{a.policy} vs {a.opponent_policy or a.policy}; {new} new games in {dt:.0f}s")
+    print(f"{benchmark.guessed_fields(raw)} of {sum(len(t['sets']) for t in raw['teams'])} opponent spreads are "
+          f"guessed from {raw['smogon']} (see benchmarks/battle_lab_mc.json)")
+    out = {"format": spec.sim_format, "games_per_opponent": games, "policy": ev.policy_id, "teams": {}}
+    for r in sorted(results, key=lambda r: -r.rate):
+        full = f"{r.team.folder}/{r.team.name}" if r.team.folder else r.team.name
+        lo, hi = r.ci
+        mean = sum(m.rate for m in r.matchups) / len(r.matchups) * 100       # the lab's overall = mean over opponents
+        print(f"\n{full}: overall {mean:.1f}%  [{lo:.1%}, {hi:.1%}]  n={r.games}")
+        ours = benchmark.per_opponent(r)
+        lab = benchmark.lab_reference(full)
+        if lab:
+            lines, summary = benchmark.lab_table(full, ours, lab)
+            print("\n".join(lines))
+        else:
+            for n in benchmark.LAB_NAMES:
+                print(f"  {n:20} {ours[n] * 100:5.0f}%")
+            summary = None
+        practice = benchmark.practice_check(full, ours)
+        if practice:
+            print("  real practice games (benchmarks/practice_results.json):")
+            for c in practice:
+                print(f"    vs {c['opponent']}: real {c['record']}, bot {c['bot_rate']:.0%}, "
+                      f"P(record this bad) {c['p_this_bad']:.2f}: {c['verdict']}")
+        out["teams"][full] = {"overall": mean, "ci": [lo, hi], "games": r.games,
+                              "by_opponent": {n: round(v * 100, 1) for n, v in ours.items()}, "vs_lab": summary,
+                              "practice": practice}
+    if a.json:
+        a.json.write_text(json.dumps(out, indent=2), encoding="utf-8")
+        print(f"\nsaved {a.json}")
+    return 0
+
+
+def cmd_benchmark_build(a) -> int:
+    from . import benchmark, pikalytics
+    pool = benchmark.build_pool(pikalytics_client=pikalytics.Client())
+    benchmark.save_pool(pool)
+    print(f"wrote {benchmark.POOL_JSON}: {len(pool['teams'])} teams, "
+          f"{sum(1 for t in pool['teams'] for s in t['sets'] if s['spread']['status'] == 'guessed')} guessed spreads")
+    return 0
+
+
 def cmd_evaluate(a) -> int:
     from .battle import policy_context
     from .evaluate import Evaluator, OpponentPool
+    if a.pool and not a.format:
+        a.format = "doubles-mc"                    # the Battle Lab is Reg M-C
     spec = _spec(a)
     ctx = policy_context(spec)
     teams = _resolve_teams(a.teams, TeamFile.load(a.file), ctx, spec)
-    pools = [("opponents", a.seed)] + ([("held-out", a.heldout_seed)] if a.heldout_seed is not None else [])
     showdown.ensure_server(a.port)
+    if a.pool:
+        return _evaluate_pool(a, spec, ctx, teams)
+    pools = [("opponents", a.seed)] + ([("held-out", a.heldout_seed)] if a.heldout_seed is not None else [])
     for label, seed in pools:
         opps = OpponentPool.sample(ctx, a.opponents, seed=seed, format_id=spec.sim_format)
         ev = Evaluator(spec, ctx, opps, policy=a.policy, opponent_policy=a.opponent_policy,
-                       games_per_opponent=a.games, concurrency=a.concurrency)
+                       games_per_opponent=a.games or 2, concurrency=a.concurrency)
         t0 = time.perf_counter()
         results = ev.evaluate_sync(teams)
         new = sum(r.new_games for r in results)
         dt = time.perf_counter() - t0
-        print(f"\n{label}: {a.opponents} usage-sampled teams (seed {seed}) x {a.games} games, "
+        print(f"\n{label}: {a.opponents} usage-sampled teams (seed {seed}) x {a.games or 2} games, "
               f"{spec.sim_format}, {a.policy} vs {a.opponent_policy or a.policy}; "
               f"{new} new games in {dt:.0f}s ({new / dt if dt else 0:.1f}/s)")
         dex = ctx.dex
@@ -404,10 +479,33 @@ def cmd_evaluate(a) -> int:
     return 0
 
 
+def cmd_stats_compare(a) -> int:
+    """Pikalytics vs Smogon on M-C (how far to trust it), then what Reg M-D adds. Network on a cold cache."""
+    from . import pikalytics, statscompare
+    client = pikalytics.Client(min_delay=a.delay)
+    mc_spec = get_format("doubles-mc").with_stats(a.month, a.cutoff)
+    smogon = UsageStats.load(mc_spec.stats)
+    only = set(a.only) if a.only else None
+    mc_index, mc_pages, mc_missing = pikalytics.fetch_all(client, mc_spec.sim_format, only)
+    cmp = statscompare.compare(mc_index, mc_pages, smogon, str(mc_spec.stats))
+    print(chr(10).join(cmp.lines()))
+    print(f"  (Pikalytics data updated {mc_index.data_updated}; pages missing: {mc_missing or '-'})")
+    if not a.skip_md:
+        md_fmt = get_format("doubles-md").sim_format
+        md_index, md_pages, md_missing = pikalytics.fetch_all(client, md_fmt, only)
+        print()
+        print(chr(10).join(statscompare.newly_legal(md_index, md_pages, smogon, mc_index).lines()))
+        print(f"  (Pikalytics {md_index.format_name} data updated {md_index.data_updated}; "
+              f"pages missing: {md_missing or '-'})")
+    print(f"{chr(10)}{client.network_requests} network requests this run (rest from cache, {client.cache_dir})")
+    print("According to Pikalytics (Pokemon Champions VGC 2026 Reg M-C / M-D).")
+    return 0
+
+
 def cmd_calc_check(a) -> int:
     from .calccheck import run_check
     spec = _spec(a)
-    pool = CandidatePool.build(UsageStats.load(spec.stats), Dex.load(spec.sim_format))
+    pool = CandidatePool.build(load_usage(spec), Dex.load(spec.sim_format))
     t0 = time.perf_counter()
     rep = run_check(pool, n=a.n, seed=a.seed)
     print(f"{spec.sim_format}: {rep.exact}/{rep.n} scenarios match Showdown roll-for-roll ({rep.rate:.2%}); "
@@ -497,11 +595,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--port", type=int, default=8000)
     p.set_defaults(fn=cmd_bench)
 
-    p = sub.add_parser("evaluate", help="win rates vs usage-sampled opponents (with CI and held-out pool)")
+    p = sub.add_parser("evaluate", aliases=["eval"],
+                       help="win rates vs usage-sampled opponents (with CI and held-out pool)")
     _format_args(p)
+    p.add_argument("--pool", choices=["battle-lab"],
+                   help="play a fixed benchmark pool instead (12 Battle Lab teams, Reg M-C; 100 games each by default)")
+    p.add_argument("--json", type=Path, help="with --pool: save per-opponent rates here")
     p.add_argument("teams", nargs="+", help="team names from the file, or sample:N / weak:N baselines")
     p.add_argument("--opponents", type=int, default=150)
-    p.add_argument("--games", type=int, default=2, help="games per opponent")
+    p.add_argument("--games", type=int, default=None, help="games per opponent (default 2; 100 with --pool)")
     p.add_argument("--seed", type=int, default=1, help="opponent pool seed")
     p.add_argument("--heldout-seed", type=int, help="also evaluate on a held-out pool with this seed")
     p.add_argument("--policy", default="greedy")
@@ -511,6 +613,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--concurrency", type=int, default=10)
     p.add_argument("--port", type=int, default=8000)
     p.set_defaults(fn=cmd_evaluate)
+
+    p = sub.add_parser("benchmark-build", help="(re)build benchmarks/battle_lab_mc.json from the team sheets")
+    p.set_defaults(fn=cmd_benchmark_build)
+
+    p = sub.add_parser("stats-compare", help="Pikalytics vs Smogon on Reg M-C, then list what Reg M-D adds")
+    p.add_argument("--month", help="Smogon month for the M-C comparison (default 2026-11)")
+    p.add_argument("--cutoff", type=int, choices=CUTOFFS)
+    p.add_argument("--delay", type=float, default=1.5, help="seconds between network requests (min 1)")
+    p.add_argument("--only", nargs="+", help="restrict to these Pikalytics species (debugging)")
+    p.add_argument("--skip-md", action="store_true")
+    p.set_defaults(fn=cmd_stats_compare)
 
     p = sub.add_parser("calc-check", help="compare the damage calc with Showdown roll-for-roll")
     _format_args(p)

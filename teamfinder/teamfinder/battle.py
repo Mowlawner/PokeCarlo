@@ -81,6 +81,13 @@ def _greedy_variant(**kw):
     return make
 
 
+def _search_variant(**kw):
+    def make(ctx: PolicyContext, seed: int | None = None):
+        from .bot.search import SearchPolicy
+        return SearchPolicy(ctx.dex, ctx.prior, seed=seed, **kw)
+    return make
+
+
 POLICIES = {
     "random": lambda ctx, seed=None: RandomPolicy(seed),
     "greedy": _greedy,
@@ -89,6 +96,12 @@ POLICIES = {
     "greedy-switchy": _greedy_variant(switch_cost=0.0),
     "greedy-protective": _greedy_variant(protect_factor=0.9),
     "greedy-noprotect": _greedy_variant(protect_factor=0.1),
+    # shallow search over joint actions (doubles; falls back to greedy elsewhere)
+    "search": _search_variant(),
+    "search-d1": _search_variant(depth=1),
+    "search-pos": _search_variant(depth=1, leaf="position"),
+    "search-minimax": _search_variant(mode="minimax"),
+    "search-wide": _search_variant(top_ours=8, top_theirs=8),
 }
 
 
@@ -101,9 +114,9 @@ def make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Polic
 def policy_context(spec) -> PolicyContext:
     """Context for a FormatSpec: format dex + an unconstrained usage pool as the prior."""
     from .pool import CandidatePool
-    from .stats import UsageStats
+    from .stats import load_usage
     dex = Dex.load(spec.sim_format)
-    return PolicyContext(dex, CandidatePool.build(UsageStats.load(spec.stats), dex))
+    return PolicyContext(dex, CandidatePool.build(load_usage(spec), dex))
 
 
 # --- player adapter ------------------------------------------------------------
