@@ -1,0 +1,32 @@
+{
+  "format": "gen9championsvgc2026regmd",
+  "games_per_opponent": 400,
+  "policy": "search-d1-1551276d0f/vs/greedy-bf06fed4ea/crn1",
+  "sheets": "open",
+  "teams": {
+    "Search MD Screen/Top 2 (g8-58)": {
+      "overall": 73.56250000000001,
+      "ci": [
+        0.7229641808491192,
+        0.7479089636775447
+      ],
+      "games": 4800,
+      "by_opponent": {
+        "Charizard Tailwind": 52.0,
+        "Raichu Salamence": 46.0,
+        "Archaludon Rain": 96.5,
+        "Staraptor Raichu": 91.0,
+        "Volcarona Glimmora": 92.2,
+        "Sand": 87.0,
+        "Gengar Perish": 58.5,
+        "Blastoise Salamence": 78.2,
+        "Golisopod Raichu": 98.8,
+        "Sun TR": 89.5,
+        "Tailroom": 52.2,
+        "Snow": 40.8
+      },
+      "vs_lab": null,
+      "practice": []
+    }
+  }
+}

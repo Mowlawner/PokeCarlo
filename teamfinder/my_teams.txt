@@ -369,3 +369,624 @@ Timid Nature
 - Protect
 - Overheat
 - Scorching Sands
+
+=== [gen9championsvgc2026regmd] Search MD Screen/Top 1 (g8-82) ===
+
+Scolipede @ Electric Seed
+Ability: Poison Point
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Protect
+- Megahorn
+- Leech Life
+- Poison Jab
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Protect
+- Earthquake
+- Stomping Tantrum
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Hurricane
+- Protect
+- Tailwind
+- Heat Wave
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Politoed @ Choice Scarf
+Ability: Drizzle
+Level: 50
+EVs: 12 HP / 30 Def / 24 SpA
+Quiet Nature
+- Ice Beam
+- Weather Ball
+- Focus Blast
+- Muddy Water
+
+Kingambit @ Black Glasses
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+=== [gen9championsvgc2026regmd] Search MD Screen/Top 3 (g8-79) ===
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Sneasler @ Psychic Seed
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Poison Jab
+- Swords Dance
+- Dire Claw
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Protect
+- Earthquake
+- Stomping Tantrum
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Pulse
+- Protect
+- Tailwind
+- Heat Wave
+
+Mudsdale @ Soft Sand
+Ability: Inner Focus
+Level: 50
+EVs: 32 HP / 5 Atk / 15 Def / 14 SpD
+Brave Nature
+- Protect
+- Rock Slide
+- Heavy Slam
+- Earthquake
+
+Kingambit @ Occa Berry
+Ability: Pressure
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Swords Dance
+
+=== [gen9championsvgc2026regmd] Search MD Screen/Top 9 (g4-4) ===
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Hurricane
+- Protect
+- Tailwind
+- Heat Wave
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Protect
+- Earthquake
+- Stomping Tantrum
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Politoed @ Choice Scarf
+Ability: Drizzle
+Level: 50
+EVs: 12 HP / 30 Def / 24 SpA
+Quiet Nature
+- Ice Beam
+- Weather Ball
+- Focus Blast
+- Muddy Water
+
+Scolipede @ Electric Seed
+Ability: Poison Point
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Protect
+- Megahorn
+- Leech Life
+- Poison Jab
+
+Sceptile @ Focus Sash
+Ability: Overgrow
+Level: 50
+EVs: 3 HP / 31 SpA / 32 Spe
+Timid Nature
+- Leaf Storm
+- Earth Power
+- Rock Slide
+- Shed Tail
+
+=== [gen9championsvgc2026regmd] Search MD Screen/Top 6 (g8-18) ===
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Hurricane
+- Protect
+- Tailwind
+- Heat Wave
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Protect
+- Earthquake
+- Stomping Tantrum
+
+Rillaboom @ Miracle Seed
+Ability: Overgrow
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Politoed @ Choice Scarf
+Ability: Drizzle
+Level: 50
+EVs: 12 HP / 30 Def / 24 SpA
+Quiet Nature
+- Ice Beam
+- Weather Ball
+- Focus Blast
+- Muddy Water
+
+Scolipede @ Electric Seed
+Ability: Poison Point
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Protect
+- Megahorn
+- Leech Life
+- Poison Jab
+
+Sceptile @ Focus Sash
+Ability: Overgrow
+Level: 50
+EVs: 3 HP / 31 SpA / 32 Spe
+Timid Nature
+- Leaf Storm
+- Earth Power
+- Rock Slide
+- Shed Tail
+
+=== [gen9championsvgc2026regmd] Search MD Screen/Top 8 (g5-67) ===
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Hurricane
+- Protect
+- Tailwind
+- Heat Wave
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Protect
+- Earthquake
+- Stomping Tantrum
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Politoed @ Grassy Seed
+Ability: Drizzle
+Level: 50
+EVs: 12 HP / 30 Def / 24 SpA
+Quiet Nature
+- Ice Beam
+- Weather Ball
+- Focus Blast
+- Muddy Water
+
+Scolipede @ Electric Seed
+Ability: Poison Point
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Protect
+- Megahorn
+- Leech Life
+- Poison Jab
+
+Sceptile @ Focus Sash
+Ability: Overgrow
+Level: 50
+EVs: 3 HP / 31 SpA / 32 Spe
+Timid Nature
+- Leaf Storm
+- Earth Power
+- Rock Slide
+- Shed Tail
+
+=== [gen9championsvgc2026regmd] Search MD Screen/Top 2 (g8-58) ===
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Hurricane
+- Protect
+- Tailwind
+- Heat Wave
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Protect
+- Earthquake
+- Stomping Tantrum
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Politoed @ Grassy Seed
+Ability: Drizzle
+Level: 50
+EVs: 12 HP / 30 Def / 24 SpA
+Quiet Nature
+- Ice Beam
+- Weather Ball
+- Focus Blast
+- Muddy Water
+
+Scolipede @ Electric Seed
+Ability: Poison Point
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Protect
+- Megahorn
+- Leech Life
+- Poison Jab
+
+Sceptile @ Focus Sash
+Ability: Overgrow
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Leaf Storm
+- Earth Power
+- Rock Slide
+- Shed Tail
+
+=== [gen9championsvgc2026regmd] Search MD Screen/Top 5 (g7-78) ===
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Politoed @ Choice Scarf
+Ability: Drizzle
+Level: 50
+EVs: 12 HP / 30 Def / 24 SpA
+Quiet Nature
+- Ice Beam
+- Weather Ball
+- Focus Blast
+- Muddy Water
+
+Scolipede @ Electric Seed
+Ability: Poison Point
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Protect
+- Megahorn
+- Leech Life
+- Poison Jab
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Protect
+- Earthquake
+- Stomping Tantrum
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Hurricane
+- Protect
+- Tailwind
+- Heat Wave
+
+Pawmot @ Focus Sash
+Ability: Iron Fist
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Double Shock
+- Revival Blessing
+- Coaching
+
+=== [gen9championsvgc2026regmd] Search MD Screen/Top 10 (g5-8) ===
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Hurricane
+- Protect
+- Tailwind
+- Heat Wave
+
+Politoed @ Choice Scarf
+Ability: Drizzle
+Level: 50
+EVs: 12 HP / 30 Def / 24 SpA
+Quiet Nature
+- Ice Beam
+- Weather Ball
+- Focus Blast
+- Muddy Water
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Protect
+- Earthquake
+- Stomping Tantrum
+
+Sceptile @ Focus Sash
+Ability: Overgrow
+Level: 50
+EVs: 3 HP / 31 SpA / 32 Spe
+Timid Nature
+- Leaf Storm
+- Earth Power
+- Rock Slide
+- Shed Tail
+
+Sylveon @ Toxic Orb
+Ability: Cute Charm
+Level: 50
+EVs: 32 Def / 32 SpA / 2 Spe
+Bold Nature
+- Giga Impact
+- Mud-Slap
+- Psychic
+- Stored Power
+
+=== [gen9championsvgc2026regmd] Search MD Screen/Top 4 (g6-33) ===
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Hurricane
+- Protect
+- Tailwind
+- Heat Wave
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Protect
+- Earthquake
+- Stomping Tantrum
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Politoed @ Choice Scarf
+Ability: Drizzle
+Level: 50
+EVs: 12 HP / 30 Def / 24 SpA
+Quiet Nature
+- Ice Beam
+- Weather Ball
+- Focus Blast
+- Muddy Water
+
+Scolipede @ Electric Seed
+Ability: Speed Boost
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Protect
+- Megahorn
+- Leech Life
+- Poison Jab
+
+Sceptile @ Psychic Seed
+Ability: Overgrow
+Level: 50
+EVs: 3 HP / 31 SpA / 32 Spe
+Timid Nature
+- Leaf Storm
+- Earth Power
+- Rock Slide
+- Shed Tail
+
+=== [gen9championsvgc2026regmd] Search MD Screen/Top 7 (g8-23) ===
+
+Sneasler @ Psychic Seed
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Poison Jab
+- Swords Dance
+- Dire Claw
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Mudsdale @ Soft Sand
+Ability: Inner Focus
+Level: 50
+EVs: 32 HP / 5 Atk / 15 Def / 14 SpD
+Brave Nature
+- Protect
+- High Horsepower
+- Heavy Slam
+- Earthquake
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Pulse
+- Protect
+- Tailwind
+- Heat Wave
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Protect
+- Earthquake
+- Stomping Tantrum
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 25 Atk / 5 Def / 4 SpD
+Brave Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Protect
+
