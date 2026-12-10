@@ -180,9 +180,14 @@ class SearchStats:
     evals: int = 0
     cache_hits: int = 0
     fallbacks: int = 0
+    iters: int = 0                 # MCTS iterations
 
     def line(self) -> str:
         n = max(self.decisions, 1)
+        if self.iters:
+            return (f"{self.decisions} decisions ({self.searched} searched, {self.fallbacks} fallbacks), "
+                    f"{self.decisions / max(self.seconds, 1e-9):.2f} decisions/s ({1000 * self.seconds / n:.0f} ms each), "
+                    f"{self.iters / max(self.searched, 1):.0f} iterations per search")
         return (f"{self.decisions} decisions ({self.searched} searched, {self.fallbacks} fallbacks), "
                 f"{1000 * self.seconds / n:.0f} ms/decision, {self.sims / max(self.searched, 1):.0f} sims and "
                 f"{self.evals / max(self.searched, 1):.1f} leaf evals ({self.cache_hits} cached) per search")
@@ -228,7 +233,8 @@ class SearchPolicy(GreedyPolicy):
         return order
 
     # ------------------------------------------------------------------ search
-    def _search(self, battle, view: BattleView, t0: float):
+    def _root(self, battle, view: BattleView) -> dict:
+        """The pruned joint actions of both sides at the root, shared by the search and MCTS policies."""
         self._calc_memo = {}                       # per decision: stats dicts are rebuilt every turn
         view.shared_cache = self._calc_memo
         scored, per_slot, weights, threats, probs = self._joint_scored(battle, view)
@@ -250,7 +256,13 @@ class SearchPolicy(GreedyPolicy):
         best_b = top_b[0][0]
         w = [math.exp((v - best_b) / self.reply_temp) for v, _ in top_b]
         tot = sum(w)
-        w = [x / tot for x in w]
+        return {"per_slot": per_slot, "weights": weights, "threats": threats, "probs": probs, "top_a": top_a,
+                "st0": st0, "top_b": top_b, "w": [x / tot for x in w]}
+
+    def _search(self, battle, view: BattleView, t0: float):
+        root = self._root(battle, view)
+        per_slot, weights, threats, probs = root["per_slot"], root["weights"], root["threats"], root["probs"]
+        top_a, st0, top_b, w = root["top_a"], root["st0"], root["top_b"], root["w"]
         cache: dict = {}
         values = []
         rows = []
@@ -367,8 +379,12 @@ class SearchPolicy(GreedyPolicy):
         return v, shim
 
     # ------------------------------------------------------------------ one simulated turn
-    def _step(self, st: SimState, acts_a, acts_b):
-        """Apply one turn of joint actions; returns (new SimState, reward for us in HP-fraction units)."""
+    def _step(self, st: SimState, acts_a, acts_b, rng=None):
+        """Apply one turn of joint actions; returns (new SimState, reward for us in HP-fraction units).
+
+        Without `rng` damage, accuracy and Protect are expected values (probability masses). With a
+        `random.Random` they are sampled (one damage roll, hit or miss, Protect works or not), so a simulation is
+        one possible game, which Monte-Carlo rollouts need."""
         dex = self.dex
         s = st.clone()
         V, _ = self._perspective(s, "a")             # a-side mons mine=True, b-side mine=False
@@ -511,7 +527,8 @@ class SearchPolicy(GreedyPolicy):
             target = o.order.move_target if hasattr(o.order, "move_target") else 0
             mc = m.calc
             if mid in PROTECT_MOVES or data.get("stallingMove"):
-                prot[key] = pa * (1 / 3) ** getattr(m.poke, "protect_counter", 0)
+                p_ok = pa * (1 / 3) ** getattr(m.poke, "protect_counter", 0)
+                prot[key] = p_ok if rng is None else float(rng.random() < p_ok)
                 stalled.add(key)
                 continue
             if cat == "Status":
@@ -550,6 +567,8 @@ class SearchPolicy(GreedyPolicy):
                 if (rd and kind in SINGLE_TARGET and rd[0] != t[1] and cur[(side_y, rd[0])] is not None
                         and mid not in UNREDIRECTABLE_MOVES and mc.ability not in UNREDIRECTABLE_ABILITIES):
                     weighted = [(t, 1 - rd[1]), ((side_y, rd[0]), rd[1])]
+                    if rng is not None:
+                        weighted = [(rng.choices([w[0] for w in weighted], weights=[w[1] for w in weighted])[0], 1.0)]
             acc = _accuracy(data, mc, V)
             for t, wt in weighted:
                 tm = cur[t]
@@ -562,10 +581,15 @@ class SearchPolicy(GreedyPolicy):
                 if not res.rolls or res.disguised:
                     continue
                 p_prot = 0.0 if mid == "feint" else prot[t]
-                eff = pa * acc * wt * (1 - p_prot)
                 before = max(hp[t], 1.0)
-                dmg = min(before, res.mean) * eff
-                pko = res.ko_chance(max(1, round(before))) * eff
+                if rng is None:
+                    eff = pa * acc * wt * (1 - p_prot)
+                    dmg = min(before, res.mean) * eff
+                    pko = res.ko_chance(max(1, round(before))) * eff
+                else:                           # one sampled outcome: it lands or not, with one damage roll
+                    eff = 1.0 if (pa > 0.5 and rng.random() < acc * wt * (1 - p_prot)) else 0.0
+                    dmg = min(before, rng.choice(res.rolls) * res.expected_hits) * eff
+                    pko = 1.0 if (eff and dmg >= before - 1e-9) else 0.0
                 hp[t] -= dmg
                 if (mid == "fakeout" and tm.calc.ability not in ("innerfocus", "shielddust", "steadfast")
                         and tm.calc.item != "covertcloak"):

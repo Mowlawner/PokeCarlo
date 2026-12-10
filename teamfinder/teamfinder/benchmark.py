@@ -274,3 +274,24 @@ def sheets_change(open_by_opp: dict[str, float], closed_by_opp: dict[str, float]
             big.append((n, b - a))
     return {"overall": sum(c) / len(c) - sum(o) / len(o), "rank_corr": spearman(o, c) if len(set(o)) > 1 and len(set(c)) > 1
             else float("nan"), "moved": big}
+
+
+def spearman_bootstrap(counts: dict[str, tuple[float, int]], lab: dict[str, float], n: int = 4000,
+                       seed: int = 1) -> tuple[float, float, float]:
+    """Spearman of per-opponent win rates against the lab, with a 95% bootstrap interval.
+
+    `counts[name] = (wins, games)`. Each draw resamples the opponents with replacement and redraws every win rate
+    from its Beta posterior, so the interval covers both 12 noisy points and the noise inside each point."""
+    import random
+    rng = random.Random(seed)
+    names = list(counts)
+    point = spearman([counts[k][0] / counts[k][1] * 100 for k in names], [lab[k] for k in names])
+    draws = []
+    for _ in range(n):
+        idx = [rng.choice(names) for _ in names]
+        ys = [lab[k] for k in idx]
+        xs = [rng.betavariate(counts[k][0] + 0.5, counts[k][1] - counts[k][0] + 0.5) * 100 for k in idx]
+        if len(set(ys)) > 1 and len(set(xs)) > 1:
+            draws.append(spearman(xs, ys))
+    draws.sort()
+    return point, draws[int(0.025 * (len(draws) - 1))], draws[int(0.975 * (len(draws) - 1))]
