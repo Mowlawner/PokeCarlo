@@ -85,6 +85,13 @@ def _greedy_variant(**kw):
     return make
 
 
+def _lab_variant(name, roles, **kw):
+    def make(ctx: PolicyContext, seed: int | None = None):
+        from .bot.lablineup import _make
+        return _make(name, roles, **kw)(ctx, seed)
+    return make
+
+
 def _search_variant(**kw):
     def make(ctx: PolicyContext, seed: int | None = None):
         from .bot.search import SearchPolicy
@@ -122,6 +129,9 @@ POLICIES = {
     "mcts-closed": _mcts_variant(sample_sets=True),
     "mcts-search": _mcts_variant(rollout="search"),       # search-d1 rollouts: finds the Tsareena line, about 5x slower
     "search-d1-rp": _search_variant(depth=1, preview_mode="robust"),
+    # replay the real Battle Lab's fixed lineups (benchmarks/lab_lineups.json): -labopp for the lab's opponents, -lab for both sides
+    "search-d1-labopp": _lab_variant("SearchLabOpp", ("opp",), depth=1),
+    "search-d1-lab": _lab_variant("SearchLab", ("opp", "ours"), depth=1),
     "search-d1-mode": _search_variant(depth=1, belief="mode"),
     "search-pos": _search_variant(depth=1, leaf="position"),
     "search-minimax": _search_variant(mode="minimax"),
