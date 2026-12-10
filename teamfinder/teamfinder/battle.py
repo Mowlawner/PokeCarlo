@@ -128,6 +128,7 @@ POLICIES = {
     "mcts-deep": _mcts_variant(iterations=400, rollout_depth=6),
     "mcts-closed": _mcts_variant(sample_sets=True),
     "mcts-search": _mcts_variant(rollout="search"),       # search-d1 rollouts: finds the Tsareena line, about 5x slower
+    "search-d1-noally": _search_variant(depth=1, ally_status=False),
     "search-d1-rp": _search_variant(depth=1, preview_mode="robust"),
     # replay the real Battle Lab's fixed lineups (benchmarks/lab_lineups.json): -labopp for the lab's opponents, -lab for both sides
     "search-d1-labopp": _lab_variant("SearchLabOpp", ("opp",), depth=1),

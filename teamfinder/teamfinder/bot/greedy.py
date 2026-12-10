@@ -69,6 +69,8 @@ SUPPORT_ABILITIES = {"intimidate": 0.15, "friendguard": 0.08, "prankster": 0.05,
 SPREAD_FOES = {"allAdjacentFoes"}
 SPREAD_ALL = {"allAdjacent"}
 SINGLE_TARGET = {"normal", "any", "adjacentFoe", "randomNormal"}
+# single-target status moves that are meant for the partner (the others, e.g. Parting Shot or Hypnosis, are enemy moves)
+ALLY_STATUS_OK = {"healpulse", "floralhealing", "instruct", "helpinghand", "coaching", "acupressure", "aromaticmist", "lifedew", "junglehealing", "lunarblessing", "decorate", "afteryou", "allyswitch"}
 REDIRECT = {"followme", "ragepowder", "spotlight"}
 SETUP_VALUE = {"swordsdance": 0.3, "nastyplot": 0.3, "calmmind": 0.25, "dragondance": 0.35, "quiverdance": 0.35,
                "bulkup": 0.25, "coil": 0.25, "shellsmash": 0.4, "clangoroussoul": 0.35, "irondefense": 0.1,
@@ -116,8 +118,9 @@ class GreedyPolicy:
     def __init__(self, dex: Dex, prior: CandidatePool, *, seed: int | None = None,
                  temperature: float = TEMPERATURE, switch_cost: float = SWITCH_COST,
                  protect_factor: float = PROTECT_FACTOR, belief: str = "sample",
-                 lead_aware: bool = True, preview_mode: str = "best"):
+                 lead_aware: bool = True, preview_mode: str = "best", ally_status: bool = True):
         assert preview_mode in ("best", "robust")
+        self.ally_status = ally_status          # False: never aim a harmful single-target status move (Parting Shot, Hypnosis ...) at the partner
         self.preview_mode = preview_mode        # "robust": score brings, leads and the Mega against several plausible brings of the other side
         self.lead_aware = lead_aware            # Intimidate / Fake Out / priority / redirection terms at preview
         self.switch_cost = switch_cost          # variants used to check that teams don't exploit
@@ -452,6 +455,8 @@ class GreedyPolicy:
             return [Option(i, DefaultBattleOrder(), "default")]
         for mv in moves:
             targets = battle.get_possible_showdown_targets(mv, me.poke) if doubles else [0]
+            if doubles and not self.ally_status and self.dex.moves.get(mv.id, {}).get("category") == "Status" and mv.id not in ALLY_STATUS_OK:
+                targets = [t for t in targets if t > 0] or targets
             for mega in ([False, True] if can_mega else [False]):
                 for t in targets:
                     o = self._move_option(battle, view, i, mv.id, t, mega, threats, probs, weights)
