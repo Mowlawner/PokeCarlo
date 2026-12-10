@@ -28,6 +28,7 @@ from ..calc import priority_blocked
 from ..dex import Dex, to_id
 from ..pool import CandidatePool
 from ..teams import PokemonSet, Team
+from . import lead as lead_mod
 from . import rules
 from .state import BattleView, MonView, SetGuesser, is_trapped, perish_counter
 
@@ -111,11 +112,13 @@ class GreedyPolicy:
 
     def __init__(self, dex: Dex, prior: CandidatePool, *, seed: int | None = None,
                  temperature: float = TEMPERATURE, switch_cost: float = SWITCH_COST,
-                 protect_factor: float = PROTECT_FACTOR):
+                 protect_factor: float = PROTECT_FACTOR, belief: str = "sample",
+                 lead_aware: bool = True):
+        self.lead_aware = lead_aware            # Intimidate / Fake Out / priority / redirection terms at preview
         self.switch_cost = switch_cost          # variants used to check that teams don't exploit
         self.protect_factor = protect_factor    # the default bot's switching / Protect habits
         self.dex = dex
-        self.guesser = SetGuesser(prior)
+        self.guesser = SetGuesser(prior, belief=belief, seed=None if seed is None else seed + 7919)
         self.rng = random.Random(seed)
         self.temperature = temperature
         self.own_sets: dict[str, PokemonSet] = {}
@@ -129,11 +132,28 @@ class GreedyPolicy:
     def on_team(self, team: Team) -> None:
         self.own_sets = {to_id(s.species): s for s in team.sets}
 
+    # ---- per-battle randomness (common random numbers): each battle gets its own generators from a given seed, so
+    # a battle's sampled choices don't depend on what other battles on the same policy drew, or in which order
+    def begin_battle(self, tag: str, seed: int) -> None:
+        self._battle_rngs = getattr(self, "_battle_rngs", {})
+        self._battle_rngs[tag] = (random.Random(seed), random.Random(seed + 1), random.Random(seed + 2))
+
+    def focus(self, tag: str) -> None:
+        """Switch the policy's generators to this battle's (decisions are synchronous, so no interleaving)."""
+        rngs = getattr(self, "_battle_rngs", {}).get(tag)
+        if rngs is None:
+            return
+        self.rng, self.guesser.rng = rngs[0], rngs[1]
+        if hasattr(self, "sim_rng"):
+            self.sim_rng = rngs[2]
+
     def teampreview(self, battle: AbstractBattle, bring: int) -> str:
         from ..battle import preview_order
+        self.focus(battle.battle_tag)
         return preview_order(battle, self._preview_choice(battle, bring))
 
     def choose_move(self, battle: AbstractBattle) -> BattleOrder:
+        self.focus(battle.battle_tag)
         try:
             view = BattleView.build(battle, self.dex, self.guesser, self.own_sets)
             if isinstance(battle, DoubleBattle):
@@ -190,8 +210,13 @@ class GreedyPolicy:
             for w in {"sun", "rain", "sand", "snow"}:
                 if any(w in weather_of[i][0] for i in sub):
                     synergy += 0.15 * sum(1 for i in sub if w in weather_of[i][1])
-            return cover + 0.5 * avg + 0.5 * mega_term + sum(sup[:2]) + 0.5 * sum(sup[2:]) + synergy
+            extra = lead_mod.bring_extra(sub, tr, pressure) if self.lead_aware else 0.0
+            return cover + 0.5 * avg + 0.5 * mega_term + sum(sup[:2]) + 0.5 * sum(sup[2:]) + synergy + extra
 
+        pressure = lead_mod.foe_pressure(self.dex, foe_views)
+        tr = [lead_mod.traits(self.dex, v) for v in my_views]
+        offavg = [sum(off[i]) / m for i in range(n)]
+        dfnavg = [sum(dfn[i]) / m for i in range(n)]
         bring = min(bring, n)
         best = max(itertools.combinations(range(n), bring), key=subset_value)
         brought_megas = [i for i in best if i in mega_value]
@@ -205,8 +230,10 @@ class GreedyPolicy:
                 for i in pair:
                     mv = my_views[i].moves
                     v += 0.15 * ("fakeout" in mv) + 0.1 * bool({"tailwind", "trickroom"} & set(mv))
-                    if intimidators and my_views[i].calc.ability in ("competitive", "defiant"):
+                    if not self.lead_aware and intimidators and my_views[i].calc.ability in ("competitive", "defiant"):
                         v += 0.1
+                if self.lead_aware:
+                    v += lead_mod.lead_extra(pair, best, tr, pressure, offavg, dfnavg)
                 v += 0.15 * (designated in pair)
                 return v
             lead = max(itertools.combinations(best, 2), key=lead_value)

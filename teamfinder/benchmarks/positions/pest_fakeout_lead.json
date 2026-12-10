@@ -1,0 +1,24 @@
+{
+  "name": "Pest Control: Beedrill + Empoleon into an Incineroar (Fake Out, Intimidate) + Gardevoir (Trick Room) lead, Tsareena in the back",
+  "turn": 1,
+  "ours": {
+    "active": [
+      "Beedrill @ Beedrillite\nAbility: Sniper\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Poison Jab\n- Fell Stinger\n- U-turn\n- Drill Run",
+      {"set": "Empoleon @ Leftovers\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Flash Cannon\n- Protect\n- Hydro Pump\n- Ice Beam", "boosts": {"spa": 2}}
+    ],
+    "bench": [
+      "Tsareena @ Wide Lens\nAbility: Queenly Majesty\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- High Jump Kick\n- Triple Axel\n- Protect\n- Power Whip",
+      "Clefable @ Sitrus Berry\nAbility: Unaware\nLevel: 50\nEVs: 32 HP / 20 Def / 14 SpD\nCalm Nature\n- Follow Me\n- Dazzling Gleam\n- Life Dew\n- Helping Hand"
+    ]
+  },
+  "theirs": {
+    "active": [
+      "Incineroar @ Life Orb\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nBrave Nature\n- Fake Out\n- Flare Blitz\n- Throat Chop\n- Close Combat",
+      "Gardevoir @ Gardevoirite\nAbility: Trace\nLevel: 50\nEVs: 32 HP / 22 Def / 6 SpA / 1 SpD / 5 Spe\nQuiet Nature\n- Expanding Force\n- Hyper Voice\n- Trick Room\n- Protect"
+    ],
+    "bench": [
+      "Torkoal @ Charcoal\nAbility: Drought\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nQuiet Nature\n- Protect\n- Heat Wave\n- Eruption\n- Weather Ball",
+      "Indeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Trick Room\n- Follow Me\n- Helping Hand\n- Psychic"
+    ]
+  }
+}

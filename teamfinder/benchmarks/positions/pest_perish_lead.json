@@ -1,0 +1,24 @@
+{
+  "name": "Pest Control: Empoleon (+2 Sp. Atk from Competitive) + Clefable into Gengar + Incineroar (Intimidate, Fake Out), Tsareena in the back",
+  "turn": 1,
+  "ours": {
+    "active": [
+      {"set": "Empoleon @ Leftovers\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Flash Cannon\n- Protect\n- Hydro Pump\n- Ice Beam", "boosts": {"spa": 2}},
+      "Clefable @ Sitrus Berry\nAbility: Unaware\nLevel: 50\nEVs: 32 HP / 20 Def / 14 SpD\nCalm Nature\n- Follow Me\n- Dazzling Gleam\n- Life Dew\n- Helping Hand"
+    ],
+    "bench": [
+      "Tsareena @ Wide Lens\nAbility: Queenly Majesty\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- High Jump Kick\n- Triple Axel\n- Protect\n- Power Whip",
+      "Beedrill @ Beedrillite\nAbility: Sniper\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Poison Jab\n- Fell Stinger\n- U-turn\n- Drill Run"
+    ]
+  },
+  "theirs": {
+    "active": [
+      "Gengar @ Gengarite\nAbility: Cursed Body\nLevel: 50\nEVs: 32 HP / 26 SpD / 8 Spe\nModest Nature\n- Shadow Ball\n- Sludge Bomb\n- Perish Song\n- Protect",
+      "Incineroar @ Passho Berry\nAbility: Intimidate\nLevel: 50\nEVs: 31 HP / 15 Def / 20 SpD\nSassy Nature\n- Fake Out\n- Parting Shot\n- Darkest Lariat\n- Protect"
+    ],
+    "bench": [
+      "Politoed @ Sitrus Berry\nAbility: Drizzle\nLevel: 50\nEVs: 31 HP / 23 Def / 12 SpD\nCalm Nature\n- Perish Song\n- Weather Ball\n- Encore\n- Protect",
+      "Archaludon @ Leftovers\nAbility: Stamina\nLevel: 50\nEVs: 32 HP / 1 Def / 1 SpA / 32 SpD\nBold Nature\n- Dragon Pulse\n- Flash Cannon\n- Electro Shot\n- Protect"
+    ]
+  }
+}

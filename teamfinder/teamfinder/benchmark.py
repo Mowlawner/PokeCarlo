@@ -230,3 +230,104 @@ def practice_check(team_name: str, ours: dict[str, float], records: list[dict] |
                     "p_this_good": high, "verdict": verdict,
                     "loglik": w * math.log(p) + l * math.log(1 - p), "notes": rec.get("notes", "")})
     return out
+
+
+# ---- cross-play: our policy x their policy, and the robust score --------------------------------------------
+
+def robust_scores(cells: dict[tuple[str, str], float]) -> dict:
+    """`cells[(ours, theirs)]` = overall win rate (percent) of our policy against the opponent policy.
+
+    Per our policy: the mean and the minimum over the opponent policies (and which one is the worst). `"all"`
+    summarises every cell. The robust score is the minimum: a team that only wins against the policy it was
+    tuned against is not robust."""
+    out: dict = {}
+    for ours in sorted({o for o, _ in cells}):
+        row = {t: v for (o, t), v in cells.items() if o == ours}
+        worst = min(row, key=row.get)
+        out[ours] = {"mean": sum(row.values()) / len(row), "min": row[worst], "worst_vs": worst}
+    vals = list(cells.values())
+    out["all"] = {"mean": sum(vals) / len(vals), "min": min(vals)}
+    return out
+
+
+def matrix_lines(policies_ours: list[str], policies_theirs: list[str], cells: dict[tuple[str, str], float]) -> list[str]:
+    w = max(len(p) for p in policies_theirs + policies_ours) + 2
+    head = f"  {'ours / theirs':{w + 4}}" + "".join(f"{t:>{w}}" for t in policies_theirs) + f"{'mean':>8}{'min':>8}"
+    rob = robust_scores(cells)
+    rows = [head]
+    for o in policies_ours:
+        rows.append(f"  {o:{w + 4}}" + "".join(f"{cells[(o, t)]:>{w - 1}.1f}%" for t in policies_theirs)
+                    + f"{rob[o]['mean']:>7.1f}%{rob[o]['min']:>7.1f}%")
+    return rows
+
+
+def sheets_change(open_by_opp: dict[str, float], closed_by_opp: dict[str, float], games: int = 100) -> dict:
+    """How one cell moves from open to closed sheets: overall change, rank correlation of the two per-opponent
+    profiles, and the opponents whose rate moved by more than 2 standard errors of the difference."""
+    names = [n for n in LAB_NAMES if n in open_by_opp and n in closed_by_opp]
+    o = [open_by_opp[n] * 100 for n in names]
+    c = [closed_by_opp[n] * 100 for n in names]
+    big = []
+    for n, a, b in zip(names, o, c):
+        se = math.sqrt((a * (100 - a) + b * (100 - b)) / games) if games else 0
+        if abs(b - a) > 2 * max(se, 1e-9):
+            big.append((n, b - a))
+    return {"overall": sum(c) / len(c) - sum(o) / len(o), "rank_corr": spearman(o, c) if len(set(o)) > 1 and len(set(c)) > 1
+            else float("nan"), "moved": big}
+
+
+def spearman_bootstrap(counts: dict[str, tuple[float, int]], lab: dict[str, float], n: int = 4000,
+                       seed: int = 1) -> tuple[float, float, float]:
+    """Spearman of per-opponent win rates against the lab, with a 95% bootstrap interval.
+
+    `counts[name] = (wins, games)`. Each draw resamples the opponents with replacement and redraws every win rate
+    from its Beta posterior, so the interval covers both 12 noisy points and the noise inside each point."""
+    import random
+    rng = random.Random(seed)
+    names = list(counts)
+    point = spearman([counts[k][0] / counts[k][1] * 100 for k in names], [lab[k] for k in names])
+    draws = []
+    for _ in range(n):
+        idx = [rng.choice(names) for _ in names]
+        ys = [lab[k] for k in idx]
+        xs = [rng.betavariate(counts[k][0] + 0.5, counts[k][1] - counts[k][0] + 0.5) * 100 for k in idx]
+        if len(set(ys)) > 1 and len(set(xs)) > 1:
+            draws.append(spearman(xs, ys))
+    draws.sort()
+    return point, draws[int(0.025 * (len(draws) - 1))], draws[int(0.975 * (len(draws) - 1))]
+
+
+# ---- noise: how many games, and paired comparisons --------------------------------------------------------
+
+def games_for_halfwidth(p: float = 0.5, half: float = 0.05, z: float = 1.96) -> int:
+    """Games per opponent for a normal-approximation CI of +-`half` around a win rate of p (worst case at 0.5)."""
+    return math.ceil(z * z * p * (1 - p) / (half * half))
+
+
+def halfwidth(wins: float, n: int, z: float = 1.96) -> float:
+    """Wilson half-width of a win rate (0-1)."""
+    p = wins / n
+    return z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+
+
+def paired_by_opponent(a: dict[str, tuple[float, int]], b: dict[str, tuple[float, int]]) -> dict:
+    """Policy/scorer A vs B over the same opponents (`name -> (wins, games)`).
+
+    Each opponent's difference has a binomial standard error (an upper bound when the two sides share random numbers,
+    since they then correlate positively); the mean difference over opponents is paired across opponents, so the
+    spread between opponents (which is large) cancels, and its interval comes from the spread of the paired
+    differences. `moved` lists the opponents whose own difference is more than 2 standard errors."""
+    names = [n for n in a if n in b]
+    diffs, ses = {}, {}
+    for n in names:
+        (wa, na), (wb, nb) = a[n], b[n]
+        pa, pb = wa / na, wb / nb
+        diffs[n] = pa - pb
+        ses[n] = math.sqrt(pa * (1 - pa) / na + pb * (1 - pb) / nb)
+    k = len(names)
+    mean = sum(diffs.values()) / k
+    sd = math.sqrt(sum((d - mean) ** 2 for d in diffs.values()) / (k - 1)) if k > 1 else 0.0
+    t = {1: 12.7, 2: 4.3, 3: 3.18, 4: 2.78, 5: 2.57, 6: 2.45, 7: 2.36, 8: 2.31, 9: 2.26, 10: 2.23, 11: 2.2, 12: 2.18}
+    half = t.get(k - 1, 2.0) * sd / math.sqrt(k) if k > 1 else float("nan")
+    return {"diff": diffs, "se": ses, "mean": mean, "ci": (mean - half, mean + half),
+            "moved": sorted(n for n in names if abs(diffs[n]) > 2 * ses[n])}

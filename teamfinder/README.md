@@ -259,6 +259,57 @@ the Battle Lab (Spearman -0.08 vs 0.59), and `search` (depth 2) is ~6x slower wi
 Speed: calcs are memoised across the positions of one search, and leaves are scored by the same scorer
 with fewer options. Timings are in `results/2026-12-10-search-bot.md`.
 
+## Cross-play and closed team sheets
+
+- `eval --pool battle-lab ... --matrix greedy search-d1` plays every team with our policy x their policy for all
+  pairs and prints the matrix with a robust score (mean and minimum across the opponent policies), plus Spearman
+  and the Blastoise Salamence rate per cell. `--opponent-policy` sets one opponent policy for a single run.
+- `--sheets open|closed` (default open, the VGC default). Closed makes both players reject Showdown's open-team-sheet
+  request: a bot sees only species at preview and learns moves, items and abilities as they are revealed. The bot
+  keeps a belief over each foe's set from the usage stats (`SetGuesser`: spread, ability, item, four moves, and whether
+  it holds its Mega stone), samples one set per foe per game and corrects it on reveals; `greedy-mode` and
+  `search-d1-mode` use the most likely set instead. Results are cached per sheets mode.
+- `benchmarks/compare_sheets.py` compares two matrix files (open vs closed); `benchmarks/pest_lines.py` counts the
+  Pest Control lines (Empoleon into Intimidate, Tsareena vs Fake Out) from battle logs. Results and caveats:
+  `results/2026-12-10-cross-play-closed-sheets.md`.
+
+## MCTS policy and the analysis tool
+
+`--policy mcts` (also `mcts-fast`, `mcts-deep`, `mcts-closed`) is a determinized Monte-Carlo search (`bot/mcts.py`): the
+greedy scorer's top 8 joint actions per side, UCB over ours, sampled one-turn simulations, greedy rollouts to the end
+or a depth cap, and our action with the best win rate. Iterations, depth and a wall-clock budget are configurable;
+about 1.2 decisions/s per process at 100 iterations (search-d1: about 80). With `--sheets closed` / `mcts-closed` the
+foes' hidden sets are redrawn from the belief every iteration.
+
+- `python -m teamfinder analyse benchmarks/positions/NAME.json --policies greedy search-d1 mcts [--iterations N]
+  [--sheets closed]` prints each policy's best joint actions in a saved position (JSON schema in `position.py`),
+  with win rates and standard errors for MCTS. Three Pest Control positions are included.
+- `benchmarks/finalist_check.py "Top 1" greedy search-d1 mcts --games 100` runs a slow policy against greedy over
+  worker processes and reports Spearman with a bootstrap interval and the practice check.
+
+Options (`MCTSPolicy`): `rollout="search"` (policy `mcts-search`) plays the rollouts with a depth-1 search
+instead of greedy; it puts the Tsareena switch on top in every seed on the Pest Control position but costs about 5x
+(~30 s per decision at 600 iterations), so greedy rollouts stay the default. `opp_model="search"|"ucb"` and
+`fakeout_threat=True` change the opponent model.
+
+MCTS is **not** better than greedy or search-d1 as a finalist checker and is about 70x slower than search-d1, so it is
+kept for analysis; see `results/2026-12-10-mcts.md`.
+
+## Noise: common random numbers and paired comparisons
+
+A win rate against one opponent is a binomial with a wide interval: +-5 points (95%) takes about 385 games at p = 0.5
+(`benchmark.games_for_halfwidth`), fewer for lopsided matchups. To compare bots or scorers on the same teams:
+
+- `eval --crn SEED` gives game k of every matchup the same Showdown battle PRNG and the same policy generators under
+  every policy, so two policies differ only where their decisions differ. The bot sends `/editbattle reseed` before its
+  first decision. That needs `forcewin: true` on the default group (`symbol: ' '`) in `vendor/pokemon-showdown/config/
+  config.js`, which is gitignored; edit it by hand on a fresh checkout and restart the server. Same seed and index
+  replays the same game at any concurrency (`tests/test_crn.py`). `--crn` is part of the cache key.
+- Policies keep per-battle generators (`GreedyPolicy.begin_battle` / `focus`), so a battle's sampled choices don't depend
+  on what other concurrent battles drew.
+- `benchmark.paired_by_opponent` compares two evaluations opponent by opponent; the mean difference is paired across
+  opponents so the large spread between opponents cancels.
+
 ## Battle Lab benchmark
 
 `benchmarks/battle-lab-team-sheets.md` holds the 12 PokéSynergy Battle Lab opponents (Reg M-C): two exact

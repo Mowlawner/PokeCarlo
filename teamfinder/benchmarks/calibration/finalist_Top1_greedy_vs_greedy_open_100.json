@@ -1,0 +1,62 @@
+{
+  "team": "Top 1",
+  "policy": "greedy",
+  "opponent_policy": "greedy",
+  "sheets": "open",
+  "games": 100,
+  "by_opponent": {
+    "Charizard Tailwind": {
+      "wins": 26.0,
+      "games": 100
+    },
+    "Raichu Salamence": {
+      "wins": 80.0,
+      "games": 100
+    },
+    "Archaludon Rain": {
+      "wins": 88.0,
+      "games": 100
+    },
+    "Staraptor Raichu": {
+      "wins": 80.0,
+      "games": 100
+    },
+    "Volcarona Glimmora": {
+      "wins": 67.0,
+      "games": 100
+    },
+    "Sand": {
+      "wins": 26.0,
+      "games": 100
+    },
+    "Gengar Perish": {
+      "wins": 79.0,
+      "games": 100
+    },
+    "Blastoise Salamence": {
+      "wins": 36.0,
+      "games": 100
+    },
+    "Golisopod Raichu": {
+      "wins": 71.0,
+      "games": 100
+    },
+    "Sun TR": {
+      "wins": 68.0,
+      "games": 100
+    },
+    "Tailroom": {
+      "wins": 48.0,
+      "games": 100
+    },
+    "Snow": {
+      "wins": 23.0,
+      "games": 100
+    }
+  },
+  "wall_seconds": 37.395699100001366,
+  "decisions": 0,
+  "decision_seconds": 0.0,
+  "iterations": 0,
+  "searched": 0
+}

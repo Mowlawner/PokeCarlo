@@ -151,7 +151,11 @@ class EvalResult:
 class Evaluator:
     def __init__(self, spec: FormatSpec, ctx: PolicyContext, opponents: OpponentPool, *,
                  policy: str = "greedy", opponent_policy: str | None = None, games_per_opponent: int = 2,
-                 concurrency: int = 10, cache: ResultCache | None = None, seed: int = 0):
+                 concurrency: int = 10, cache: ResultCache | None = None, seed: int = 0,
+                 sheets: str = "open", seconds_per_game: float = 5.0, crn: int | None = None):
+        self.crn = crn      # common random numbers: game k of a matchup gets the same dice under every policy
+        self.sheets = sheets
+        self.seconds_per_game = seconds_per_game      # slow policies (MCTS) need a longer per-matchup timeout
         self.spec = spec
         self.ctx = ctx
         self.opponents = opponents
@@ -162,6 +166,10 @@ class Evaluator:
         self.cache = cache if cache is not None else ResultCache()
         self.seed = seed
         self.policy_id = f"{policy_version(self.policy)}/vs/{policy_version(self.opponent_policy)}"
+        if sheets != "open":
+            self.policy_id += f"/{sheets}"
+        if crn is not None:
+            self.policy_id += f"/crn{crn}"
         self._runner: MatchRunner | None = None
 
     async def _get_runner(self) -> MatchRunner:
@@ -169,7 +177,7 @@ class Evaluator:
             self._runner = MatchRunner(self.spec.sim_format,
                                        make_policy(self.policy, self.ctx, self.seed),
                                        make_policy(self.opponent_policy, self.ctx, self.seed + 1),
-                                       concurrency=self.concurrency)
+                                       concurrency=self.concurrency, sheets=self.sheets)
         return self._runner
 
     async def evaluate(self, team: Team) -> EvalResult:
@@ -183,7 +191,8 @@ class Evaluator:
             w, l, t = self.cache.get(self.spec.sim_format, self.policy_id, th, oh)
             need = self.games - (w + l + t)
             if need > 0:
-                m = await runner.play(team, opp, need)
+                m = await runner.play(team, opp, need, timeout=60 + self.seconds_per_game * need,
+                                      crn=self.crn, first_game=w + l + t)
                 self.cache.add(self.spec.sim_format, self.policy_id, th, oh, m.wins_a, m.wins_b, m.ties)
                 res.new_games += len(m.games)
                 w, l, t = w + m.wins_a, l + m.wins_b, t + m.ties
