@@ -90,6 +90,28 @@ def check_set(set_, dex: Dex) -> list[tuple[str, str]]:
     return out
 
 
+def advisories(set_, dex: Dex) -> list[tuple[str, str]]:
+    """Report-only findings: odd but sometimes intended, so the generator never repairs them.
+
+    `uninvested-attack`: the set's main attacking stat has 0 points and the nature does not raise it (a physical set with
+    0 Atk points and no Atk nature, e.g. Impish Kommo-o with X-Scissor/Double-Edge). Intended cases exist (Foul Play-like
+    support, chip damage from a bulky body), so this only reports.
+    """
+    out: list[tuple[str, str]] = []
+    users = attack_users(set_, dex)
+    prim = primary_attack(set_, users)
+    if prim and users[prim] >= 2:      # a single attack is usually a support set's chip move
+        plus = dex.natures.get(to_id(set_.nature), {}).get("plus")
+        if set_.evs[STATS.index(prim)] == 0 and plus != prim:
+            out.append(("uninvested-attack", f"{set_.species}: {users[prim]} {prim.capitalize()}-based attack(s) with 0 "
+                        f"{prim.capitalize()} points and {set_.nature} Nature"))
+    return out
+
+
+def advise_team(team, dex: Dex) -> list[tuple[str, str]]:
+    return [p for s in team.sets for p in advisories(s, dex)]
+
+
 def check_team(team, dex: Dex) -> list[tuple[str, str]]:
     from .deadweight import unusable_items
     out = [p for s in team.sets for p in check_set(s, dex)]

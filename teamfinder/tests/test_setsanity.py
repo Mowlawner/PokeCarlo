@@ -61,3 +61,12 @@ def test_item_repair_swaps_untriggerable_items(dex_md):
     assert out[0].item == "Leftovers"
     keep = ss.repair_items([g], [0], dex_md, {0: {"Leftovers": 1.0}}, protected_items=frozenset({"lightclay"}))
     assert keep[0].item == "Light Clay"
+
+
+def test_uninvested_attack_is_an_advisory_only(dex_md):
+    s = pset("Kommo-o", ["X-Scissor", "Double-Edge", "Protect", "Facade"], "Impish", (32, 0, 2, 0, 0, 32))
+    assert [c for c, _ in ss.advisories(s, dex_md)] == ["uninvested-attack"]
+    assert not codes(s, dex_md)                                   # not a problem the generator repairs
+    assert ss.repair_set(s, dex_md, random.Random(0)) == s        # and never auto-fixed
+    assert not ss.advisories(pset("Kommo-o", ["X-Scissor", "Facade"], "Adamant", (32, 0, 2, 0, 0, 32)), dex_md)
+    assert not ss.advisories(pset("Kommo-o", ["X-Scissor", "Facade"], "Impish", (32, 20, 2, 0, 0, 12)), dex_md)

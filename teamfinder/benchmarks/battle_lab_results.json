@@ -4,9 +4,70 @@
     "team": "Staraptor, Maushold, Audino, Zoroark-Hisui, Farigiraf, Pyroar",
     "overall": 30.9,
     "by_opponent": {
-      "Charizard Tailwind": 27, "Raichu Salamence": 54, "Archaludon Rain": 27, "Staraptor Raichu": 30,
-      "Volcarona Glimmora": 81, "Sand": 25, "Gengar Perish": 16, "Blastoise Salamence": 4,
-      "Golisopod Raichu": 14, "Sun TR": 48, "Tailroom": 17, "Snow": 28
-    }
+      "Charizard Tailwind": 27,
+      "Raichu Salamence": 54,
+      "Archaludon Rain": 27,
+      "Staraptor Raichu": 30,
+      "Volcarona Glimmora": 81,
+      "Sand": 25,
+      "Gengar Perish": 16,
+      "Blastoise Salamence": 4,
+      "Golisopod Raichu": 14,
+      "Sun TR": 48,
+      "Tailroom": 17,
+      "Snow": 28
+    },
+    "games_per_opponent": 100
+  },
+  "Lead/Anti25 Top 2 Repaired": {
+    "source": "real Battle Lab results supplied by the user (2026-12-10)",
+    "team": "Drampa, Aerodactyl, Glimmora, Dragonite, Samurott-Hisui, Kommo-o",
+    "games_per_opponent": 100,
+    "names": [
+      "Anti25 Top 2 fixed",
+      "Search MD Repaired/Anti25 Top 2 fixed",
+      "Lead/Anti25 Top 2 Repaired"
+    ],
+    "overall": 45.3,
+    "by_opponent": {
+      "Charizard Tailwind": 53,
+      "Raichu Salamence": 16,
+      "Archaludon Rain": 17,
+      "Staraptor Raichu": 12,
+      "Volcarona Glimmora": 63,
+      "Sand": 25,
+      "Gengar Perish": 73,
+      "Blastoise Salamence": 49,
+      "Golisopod Raichu": 77,
+      "Sun TR": 66,
+      "Tailroom": 36,
+      "Snow": 57
+    },
+    "notes": "544-645 with 11 draws over 1200 games. The user's names: Charizard Tailwind = 'Charizard Salamence', Gengar Perish = 'Gengar Rain'. Sun TR was first read as 82 and then 66; 66 is used (it makes the total 544)."
+  },
+  "Lead/Top 7 Glimmora": {
+    "source": "real Battle Lab results supplied by the user (2026-12-10)",
+    "team": "Top 7 with Glimmora in place of Sneasler",
+    "games_per_opponent": 100,
+    "names": [
+      "Top 7 Glimmora",
+      "Lead/Top 7 Glimmora"
+    ],
+    "overall": 61.0,
+    "by_opponent": {
+      "Charizard Tailwind": 56,
+      "Raichu Salamence": 49,
+      "Archaludon Rain": 63,
+      "Staraptor Raichu": 41,
+      "Volcarona Glimmora": 85,
+      "Sand": 70,
+      "Gengar Perish": 75,
+      "Blastoise Salamence": 57,
+      "Golisopod Raichu": 84,
+      "Sun TR": 82,
+      "Tailroom": 36,
+      "Snow": 34
+    },
+    "notes": "732-468 over 1200 games."
   }
 }

@@ -13,8 +13,11 @@ are reported on a held-out pool that the search never saw.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
+import os
+import pickle
 import random
 import time
 from dataclasses import asdict, dataclass, field
@@ -172,6 +175,27 @@ def batch_evaluate(bp: ProcessBattlePool, teams: list[Team], opponents: list[Tea
     return out, sum(j.games for j in jobs)
 
 
+def checkpoint_key(cfg: RunConfig, sc: SearchConfig, seeds) -> str:
+    """What a checkpoint must match to be resumed: the configuration, the seed teams and the Showdown/stats inputs."""
+    return hashlib.sha1(repr((asdict(sc), repr(cfg), [t.key() for t in seeds])).encode()).hexdigest()[:16]
+
+
+def save_checkpoint(path: Path, state: dict) -> None:
+    tmp = path.with_suffix(".tmp")
+    with open(tmp, "wb") as fh:
+        pickle.dump(state, fh)
+    os.replace(tmp, path)          # a kill during the write leaves the previous generation's checkpoint intact
+
+
+def load_checkpoint(path: Path, key: str) -> dict | None:
+    try:
+        with open(path, "rb") as fh:
+            state = pickle.load(fh)
+    except (OSError, pickle.PickleError, EOFError):
+        return None
+    return state if state.get("key") == key else None
+
+
 def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), baselines: list[Team] = (),
                log=print, run_dir: Path | None = None, cache: ResultCache | None = None) -> SearchResult:
     t_start = time.perf_counter()
@@ -216,8 +240,25 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
     history: list[dict] = []
     search_games = 0
     failed_jobs = 0
+    start_gen = 1
+    ckpt_path = run_dir / "checkpoint.pkl" if run_dir else None
+    ckey = checkpoint_key(cfg, sc, seeds)
+    if run_dir:
+        run_dir.mkdir(parents=True, exist_ok=True)
+    state = load_checkpoint(ckpt_path, ckey) if ckpt_path else None
+    if state:
+        records = state["records"]
+        population = [records[k] for k in state["population"]]
+        rng.setstate(state["rng"])
+        stream.rng.setstate(state["stream_rng"])
+        stream.exclude, stream.drawn, stream.counts = state["stream_exclude"], state["stream_drawn"], state["stream_counts"]
+        history, search_games, failed_jobs = state["history"], state["search_games"], state["failed_jobs"]
+        start_gen = state["generation"] + 1
+        log(f"resumed from {ckpt_path}: generations 1-{state['generation']} are done ({search_games:,} games), "
+            f"continuing at {start_gen}" if start_gen <= sc.generations else
+            f"resumed from {ckpt_path}: all {sc.generations} generations done, going to the held-out evaluation")
     with ProcessBattlePool(spec, workers=sc.workers, pairs=sc.pairs, policy=sc.policy, seed=sc.seed) as bp:
-        for gen in range(1, sc.generations + 1):
+        for gen in range(start_gen, sc.generations + 1):
             t_gen = time.perf_counter()
             children: list[Record] = []
             tries = 0
@@ -277,6 +318,13 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
                 f"mean {h['mean_score']:.3f} | {h['new_in_population']} new | {len(species)} species, "
                 f"{h['cores']} cores | "
                 f"{h['seconds']}s" + (f" | {failed_jobs} failed jobs so far" if failed_jobs else ""))
+            if ckpt_path:
+                save_checkpoint(ckpt_path, {"key": ckey, "generation": gen, "records": records,
+                                            "population": [r.team.key() for r in population], "rng": rng.getstate(),
+                                            "stream_rng": stream.rng.getstate(), "stream_exclude": stream.exclude,
+                                            "stream_drawn": stream.drawn, "stream_counts": stream.counts,
+                                            "history": history, "search_games": search_games,
+                                            "failed_jobs": failed_jobs})
 
         # finalists: best by score among teams with a meaningful number of games
         min_games = sc.opponents_per_round * sc.games * 2

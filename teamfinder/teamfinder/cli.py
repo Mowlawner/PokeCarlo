@@ -183,6 +183,72 @@ def _print_estimate(sc, n_base, ablate_n, exploit_n) -> dict:
     return e
 
 
+def _island(spec: str) -> tuple[int, int]:
+    i, n = (int(x) for x in spec.split("/"))
+    if not 1 <= i <= n:
+        raise SystemExit(f"--island {spec}: expected I/N with 1 <= I <= N")
+    return i, n
+
+
+def cmd_calibrate(a) -> int:
+    """Copy vs real lab per opponent for teams with real lab numbers; known-off cells; rank dependence of every team."""
+    import json as _json
+    from . import benchmark, calibration as cal
+    for path in a.files:
+        data = _json.loads(Path(path).read_text(encoding="utf-8"))
+        teams = data["teams"]
+        print(f"\n{path}: {data.get('policy', '?')}, {data.get('games_per_opponent', '?')} games per opponent, sheets {data.get('sheets', '?')}")
+        real = {n: ref for n in teams if (ref := benchmark.lab_reference(n))}
+        diffs = {n: cal.cell_diffs(teams[n]["by_opponent"], ref["by_opponent"], data.get("games_per_opponent", 400),
+                                   ref.get("games_per_opponent", 100)) for n, ref in real.items()}
+        off = cal.known_off(diffs)
+        for n, ref in real.items():
+            print("\n".join(cal.table_lines(n, teams[n]["by_opponent"], ref["by_opponent"], off)))
+        print("\nsuspect cells (departure from a real-lab team's average gap beyond 2.5 sd, for at least one team): "
+              + (", ".join(f"{k} ({'copy too optimistic' if v > 0 else 'copy too pessimistic' if v < 0 else 'both ways'})" for k, v in off.items()) or "none"))
+        rows = cal.rank_flags({n: t["by_opponent"] for n, t in teams.items()}, off)
+        for r in rows:
+            print(f"  {r['team'][:44]:44} rank {r['rank_all']} -> {r['rank_kept']} without them "
+                  f"({r['mean_all']:.1f} -> {r['mean_kept']:.1f}){'  <- rank depends on them' if r['flag'] else ''}")
+    return 0
+
+
+def cmd_search_merge(a) -> int:
+    """Combine the finalists of several search islands (each already scored on the shared held-out pool)."""
+    import json as _json
+    rows, base, seen = [], {}, 0
+    for d in a.dirs:
+        d = Path(d)
+        held = _json.loads((d / "heldout.json").read_text(encoding="utf-8"))
+        teams = {t.name: t for t in TeamFile.load(d / "finalists.txt").teams}
+        cfg = _json.loads((d / "search_config.json").read_text(encoding="utf-8"))
+        seen += 1
+        for r in held:
+            if r["kind"] == "baseline":
+                base.setdefault(r["team"], r)
+            else:
+                rows.append((r, d.name, cfg["seed"], teams.get(r["team"])))
+    rows.sort(key=lambda x: -x[0]["heldout_rate"])
+    print(f"{seen} island(s), {len(rows)} finalists (held-out pool shared; selected inside each island on fresh opponents)")
+    for r, name, seed, _ in rows:
+        print(f"  {r['heldout_rate']:6.1%} [{r['ci'][0]:.1%}, {r['ci'][1]:.1%}]  n={r['games']}  {name} seed {seed}: {r['team']}")
+    for r in base.values():
+        print(f"  baseline {r['heldout_rate']:6.1%} [{r['ci'][0]:.1%}, {r['ci'][1]:.1%}]  {r['team']}")
+    print("note: these finalists were chosen by the search, not on this pool, but the top of the list is still the best of "
+          f"{len(rows)} (a mild best-of-N optimism); re-score the ones you keep on a fresh pool or seed.")
+    if a.save:
+        tf = TeamFile.load(a.file)
+        top = rows[: a.top]
+        new = []
+        for k, (r, name, seed, t) in enumerate(top, 1):
+            if t is not None:
+                new.append(type(t)(t.sets, name=f"{name.split('-island')[-1]} {t.name} ({r['heldout_rate']:.1%})",
+                                   format=t.format, folder=a.save))
+        tf.append(new)
+        print(f"appended {len(new)} finalists to {tf.path} under folder {a.save!r}")
+    return 0
+
+
 def cmd_search(a) -> int:
     import datetime
     import json as _json
@@ -196,6 +262,12 @@ def cmd_search(a) -> int:
     from .search import OpponentStream, record_throughput, run_search
     cfg = _run_config(a)
     sc = _search_config(a)
+    if a.island:
+        from dataclasses import replace as _replace
+        i, n = _island(a.island)
+        sc = _replace(sc, seed=sc.seed + i)          # independent search; the held-out seed stays shared
+        a.name = f"{a.name}-island{i}of{n}"
+        print(f"island {i} of {n}: search seed {sc.seed}, held-out seed {sc.heldout_seed} (shared by all islands)")
     tf = TeamFile.load(a.file)
     baselines = [tf.get(n) for n in a.baselines]
     e = _print_estimate(sc, len(baselines), a.ablate, a.exploit_check)
@@ -208,7 +280,7 @@ def cmd_search(a) -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
     os.environ["TEAMFINDER_NAME_LOG"] = str(run_dir / "usernames.jsonl")    # worker processes log username -> team here
     res = run_search(cfg, sc, baselines=baselines, run_dir=run_dir)
-    print(f"\nsearch: {res.search_games:,} games; held-out: {res.heldout_games:,} new games; {res.seconds / 60:.1f} min")
+    print(f"\nsearch: {res.search_games:,} games (generations restored from a checkpoint included); held-out: {res.heldout_games:,} new games; {res.seconds / 60:.1f} min")
     spec, ctx = cfg.spec, policy_context(cfg.spec)
     dex = ctx.dex
     print(f"\nHELD-OUT results ({sc.heldout_opponents} opponents x {sc.heldout_games} games, never seen by the search):")
@@ -493,6 +565,30 @@ def cmd_md_pool(a) -> int:
     loaded = mdpool.load(spec.sim_format)
     print("\n".join(loaded.lines()))
     return 1 if loaded.rejected else 0
+
+
+def cmd_sanity(a) -> int:
+    """Report set-sanity problems (repaired by the generator) and advisories (report only) for named teams."""
+    from .battle import policy_context
+    from . import setsanity
+    if not a.format:
+        a.format = "doubles-md"
+    spec = _spec(a)
+    ctx = policy_context(spec)
+    tf = TeamFile.load(a.file)
+    teams = [tf.get(n) for n in a.teams] if a.teams else tf.teams
+    bad = 0
+    for t in teams:
+        probs, notes = setsanity.check_team(t, ctx.dex), setsanity.advise_team(t, ctx.dex)
+        if probs or notes:
+            print(t.name)
+            for code, text in probs:
+                print(f"  PROBLEM  [{code}] {text}")
+            for code, text in notes:
+                print(f"  advisory [{code}] {text}")
+        bad += bool(probs)
+    print(f"{len(teams)} team(s), {bad} with problems")
+    return 0
 
 
 def _print_usernames(users: dict) -> None:
@@ -1008,6 +1104,23 @@ def main(argv: list[str] | None = None) -> int:
     _format_args(p)
     p.set_defaults(fn=cmd_md_pool)
 
+    p = sub.add_parser("calibrate", help="our Battle Lab copy vs the real lab per opponent (from `eval --json` files)")
+    p.add_argument("files", nargs="+")
+    p.set_defaults(fn=cmd_calibrate)
+
+    p = sub.add_parser("search-merge", help="combine the finalists of several search islands")
+    p.add_argument("dirs", nargs="+", help="island run directories")
+    p.add_argument("--file", type=Path, default=DEFAULT_TEAMS)
+    p.add_argument("--save", metavar="FOLDER", help="append the top finalists to the team file under this folder")
+    p.add_argument("--top", type=int, default=5)
+    p.set_defaults(fn=cmd_search_merge)
+
+    p = sub.add_parser("sanity", help="report set-sanity problems and advisories (e.g. 0 Atk points on a physical set)")
+    _format_args(p)
+    p.add_argument("teams", nargs="*", help="team names (default: every team in the file)")
+    p.add_argument("--file", type=Path, default=DEFAULT_TEAMS)
+    p.set_defaults(fn=cmd_sanity)
+
     p = sub.add_parser("spectate", help="serve the self-hosted Showdown client on the LAN to watch bot battles")
     p.add_argument("--port", type=int, help="client http port (default: local.toml [spectator] client_port)")
     p.set_defaults(fn=cmd_spectate)
@@ -1083,6 +1196,9 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("search", help="evolutionary search + successive halving, held-out report, ablation, exploit check")
     gen_common(p)
     p.add_argument("--name", default="search", help="run name (run directory suffix)")
+    p.add_argument("--island", metavar="I/N", help="run search island I of N: an independent search with its own seed "
+                   "(base seed + I) and a checkpoint after every generation; rerun the same command with the same "
+                   "--run-dir to resume; combine islands with `search-merge`")
     p.add_argument("--population", type=int, default=16)
     p.add_argument("--offspring", type=int, default=24)
     p.add_argument("--immigrants", type=int, default=4)

@@ -453,6 +453,37 @@ get a dex-derived candidate automatically.
 processes (`battlepool.py`): ~80 battles/s vs ~22 in one process. This needs the
 Showdown server's `simulator` subprocess count raised in `config/config.js` (8 here).
 
+### Search islands: sharding and resuming the search itself
+
+A search is resumable and splits into independent islands. After every generation `run_search` writes
+`<run dir>/checkpoint.pkl` (population, every record, the RNG and opponent-stream state; atomic replace, so a kill during
+the write keeps the previous generation). **To resume, rerun the same command with the same `--run-dir`**; a checkpoint is
+used only if the configuration and seed teams match its key. A finished run restored this way plays 0 new games: the search
+part comes from the checkpoint and the held-out part from the result cache (checked: identical finalists and held-out
+numbers, 0 new games; and a run killed during generation 3 continued at generation 3).
+Resuming is statistically equivalent, not bit-identical: the games of the interrupted generation are replayed with new seeds.
+
+`--island I/N` runs search island I of N: an independent search with seed `base seed + I` (its own run dir suffix
+`-islandIofN`; pass `--run-dir` to pick the folder), the same held-out pool (seed 9001) for all. Run islands on several
+machines or windows, then `python -m teamfinder search-merge <island dirs> [--save FOLDER --top N]` ranks all finalists on
+the shared held-out pool. The top of that list is the best of N finalists, so re-score the ones you keep on a fresh pool.
+
+### Calibration against the real lab
+
+`benchmarks/battle_lab_results.json` holds the real lab numbers (100 games per opponent) for Search/Top 1, Anti25 Top 2
+Repaired and Top 7 Glimmora. `python -m teamfinder calibrate <eval --json files>` prints copy vs real per opponent for every
+team that has real numbers, lists *suspect cells* (a team's difference from the real lab departs from its own mean gap by more
+than 2.5 sd, with sd from 100 real and 400 copy games) and, for each team in the file, how its rank changes without them
+(flagged: 2+ places or in/out of the top 3). The copy is too optimistic everywhere (the bots are weaker than the lab's
+opponents), so only departures from the average gap count. Put this table in every results note and read finalists whose
+rank flips with the suspect cells as unreliable.
+
+### Set sanity advisories
+
+`python -m teamfinder sanity [team ...]` reports set problems (repaired by the generator) and advisories that are only
+reported: `uninvested-attack` (a set with 2+ attacks on a stat that has 0 points and no raising nature, e.g. Impish Kommo-o
+with X-Scissor / Double-Edge).
+
 ## Sharded, resumable benchmark runs
 
 Long benchmark jobs (robust re-checks, matrices) are split into shards with `python -m teamfinder shard plan|run|merge`
