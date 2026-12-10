@@ -2229,3 +2229,65 @@ Calm Nature
 - Heat Wave
 - Protect
 - Thunderbolt
+
+=== [gen9championsvgc2026regmd] Lead/Top 7 Glimmora ===
+
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Power Gem
+- Earth Power
+- Sludge Bomb
+- Spiky Shield
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Mudsdale @ Soft Sand
+Ability: Inner Focus
+Level: 50
+EVs: 32 HP / 5 Atk / 15 Def / 14 SpD
+Brave Nature
+- Protect
+- High Horsepower
+- Heavy Slam
+- Earthquake
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Pulse
+- Protect
+- Tailwind
+- Heat Wave
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Protect
+- Earthquake
+- Stomping Tantrum
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 25 Atk / 5 Def / 4 SpD
+Brave Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Protect

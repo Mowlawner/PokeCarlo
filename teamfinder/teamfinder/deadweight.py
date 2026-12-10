@@ -52,6 +52,10 @@ def unusable_items(team, dex=None) -> list[tuple[str, str, str]]:
             move, abilities = ROCK_WEATHER[item]
             if move not in _moves(s) and ability not in abilities:
                 out.append((s.species, s.item, f"holder has no matching weather move or ability ({move})"))
+        elif item == "lightclay" and not _moves(s) & {"reflect", "lightscreen", "auroraveil"}:
+            out.append((s.species, s.item, "holder has no screen move (Reflect, Light Screen, Aurora Veil)"))
+        elif item == "boosterenergy" and ability not in {"protosynthesis", "quarkdrive"}:
+            out.append((s.species, s.item, "holder has no Protosynthesis or Quark Drive"))
         elif item == "throatspray" and dex is not None:
             if not any(dex.moves.get(m, {}).get("flags", {}).get("sound") for m in _moves(s)):
                 out.append((s.species, s.item, "holder has no sound-based move"))

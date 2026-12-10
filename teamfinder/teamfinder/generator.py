@@ -156,6 +156,7 @@ class TeamSampler:
     prior_free_rate: float = 0.0             # share of resampled slots/mutations that ignore usage
     max_tries: int = 60
     validate: bool = True                    # Showdown-validate before returning
+    sanity: bool = True                      # repair nonsense sets (setsanity.py) in new/changed slots
     _legal: dict = field(default_factory=dict, repr=False)
 
     def __post_init__(self):
@@ -316,6 +317,7 @@ class TeamSampler:
                 used.add(to_id(s.item))
             sets[i] = s
         sets = self._enforce_requirements(list(sets), set(range(len(kept))), rng)   # kept sets stay verbatim
+        sets = self._sanitize(sets, range(len(kept), len(sets)), rng)
         fmt = base.format if base else self.dex.format.id
         return Team(tuple(sets), name=name, format=fmt, folder=base.folder if base else None)
 
@@ -468,5 +470,23 @@ class TeamSampler:
             desc = f"ability: {s.species} {s.ability} -> {ability}{tag}"
         else:
             raise ValueError(f"unknown mutation kind {kind!r}; known: {MUTATION_KINDS}")
-        return replace(team.with_set(i, new), name=name), desc
+        sets = self._sanitize(list(team.with_set(i, new).sets), [i], rng)
+        return replace(team.with_set(i, new), sets=tuple(sets), name=name), desc
+
+    def _sanitize(self, sets: list[PokemonSet], idxs, rng: random.Random) -> list[PokemonSet]:
+        """Repair moves, stat points, nature and items of the given slots (never required moves/items)."""
+        if not self.sanity:
+            return sets
+        from .setsanity import repair_items, repair_set
+        cons, dex = self.constraints, self.dex
+        pm = frozenset(to_id(m) for m in cons.required_moves)
+        pi = frozenset(to_id(i) for i in cons.required_items)
+        banned = frozenset(cons.banned_moves)
+        sets = list(sets)
+        pools = {}
+        for i in idxs:
+            c = self._candidate(self._forme_of_set(sets[i]))
+            sets[i] = repair_set(sets[i], dex, rng, c.moves, protected_moves=pm, banned_moves=banned)
+            pools[i] = {k: v for k, v in c.items.items() if k and to_id(k) not in {to_id(b) for b in cons.banned_items}}
+        return repair_items(sets, idxs, dex, pools, protected_items=pi)
 
