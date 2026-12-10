@@ -21,6 +21,7 @@ CRN seed 1, both opponent policies. The Base row reproduces the earlier 71.1 / 6
 
 Reading: every one of the five beats Sneasler on robust mean, but with 400 games per opponent the noise is about +-1.5
 points per cell mean and the candidates were picked from 48, so only Glimmora and Gholdengo (+5.6 and +4.7 mean, +7.4 and
-+5.8 min) are clearly above the base. Glimmora (Toxic Debris, hazards) lifts Snow and Tailroom against both pilots;
-Gholdengo helps Snow most. The screen's winner Arcanine-Hisui (Intimidate) did not hold up against search-d1 opponents
++5.8 min) are clearly above the base. Glimmora (the sampled set: Focus Sash, Toxic Debris, Power Gem / Earth Power / Sludge Bomb / Spiky Shield) lifts
+Snow and Tailroom against both pilots; Gholdengo (Choice Scarf, Good as Gold) helps Snow most. I have not read battle logs
+to say why, so treat the mechanisms as hypotheses. The screen's winner Arcanine-Hisui (Intimidate) did not hold up against search-d1 opponents
 (screen 70.3 -> 64.5), a winner's curse. All teams still lose to Staraptor Raichu against search-d1 (25-33%).
