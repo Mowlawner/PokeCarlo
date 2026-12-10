@@ -78,3 +78,24 @@ def test_mixin_replays_table_lineups_and_falls_back(monkeypatch):
     assert P()._preview_choice(b, 4) == [3, 4, 6, 1]                      # Politoed, Archaludon lead; Farigiraf, Golisopod back
     b.teampreview_opponent_team = mk(["a", "b", "c", "d", "e", "f"])
     assert P()._preview_choice(b, 4) == [9, 9, 9, 9]                      # not in the table: the base policy's choice
+
+
+def test_mixin_handles_duplicate_species_entry(monkeypatch):
+    entry = {"role": "ours", "own": ["Drampa", "Samurott-Hisui", "Kommo-o"], "foe": ["Foo"],
+             "solutions": [[[["Samurott-Hisui", "Drampa"], ["Kommo-o"]]]]}
+    monkeypatch.setattr(LL, "load_table", lambda *a: [entry])
+
+    class Base:
+        preview = {}
+        rng = random.Random(1)
+
+        def _preview_choice(self, b, bring):
+            return [9]
+
+    class P(LL.LabLineupMixin, Base):
+        pass
+
+    mk = lambda names: [NS(species=n) for n in names]
+    b = NS(team=dict(enumerate(mk(["drampa", "samurotthisui", "kommoo", "samurotthisui"]))), battle_tag="t",
+           teampreview_opponent_team=mk(["foo"]))
+    assert P()._preview_choice(b, 3) == [2, 1, 3]

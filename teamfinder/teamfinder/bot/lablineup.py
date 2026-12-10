@@ -65,8 +65,13 @@ class LabLineupMixin:
     def _preview_choice(self, battle, bring):
         base = super()._preview_choice(battle, bring)
         mine = list(battle.team.values())
-        own = [p.species for p in mine]
-        foe = [p.species for p in battle.teampreview_opponent_team]
+        # poke-env can list one species twice (e.g. Samurott-Hisui on our side): match on the first occurrence of each
+        pos, own = [], []
+        for i, p in enumerate(mine):
+            if p.species not in own:
+                own.append(p.species)
+                pos.append(i)
+        foe = list(dict.fromkeys(p.species for p in battle.teampreview_opponent_team))
         for e in load_table():
             if e["role"] not in self.lab_roles or _match(e["own"], own) is None or _match(e["foe"], foe) is None:
                 continue
@@ -75,7 +80,7 @@ class LabLineupMixin:
             idx = _find(list(lead) + list(back), own)
             if idx is None:
                 continue
-            order = [i + 1 for i in idx][:bring]
+            order = [pos[i] + 1 for i in idx][:bring]
             info = self.preview.get(battle.battle_tag)
             if info is not None:                                  # the Mega designated among the mons actually brought
                 brought = {to_id(mine[i - 1].species) for i in order}
