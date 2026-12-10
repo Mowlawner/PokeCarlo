@@ -627,6 +627,8 @@ def _shard_setup(a):
     from .battle import policy_context
     if not a.format:
         a.format = "doubles-md"
+    a.out_given = a.out
+    a.out = a.out or str(localconfig.path("paths", "runs_dir") / "shards")
     spec = _spec(a)
     ctx = policy_context(spec)
     teams = _resolve_teams(a.teams, TeamFile.load(a.file), ctx, spec)
@@ -643,7 +645,11 @@ def cmd_shard(a) -> int:
     from .search import measured_throughput
     try:
         if a.shard_cmd == "merge":
-            m = shards.merge_files([Path(p) for p in a.files], allow_dirty=a.allow_dirty)
+            files = []
+            for f in a.files:
+                f = Path(f)
+                files += sorted(f.glob("shard-*.jsonl")) if f.is_dir() else [f]
+            m = shards.merge_files(files, allow_dirty=a.allow_dirty)
             print("\n".join(shards.table_lines(m)))
             for n in m.notes:
                 print("note:", n)
@@ -675,11 +681,12 @@ def cmd_shard(a) -> int:
             n = a.ways or need
             base = (f"python -m teamfinder shard run {' '.join(repr(t) if ' ' in t else t for t in a.teams)} "
                     f"{'' if a.file == DEFAULT_TEAMS else f'--file {a.file} '}"
-                    f"--format {a.format} --games {a.games} --crn {a.crn} --pairs {' '.join(a.pairs)} --by {a.by} --out {a.out}")
+                    f"--format {a.format} --games {a.games} --crn {a.crn} --pairs {' '.join(a.pairs)} --by {a.by}{f' --out {a.out_given}' if a.out_given else ''}")
             print(f"\nOne command per machine (any order; re-running resumes where it stopped):")
             for i in range(1, n + 1):
                 print(f"  {base} --shard {i}/{n}")
-            print(f"then, with all {n} files in one folder:\n  python -m teamfinder shard merge {a.out}/shard-*.jsonl")
+            where = a.out_given or "<runs_dir>/shards"
+            print(f"then, with all {n} files in one folder (copy them together first):\n  python -m teamfinder shard merge {where}")
             return 0
         res_path, left = shards.run_shard(
             spec, ctx, teams, opps, pairs=pairs, games=a.games, crn=a.crn, sheets=a.sheets,
@@ -866,7 +873,7 @@ def main(argv: list[str] | None = None) -> int:
         q.add_argument("--sheets", choices=["open", "closed"], default="open")
         q.add_argument("--by", choices=["cell", "team", "opponent", "pair", "games"], default="cell",
                        help="what a shard is a slice of (default cell: every n-th team x opponent x pair cell)")
-        q.add_argument("--out", default="shards", help="folder for the shard files")
+        q.add_argument("--out", help="folder for the shard files (default: <runs_dir>/shards from local.toml)")
         q.add_argument("--port", type=int, default=8000)
 
     q = ssub.add_parser("run", help="play one shard (i/n); re-run the same command to resume")
@@ -881,7 +888,7 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--ways", type=int, help="number of shards (default: just enough for --max-minutes)")
     q.add_argument("--rate", type=float, help="games per second to assume (default: measured / rough per-policy rates)")
     q = ssub.add_parser("merge", help="combine shard files into the usual per-team table (refuses mixed commits/configs)")
-    q.add_argument("files", nargs="+")
+    q.add_argument("files", nargs="+", help="shard files and/or folders containing shard-*.jsonl")
     q.add_argument("--json", type=Path)
     q.add_argument("--allow-dirty", action="store_true", help="accept shard files made from a modified working tree")
     p.set_defaults(fn=cmd_shard)

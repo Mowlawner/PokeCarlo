@@ -63,7 +63,7 @@ decisions came from the user; don't reopen them:
 
 ```bash
 cd teamfinder
-.venv/bin/python -m pytest            # ~96 tests; battle tests need the Showdown server on :8000
+.venv/bin/python -m pytest            # ~96 tests (Windows: .venv/Scripts/python); battle tests need the Showdown server on :8000
 .venv/bin/python -m teamfinder search --config configs/normal_no_top10.toml --estimate
 ```
 
@@ -83,8 +83,9 @@ cd teamfinder
   few minutes, and do a small pipeline check first. Python's stdout to a file is
   block-buffered, so to watch a background run, use `python -u` or wait for the process
   to exit. Don't rely on line-by-line tailing.
-- The shell is macOS bash 3.2, which can't run a heredoc inside `$(...)`. Put
-  multi-line scripts in a file (e.g. `/tmp/pc/*.py`) and run them.
+- Shells differ per machine (macOS bash 3.2 can't run a heredoc inside `$(...)`; on Windows use Git Bash or
+  PowerShell, and a `/tmp` written by Python is not the shell's `/tmp`). Put multi-line scripts in a file under
+  `teamfinder/data/runs/` and run them; avoid backslash escapes inside heredoc patch scripts.
 
 ## How results must be reported
 

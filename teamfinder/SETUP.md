@@ -12,6 +12,7 @@
 ```bash
 cd teamfinder
 python -m venv .venv && .venv/bin/pip install -e .      # Windows: .venv\Scripts\pip
+source .venv/bin/activate                                # Windows PowerShell: .venv\Scripts\Activate.ps1
 python scripts/setup.py                                  # server, client, config; idempotent
 ```
 
@@ -23,8 +24,8 @@ python scripts/setup.py                                  # server, client, confi
 ## Tests and a smoke benchmark
 
 ```bash
-.venv/bin/python -m pytest -q                                              # starts the server if none is running
-.venv/bin/python -m teamfinder eval --pool battle-lab "Sand" --games 4 --crn 1 --rooms
+python -m pytest -q                                              # starts the server if none is running
+python -m teamfinder eval --pool battle-lab "Sand" --games 4 --crn 1 --rooms
 ```
 
 ## Watching bot battles from another machine
@@ -33,7 +34,7 @@ Bot battles are public, so they appear under "Watch a battle". The public client
 ws:// server, so we serve our own build of the client over http:
 
 ```bash
-.venv/bin/python -m teamfinder spectate        # starts the Showdown server if needed and serves the client
+python -m teamfinder spectate        # starts the Showdown server if needed and serves the client
 ```
 
 It prints the URL to open on any machine on the network, of the form

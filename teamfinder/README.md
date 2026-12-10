@@ -9,7 +9,7 @@ See [SETUP.md](SETUP.md) for setup (one command) and for watching bot battles fr
 
 ```bash
 # 1. Python env (3.13+)
-python3.13 -m venv .venv && .venv/bin/pip install -e . pytest      # Windows: .venv\Scripts\python.exe -m pip ...
+python3.13 -m venv .venv && .venv/bin/pip install -e . pytest      # Windows: .venv\Scripts\pip; then activate the venv (the commands below assume `python` is the venv's)
 
 # 2. Showdown checkout - see "Local Pokemon Showdown checkout" below (about 2 minutes)
 ```
@@ -62,8 +62,8 @@ that owns port 8000 (Windows PowerShell: `Get-NetTCPConnection -LocalPort 8000 -
 **Verify.**
 
 ```bash
-.venv/bin/python -m teamfinder pool --top 5      # builds the dex (cached per revision), prints a candidate pool
-.venv/bin/python -m pytest                        # with the checkout built: 128 passed, 0 skipped
+python -m teamfinder pool --top 5      # builds the dex (cached per revision), prints a candidate pool
+python -m pytest                        # with the checkout built: 128 passed, 0 skipped
 ```
 
 **Pinned revision.** `59d1ddf` (Showdown master on 2026-12-08) is what the "Verified facts" section and
@@ -85,21 +85,21 @@ test suite again before trusting results, since Champions rules and learnsets ar
 ## Usage
 
 ```bash
-.venv/bin/python -m teamfinder teams                       # list + validate my_teams.txt
-.venv/bin/python -m teamfinder pool --top 30               # candidate pool (default: doubles-md, M-C stats)
-.venv/bin/python -m teamfinder pool --exclude-top-n 10 --allowed-types Normal --min-megas 2
-.venv/bin/python -m teamfinder battle Sand "Pest Control" -n 100
-.venv/bin/python -m teamfinder bench -n 300 --concurrency 1 4 10 20
-.venv/bin/python -m teamfinder evaluate Sand "Pest Control" sample:8 weak:4 --heldout-seed 12   # 150 opponents x 2 games
-.venv/bin/python -m teamfinder calc Sand Tyranitar "Rock Slide" "Pest Control" Dragonite --mega-attacker --spread --weather sandstorm
-.venv/bin/python -m teamfinder calc-check -n 5000            # Python calc vs Showdown, roll for roll
-.venv/bin/python -m teamfinder generate --config configs/normal_no_top10.toml -n 10 [--save Generated]
-.venv/bin/python -m teamfinder generate --build-around Sand/Tyranitar --min-megas 2 --ban-items "Focus Sash"
-.venv/bin/python -m teamfinder neighbors "Pest Control" -k 4 -n 5
-.venv/bin/python -m teamfinder mutate "Pest Control" -n 10 --prior-free-rate 0.3
-.venv/bin/python -m teamfinder search --config configs/normal_no_top10.toml --estimate   # cost first
-.venv/bin/python -m teamfinder search --config configs/normal_no_top10.toml --generations 15
-.venv/bin/python -m pytest                                  # battle tests need the server running
+python -m teamfinder teams                       # list + validate my_teams.txt
+python -m teamfinder pool --top 30               # candidate pool (default: doubles-md, M-C stats)
+python -m teamfinder pool --exclude-top-n 10 --allowed-types Normal --min-megas 2
+python -m teamfinder battle Sand "Pest Control" -n 100
+python -m teamfinder bench -n 300 --concurrency 1 4 10 20
+python -m teamfinder evaluate Sand "Pest Control" sample:8 weak:4 --heldout-seed 12   # 150 opponents x 2 games
+python -m teamfinder calc Sand Tyranitar "Rock Slide" "Pest Control" Dragonite --mega-attacker --spread --weather sandstorm
+python -m teamfinder calc-check -n 5000            # Python calc vs Showdown, roll for roll
+python -m teamfinder generate --config configs/normal_no_top10.toml -n 10 [--save Generated]
+python -m teamfinder generate --build-around Sand/Tyranitar --min-megas 2 --ban-items "Focus Sash"
+python -m teamfinder neighbors "Pest Control" -k 4 -n 5
+python -m teamfinder mutate "Pest Control" -n 10 --prior-free-rate 0.3
+python -m teamfinder search --config configs/normal_no_top10.toml --estimate   # cost first
+python -m teamfinder search --config configs/normal_no_top10.toml --generations 15
+python -m pytest                                  # battle tests need the server running
 ```
 
 `evaluate` defaults to many opponents with few games each (150 x 2): the bot's games
@@ -327,7 +327,7 @@ sheets with stat points (Blastoise Salamence, Sun TR) and ten open team sheets w
   Charizard Blaze and Gardevoir Trace on team 10) stay as listed and are recorded as `"placeholder"`
 
 ```bash
-.venv/bin/python -m teamfinder eval --pool battle-lab Sand "Pest Control" "Search/Top 1" --games 100 \
+python -m teamfinder eval --pool battle-lab Sand "Pest Control" "Search/Top 1" --games 100 \
     --json benchmarks/calibration/run.json
 ```
 
@@ -344,9 +344,9 @@ command. Pikalytics is for Champions doubles (VGC) only; Reg M-D has no Smogon s
 only has BSS singles for Reg M-A, so singles formats stay on Smogon M-C and the run results say so.
 
 ```bash
-.venv/bin/python -m teamfinder pool --format doubles-md --stats-source pikalytics
-.venv/bin/python -m teamfinder generate --config configs/pikalytics_md.toml -n 10
-.venv/bin/python -m teamfinder stats-compare        # Pikalytics vs Smogon M-C, then what Reg M-D adds
+python -m teamfinder pool --format doubles-md --stats-source pikalytics
+python -m teamfinder generate --config configs/pikalytics_md.toml -n 10
+python -m teamfinder stats-compare        # Pikalytics vs Smogon M-C, then what Reg M-D adds
 ```
 
 Data comes from Pikalytics' markdown endpoints for automated clients (`/ai/pokedex/{format}` and
@@ -398,7 +398,7 @@ Pikalytics data above for those species and then adds:
   lists every forme with its source, plus `source_counts` and the scale applied.
 
 ```bash
-.venv/bin/python -m teamfinder pool --format doubles-md --stats-source hybrid --top 80
+python -m teamfinder pool --format doubles-md --stats-source hybrid --top 80
 ```
 
 Entries Smogon M-C has that are illegal in Reg M-D are dropped by the pool with a reason, as for any source
