@@ -295,3 +295,39 @@ def spearman_bootstrap(counts: dict[str, tuple[float, int]], lab: dict[str, floa
             draws.append(spearman(xs, ys))
     draws.sort()
     return point, draws[int(0.025 * (len(draws) - 1))], draws[int(0.975 * (len(draws) - 1))]
+
+
+# ---- noise: how many games, and paired comparisons --------------------------------------------------------
+
+def games_for_halfwidth(p: float = 0.5, half: float = 0.05, z: float = 1.96) -> int:
+    """Games per opponent for a normal-approximation CI of +-`half` around a win rate of p (worst case at 0.5)."""
+    return math.ceil(z * z * p * (1 - p) / (half * half))
+
+
+def halfwidth(wins: float, n: int, z: float = 1.96) -> float:
+    """Wilson half-width of a win rate (0-1)."""
+    p = wins / n
+    return z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+
+
+def paired_by_opponent(a: dict[str, tuple[float, int]], b: dict[str, tuple[float, int]]) -> dict:
+    """Policy/scorer A vs B over the same opponents (`name -> (wins, games)`).
+
+    Each opponent's difference has a binomial standard error (an upper bound when the two sides share random numbers,
+    since they then correlate positively); the mean difference over opponents is paired across opponents, so the
+    spread between opponents (which is large) cancels, and its interval comes from the spread of the paired
+    differences. `moved` lists the opponents whose own difference is more than 2 standard errors."""
+    names = [n for n in a if n in b]
+    diffs, ses = {}, {}
+    for n in names:
+        (wa, na), (wb, nb) = a[n], b[n]
+        pa, pb = wa / na, wb / nb
+        diffs[n] = pa - pb
+        ses[n] = math.sqrt(pa * (1 - pa) / na + pb * (1 - pb) / nb)
+    k = len(names)
+    mean = sum(diffs.values()) / k
+    sd = math.sqrt(sum((d - mean) ** 2 for d in diffs.values()) / (k - 1)) if k > 1 else 0.0
+    t = {1: 12.7, 2: 4.3, 3: 3.18, 4: 2.78, 5: 2.57, 6: 2.45, 7: 2.36, 8: 2.31, 9: 2.26, 10: 2.23, 11: 2.2, 12: 2.18}
+    half = t.get(k - 1, 2.0) * sd / math.sqrt(k) if k > 1 else float("nan")
+    return {"diff": diffs, "se": ses, "mean": mean, "ci": (mean - half, mean + half),
+            "moved": sorted(n for n in names if abs(diffs[n]) > 2 * ses[n])}

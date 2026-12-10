@@ -1,0 +1,98 @@
+{
+  "format": "gen9championsvgc2026regmc",
+  "games_per_opponent": 400,
+  "policy": "greedy-oldlead-206f02ca22/vs/greedy-bf06fed4ea/crn1",
+  "sheets": "open",
+  "teams": {
+    "Fixtures/Sand": {
+      "overall": 54.8125,
+      "ci": [
+        0.5340126841884871,
+        0.5621603453302213
+      ],
+      "games": 4800,
+      "by_opponent": {
+        "Charizard Tailwind": 13.5,
+        "Raichu Salamence": 73.2,
+        "Archaludon Rain": 64.5,
+        "Staraptor Raichu": 57.8,
+        "Volcarona Glimmora": 50.2,
+        "Sand": 36.2,
+        "Gengar Perish": 87.8,
+        "Blastoise Salamence": 53.5,
+        "Golisopod Raichu": 63.2,
+        "Sun TR": 72.5,
+        "Tailroom": 64.2,
+        "Snow": 21.0
+      },
+      "vs_lab": null,
+      "practice": []
+    },
+    "Search/Top 1": {
+      "overall": 53.75,
+      "ci": [
+        0.5233703782211774,
+        0.5515696447804137
+      ],
+      "games": 4800,
+      "by_opponent": {
+        "Charizard Tailwind": 9.5,
+        "Raichu Salamence": 60.5,
+        "Archaludon Rain": 78.2,
+        "Staraptor Raichu": 80.8,
+        "Volcarona Glimmora": 61.0,
+        "Sand": 37.5,
+        "Gengar Perish": 84.0,
+        "Blastoise Salamence": 32.2,
+        "Golisopod Raichu": 63.2,
+        "Sun TR": 70.2,
+        "Tailroom": 44.2,
+        "Snow": 23.5
+      },
+      "vs_lab": {
+        "overall_ours": 53.75,
+        "overall_lab": 30.9,
+        "gap": 22.85,
+        "mae": 29.833333333333332,
+        "spearman": 0.1015763379090602,
+        "pearson": 0.2044386129345177
+      },
+      "practice": [
+        {
+          "opponent": "Blastoise Salamence",
+          "record": "0-3",
+          "bot_rate": 0.3225,
+          "p_this_bad": 0.310976734375,
+          "p_this_good": 1.0,
+          "verdict": "consistent",
+          "loglik": -1.1680371786848434,
+          "notes": "close games, piloted by the user"
+        }
+      ]
+    },
+    "Fixtures/Pest Control": {
+      "overall": 44.27083333333333,
+      "ci": [
+        0.42870777711920294,
+        0.45680052107281066
+      ],
+      "games": 4800,
+      "by_opponent": {
+        "Charizard Tailwind": 13.2,
+        "Raichu Salamence": 44.0,
+        "Archaludon Rain": 70.2,
+        "Staraptor Raichu": 63.2,
+        "Volcarona Glimmora": 43.0,
+        "Sand": 41.2,
+        "Gengar Perish": 19.5,
+        "Blastoise Salamence": 67.2,
+        "Golisopod Raichu": 91.2,
+        "Sun TR": 35.5,
+        "Tailroom": 18.5,
+        "Snow": 24.2
+      },
+      "vs_lab": null,
+      "practice": []
+    }
+  }
+}

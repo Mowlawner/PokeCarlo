@@ -26,11 +26,12 @@ def mc(ctx):
 
 
 def test_mcts_is_registered_and_is_a_search_policy(ctx):
-    assert {"mcts", "mcts-fast", "mcts-deep", "mcts-closed"} <= set(POLICIES)
+    assert {"mcts", "mcts-fast", "mcts-deep", "mcts-closed", "mcts-search"} <= set(POLICIES)
     p = make_policy("mcts", ctx, 1)
     assert isinstance(p, MCTSPolicy) and isinstance(p, SearchPolicy)
     assert p.top_ours == 8 and p.top_theirs == 8 and p.iterations == 100 and p.sample_sets is False
     assert make_policy("mcts-closed", ctx).sample_sets is True
+    assert make_policy("mcts-search", ctx).rollout == "search" and make_policy("mcts", ctx).rollout == "greedy"
 
 
 def test_a_sampled_turn_is_one_possible_game_and_averages_to_the_expected_value(ctx, mc):
@@ -125,3 +126,21 @@ def test_saved_positions_load_and_analyse(ctx, name):
     mc = MCTSPolicy(ctx.dex, ctx.prior, seed=1, iterations=40, temperature=0)
     res = position.analyse(st, mc, 4)
     assert len(res["rows"]) >= 3 and res["rows"][0]["estimate"] >= res["rows"][-1]["estimate"]
+
+
+def test_rollout_and_opponent_model_variations_run_and_weights_stay_normalised(ctx):
+    st, _ = position.load_position(POSITIONS / "pest_fakeout_lead.json", ctx)
+    for kw in ({"rollout": "search"}, {"opp_model": "search"}, {"fakeout_threat": True}, {"rollout_depth": 8}):
+        p = MCTSPolicy(ctx.dex, ctx.prior, seed=1, iterations=12, temperature=0, **kw)
+        rows = position.analyse(st, p, 4)["rows"]
+        assert rows and all(0 <= r["estimate"] <= 1 for r in rows), kw
+    p = MCTSPolicy(ctx.dex, ctx.prior, seed=1, iterations=5, temperature=0, fakeout_threat=True)
+    view, shim = p._perspective(st, "a")
+    root = p._root(shim, view)
+    w = p._reply_weights(root, root["w"])
+    assert sum(w) == pytest.approx(1.0) and len(w) == len(root["top_b"])
+    base = root["w"]
+    fake = [k for k, (_, ab) in enumerate(root["top_b"]) if any(o.move == "fakeout" for o in ab)]
+    assert fake and sum(w[k] for k in fake) <= sum(base[k] for k in fake) + 1e-9      # misdirected Fake Outs lose weight
+    d1 = p._d1_action(st, "a")
+    assert len(d1) == 2

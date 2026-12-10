@@ -9,6 +9,7 @@ played without reconnecting.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import logging
 import random
 from dataclasses import dataclass, field
@@ -105,6 +106,8 @@ POLICIES = {
     "greedy-noprotect": _greedy_variant(protect_factor=0.1),
     # closed sheets: use each foe's most likely set instead of sampling one per game
     "greedy-mode": _greedy_variant(belief="mode"),
+    # the lead/bring scorer before the Intimidate / Fake Out / priority / redirection terms (for comparison)
+    "greedy-oldlead": _greedy_variant(lead_aware=False),
     # shallow search over joint actions (doubles; falls back to greedy elsewhere)
     "search": _search_variant(),
     "search-d1": _search_variant(depth=1),
@@ -112,6 +115,7 @@ POLICIES = {
     "mcts-fast": _mcts_variant(iterations=40, rollout_depth=3),
     "mcts-deep": _mcts_variant(iterations=400, rollout_depth=6),
     "mcts-closed": _mcts_variant(sample_sets=True),
+    "mcts-search": _mcts_variant(rollout="search"),       # search-d1 rollouts: finds the Tsareena line, about 5x slower
     "search-d1-mode": _search_variant(depth=1, belief="mode"),
     "search-pos": _search_variant(depth=1, leaf="position"),
     "search-minimax": _search_variant(mode="minimax"),
@@ -143,6 +147,7 @@ class _Tracking:
     errors: dict[str, list[str]] = field(default_factory=dict)
     switched_in: dict[str, dict[str, list[str]]] = field(default_factory=dict)  # tag -> side -> species
     log: dict[str, list[list[str]]] | None = None   # raw protocol per battle, when enabled
+    seeded: set[str] = field(default_factory=set)
 
 
 class PolicyPlayer(Player):
@@ -152,6 +157,9 @@ class PolicyPlayer(Player):
         self.policy = policy
         self.bring = bring  # from the format's rules; poke-env doesn't know it for these formats
         self.tracking = _Tracking()
+        self.crn = None            # tag -> int seed, set by MatchRunner.play for common random numbers
+        self.crn_salt = 0          # keeps the two sides' policy generators apart
+        self.crn_reseed = False    # this player sends the /editbattle reseed
 
     def choose_move(self, battle: AbstractBattle):
         return self.policy.choose_move(battle)
@@ -170,6 +178,15 @@ class PolicyPlayer(Player):
 
     async def _handle_battle_message(self, split_messages):
         tag = split_messages[0][0][1:] if split_messages and split_messages[0] else ""
+        crn = self.crn
+        if crn is not None and tag and tag not in self.tracking.seeded:
+            self.tracking.seeded.add(tag)
+            seed = crn(tag)
+            if hasattr(self.policy, "begin_battle"):
+                self.policy.begin_battle(tag, seed ^ self.crn_salt)
+            if self.crn_reseed:    # one side resets the battle's PRNG before the first decision
+                digest = hashlib.sha256(f"battle{seed}".encode()).hexdigest()
+                await self.ps_client.send_message(f"/editbattle reseed sodium,{digest}", tag)
         if self.tracking.log is not None:
             self.tracking.log.setdefault(tag, []).extend(m for m in split_messages[1:] if len(m) > 1)
         for msg in split_messages:
@@ -269,13 +286,31 @@ class MatchRunner:
         if bad:
             raise InvalidTeamError(f"Illegal in {self.format}: {bad}")
 
-    async def play(self, team_a: Team, team_b: Team, n_games: int = 1, timeout: float | None = None) -> MatchResult:
+    async def play(self, team_a: Team, team_b: Team, n_games: int = 1, timeout: float | None = None, *,
+                   crn: int | None = None, first_game: int = 0) -> MatchResult:
+        """Play n_games. With `crn`, game k of this matchup (k = first_game, first_game + 1, ...) gets a battle PRNG
+        seed and policy seeds derived from (crn, both teams, k) alone, so the same matchup played by two different
+        policies sees the same dice (until the decisions differ). Needs `forcewin` for the default group in
+        Showdown's config.js (see the README)."""
         if self.validate:
             self.check_teams(team_a, team_b)   # an illegal team makes Showdown drop the challenge silently
         for player, team in ((self.player_a, team_a), (self.player_b, team_b)):
             player.update_team(team.to_showdown())
             if hasattr(player.policy, "on_team"):
                 player.policy.on_team(team)   # the bot knows its own spreads
+        if crn is None:
+            for player in (self.player_a, self.player_b):
+                player.crn = None
+                player.crn_reseed = False
+        else:
+            key = f"{crn}|{sorted(map(str, team_a.key()))}|{sorted(map(str, team_b.key()))}"
+            ordinals: dict[str, int] = {}
+
+            def seed_for(tag: str) -> int:
+                k = ordinals.setdefault(tag, first_game + len(ordinals))
+                return int(hashlib.sha256(f"{key}|{k}".encode()).hexdigest()[:12], 16)
+            for player, salt in ((self.player_a, 0x5A5A5A), (self.player_b, 0xA5A5A5)):
+                player.crn, player.crn_salt, player.crn_reseed = seed_for, salt, player is self.player_a
         before = set(self.player_a.battles)
         coro = self.player_a.battle_against(self.player_b, n_battles=n_games)
         await asyncio.wait_for(coro, timeout or 60 + 5 * n_games)

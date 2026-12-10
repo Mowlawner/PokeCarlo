@@ -1,0 +1,378 @@
+{
+  "baseline": {
+    "name": "baseline",
+    "kw": {},
+    "seeds": [
+      {
+        "seed": 0,
+        "rank": 2,
+        "rank_exact": 4,
+        "switch": 0.7902732340992198,
+        "switch_visits": 110,
+        "top": 0.8061355906399698,
+        "top_line": "drillrun +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 5.94825810000475,
+        "lines": 9
+      },
+      {
+        "seed": 1,
+        "rank": 2,
+        "rank_exact": 6,
+        "switch": 0.7631535854941887,
+        "switch_visits": 115,
+        "top": 0.7737702477419472,
+        "top_line": "poisonjab +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 5.970340699997905,
+        "lines": 9
+      },
+      {
+        "seed": 2,
+        "rank": 5,
+        "rank_exact": 5,
+        "switch": 0.6827633955059407,
+        "switch_visits": 38,
+        "top": 0.8299876526868747,
+        "top_line": "poisonjab +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 5.976106699999946,
+        "lines": 9
+      },
+      {
+        "seed": 3,
+        "rank": 2,
+        "rank_exact": 7,
+        "switch": 0.7975254111924942,
+        "switch_visits": 152,
+        "top": 0.8031222114875456,
+        "top_line": "drillrun +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 5.9281958999999915,
+        "lines": 9
+      },
+      {
+        "seed": 4,
+        "rank": 3,
+        "rank_exact": 6,
+        "switch": 0.739143773840684,
+        "switch_visits": 62,
+        "top": 0.8124951986391838,
+        "top_line": "drillrun +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 5.920033700000204,
+        "lines": 9
+      }
+    ]
+  },
+  "a_search_rollouts": {
+    "name": "a_search_rollouts",
+    "kw": {
+      "rollout": "search"
+    },
+    "seeds": [
+      {
+        "seed": 0,
+        "rank": 1,
+        "rank_exact": 3,
+        "switch": 0.7389401248053024,
+        "switch_visits": 475,
+        "top": 0.7389401248053024,
+        "top_line": "poisonjab +Mega -> foe 2 + switch to Tsareena",
+        "seconds": 30.006311100005405,
+        "lines": 9
+      },
+      {
+        "seed": 1,
+        "rank": 1,
+        "rank_exact": 2,
+        "switch": 0.7238070322585239,
+        "switch_visits": 511,
+        "top": 0.7238070322585239,
+        "top_line": "poisonjab +Mega -> foe 2 + switch to Tsareena",
+        "seconds": 30.04280850000214,
+        "lines": 9
+      },
+      {
+        "seed": 2,
+        "rank": 1,
+        "rank_exact": 6,
+        "switch": 0.7143935707109219,
+        "switch_visits": 517,
+        "top": 0.7143935707109219,
+        "top_line": "poisonjab +Mega -> foe 2 + switch to Tsareena",
+        "seconds": 30.01577499999985,
+        "lines": 9
+      },
+      {
+        "seed": 3,
+        "rank": 1,
+        "rank_exact": 4,
+        "switch": 0.7247338135392338,
+        "switch_visits": 495,
+        "top": 0.7247338135392338,
+        "top_line": "poisonjab +Mega -> foe 2 + switch to Tsareena",
+        "seconds": 30.007845300002373,
+        "lines": 9
+      },
+      {
+        "seed": 4,
+        "rank": 1,
+        "rank_exact": 6,
+        "switch": 0.6881254781792684,
+        "switch_visits": 496,
+        "top": 0.6881254781792684,
+        "top_line": "poisonjab +Mega -> foe 2 + switch to Tsareena",
+        "seconds": 30.062105999997584,
+        "lines": 9
+      }
+    ]
+  },
+  "b_depth8": {
+    "name": "b_depth8",
+    "kw": {
+      "rollout_depth": 8
+    },
+    "seeds": [
+      {
+        "seed": 0,
+        "rank": 4,
+        "rank_exact": 4,
+        "switch": 0.7203389830508474,
+        "switch_visits": 58,
+        "top": 0.8267543859649122,
+        "top_line": "poisonjab +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 5.694124200002989,
+        "lines": 9
+      },
+      {
+        "seed": 1,
+        "rank": 2,
+        "rank_exact": 2,
+        "switch": 0.8023255813953488,
+        "switch_visits": 128,
+        "top": 0.8323529411764706,
+        "top_line": "poisonjab +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 5.823394200000621,
+        "lines": 9
+      },
+      {
+        "seed": 2,
+        "rank": 2,
+        "rank_exact": 8,
+        "switch": 0.7661290322580645,
+        "switch_visits": 61,
+        "top": 0.8106060606060606,
+        "top_line": "poisonjab +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 5.715941399997973,
+        "lines": 9
+      },
+      {
+        "seed": 3,
+        "rank": 3,
+        "rank_exact": 3,
+        "switch": 0.75,
+        "switch_visits": 81,
+        "top": 0.8006134969325154,
+        "top_line": "poisonjab +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 5.779460999998264,
+        "lines": 9
+      },
+      {
+        "seed": 4,
+        "rank": 3,
+        "rank_exact": 8,
+        "switch": 0.7933333333333333,
+        "switch_visits": 74,
+        "top": 0.8644578313253012,
+        "top_line": "poisonjab +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 5.679829399996379,
+        "lines": 9
+      }
+    ]
+  },
+  "b_to_end": {
+    "name": "b_to_end",
+    "kw": {
+      "rollout_depth": 40
+    },
+    "seeds": [
+      {
+        "seed": 0,
+        "rank": 4,
+        "rank_exact": 4,
+        "switch": 0.7203389830508474,
+        "switch_visits": 58,
+        "top": 0.8267543859649122,
+        "top_line": "poisonjab +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 5.682248600001913,
+        "lines": 9
+      },
+      {
+        "seed": 1,
+        "rank": 2,
+        "rank_exact": 2,
+        "switch": 0.8023255813953488,
+        "switch_visits": 128,
+        "top": 0.8323529411764706,
+        "top_line": "poisonjab +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 5.7896801000024425,
+        "lines": 9
+      },
+      {
+        "seed": 2,
+        "rank": 2,
+        "rank_exact": 8,
+        "switch": 0.7661290322580645,
+        "switch_visits": 61,
+        "top": 0.8106060606060606,
+        "top_line": "poisonjab +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 5.7680835999999545,
+        "lines": 9
+      },
+      {
+        "seed": 3,
+        "rank": 3,
+        "rank_exact": 3,
+        "switch": 0.75,
+        "switch_visits": 81,
+        "top": 0.8006134969325154,
+        "top_line": "poisonjab +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 5.78203940000094,
+        "lines": 9
+      },
+      {
+        "seed": 4,
+        "rank": 3,
+        "rank_exact": 8,
+        "switch": 0.7933333333333333,
+        "switch_visits": 74,
+        "top": 0.8644578313253012,
+        "top_line": "poisonjab +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 5.682087900000624,
+        "lines": 9
+      }
+    ]
+  },
+  "c_opp_search": {
+    "name": "c_opp_search",
+    "kw": {
+      "opp_model": "search"
+    },
+    "seeds": [
+      {
+        "seed": 0,
+        "rank": 3,
+        "rank_exact": 3,
+        "switch": 0.7993178326793801,
+        "switch_visits": 59,
+        "top": 0.8305785123966942,
+        "top_line": "poisonjab +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 4.34088999999949,
+        "lines": 9
+      },
+      {
+        "seed": 1,
+        "rank": 3,
+        "rank_exact": 6,
+        "switch": 0.7913400640237781,
+        "switch_visits": 84,
+        "top": 0.8420326773335909,
+        "top_line": "drillrun +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 4.567188400003943,
+        "lines": 9
+      },
+      {
+        "seed": 2,
+        "rank": 3,
+        "rank_exact": 3,
+        "switch": 0.820472016418013,
+        "switch_visits": 77,
+        "top": 0.8405172413793104,
+        "top_line": "poisonjab +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 4.442838800001482,
+        "lines": 9
+      },
+      {
+        "seed": 3,
+        "rank": 4,
+        "rank_exact": 9,
+        "switch": 0.7941176470588235,
+        "switch_visits": 84,
+        "top": 0.8232094868933274,
+        "top_line": "uturn +Mega -> foe 1 + flashcannon -> foe 2",
+        "seconds": 4.210749800004123,
+        "lines": 9
+      },
+      {
+        "seed": 4,
+        "rank": 1,
+        "rank_exact": 1,
+        "switch": 0.853508064668092,
+        "switch_visits": 147,
+        "top": 0.853508064668092,
+        "top_line": "switch to Tsareena + flashcannon -> foe 2",
+        "seconds": 4.850296700002218,
+        "lines": 9
+      }
+    ]
+  },
+  "c_fakeout_threat": {
+    "name": "c_fakeout_threat",
+    "kw": {
+      "fakeout_threat": true
+    },
+    "seeds": [
+      {
+        "seed": 0,
+        "rank": 3,
+        "rank_exact": 5,
+        "switch": 0.6505534446432938,
+        "switch_visits": 55,
+        "top": 0.7893840594409963,
+        "top_line": "poisonjab +Mega -> foe 2 + hydropump -> foe 1",
+        "seconds": 5.554957000000286,
+        "lines": 9
+      },
+      {
+        "seed": 1,
+        "rank": 2,
+        "rank_exact": 5,
+        "switch": 0.7074282323313336,
+        "switch_visits": 75,
+        "top": 0.8118915284691751,
+        "top_line": "poisonjab +Mega -> foe 2 + hydropump -> foe 1",
+        "seconds": 5.450782500003697,
+        "lines": 9
+      },
+      {
+        "seed": 2,
+        "rank": 3,
+        "rank_exact": 8,
+        "switch": 0.6738335250798714,
+        "switch_visits": 48,
+        "top": 0.8231484079982048,
+        "top_line": "poisonjab +Mega -> foe 2 + hydropump -> foe 1",
+        "seconds": 5.530259400002251,
+        "lines": 9
+      },
+      {
+        "seed": 3,
+        "rank": 3,
+        "rank_exact": 6,
+        "switch": 0.6951290172710055,
+        "switch_visits": 85,
+        "top": 0.7707974333533876,
+        "top_line": "poisonjab +Mega -> foe 2 + hydropump -> foe 1",
+        "seconds": 5.80547320000187,
+        "lines": 9
+      },
+      {
+        "seed": 4,
+        "rank": 5,
+        "rank_exact": 6,
+        "switch": 0.6114240539927954,
+        "switch_visits": 43,
+        "top": 0.7766851834486562,
+        "top_line": "poisonjab +Mega -> foe 2 + hydropump -> foe 1",
+        "seconds": 5.370804800004407,
+        "lines": 9
+      }
+    ]
+  }
+}

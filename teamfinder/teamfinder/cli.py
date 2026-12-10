@@ -402,7 +402,7 @@ def _evaluate_pool(a, spec, ctx, teams) -> int:
     if a.matrix:
         return _evaluate_matrix(a, spec, ctx, teams, opps, games)
     ev = Evaluator(spec, ctx, OpponentPool(opps, seed=0), policy=a.policy, opponent_policy=a.opponent_policy,
-                   games_per_opponent=games, concurrency=a.concurrency, sheets=a.sheets)
+                   games_per_opponent=games, concurrency=a.concurrency, sheets=a.sheets, crn=a.crn)
     t0 = time.perf_counter()
     results = ev.evaluate_sync(teams)
     new = sum(r.new_games for r in results)
@@ -452,7 +452,7 @@ def _evaluate_matrix(a, spec, ctx, teams, opps, games) -> int:
     for ours in pols:
         for theirs in pols:
             ev = Evaluator(spec, ctx, OpponentPool(opps, seed=0), policy=ours, opponent_policy=theirs,
-                           games_per_opponent=games, concurrency=a.concurrency, sheets=a.sheets)
+                           games_per_opponent=games, concurrency=a.concurrency, sheets=a.sheets, crn=a.crn)
             cells[(ours, theirs)] = ev.evaluate_sync(teams)
             print(f"  {ours} vs {theirs} done ({time.perf_counter() - t0:.0f}s)", flush=True)
     print(f"\nPolicy matrix, Battle Lab ({spec.sim_format}), {a.sheets} sheets, {games} games per opponent "
@@ -693,6 +693,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--heldout-seed", type=int, help="also evaluate on a held-out pool with this seed")
     p.add_argument("--policy", default="greedy")
     p.add_argument("--opponent-policy")
+    p.add_argument("--crn", type=int, metavar="SEED",
+                   help="common random numbers: game k of each matchup gets the same battle PRNG and policy seeds under "
+                        "every policy (needs forcewin for the default group in Showdown's config.js; see the README)")
     p.add_argument("--matrix", nargs="+", metavar="POLICY",
                    help="with --pool: cross-play, our policy x their policy for every pair of these policies")
     p.add_argument("--sheets", choices=["open", "closed"], default="open",
