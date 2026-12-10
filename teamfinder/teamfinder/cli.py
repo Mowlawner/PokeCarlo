@@ -216,14 +216,12 @@ def cmd_search(a) -> int:
         tag = "baseline" if r in res.baselines else "found   "
         print(f"  {tag} {r.summary()}  megas={len(r.team.megas(dex))}  {_team_line(r.team, dex)}")
     if res.notes:
-        print("
-Bring rates during the search (share of games each member was brought; under 10% = dead slot) "
+        print("\nBring rates during the search (share of games each member was brought; under 10% = dead slot) "
               "and items that cannot trigger:")
         for n in res.notes:
             rates = ", ".join(f"{sp} {r:.0%}" for sp, r in sorted(n["bring_rate"].items(), key=lambda kv: kv[1]))
             bad = "; ".join(f"{s} {it}: {why}" for s, it, why in n["unusable_items"]) or "none"
-            print(f"  {n['team']}: {rates}
-      unusable items: {bad}")
+            print(f"  {n['team']}: {rates}\n      unusable items: {bad}")
     best_base = max((b.rate for b in res.baselines), default=0.0)
     top = sorted(res.finalists, key=lambda r: -r.rate)
     if res.baselines:
