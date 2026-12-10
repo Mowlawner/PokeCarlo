@@ -2291,3 +2291,251 @@ Brave Nature
 - Parting Shot
 - Flare Blitz
 - Protect
+
+=== [gen9championsvgc2026regmd] Search MD Repaired/Anti25 Top 2 fixed ===
+
+Drampa @ Expert Belt
+Ability: Cloud Nine
+Level: 50
+EVs: 32 HP / 12 Def / 10 SpA / 12 SpD
+Quiet Nature
+- Protect
+- Dragon Pulse
+- Flamethrower
+- Hyper Voice
+
+Aerodactyl @ Focus Sash
+Ability: Rock Head
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Rock Slide
+- Tailwind
+- Wide Guard
+- Dual Wingbeat
+
+Glimmora @ Life Orb
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Power Gem
+- Earth Power
+- Sludge Bomb
+- Spiky Shield
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Dragon Pulse
+- Protect
+- Heat Wave
+- Tailwind
+
+Samurott-Hisui @ Scope Lens
+Ability: Sharpness
+Level: 50
+EVs: 29 HP / 1 Atk / 20 Def / 16 SpD
+Impish Nature
+- Sacred Sword
+- Aqua Cutter
+- Sucker Punch
+- Flip Turn
+
+Kommo-o @ Sitrus Berry
+Ability: Bulletproof
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Impish Nature
+- X-Scissor
+- Double-Edge
+- Protect
+- Facade
+
+=== [gen9championsvgc2026regmd] Search MD Repaired/Anti25 Top 5 fixed ===
+
+Excadrill @ Life Orb
+Ability: Sand Rush
+Level: 50
+EVs: 32 Atk / 1 Def / 1 SpD / 32 Spe
+Adamant Nature
+- Protect
+- Iron Head
+- High Horsepower
+- Rock Slide
+
+Gardevoir @ Gardevoirite
+Ability: Telepathy
+Level: 50
+EVs: 16 HP / 24 Def / 25 SpA / 1 Spe
+Modest Nature
+- Hyper Voice
+- Protect
+- Psyshock
+- Expanding Force
+
+Swampert @ Mystic Water
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Stone Edge
+- Rock Slide
+- Dig
+- Superpower
+
+Annihilape @ Choice Scarf
+Ability: Defiant
+Level: 50
+EVs: 3 HP / 32 Atk / 31 Spe
+Jolly Nature
+- Close Combat
+- Phantom Force
+- Poison Jab
+- Rock Slide
+
+Drampa @ Haban Berry
+Ability: Cloud Nine
+Level: 50
+EVs: 32 HP / 1 Def / 32 SpA / 1 SpD
+Quiet Nature
+- Flamethrower
+- Energy Ball
+- Thunderbolt
+- Earth Power
+
+Armarouge @ Focus Sash
+Ability: Weak Armor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Expanding Force
+- Armor Cannon
+- Wide Guard
+- Psychic
+
+=== [gen9championsvgc2026regmd] Search MD Repaired/Diverse Top 6 fixed ===
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+Kingambit @ Black Glasses
+Ability: Defiant
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Quick Guard
+- Low Kick
+
+Decidueye-Hisui @ Scope Lens
+Ability: Scrappy
+Level: 50
+EVs: 32 Atk / 32 Spe
+Adamant Nature
+- Leaf Blade
+- Triple Arrows
+- Protect
+- Brave Bird
+
+Garchomp @ Occa Berry
+Ability: Rough Skin
+Level: 50
+EVs: 32 Atk / 32 Def / 2 SpD
+Impish Nature
+- Rock Slide
+- Poison Jab
+- Power Gem
+- Brutal Swing
+
+Sneasler @ White Herb
+Ability: Poison Touch
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Rock Tomb
+- Fake Out
+
+Whimsicott @ Fairy Feather
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Charm
+- Encore
+
+=== [gen9championsvgc2026regmd] Search MD Repaired/Diverse Top 8 fixed ===
+
+Gardevoir @ Gardevoirite
+Ability: Telepathy
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Hyper Voice
+- Protect
+- Expanding Force
+- Psyshock
+
+Indeedee-F @ Colbur Berry
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Rash Nature
+- Follow Me
+- Trick Room
+- Protect
+- Psychic
+
+Mimikyu @ Rocky Helmet
+Ability: Disguise
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Shadow Sneak
+- Protect
+- Swords Dance
+- Play Rough
+
+Armarouge @ Life Orb
+Ability: Flash Fire
+Level: 50
+EVs: 29 HP / 32 SpA / 5 SpD
+Quiet Nature
+- Expanding Force
+- Armor Cannon
+- Scorching Sands
+- Wide Guard
+
+Talonflame @ Assault Vest
+Ability: Gale Wings
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Impish Nature
+- Hurricane
+- Flamethrower
+- Acrobatics
+- Aerial Ace
+
+Lucario @ Lucarionite
+Ability: Steadfast
+Level: 50
+EVs: 2 SpA / 32 SpD / 32 Spe
+Naughty Nature
+- Aura Sphere
+- Hyper Beam
+- High Jump Kick
+- Fling
