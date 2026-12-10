@@ -61,3 +61,12 @@ def test_unfocused_policy_is_unchanged():
     r = p.rng
     p.focus("never-registered")
     assert p.rng is r
+
+
+def test_curly_apostrophe_species_survive_poke_env_parsing():
+    from poke_env.teambuilder import ConstantTeambuilder
+    from teamfinder.teams import parse_set
+    s = parse_set("Sirfetch\u2019d @ Leek\nAbility: Steadfast\n- Protect", scale="sp")
+    tb = ConstantTeambuilder(s.to_showdown())
+    assert tb.team[0].species == "Sirfetch'd" or "fetch" in (tb.team[0].nickname or "").lower()
+    assert "\ufffd" not in tb.team[0].nickname

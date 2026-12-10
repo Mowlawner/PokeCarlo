@@ -127,9 +127,9 @@ def _load_cached(format_id: str, cache_dir: str) -> Dex:
     rev = showdown.showdown_revision()
     path = Path(cache_dir) / f"dex-{format_id}-{rev}-v{DEX_SCHEMA}.json"
     if path.exists():
-        raw = json.loads(path.read_text())
+        raw = json.loads(path.read_text(encoding="utf-8"))
     else:
         raw = showdown.bridge().call("dex", format=format_id)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(raw))
+        path.write_text(json.dumps(raw), encoding="utf-8")
     return Dex(raw)

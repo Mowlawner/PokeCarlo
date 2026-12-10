@@ -111,7 +111,7 @@ class UsageStats:
         if not path.exists():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(_fetch(source.url))
-        stats = cls.from_chaos(source, json.loads(path.read_text()))
+        stats = cls.from_chaos(source, json.loads(path.read_text(encoding="utf-8")))
         stats.provenance = {
             "source": "smogon", "format": source.format, "month": source.month, "cutoff": source.cutoff,
             "url": source.url,

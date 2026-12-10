@@ -276,12 +276,12 @@ def exploit_games(teams: int, opponents: int, variants: int, games: int = 2) -> 
 
 def save_run(run_dir: Path, cfg: RunConfig, sc: SearchConfig, result: SearchResult) -> None:
     run_dir.mkdir(parents=True, exist_ok=True)
-    (run_dir / "search_config.json").write_text(json.dumps(asdict(sc), indent=2))
-    (run_dir / "run_config.txt").write_text(repr(cfg))
-    (run_dir / "stats_source.json").write_text(json.dumps(stats_record(cfg.spec), indent=2))
-    (run_dir / "history.json").write_text(json.dumps(result.history, indent=2))
-    (run_dir / "finalists.txt").write_text(format_team_file([e.team for e in result.finalists]))
+    (run_dir / "search_config.json").write_text(json.dumps(asdict(sc), indent=2), encoding="utf-8")
+    (run_dir / "run_config.txt").write_text(repr(cfg), encoding="utf-8")
+    (run_dir / "stats_source.json").write_text(json.dumps(stats_record(cfg.spec), indent=2), encoding="utf-8")
+    (run_dir / "history.json").write_text(json.dumps(result.history, indent=2), encoding="utf-8")
+    (run_dir / "finalists.txt").write_text(format_team_file([e.team for e in result.finalists]), encoding="utf-8")
     rows = [{"team": e.team.name, "heldout_rate": round(e.rate, 4), "ci": [round(x, 4) for x in e.ci],
              "games": e.games, "kind": kind}
             for kind, es in (("finalist", result.finalists), ("baseline", result.baselines)) for e in es]
-    (run_dir / "heldout.json").write_text(json.dumps(rows, indent=2))
+    (run_dir / "heldout.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")

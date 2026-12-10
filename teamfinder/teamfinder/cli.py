@@ -247,12 +247,12 @@ def cmd_search(a) -> int:
             print(f"  {t.name[:22]:22} {summary_line(prof)}")
             report["behaviour"][t.name] = dict(prof.counts) | {"games": prof.games, "wins": prof.wins}
             safe = "".join(ch if ch.isalnum() else "_" for ch in t.name)[:40]
-            with open(logs_dir / f"{safe}.txt", "w") as fh:
+            with open(logs_dir / f"{safe}.txt", "w", encoding="utf-8") as fh:
                 for g in logs:
                     fh.write(f"##### vs {', '.join(s.species for s in g.opponent.sets)} - "
                              f"{'WIN' if g.won else 'LOSS'}\n{g.text()}\n\n")
         print(f"  readable logs: {logs_dir}")
-    (run_dir / "report.json").write_text(_json.dumps(report, indent=2, default=str))
+    (run_dir / "report.json").write_text(_json.dumps(report, indent=2, default=str), encoding="utf-8")
     record_throughput(res.search_games + res.heldout_games, res.seconds)
     print(f"\ntotal wall time {(time.perf_counter() - t0) / 60:.1f} min (estimate was {e['minutes']:.1f})")
     if a.save:

@@ -29,7 +29,7 @@ class Bridge:
             raise ShowdownError(f"No built Showdown at {showdown_dir} (run `node build` there)")
         self._proc = subprocess.Popen(
             ["node", str(BRIDGE_JS), str(showdown_dir)],
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1,
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8", bufsize=1,
         )
         self._lock = threading.Lock()
         self._next_id = 0

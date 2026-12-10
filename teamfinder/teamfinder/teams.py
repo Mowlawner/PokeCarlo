@@ -71,7 +71,10 @@ class PokemonSet:
         return dex.mega_forme(self.species, self.item)
 
     def to_showdown(self) -> str:
-        head = f"{self.name} ({self.species})" if self.name and self.name != self.species else self.species
+        # ASCII apostrophe: poke-env's team parser turns the typographic one (Sirfetch’d) into U+FFFD and then
+        # fails to find the species; Showdown matches on ids, so either spelling validates
+        species = self.species.replace("’", "'")
+        head = f"{self.name} ({species})" if self.name and self.name != self.species else species
         if self.gender:
             head += f" ({self.gender})"
         if self.item:
@@ -252,7 +255,7 @@ class TeamFile:
     @classmethod
     def load(cls, path: str | Path) -> "TeamFile":
         p = Path(path)
-        return cls(p, parse_team_file(p.read_text()) if p.exists() else [])
+        return cls(p, parse_team_file(p.read_text(encoding="utf-8")) if p.exists() else [])
 
     def get(self, name: str) -> Team:
         hits = [t for t in self.teams if t.name.lower() == name.lower()]
@@ -270,12 +273,12 @@ class TeamFile:
         self.teams.append(team)
 
     def save(self) -> None:
-        self.path.write_text(format_team_file(self.teams))
+        self.path.write_text(format_team_file(self.teams), encoding="utf-8")
 
     def append(self, teams: list[Team]) -> None:
         """Append teams to the end of the file without rewriting what's already there."""
-        existing = self.path.read_text() if self.path.exists() else ""
+        existing = self.path.read_text(encoding="utf-8") if self.path.exists() else ""
         sep = "" if not existing or existing.endswith("\n\n") else ("\n" if existing.endswith("\n") else "\n\n")
-        with self.path.open("a") as fh:
+        with self.path.open("a", encoding="utf-8") as fh:
             fh.write(sep + format_team_file(teams))
         self.teams.extend(teams)
