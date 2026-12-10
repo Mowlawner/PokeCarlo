@@ -168,3 +168,12 @@ def load_usage(spec, *, client=None, dex=None) -> UsageStats:
     if client is None and dex is None:
         _load_cache[key] = stats
     return stats
+
+
+def load_rank_stats(spec, constraints, *, client=None, dex=None):
+    """The stats that rank species for `exclude_top_n`: the hybrid Pikalytics source (Pikalytics' own Reg M-D usage,
+    Smogon M-C only for species it doesn't cover) when constraints.exclude_rank == "pikalytics", else None (use the
+    pool's own stats). Formats without Pikalytics data fall back to the pool's stats."""
+    if not constraints.exclude_top_n or constraints.exclude_rank != "pikalytics" or not spec.pikalytics_format:
+        return None
+    return load_usage(spec.with_stats(source="hybrid"), client=client, dex=dex)

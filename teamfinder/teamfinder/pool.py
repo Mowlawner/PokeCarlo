@@ -203,9 +203,10 @@ class CandidatePool:
 
     @classmethod
     def build(cls, stats: UsageStats, dex: Dex, constraints: Constraints = NO_CONSTRAINTS,
-              include_unused: bool = False) -> "CandidatePool":
+              include_unused: bool = False, rank_stats: UsageStats | None = None) -> "CandidatePool":
         """include_unused: also add format-legal formes with no usage data (neutral priors, usage 0;
-        reachable only through prior-free mutations or constraints)."""
+        reachable only through prior-free mutations or constraints).
+        rank_stats: rank species for `exclude_top_n` by these stats instead (e.g. the hybrid Pikalytics M-D source)."""
         # species-level usage: a team holds at most one forme of a species, so forme shares add
         species_usage: dict[str, float] = defaultdict(float)
         base_of: dict[str, str] = {}
@@ -217,6 +218,12 @@ class CandidatePool:
         species_order = sorted(species_usage, key=lambda b: -species_usage[b])
         species_rank = {b: i + 1 for i, b in enumerate(species_order)}
         mandatory = constraints.mandatory_species()
+        if rank_stats is not None and constraints.exclude_top_n:
+            rank_usage: dict[str, float] = defaultdict(float)
+            for u in rank_stats.ranked():
+                sp = dex.species.get(to_id(u.name))
+                rank_usage[sp["baseSpecies"] if sp else u.name] += u.usage
+            species_order = sorted(rank_usage, key=lambda b: -rank_usage[b])
         excluded_top = frozenset(to_id(b) for b in species_order[: constraints.exclude_top_n])
 
         kept: dict[str, Candidate] = {}

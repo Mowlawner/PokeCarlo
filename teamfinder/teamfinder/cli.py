@@ -16,7 +16,7 @@ from .constraints import Constraints
 from .dex import Dex
 from .formats import CUTOFFS, DEFAULT_FORMAT, FORMATS, STATS_SOURCES, get_format
 from .pool import CandidatePool
-from .stats import UsageStats, cite, load_usage, stats_record
+from .stats import UsageStats, cite, load_rank_stats, load_usage, stats_record
 from .teams import ScaleWarning, TeamFile
 
 DEFAULT_TEAMS = showdown.PACKAGE_ROOT / "my_teams.txt"
@@ -35,6 +35,9 @@ def _format_args(p: argparse.ArgumentParser) -> None:
 def _constraint_args(p: argparse.ArgumentParser) -> None:
     g = p.add_argument_group("constraints")
     g.add_argument("--exclude-top-n", type=int, default=0)
+    g.add_argument("--exclude-rank", choices=["smogon", "pikalytics"], default="smogon",
+                   help="usage source that ranks the species --exclude-top-n drops: smogon (the stats source) or "
+                        "pikalytics (its Reg M-D usage, Smogon M-C only for species Pikalytics doesn't cover)")
     g.add_argument("--allowed-types", nargs="+", default=[])
     g.add_argument("--type-forme", default="base", choices=["base", "battle", "both", "either"])
     g.add_argument("--type-match", default="any", choices=["any", "all"])
@@ -51,7 +54,7 @@ def _constraints(a) -> Constraints:
     from .config import resolve_build_around
     tf = TeamFile.load(a.file) if getattr(a, "file", None) else TeamFile.load(DEFAULT_TEAMS)
     return Constraints(
-        exclude_top_n=a.exclude_top_n, allowed_types=frozenset(a.allowed_types), type_forme=a.type_forme,
+        exclude_top_n=a.exclude_top_n, exclude_rank=a.exclude_rank, allowed_types=frozenset(a.allowed_types), type_forme=a.type_forme,
         type_match=a.type_match, build_around=resolve_build_around(a.build_around, tf),
         banned_species=frozenset(a.ban_species), required_species=frozenset(a.require_species),
         banned_items=frozenset(a.ban_items), required_items=frozenset(a.require_items),
@@ -90,7 +93,7 @@ def _run_config(a):
 
 def _pool_for(cfg):
     dex = Dex.load(cfg.spec.sim_format)
-    return CandidatePool.build(load_usage(cfg.spec), dex, cfg.constraints,
+    return CandidatePool.build(load_usage(cfg.spec), dex, cfg.constraints, rank_stats=load_rank_stats(cfg.spec, cfg.constraints),
                                include_unused=cfg.include_unused)
 
 
@@ -162,7 +165,8 @@ def _search_config(a):
                         heldout_games=a.heldout_games, heldout_seed=a.heldout_seed,
                         seed=a.seed if a.seed is not None else 0, workers=a.workers,
                         diversity_penalty=a.diversity_penalty, diversity_overlap=a.diversity_overlap,
-                        distinct_finalists=a.distinct_finalists, archetype_share=a.archetype_share)
+                        distinct_finalists=a.distinct_finalists, archetype_share=a.archetype_share,
+                        dead_slot_threshold=a.dead_slot_threshold)
 
 
 def _print_estimate(sc, n_base, ablate_n, exploit_n) -> dict:
@@ -211,6 +215,15 @@ def cmd_search(a) -> int:
     for r in rows:
         tag = "baseline" if r in res.baselines else "found   "
         print(f"  {tag} {r.summary()}  megas={len(r.team.megas(dex))}  {_team_line(r.team, dex)}")
+    if res.notes:
+        print("
+Bring rates during the search (share of games each member was brought; under 10% = dead slot) "
+              "and items that cannot trigger:")
+        for n in res.notes:
+            rates = ", ".join(f"{sp} {r:.0%}" for sp, r in sorted(n["bring_rate"].items(), key=lambda kv: kv[1]))
+            bad = "; ".join(f"{s} {it}: {why}" for s, it, why in n["unusable_items"]) or "none"
+            print(f"  {n['team']}: {rates}
+      unusable items: {bad}")
     best_base = max((b.rate for b in res.baselines), default=0.0)
     top = sorted(res.finalists, key=lambda r: -r.rate)
     if res.baselines:
@@ -855,6 +868,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--diversity-overlap", type=int, default=4, help="species two teams share to count as one core")
     p.add_argument("--distinct-finalists", action="store_true",
                    help="finalists: no two share a core while other teams remain")
+    p.add_argument("--dead-slot-threshold", type=float, default=0.0,
+                   help="mutate members brought in fewer than this share of their games first (default 0 = off; 0.10 "
+                        "is a reasonable start)")
     p.add_argument("--archetype-share", type=float, default=0.0,
                    help="share of fresh opponents built around a Snow or Trick Room setter (default 0 = off)")
     p.add_argument("--heldout-opponents", type=int, default=150)

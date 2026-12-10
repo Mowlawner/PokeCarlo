@@ -12,9 +12,11 @@ import asyncio
 import logging
 import multiprocessing as mp
 import os
-from dataclasses import dataclass
+from collections import Counter
+from dataclasses import dataclass, field
 
 from .battle import MatchRunner, make_policy, policy_context
+from .dex import to_id
 from .formats import FormatSpec
 from .teams import Team
 
@@ -36,6 +38,7 @@ class JobResult:
     losses: int
     ties: int
     turns: float
+    brought: dict = field(default_factory=dict)    # species id -> games our side brought it (bring rates)
 
     @property
     def games(self) -> int:
@@ -81,7 +84,8 @@ class BattlePool:
                     try:
                         m = await self.runners[slot].play(j.team, j.opponent, j.games, timeout=self.PLAY_TIMEOUT)
                         turns = sum(g.turns for g in m.games) / max(len(m.games), 1)
-                        out[i] = JobResult(j.tag, m.wins_a, m.wins_b, m.ties, turns)
+                        brought = Counter(to_id(sp) for g in m.games for sp in g.brought_a)
+                        out[i] = JobResult(j.tag, m.wins_a, m.wins_b, m.ties, turns, dict(brought))
                         break
                     except Exception as e:      # timeouts, dropped connections: fresh players, retry once
                         log.warning("battle job failed (attempt %d): %r; replacing player pair", attempt + 1, e)

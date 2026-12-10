@@ -189,12 +189,13 @@ class TeamSampler:
         return self._until_valid(make, "neighbor")
 
     def mutate(self, team: Team, rng: random.Random, kind: str | None = None,
-               name: str | None = None) -> tuple[Team, str]:
-        """One small change: a member, an item, a move, a spread or an ability."""
+               name: str | None = None, targets: list[int] | None = None) -> tuple[Team, str]:
+        """One small change: a member, an item, a move, a spread or an ability. `targets` = slot indices to change
+        (dead slots first); the change falls back to the whole team if none of them can be mutated."""
         out: list[str] = []
 
         def make():
-            t, desc = self._mutate_once(team, rng, kind, name or team.name)
+            t, desc = self._mutate_once(team, rng, kind, name or team.name, targets)
             if t.key() == team.key():
                 raise GenerationError("mutation changed nothing")
             out.append(desc)
@@ -389,20 +390,33 @@ class TeamSampler:
         # Megas beyond what `min_megas` needs are fine; dropping below it is repaired by _complete
         return [team.sets[i] for i in keep]
 
-    def _mutate_once(self, team: Team, rng: random.Random, kind: str | None, name: str) -> tuple[Team, str]:
+    def _mutate_once(self, team: Team, rng: random.Random, kind: str | None, name: str,
+                     targets: list[int] | None = None) -> tuple[Team, str]:
         kind = kind or rng.choice(MUTATION_KINDS)
         pf = bool(self.prior_free_rate) and rng.random() < self.prior_free_rate
         tag = " (prior-free)" if pf else ""
         build = {b.key() for b in self.constraints.build_around_sets}
+        free = [i for i in (targets or []) if team.sets[i].key() not in build]
         if kind == "member":
-            t = self._complete(team, self._choose_kept(team, rng, self.size - 1), rng, name)
-            gone = [s.species for s in team.sets if s.key() not in {x.key() for x in t.sets}]
+            if free:
+                drop = rng.choice(free)
+                kept = [x for j, x in enumerate(team.sets) if j != drop]
+            else:
+                kept = self._choose_kept(team, rng, self.size - 1)
+            t = self._complete(team, kept, rng, name)
+            if free:   # a targeted slot must actually change species: redraw a few times
+                dropped = to_id(team.sets[drop].species)
+                for _ in range(20):
+                    if all(to_id(x.species) != dropped for x in t.sets):
+                        break
+                    t = self._complete(team, kept, rng, name)
+            gone =[s.species for s in team.sets if s.key() not in {x.key() for x in t.sets}]
             new = [s.species for s in t.sets if s.key() not in {x.key() for x in team.sets}]
             return t, f"member: {', '.join(gone)} -> {', '.join(new)}{tag}"
         mutable = [i for i, s in enumerate(team.sets) if s.key() not in build]
         if not mutable:
             raise GenerationError("every member is a fixed build-around set")
-        i = rng.choice(mutable)
+        i = rng.choice([j for j in mutable if j in free] or mutable)
         s = team.sets[i]
         c = self._candidate(self._forme_of_set(s))
         dex, cons = self.dex, self.constraints

@@ -25,11 +25,12 @@ from .battle import PolicyContext, policy_context
 from .battlepool import Job, ProcessBattlePool
 from .config import RunConfig
 from .constraints import NO_CONSTRAINTS, Constraints
+from .deadweight import bring_rates, dead_slots, unusable_items
 from .diversity import archetype_anchors, clusters, core_species, diverse_select
 from .evaluate import EvalResult, MatchupStat, OpponentPool, ResultCache, policy_version, team_hash
 from .generator import GenerationError, TeamSampler
 from .pool import CandidatePool
-from .stats import load_usage, stats_record
+from .stats import load_rank_stats, load_usage, stats_record
 from .teams import Team, format_team_file
 
 
@@ -52,6 +53,8 @@ class SearchConfig:
     workers: int = 8
     pairs: int = 6
     policy: str = "greedy"
+    dead_slot_threshold: float = 0.0  # members brought in fewer games than this share are mutated first (0 = off)
+    dead_slot_focus: float = 0.8      # chance an offspring of a parent with dead slots mutates one of them
     diversity_penalty: float = 0.0    # score points per better kept team sharing a core (0 = plain truncation)
     diversity_overlap: int = 4        # species two teams must share to count as the same core
     distinct_finalists: bool = False  # finalists: no two share a core while alternatives remain
@@ -77,6 +80,7 @@ class Record:
     games: int = 0
     born: int = 0
     origin: str = "init"
+    brought: dict = field(default_factory=dict)    # species id -> games brought (our side, during the search)
 
     @property
     def score(self) -> float:
@@ -136,6 +140,7 @@ class SearchResult:
     heldout_games: int
     seconds: float
     records: dict = field(default_factory=dict, repr=False)
+    notes: list[dict] = field(default_factory=list)     # per finalist: bring rates and items that cannot trigger
 
 
 def batch_evaluate(bp: ProcessBattlePool, teams: list[Team], opponents: list[Team], games: int,
@@ -173,15 +178,18 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
     showdown.ensure_server()
     ctx = policy_context(spec)
     dex = ctx.dex
-    pool = CandidatePool.build(load_usage(spec), dex, cfg.constraints, include_unused=cfg.include_unused)
+    pool = CandidatePool.build(load_usage(spec), dex, cfg.constraints, include_unused=cfg.include_unused,
+                               rank_stats=load_rank_stats(spec, cfg.constraints))
     sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate)
     rng = random.Random(sc.seed)
     heldout = OpponentPool.sample(ctx, sc.heldout_opponents, seed=sc.heldout_seed, format_id=spec.sim_format)
     stream = OpponentStream(ctx, seed=sc.seed * 7919 + 17, exclude={t.key() for t in heldout.teams},
                             archetype_share=sc.archetype_share)
     if cfg.constraints.exclude_top_n:
-        log(f"excluded top-{cfg.constraints.exclude_top_n} species by usage ({cfg.spec.stats.month} {cfg.spec.stats.format} "
-            f"stats): {', '.join(sorted(pool.excluded_top))}")
+        src = ("Pikalytics Reg M-D, Smogon M-C for species it doesn't cover" if cfg.constraints.exclude_rank == "pikalytics"
+               else f"Smogon {cfg.spec.stats.month} {cfg.spec.stats.format}")
+        log(f"excluded top-{cfg.constraints.exclude_top_n} species by usage ({src}): "
+            f"{', '.join(sorted(pool.excluded_top))}")
     if stream.anchors:
         log("archetype opponents: " + "; ".join(f"{k}: {', '.join(v)}" for k, v in stream.anchors.items())
             + f" ({sc.archetype_share:.0%} of fresh opponents)")
@@ -215,8 +223,13 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
             while len(children) < sc.offspring and tries < sc.offspring * 5:
                 tries += 1
                 parent = max(rng.sample(population, min(sc.tournament, len(population))), key=lambda r: r.score)
+                dead = dead_slots(parent.team, parent.brought, parent.games, sc.dead_slot_threshold)
                 try:
-                    if rng.random() < sc.neighbor_share:
+                    if dead and rng.random() < sc.dead_slot_focus:
+                        child, desc = sampler.mutate(parent.team, rng, kind=rng.choice(("member",) * 4 + ("item", "move")),
+                                                     name=f"g{gen}-{len(children)}", targets=dead)
+                        op = f"mutate dead slot {desc}"
+                    elif rng.random() < sc.neighbor_share:
                         child, op = sampler.neighbor(parent.team, rng, name=f"g{gen}-{len(children)}"), "neighbor"
                     else:
                         child, desc = sampler.mutate(parent.team, rng, name=f"g{gen}-{len(children)}")
@@ -240,6 +253,8 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
                     rec = records[res.tag]
                     rec.wins += res.wins + 0.5 * res.ties
                     rec.games += res.games
+                    for sp, n in res.brought.items():
+                        rec.brought[sp] = rec.brought.get(sp, 0) + n
                 search_games += len(jobs) * sc.games
                 rounds.append(len(survivors))
                 survivors.sort(key=lambda r: -r.score)
@@ -278,8 +293,14 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
             f"{sc.heldout_opponents} opponents x {sc.heldout_games} games")
         evals, new = batch_evaluate(bp, named + list(baselines), heldout.teams, sc.heldout_games,
                                     spec.sim_format, policy_id, cache)
+    notes = []
+    for nt, orig in zip(named, finalists):
+        rec = records[orig.key()]
+        rates = bring_rates(nt, rec.brought, rec.games)
+        notes.append({"team": nt.name, "games": rec.games, "bring_rate": {k: round(v, 3) for k, v in rates.items()},
+                      "unusable_items": [list(x) for x in unusable_items(nt, dex)]})
     result = SearchResult(evals[:len(named)], evals[len(named):], history, search_games, new,
-                          time.perf_counter() - t_start, records)
+                          time.perf_counter() - t_start, records, notes)
     if run_dir:
         save_run(run_dir, cfg, sc, result)
     return result
@@ -329,3 +350,4 @@ def save_run(run_dir: Path, cfg: RunConfig, sc: SearchConfig, result: SearchResu
              "games": e.games, "kind": kind}
             for kind, es in (("finalist", result.finalists), ("baseline", result.baselines)) for e in es]
     (run_dir / "heldout.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
+    (run_dir / "finalist_notes.json").write_text(json.dumps(result.notes, indent=2), encoding="utf-8")
