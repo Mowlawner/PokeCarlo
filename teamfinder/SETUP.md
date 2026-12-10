@@ -28,6 +28,47 @@ python -m pytest -q                                              # starts the se
 python -m teamfinder eval --pool battle-lab "Sand" --games 4 --crn 1 --rooms
 ```
 
+## Long jobs and the spectator server in your own terminal
+
+Jobs started by an assistant's background shell are killed after at most two hours, and so is anything started from
+it (the spectator server too). Run long things in your own terminal window instead. Open one PowerShell window per job,
+`cd` into `teamfinder`, and activate the venv once per window:
+
+```powershell
+cd <path to your clone>/teamfinder
+.\.venv\Scripts\Activate.ps1           # macOS/Linux: source .venv/bin/activate
+```
+
+**Spectator server** (leave the window open; Ctrl+C stops it):
+
+```powershell
+python -m teamfinder spectate
+```
+
+**Rule: any job longer than about 90 minutes is sharded and resumable.** Ask for the plan first. It prints the estimated
+play time, how many shards keep each piece under 90 minutes, and the exact command per shard:
+
+```powershell
+python -m teamfinder shard plan "Lead/Top 7 Glimmora" "Search MD Screen/Top 7 (g8-23)" --games 400 --pairs search-d1:greedy search-d1:search-d1
+```
+
+Then run one `shard run ... --shard i/n` per window or machine (the commands the plan printed). Each finished cell is
+appended to `<runs_dir>/shards/shard-<label>-<i>of<n>.jsonl` straight away, so a killed or closed window loses at most
+the cell in flight: **to resume, run the same command again** (it skips finished cells; it refuses if the commit or config
+changed). `--budget-minutes 80` stops cleanly after that long. Shards are slices of the (team x opponent x policy pair x
+game range) grid, `--by cell|team|opponent|pair|games`; with `--crn` a cell gives identical results on any machine, so
+shards can run anywhere. Copy the shard files into one folder and merge:
+
+```powershell
+python -m teamfinder shard merge <folder with the shard files>
+```
+
+`merge` refuses files from different commits or configs, lists missing and duplicate shards and unfinished cells, and prints
+the usual per-team table plus the robust mean/min when several opponent policies were played. Shard files are only valid for
+the commit that made them: commit (or stash) before starting, and use the same checkout on every machine.
+
+To keep a log and still see the output: `python -u -m teamfinder shard run ... 2>&1 | Tee-Object -FilePath run1.log`.
+
 ## Watching bot battles from another machine
 
 Bot battles are public, so they appear under "Watch a battle". The public client (https) can't talk to our plain

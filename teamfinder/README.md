@@ -452,3 +452,10 @@ get a dex-derived candidate automatically.
 `--estimate` prints the cost from the last measured throughput. Battles run in 8 worker
 processes (`battlepool.py`): ~80 battles/s vs ~22 in one process. This needs the
 Showdown server's `simulator` subprocess count raised in `config/config.js` (8 here).
+
+## Sharded, resumable benchmark runs
+
+Long benchmark jobs (robust re-checks, matrices) are split into shards with `python -m teamfinder shard plan|run|merge`
+(see SETUP.md, "Long jobs"). With `--crn` a (policy pair, team, opponent, game range) cell gives the same wins on any
+machine, so a 2-way split merges to exactly the single-run result (checked on 48 cells, and against a plain
+`eval --pool` run); each finished cell is appended to the shard file at once, so a killed run resumes where it stopped.
