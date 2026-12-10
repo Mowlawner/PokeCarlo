@@ -183,6 +183,10 @@ class Evaluator:
             self._runner.announce = self.announce
         return self._runner
 
+    def usernames(self) -> dict:
+        """Showdown username -> {"id", "policy", "members"} for every name the bots used."""
+        return dict(self._runner.names) if self._runner is not None else {}
+
     async def evaluate(self, team: Team) -> EvalResult:
         runner = await self._get_runner()
         runner.check_teams(team)

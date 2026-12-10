@@ -51,6 +51,12 @@ battle's room id as it starts. You don't need to log in to spectate; the "Choose
 New-NetFirewallRule -DisplayName 'PokeCarlo spectator' -Direction Inbound -Protocol TCP -LocalPort 8080,8000 -Action Allow -Profile Private
 ```
 
+Usernames: bots rename themselves per matchup to `<team tag> <policy> <suffix>` (at most 18 characters), e.g.
+`PestCtl gr k2a7`, `BlastSala sd1 w1b0`, or `Bdrl#142 gr w1b0` for an unnamed optimizer candidate (Mega or lead
+abbreviation plus candidate number). The suffix is a per-process token plus a serial, so parallel workers never share a
+name. `eval` prints a username-to-team table at the end (and saves it in `--json`), `--rooms` lines show
+`username [team id]` for both sides, and search runs append every name to `<run dir>/usernames.jsonl`.
+
 Notes: the client page gets a small `crypto.randomUUID` polyfill from our static server (browsers hide that function
 on plain-http, non-localhost origins, and the client crashes at start-up without it). Account actions on the test
 client (logging in to registered accounts) don't work; spectating doesn't need them. Don't expose these ports beyond

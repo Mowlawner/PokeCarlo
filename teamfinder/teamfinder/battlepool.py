@@ -97,7 +97,9 @@ class BattlePool:
 # --- multi-process --------------------------------------------------------------------------
 
 def _serve(spec_key: str, stats_override: tuple, policy: str, opponent_policy: str | None, pairs: int,
-           seed: int, jobs: mp.Queue, results: mp.Queue) -> None:
+           seed: int, jobs: mp.Queue, results: mp.Queue, worker: int = 0) -> None:
+    from . import battle, names
+    battle.PROCESS_TOKEN = names.new_process_token()[0] + names.B36[worker % 36]   # random char + worker index
     from .formats import get_format
     spec = get_format(spec_key).with_stats(*stats_override)
 
@@ -132,7 +134,7 @@ class ProcessBattlePool:
         stats = (spec.stats.month, spec.stats.cutoff, spec.stats.format, spec.stats_source)
         for w in range(self.workers):
             p = ctx.Process(target=_serve, args=(spec.key, stats, policy, opponent_policy, pairs,
-                                                 seed + 1000 * w, self._jobs, self._results), daemon=True)
+                                                 seed + 1000 * w, self._jobs, self._results, w), daemon=True)
             p.start()
             self._procs.append(p)
 

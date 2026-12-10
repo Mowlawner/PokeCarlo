@@ -10,16 +10,19 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import json
 import logging
+import os
 import random
 from dataclasses import dataclass, field
 from typing import Protocol
 
 from poke_env import AccountConfiguration, LocalhostServerConfiguration, ServerConfiguration
 from poke_env.battle import AbstractBattle
+from poke_env.concurrency import POKE_LOOP, handle_threaded_coroutines
 from poke_env.player import BattleOrder, Player
 
-from . import showdown
+from . import names, showdown
 from .dex import Dex, to_id
 from .teams import Team
 
@@ -126,7 +129,9 @@ POLICIES = {
 def make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Policy:
     if name not in POLICIES:
         raise KeyError(f"unknown policy {name!r}; known: {', '.join(POLICIES)}")
-    return POLICIES[name](ctx, seed)
+    policy = POLICIES[name](ctx, seed)
+    policy.label = name        # used for the bot's Showdown username (names.policy_tag)
+    return policy
 
 
 def policy_context(spec) -> PolicyContext:
@@ -162,6 +167,48 @@ class PolicyPlayer(Player):
         self.crn_salt = 0          # keeps the two sides' policy generators apart
         self.crn_reseed = False    # this player sends the /editbattle reseed
         self.on_room = None        # called with the battle's room id the first time we see it
+        self._rename: tuple[str, asyncio.Event, dict] | None = None
+        self._orig_handle = self.ps_client._handle_message
+        self.ps_client._handle_message = self._handle_ps_message
+
+    async def _handle_ps_message(self, message: str):
+        """Watch for the server's answer to a rename (|updateuser| accepted, |nametaken| refused) before poke-env
+        sees it: poke-env treats |nametaken| as fatal and would stop listening."""
+        pending = self._rename
+        if pending is not None:
+            want, event, result = pending
+            for line in message.splitlines():
+                if line.startswith("|nametaken|"):
+                    result["ok"] = False
+                    event.set()
+                    return
+                if line.startswith("|updateuser|") and to_id(line.split("|")[2]) == want:
+                    result["ok"] = True
+                    event.set()
+        await self._orig_handle(message)
+
+    async def rename(self, name: str, tries: int = 6) -> str:
+        """Log in under `name` (between matchups, with no battle running); on a taken name, retry with a new token.
+        poke-env runs its connection on its own event loop, so the work happens there."""
+        return await handle_threaded_coroutines(self._rename_in_loop(name, tries), POKE_LOOP)
+
+    async def _rename_in_loop(self, name: str, tries: int) -> str:
+        await self.ps_client.wait_for_login()
+        for attempt in range(tries):
+            candidate = name if attempt == 0 else name[:-4] + names.new_process_token() + name[-2:]
+            old = self.ps_client._account_configuration
+            event, result = asyncio.Event(), {"ok": False}
+            self._rename = (to_id(candidate), event, result)
+            self.ps_client._account_configuration = AccountConfiguration(candidate, None)
+            await self.ps_client.send_message(f"/trn {candidate},0,")
+            try:
+                await asyncio.wait_for(event.wait(), 10)
+            finally:
+                self._rename = None
+            if result["ok"]:
+                return candidate
+            self.ps_client._account_configuration = old
+        raise RuntimeError(f"could not rename to {name!r}")
 
     def choose_move(self, battle: AbstractBattle):
         return self.policy.choose_move(battle)
@@ -256,6 +303,8 @@ class InvalidTeamError(ValueError):
 # --- runner --------------------------------------------------------------------
 
 _counter = 0
+PROCESS_TOKEN = names.new_process_token()     # a BattlePool worker overrides this with its own index
+_serial = 0
 
 
 def _account(prefix: str) -> AccountConfiguration:
@@ -282,7 +331,23 @@ class MatchRunner:
         self.player_a = PolicyPlayer(policy_a or RandomPolicy(), account_configuration=_account("tfa"), **common)
         self.player_b = PolicyPlayer(policy_b or RandomPolicy(), account_configuration=_account("tfb"), **common)
         self._validated: dict[tuple, list[str]] = {}
-        self.announce = None      # callable(room id, team a name, team b name): print a battle's room as it starts
+        self.announce = None      # callable(room id, "user [team id]" a, "user [team id]" b): print a battle's room
+        self.names: dict[str, dict] = {}     # username -> {"id", "policy", "members"} for every name this runner used
+        self.rename_players = True           # readable per-matchup usernames (names.py)
+
+    async def _name_players(self, team_a: Team, team_b: Team) -> None:
+        """Rename both players for this matchup: `<team tag> <policy> <token+serial>` (names.py)."""
+        global _serial
+        for player, team in ((self.player_a, team_a), (self.player_b, team_b)):
+            _serial += 1
+            label = getattr(player.policy, "label", None)
+            player_name = await player.rename(names.username(team, label, PROCESS_TOKEN, _serial))
+            info = names.describe(team, label)
+            self.names[player_name] = info
+            log = os.environ.get("TEAMFINDER_NAME_LOG")
+            if log:
+                with open(log, "a", encoding="utf-8") as fh:     # one short line per rename: safe across workers
+                    fh.write(json.dumps({"user": player_name, **info}) + "\n")
 
     def check_teams(self, *teams: Team) -> None:
         todo = [t for t in teams if t.key() not in self._validated]
@@ -317,8 +382,11 @@ class MatchRunner:
                 return int(hashlib.sha256(f"{key}|{k}".encode()).hexdigest()[:12], 16)
             for player, salt in ((self.player_a, 0x5A5A5A), (self.player_b, 0xA5A5A5)):
                 player.crn, player.crn_salt, player.crn_reseed = seed_for, salt, player is self.player_a
-        self.player_a.on_room = None if self.announce is None else (
-            lambda tag: self.announce(tag, team_a.name or "A", team_b.name or "B"))
+        if self.rename_players:
+            await self._name_players(team_a, team_b)
+        label_a = f"{self.player_a.username} [{names.describe(team_a, getattr(self.player_a.policy, 'label', None))['id']}]"
+        label_b = f"{self.player_b.username} [{names.describe(team_b, getattr(self.player_b.policy, 'label', None))['id']}]"
+        self.player_a.on_room = None if self.announce is None else (lambda tag: self.announce(tag, label_a, label_b))
         before = set(self.player_a.battles)
         coro = self.player_a.battle_against(self.player_b, n_battles=n_games)
         await asyncio.wait_for(coro, timeout or 60 + 5 * n_games)

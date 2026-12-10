@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import sys
 import time
 import warnings
@@ -197,6 +198,8 @@ def cmd_search(a) -> int:
     run_dir = Path(a.run_dir) if a.run_dir else localconfig.path("paths", "runs_dir") / f"{stamp}-{a.name}"
     print(f"\nmode: {cfg.source}; {cfg.constraints}\n{stats_record(cfg.spec)['citation']}\nrun dir: {run_dir}\n")
     t0 = time.perf_counter()
+    run_dir.mkdir(parents=True, exist_ok=True)
+    os.environ["TEAMFINDER_NAME_LOG"] = str(run_dir / "usernames.jsonl")    # worker processes log username -> team here
     res = run_search(cfg, sc, baselines=baselines, run_dir=run_dir)
     print(f"\nsearch: {res.search_games:,} games; held-out: {res.heldout_games:,} new games; {res.seconds / 60:.1f} min")
     spec, ctx = cfg.spec, policy_context(cfg.spec)
@@ -443,10 +446,20 @@ def _evaluate_pool(a, spec, ctx, teams) -> int:
         out["teams"][full] = {"overall": mean, "ci": [lo, hi], "games": r.games,
                               "by_opponent": {n: round(v * 100, 1) for n, v in ours.items()}, "vs_lab": summary,
                               "practice": practice}
+    out["usernames"] = ev.usernames()
+    _print_usernames(out["usernames"])
     if a.json:
         a.json.write_text(json.dumps(out, indent=2), encoding="utf-8")
         print(f"\nsaved {a.json}")
     return 0
+
+
+def _print_usernames(users: dict) -> None:
+    """Showdown username -> team and policy, so a battle seen in the client can be traced back."""
+    if users:
+        print("\nShowdown usernames (battle list / --rooms):")
+        for user, info in sorted(users.items()):
+            print(f"  {user:18} {info['id']}  [{info['policy']}]")
 
 
 def _evaluate_matrix(a, spec, ctx, teams, opps, games) -> int:
@@ -455,12 +468,14 @@ def _evaluate_matrix(a, spec, ctx, teams, opps, games) -> int:
     from .evaluate import Evaluator, OpponentPool
     pols = a.matrix
     cells: dict[tuple[str, str], list] = {}
+    users: dict[str, dict] = {}
     t0 = time.perf_counter()
     for ours in pols:
         for theirs in pols:
             ev = Evaluator(spec, ctx, OpponentPool(opps, seed=0), policy=ours, opponent_policy=theirs,
                            games_per_opponent=games, concurrency=a.concurrency, sheets=a.sheets, crn=a.crn, announce=_room_printer(a))
             cells[(ours, theirs)] = ev.evaluate_sync(teams)
+            users.update(ev.usernames())
             print(f"  {ours} vs {theirs} done ({time.perf_counter() - t0:.0f}s)", flush=True)
     print(f"\nPolicy matrix, Battle Lab ({spec.sim_format}), {a.sheets} sheets, {games} games per opponent "
           f"(overall win rate, mean over the 12 opponents)")
@@ -492,6 +507,8 @@ def _evaluate_matrix(a, spec, ctx, teams, opps, games) -> int:
             for key, r in rows.items():
                 print(f"    {key:26} {r['spearman']:+.2f}   {r['blastoise_salamence'] * 100:4.0f}%")
         out["teams"][full] = {"cells": rows, "robust": rob}
+    out["usernames"] = users
+    _print_usernames(users)
     if a.json:
         a.json.write_text(json.dumps(out, indent=2), encoding="utf-8")
         print(f"\nsaved {a.json}")
