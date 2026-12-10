@@ -111,6 +111,8 @@ POLICIES = {
     "greedy-mode": _greedy_variant(belief="mode"),
     # the lead/bring scorer before the Intimidate / Fake Out / priority / redirection terms (for comparison)
     "greedy-oldlead": _greedy_variant(lead_aware=False),
+    # brings, leads and the Mega scored against several plausible brings of the other side (worst quarter counts half)
+    "greedy-rp": _greedy_variant(preview_mode="robust"),
     # shallow search over joint actions (doubles; falls back to greedy elsewhere)
     "search": _search_variant(),
     "search-d1": _search_variant(depth=1),
@@ -119,6 +121,7 @@ POLICIES = {
     "mcts-deep": _mcts_variant(iterations=400, rollout_depth=6),
     "mcts-closed": _mcts_variant(sample_sets=True),
     "mcts-search": _mcts_variant(rollout="search"),       # search-d1 rollouts: finds the Tsareena line, about 5x slower
+    "search-d1-rp": _search_variant(depth=1, preview_mode="robust"),
     "search-d1-mode": _search_variant(depth=1, belief="mode"),
     "search-pos": _search_variant(depth=1, leaf="position"),
     "search-minimax": _search_variant(mode="minimax"),

@@ -18,6 +18,7 @@ the active one holds its stone.
 from __future__ import annotations
 
 import itertools
+import math
 import random
 from dataclasses import dataclass, field
 
@@ -34,6 +35,8 @@ from .state import BattleView, MonView, SetGuesser, is_trapped, perish_counter
 
 KO_BONUS = 0.6
 MEGA_BASE = 0.25          # value of the Mega's permanent upgrade beyond this turn
+ROBUST_TEMP = 0.15        # robust preview: softmax temperature of how plausible each of the other side's brings is
+ROBUST_WORST = 0.5        # robust preview: weight of the worst quarter of their brings (the rest is the plausibility-weighted mean)
 HOLD_PENALTY = 1.0        # a non-designated Mega holds its stone while the designated one can still use it
 SWITCH_COST = 0.25
 PROTECT_COST = 0.05
@@ -113,7 +116,9 @@ class GreedyPolicy:
     def __init__(self, dex: Dex, prior: CandidatePool, *, seed: int | None = None,
                  temperature: float = TEMPERATURE, switch_cost: float = SWITCH_COST,
                  protect_factor: float = PROTECT_FACTOR, belief: str = "sample",
-                 lead_aware: bool = True):
+                 lead_aware: bool = True, preview_mode: str = "best"):
+        assert preview_mode in ("best", "robust")
+        self.preview_mode = preview_mode        # "robust": score brings, leads and the Mega against several plausible brings of the other side
         self.lead_aware = lead_aware            # Intimidate / Fake Out / priority / redirection terms at preview
         self.switch_cost = switch_cost          # variants used to check that teams don't exploit
         self.protect_factor = protect_factor    # the default bot's switching / Protect habits
@@ -178,6 +183,7 @@ class GreedyPolicy:
         dfn = [[0.0] * m for _ in range(n)]
         mega_gain = [0.0] * n
         mega_match = [0.0] * n      # Mega forme's matchup vs the opponent's six
+        mega_term = [[0.0] * m for _ in range(n)]
         for i, a in enumerate(my_views):
             for j, b in enumerate(foe_views):
                 o_base = self._best_frac(view, a, b, mega=False, foe_mega=bool(b.mega_calc))
@@ -191,7 +197,14 @@ class GreedyPolicy:
                     mega_gain[i] += ((o_mega - o_base) + (d_base - d_mega)) / m
                     mega_speed = 0.1 if a.mega_spe > (b.mega_spe or b.spe) else 0.0
                     mega_match[i] += (o_mega + mega_speed - 0.7 * d_mega) / m
+                    mega_term[i][j] = o_mega + mega_speed - 0.7 * d_mega
         matchup = [[off[i][j] - 0.7 * dfn[i][j] for j in range(m)] for i in range(n)]
+        robust, foe_w = None, None
+        if self.preview_mode == "robust":
+            robust, foe_w = self._robust_preview(matchup, off, dfn, n, m, min(bring, n))
+            for i in range(n):
+                if my_views[i].mega_calc:
+                    mega_match[i] = sum(foe_w[j] * mega_term[i][j] for j in range(m))
         mega_ids = [i for i in range(n) if my_views[i].mega_calc]
         mega_value = {i: MEGA_BASE + mega_match[i] for i in mega_ids}
         intimidators = any(f.calc.ability == "intimidate" for f in foe_views)
@@ -200,8 +213,11 @@ class GreedyPolicy:
         weather_of = [self._weather_roles(v) for v in my_views]
 
         def subset_value(sub: tuple[int, ...]) -> float:
-            cover = sum(max(matchup[i][j] for i in sub) for j in range(m)) / m
-            avg = sum(sum(matchup[i]) / m for i in sub) / len(sub)
+            if robust is not None:
+                cover, avg = robust[sub], 0.0
+            else:
+                cover = sum(max(matchup[i][j] for i in sub) for j in range(m)) / m
+                avg = sum(sum(matchup[i]) / m for i in sub) / len(sub)
             megas = sorted((mega_value[i] for i in sub if i in mega_value), reverse=True)
             # Mega optionality: the best Mega counts fully, a second gives a choice, a third a little more
             mega_term = sum(v * w for v, w in zip(megas, (1.0, 0.35, 0.15)))
@@ -226,7 +242,12 @@ class GreedyPolicy:
             to_id(my_views[designated].set.species) if designated is not None else None)
         if self.dex.format.doubles and bring >= 2:
             def lead_value(pair: tuple[int, int]) -> float:
-                v = sum(max(matchup[pair[0]][j], matchup[pair[1]][j]) for j in range(m)) / m
+                if foe_w is not None:      # weight foes by how likely they are to be brought and to lead
+                    lw = [foe_w[j] * (1.0 + pressure.lead_p[j]) for j in range(m)]
+                    z = sum(lw) or 1.0
+                    v = sum(lw[j] * max(matchup[pair[0]][j], matchup[pair[1]][j]) for j in range(m)) / z
+                else:
+                    v = sum(max(matchup[pair[0]][j], matchup[pair[1]][j]) for j in range(m)) / m
                 for i in pair:
                     mv = my_views[i].moves
                     v += 0.15 * ("fakeout" in mv) + 0.1 * bool({"tailwind", "trickroom"} & set(mv))
@@ -241,6 +262,35 @@ class GreedyPolicy:
             lead = (max(best, key=lambda i: sum(matchup[i])),)
         order = list(lead) + [i for i in best if i not in lead]
         return [i + 1 for i in order]
+
+    def _robust_preview(self, matchup, off, dfn, n: int, m: int, bring: int):
+        """Value of each of our brings against the other side's plausible brings, and how likely each foe is to be brought.
+
+        Their bring B is weighted by how well B covers our whole six (their own preview scorer, softmax with ROBUST_TEMP);
+        our bring S scores f(S, B) = coverage of B by S + half the mean matchup, and its value is half the weighted mean over B
+        plus half the mean of the worst quarter of brings, so a bring that only works against one expected line loses to one
+        that holds against all of them. Deterministic: no sampling."""
+        k = min(bring, m)
+        brings = list(itertools.combinations(range(m), k))
+        theirs = [[dfn[i][j] - 0.7 * off[i][j] for i in range(n)] for j in range(m)]       # their j against our i
+        g = [sum(max(theirs[j][i] for j in B) for i in range(n)) / n for B in brings]
+        top = max(g)
+        w = [math.exp((x - top) / ROBUST_TEMP) for x in g]
+        z = sum(w)
+        w = [x / z for x in w]
+        foe_w = [sum(wb for wb, B in zip(w, brings) if j in B) / k for j in range(m)]
+        out = {}
+        worst_n = max(1, math.ceil(len(brings) / 4))
+        for S in itertools.combinations(range(n), bring):
+            f = []
+            for B in brings:
+                cover = sum(max(matchup[i][j] for i in S) for j in B) / k
+                avg = sum(matchup[i][j] for i in S for j in B) / (len(S) * k)
+                f.append(cover + 0.5 * avg)
+            mean = sum(wb * x for wb, x in zip(w, f))
+            low = sorted(f)[:worst_n]
+            out[S] = (1 - ROBUST_WORST) * mean + ROBUST_WORST * sum(low) / len(low)
+        return out, foe_w
 
     def _support_value(self, v: MonView) -> float:
         abilities = {v.calc.ability} | ({v.mega_calc.ability} if v.mega_calc else set())
