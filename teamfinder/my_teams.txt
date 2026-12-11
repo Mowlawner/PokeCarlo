@@ -3097,3 +3097,499 @@ Modest Nature
 - Leech Seed
 - Earth Power
 - Giga Drain
+
+=== [gen9championsvgc2026regmd] Search No Species Prior/Top 1 (g7-17) (91.0%) ===
+
+Tyranitar @ Shuca Berry
+Ability: Sand Stream
+Level: 50
+EVs: 28 HP / 32 Atk / 2 SpD / 4 Spe
+Adamant Nature
+- Rock Slide
+- Knock Off
+- Ice Punch
+- Protect
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Play Rough
+- Will-O-Wisp
+- Shadow Sneak
+- Trick Room
+
+Zoroark-Hisui @ Choice Scarf
+Ability: Illusion
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Hasty Nature
+- Icy Wind
+- Shadow Ball
+- Hyper Voice
+- Bitter Malice
+
+Mamoswine @ Leftovers
+Ability: Oblivious
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- High Horsepower
+- Icicle Crash
+- Ice Shard
+- Protect
+
+Empoleon @ Chople Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 29 SpA / 5 Spe
+Modest Nature
+- Hydro Pump
+- Protect
+- Flash Cannon
+- Ice Beam
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 32 HP / 22 Def / 1 SpA / 11 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Ancient Power
+
+=== [gen9championsvgc2026regmd] Search No Species Prior/Top 2 (g8-79) (84.7%) ===
+
+Tyranitar @ Shuca Berry
+Ability: Sand Stream
+Level: 50
+EVs: 28 HP / 32 Atk / 2 SpD / 4 Spe
+Adamant Nature
+- Rock Slide
+- Knock Off
+- Ice Punch
+- Protect
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Play Rough
+- Will-O-Wisp
+- Swords Dance
+- Trick Room
+
+Zoroark-Hisui @ Choice Scarf
+Ability: Illusion
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Hasty Nature
+- Icy Wind
+- Shadow Ball
+- Hyper Voice
+- Bitter Malice
+
+Mamoswine @ Leftovers
+Ability: Oblivious
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- High Horsepower
+- Icicle Crash
+- Ice Shard
+- Protect
+
+Empoleon @ Chople Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 29 SpA / 5 Spe
+Modest Nature
+- Hydro Pump
+- Protect
+- Flash Cannon
+- Ice Beam
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 32 HP / 22 Def / 1 SpA / 11 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Ancient Power
+
+=== [gen9championsvgc2026regmd] Search No Species Prior/Top 3 (g8-4) (85.7%) ===
+
+Tyranitar @ Shuca Berry
+Ability: Sand Stream
+Level: 50
+EVs: 28 HP / 32 Atk / 2 SpD / 4 Spe
+Adamant Nature
+- Rock Slide
+- Knock Off
+- Ice Punch
+- Protect
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Play Rough
+- Will-O-Wisp
+- Shadow Sneak
+- Trick Room
+
+Zoroark-Hisui @ Choice Scarf
+Ability: Illusion
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Hasty Nature
+- Icy Wind
+- Shadow Ball
+- Hyper Voice
+- Bitter Malice
+
+Mamoswine @ Leftovers
+Ability: Oblivious
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- High Horsepower
+- Icicle Crash
+- Ice Shard
+- Protect
+
+Empoleon @ Chople Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 29 SpA / 5 Spe
+Modest Nature
+- Hydro Pump
+- Protect
+- Flash Cannon
+- Ice Beam
+
+Charizard @ Charizardite Y
+Ability: Blaze
+Level: 50
+EVs: 32 HP / 22 Def / 1 SpA / 11 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Ancient Power
+
+=== [gen9championsvgc2026regmd] Search No Species Prior/Top 4 (g6-8) (78.7%) ===
+
+Mimikyu @ Spell Tag
+Ability: Disguise
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Protect
+- Play Rough
+- Shadow Claw
+- Swords Dance
+
+Golurk @ Focus Sash
+Ability: Iron Fist
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Headlong Rush
+- Protect
+- Poltergeist
+- Earthquake
+
+Serperior @ Leftovers
+Ability: Overgrow
+Level: 50
+EVs: 32 HP / 15 Def / 19 SpD
+Bold Nature
+- Leaf Storm
+- Light Screen
+- Protect
+- Synthesis
+
+Ceruledge @ Colbur Berry
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Bitter Blade
+- Shadow Sneak
+- Close Combat
+- Protect
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 2 HP / 12 Def / 20 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+Vivillon-Sandstorm @ Life Orb
+Ability: Compound Eyes
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Bug Buzz
+- Pollen Puff
+- Air Slash
+
+=== [gen9championsvgc2026regmd] Search No Species Prior/Top 5 (g7-2) (79.3%) ===
+
+Primarina @ Leftovers
+Ability: Liquid Voice
+Level: 50
+EVs: 22 HP / 24 Def / 4 SpA / 16 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Moonblast
+- Calm Mind
+
+Mimikyu @ Spell Tag
+Ability: Disguise
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Protect
+- Shadow Sneak
+- Shadow Claw
+- Swords Dance
+
+Simisage @ Expert Belt
+Ability: Overgrow
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Round
+- Protect
+- Iron Tail
+- Gunk Shot
+
+Pyroar @ Pyroarite
+Ability: Unnerve
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Overheat
+- Solar Beam
+
+Terrakion @ Life Orb
+Ability: Justified
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Close Combat
+- Stone Edge
+- Poison Jab
+
+Mr. Rime @ Occa Berry
+Ability: Tangled Feet
+Level: 50
+EVs: 32 HP / 11 Def / 23 Spe
+Timid Nature
+- Skill Swap
+- Role Play
+- Psychic
+- Expanding Force
+
+=== [gen9championsvgc2026regmd] Search Usage Prior/Top 1 (g4-52) (78.7%) ===
+
+Kingambit @ Occa Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Protect
+
+Mimikyu @ Mental Herb
+Ability: Disguise
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Phantom Force
+- Trick Room
+- Shadow Sneak
+- Play Rough
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 12 HP / 30 SpA / 24 Spe
+Modest Nature
+- Dragon Pulse
+- Protect
+- Heat Wave
+- Thunderbolt
+
+Basculegion @ Life Orb
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Flip Turn
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Dragon Claw
+- Earthquake
+- Stomping Tantrum
+- Rock Slide
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 29 HP / 1 Def / 1 SpA / 19 SpD / 16 Spe
+Bold Nature
+- Electro Shot
+- Protect
+- Snarl
+- Aura Sphere
+
+=== [gen9championsvgc2026regmd] Search Usage Prior/Top 2 (g7-41) (77.3%) ===
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Pulse
+- Protect
+- Heat Wave
+- Thunderbolt
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Dragon Claw
+- Earthquake
+- Stomping Tantrum
+- Rock Slide
+
+Mimikyu @ Mental Herb
+Ability: Disguise
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Phantom Force
+- Trick Room
+- Shadow Sneak
+- Play Rough
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Fake Out
+- Coaching
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Low Kick
+
+Delphox @ Delphoxite
+Ability: Blaze
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Protect
+- Heat Wave
+- Nasty Plot
+- Psychic
+
+=== [gen9championsvgc2026regmd] Search Usage Prior/Top 3 (g8-47) (85.3%) ===
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 6 HP / 28 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Earthquake
+- Stomping Tantrum
+- Rock Slide
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 16 HP / 20 Atk / 30 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Protect
+- Poison Jab
+
+Basculegion @ Life Orb
+Ability: Adaptability
+Level: 50
+EVs: 1 HP / 20 Atk / 13 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Flip Turn
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Pulse
+- Protect
+- Heat Wave
+- Thunderbolt
+
+Mimikyu @ Mental Herb
+Ability: Disguise
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Phantom Force
+- Trick Room
+- Swords Dance
+- Play Rough
+
+Kingambit @ Occa Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Protect
