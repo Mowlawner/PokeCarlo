@@ -4213,3 +4213,1120 @@ Modest Nature
 - Wish
 - Quick Attack
 - Mystical Fire
+
+=== [gen9championsvgc2026regmd] Search Clean/Mono Grass/3 Top 1 (g6-11) (39.7%) clean ===
+
+Appletun @ Sitrus Berry
+Ability: Thick Fat
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Naive Nature
+- Iron Defense
+- High Horsepower
+- Leech Seed
+- Pounce
+
+Meowscarada @ Focus Sash
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Flower Trick
+- Triple Axel
+- Protect
+- Low Kick
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Low Kick
+- Wood Hammer
+
+Chesnaught @ Chesnaughtite
+Ability: Bulletproof
+Level: 50
+EVs: 32 HP / 3 Atk / 30 SpD / 1 Spe
+Adamant Nature
+- Body Press
+- Grassy Glide
+- Spiky Shield
+- Wide Guard
+
+Gourgeist-Small @ Expert Belt
+Ability: Pickup
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Power Whip
+- Protect
+- Poltergeist
+- Brutal Swing
+
+Venusaur @ Venusaurite
+Ability: Chlorophyll
+Level: 50
+EVs: 30 HP / 18 SpA / 18 Spe
+Modest Nature
+- Sludge Bomb
+- Earth Power
+- Giga Drain
+- Protect
+
+=== [gen9championsvgc2026regmd] Search Clean/Mono Grass/1 Top 1 (g8-69) (39.0%) clean ===
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 17 HP / 31 Atk / 10 SpD / 8 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- U-turn
+
+Venusaur @ Venusaurite
+Ability: Chlorophyll
+Level: 50
+EVs: 29 HP / 20 SpA / 17 Spe
+Modest Nature
+- Sludge Bomb
+- Protect
+- Earth Power
+- Giga Drain
+
+Serperior @ Sitrus Berry
+Ability: Contrary
+Level: 50
+EVs: 2 HP / 32 Def / 32 SpD
+Bold Nature
+- Leaf Storm
+- Protect
+- Dragon Pulse
+- Synthesis
+
+Meowscarada @ Focus Sash
+Ability: Overgrow
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Flower Trick
+- Sucker Punch
+- Triple Axel
+- Knock Off
+
+Decidueye-Hisui @ Scope Lens
+Ability: Scrappy
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Leaf Blade
+- Triple Arrows
+- Protect
+- Taunt
+
+Abomasnow @ Never-Melt Ice
+Ability: Soundproof
+Level: 50
+EVs: 2 Atk / 32 SpD / 32 Spe
+Hasty Nature
+- Facade
+- Ice Punch
+- Solar Beam
+- Body Slam
+
+=== [gen9championsvgc2026regmd] Search Clean/Mono Grass/3 Top 2 (g8-88) (37.3%) clean ===
+
+Sinistcha @ Colbur Berry
+Ability: Hospitality
+Level: 50
+EVs: 29 HP / 14 Def / 23 SpD
+Bold Nature
+- Matcha Gotcha
+- Rage Powder
+- Trick Room
+- Shadow Ball
+
+Meganium @ Meganiumite
+Ability: Overgrow
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Solar Beam
+- Weather Ball
+- Protect
+- Dazzling Gleam
+
+Tsareena @ White Herb
+Ability: Queenly Majesty
+Level: 50
+EVs: 2 HP / 32 Atk / 32 SpD
+Careful Nature
+- Power Whip
+- Trop Kick
+- Zen Headbutt
+- High Jump Kick
+
+Rillaboom @ Life Orb
+Ability: Grassy Surge
+Level: 50
+EVs: 24 HP / 32 Atk / 1 Def / 1 SpD / 8 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- Superpower
+
+Scovillain @ Scovillainite
+Ability: Moody
+Level: 50
+EVs: 32 HP / 9 Def / 25 SpD
+Calm Nature
+- Rage Powder
+- Protect
+- Leech Seed
+- Giga Drain
+
+Roserade @ Sitrus Berry
+Ability: Technician
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Petal Dance
+- Leaf Storm
+- Sludge Bomb
+- Protect
+
+=== [gen9championsvgc2026regmd] Search Clean/Mono Grass/2 Top 4 (g8-40) (36.3%) clean ===
+
+Meganium @ Meganiumite
+Ability: Overgrow
+Level: 50
+EVs: 20 HP / 32 SpA / 14 Spe
+Modest Nature
+- Solar Beam
+- Weather Ball
+- Protect
+- Dazzling Gleam
+
+Tsareena @ Choice Scarf
+Ability: Queenly Majesty
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Low Kick
+- Zen Headbutt
+- Triple Axel
+- High Jump Kick
+
+Gourgeist @ Focus Sash
+Ability: Frisk
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Protect
+- Power Whip
+- Poltergeist
+- Will-O-Wisp
+
+Venusaur @ Venusaurite
+Ability: Overgrow
+Level: 50
+EVs: 24 HP / 2 Def / 24 SpA / 7 SpD / 9 Spe
+Modest Nature
+- Sludge Bomb
+- Giga Drain
+- Earth Power
+- Weather Ball
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Fake Out
+- Protect
+- U-turn
+- Wood Hammer
+
+Decidueye @ Choice Band
+Ability: Long Reach
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Poltergeist
+- Acrobatics
+- Sucker Punch
+- Psycho Cut
+
+=== [gen9championsvgc2026regmd] Search Clean/Mono Grass/3 Top 4 (g5-9) (36.0%) clean ===
+
+Sceptile @ Sceptilite
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dragon Pulse
+- Earth Power
+- Protect
+- Leaf Storm
+
+Decidueye @ Life Orb
+Ability: Long Reach
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Pluck
+- Spirit Shackle
+- Grassy Glide
+- Knock Off
+
+Gourgeist @ Mental Herb
+Ability: Insomnia
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Power Whip
+- Protect
+- Seed Bomb
+- Poltergeist
+
+Chesnaught @ Leftovers
+Ability: Bulletproof
+Level: 50
+EVs: 29 HP / 28 Def / 9 SpD
+Impish Nature
+- Wide Guard
+- Spiky Shield
+- Close Combat
+- Body Press
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 3 Atk / 1 Def / 30 SpD
+Sassy Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+Venusaur @ Venusaurite
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 1 Def / 18 SpA / 3 SpD / 12 Spe
+Modest Nature
+- Sludge Bomb
+- Giga Drain
+- Protect
+- Earth Power
+
+=== [gen9championsvgc2026regmd] Search Clean/No Species Prior/Top 5 (g7-2) (79.3%) clean ===
+
+Primarina @ Leftovers
+Ability: Liquid Voice
+Level: 50
+EVs: 22 HP / 24 Def / 4 SpA / 16 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Moonblast
+- Calm Mind
+
+Mimikyu @ Spell Tag
+Ability: Disguise
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Protect
+- Shadow Sneak
+- Shadow Claw
+- Swords Dance
+
+Simisage @ Expert Belt
+Ability: Overgrow
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Superpower
+- Protect
+- Iron Tail
+- Gunk Shot
+
+Pyroar @ Pyroarite
+Ability: Unnerve
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Overheat
+- Solar Beam
+
+Terrakion @ Life Orb
+Ability: Justified
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Earthquake
+- Close Combat
+- Stone Edge
+- Poison Jab
+
+Mr. Rime @ Occa Berry
+Ability: Tangled Feet
+Level: 50
+EVs: 32 HP / 11 Def / 23 Spe
+Timid Nature
+- Skill Swap
+- Role Play
+- Psychic
+- Expanding Force
+
+=== [gen9championsbssregmd] Search Clean Singles/Singles/Island 1 Top 3 (g6-1) (19-opp held-out 74%) clean ===
+
+Mimikyu @ Bright Powder
+Ability: Disguise
+Level: 50
+EVs: 29 HP / 30 Atk / 7 Def
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Shadow Claw
+
+Zoroark-Hisui @ Focus Sash
+Ability: Illusion
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Bold Nature
+- Dark Pulse
+- Sludge Bomb
+- Flamethrower
+- Extrasensory
+
+Volcarona @ Lum Berry
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 12 Def / 15 SpA / 7 Spe
+Timid Nature
+- Giga Drain
+- Overheat
+- U-turn
+- Fiery Dance
+
+Starmie @ Starminite
+Ability: Natural Cure
+Level: 50
+EVs: 4 HP / 32 Atk / 30 Spe
+Adamant Nature
+- Aqua Jet
+- Flip Turn
+- Psycho Cut
+- Ice Spinner
+
+Archaludon @ Expert Belt
+Ability: Stamina
+Level: 50
+EVs: 30 HP / 25 SpA / 1 SpD / 10 Spe
+Modest Nature
+- Draco Meteor
+- Flash Cannon
+- Stealth Rock
+- Dragon Tail
+
+Goodra-Hisui @ Life Orb
+Ability: Sap Sipper
+Level: 50
+EVs: 20 HP / 32 SpA / 14 Spe
+Modest Nature
+- Thunderbolt
+- Heavy Slam
+- Flamethrower
+- Draco Meteor
+
+=== [gen9championsbssregmd] Search Clean Singles/Singles/Island 1 Top 4 (g5-42) (19-opp held-out 53%) clean ===
+
+Mimikyu @ Bright Powder
+Ability: Disguise
+Level: 50
+EVs: 29 HP / 30 Atk / 7 Def
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Shadow Claw
+
+Volcarona @ Sitrus Berry
+Ability: Flame Body
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Bug Buzz
+- Giga Drain
+- Quiver Dance
+- Fiery Dance
+
+Delphox @ Delphoxite
+Ability: Blaze
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Timid Nature
+- Dazzling Gleam
+- Nasty Plot
+- Substitute
+- Calm Mind
+
+Scovillain @ Leftovers
+Ability: Moody
+Level: 50
+EVs: 5 HP / 32 Def / 14 SpD / 15 Spe
+Timid Nature
+- Flamethrower
+- Leaf Storm
+- Protect
+- Overheat
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Bullet Punch
+- Psychic Fangs
+- Thunder Punch
+- Ice Punch
+
+Corviknight @ Rocky Helmet
+Ability: Mirror Armor
+Level: 50
+EVs: 32 HP / 27 Def / 7 Spe
+Impish Nature
+- Roost
+- Iron Defense
+- Body Press
+- U-turn
+
+=== [gen9championsbssregmd] Search Clean Singles/Singles/Island 2 Top 1 (g6-36) (19-opp held-out 79%) clean ===
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Timid Nature
+- Flamethrower
+- Dragon Pulse
+- Thunderbolt
+- Haze
+
+Tauros-Paldea-Aqua @ Rocky Helmet
+Ability: Intimidate
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Bulldoze
+- Earthquake
+- Close Combat
+- Wave Crash
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Shadow Claw
+
+Greninja @ Greninjite
+Ability: Battle Bond
+Level: 50
+EVs: 7 HP / 32 SpA / 27 Spe
+Timid Nature
+- Ice Beam
+- Dark Pulse
+- Flip Turn
+- Water Shuriken
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 11 Def / 21 Spe
+Adamant Nature
+- Last Respects
+- Wave Crash
+- Flip Turn
+- Aqua Jet
+
+Kangaskhan @ Silk Scarf
+Ability: Scrappy
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Last Resort
+- Sucker Punch
+- Body Slam
+
+=== [gen9championsbssregmd] Search Clean Singles/Singles/Island 2 Top 2 (g4-22) (19-opp held-out 68%) clean ===
+
+Volcarona @ Lum Berry
+Ability: Swarm
+Level: 50
+EVs: 32 HP / 31 Def / 3 Spe
+Bold Nature
+- Bug Buzz
+- Fiery Dance
+- Flamethrower
+- Morning Sun
+
+Sneasler @ Mirror Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Naughty Nature
+- Throat Chop
+- Close Combat
+- Low Sweep
+- Endure
+
+Mimikyu @ Bright Powder
+Ability: Disguise
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Shadow Claw
+- Swords Dance
+
+Greninja @ Focus Sash
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dark Pulse
+- Sludge Wave
+- Water Shuriken
+- Toxic Spikes
+
+Starmie @ Starminite
+Ability: Natural Cure
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Aqua Jet
+- Recover
+- Psycho Cut
+- Flip Turn
+
+Zoroark-Hisui @ Focus Band
+Ability: Illusion
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Impish Nature
+- Assurance
+- Shadow Sneak
+- Trick
+- Facade
+
+=== [gen9championsbssregmd] Search Clean Singles/Singles/Island 2 Top 3 (g6-39) (19-opp held-out 79%) clean ===
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Trick Room
+- Shadow Claw
+
+Ninetales-Alola @ Light Clay
+Ability: Snow Warning
+Level: 50
+EVs: 27 HP / 7 Def / 32 Spe
+Timid Nature
+- Aurora Veil
+- Freeze-Dry
+- Moonblast
+- Blizzard
+
+Politoed @ Rocky Helmet
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 25 Def / 9 SpD
+Bold Nature
+- Perish Song
+- Surf
+- Protect
+- Encore
+
+Archaludon @ Expert Belt
+Ability: Sturdy
+Level: 50
+EVs: 32 HP / 13 Def / 18 SpD / 3 Spe
+Bold Nature
+- Foul Play
+- Flash Cannon
+- Dragon Pulse
+- Electro Shot
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Power Gem
+- Fire Blast
+- Earth Power
+- Draco Meteor
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Last Respects
+- Wave Crash
+- Flip Turn
+- Aqua Jet
+
+=== [gen9championsbssregmd] Search Clean Singles/Singles/Island 2 Top 4 (g6-42) (19-opp held-out 82%) clean ===
+
+Primarina @ Sitrus Berry
+Ability: Liquid Voice
+Level: 50
+EVs: 28 HP / 28 Def / 10 Spe
+Modest Nature
+- Moonblast
+- Aqua Jet
+- Draining Kiss
+- Hyper Voice
+
+Charizard @ Charizardite Y
+Ability: Blaze
+Level: 50
+EVs: 32 HP / 20 Def / 13 SpA / 1 Spe
+Modest Nature
+- Solar Beam
+- Flamethrower
+- Weather Ball
+- Dragon Pulse
+
+Quaquaval @ Choice Scarf
+Ability: Moxie
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Aqua Step
+- Close Combat
+- Flip Turn
+- Ice Spinner
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 16 HP / 25 Atk / 25 Spe
+Adamant Nature
+- Ice Punch
+- Psychic Fangs
+- Bullet Punch
+- Earthquake
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 50
+EVs: 31 HP / 30 Atk / 5 Def
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Shadow Claw
+
+Sneasler @ Air Balloon
+Ability: Unburden
+Level: 50
+EVs: 16 HP / 10 Atk / 25 Def / 15 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Fire Punch
+- Fake Out
+
+=== [gen9championsbssregmd] Search Clean Singles/Singles/Island 2 Top 5 (g6-68) (19-opp held-out 84%) clean ===
+
+Charizard @ Charizardite Y
+Ability: Blaze
+Level: 50
+EVs: 32 HP / 20 Def / 13 SpA / 1 Spe
+Modest Nature
+- Solar Beam
+- Flamethrower
+- Weather Ball
+- Dragon Pulse
+
+Sneasler @ Air Balloon
+Ability: Poison Touch
+Level: 50
+EVs: 14 HP / 10 Atk / 29 Def / 13 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Swords Dance
+- Throat Chop
+
+Greninja @ Greninjite
+Ability: Protean
+Level: 50
+EVs: 7 HP / 32 SpA / 27 Spe
+Timid Nature
+- Ice Beam
+- Dark Pulse
+- Flip Turn
+- Water Shuriken
+
+Hippowdon @ Sitrus Berry
+Ability: Sand Force
+Level: 50
+EVs: 32 HP / 17 Def / 17 SpD
+Impish Nature
+- Earth Power
+- Rock Tomb
+- Bite
+- Crunch
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 50
+EVs: 31 HP / 30 Atk / 5 Def
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Shadow Claw
+
+Sylveon @ Leftovers
+Ability: Pixilate
+Level: 50
+EVs: 1 HP / 30 Def / 20 SpA / 15 Spe
+Modest Nature
+- Hyper Voice
+- Wish
+- Quick Attack
+- Mystical Fire
+
+=== [gen9championsvgc2026regmd] Search Mono Grass/Off-meta Top 1 (g8-18) (41.0%) ===
+
+Sinistcha-Masterpiece @ Choice Scarf
+Ability: Heatproof
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Leaf Storm
+- Shadow Ball
+- Energy Ball
+- Giga Drain
+
+Chesnaught @ Sitrus Berry
+Ability: Bulletproof
+Level: 50
+EVs: 29 HP / 28 Def / 9 SpD
+Impish Nature
+- Wide Guard
+- Spiky Shield
+- Iron Defense
+- Body Press
+
+Venusaur @ Venusaurite
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Sludge Bomb
+- Giga Drain
+- Protect
+- Earth Power
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 24 HP / 32 Atk / 1 Def / 1 SpD / 8 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+Vileplume @ Big Root
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- After You
+- Protect
+- Strength Sap
+- Giga Drain
+
+Meowscarada @ Expert Belt
+Ability: Protean
+Level: 50
+EVs: 7 HP / 32 Atk / 27 Spe
+Adamant Nature
+- Flower Trick
+- Protect
+- Low Kick
+- Triple Axel
+
+=== [gen9championsvgc2026regmd] Search Mono Grass/Off-meta Top 2 (g8-32) (36.0%) ===
+
+Whimsicott @ Fairy Feather
+Ability: Prankster
+Level: 50
+EVs: 14 HP / 32 SpA / 20 Spe
+Modest Nature
+- Tailwind
+- Moonblast
+- Protect
+- Encore
+
+Chesnaught @ Sitrus Berry
+Ability: Bulletproof
+Level: 50
+EVs: 29 HP / 28 Def / 9 SpD
+Impish Nature
+- Wide Guard
+- Spiky Shield
+- Iron Defense
+- Body Press
+
+Abomasnow @ Focus Sash
+Ability: Snow Warning
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Mild Nature
+- Blizzard
+- Protect
+- Wood Hammer
+- Ice Shard
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 4 Def / 30 SpD
+Sassy Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- U-turn
+
+Venusaur @ Venusaurite
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Sludge Bomb
+- Giga Drain
+- Protect
+- Earth Power
+
+Appletun
+Ability: Ripen
+Level: 50
+EVs: 32 HP / 2 Def / 4 SpA / 28 SpD
+Sassy Nature
+- Recover
+- Light Screen
+- Protect
+- Apple Acid
+
+=== [gen9championsvgc2026regmd] Search Mono Grass/Off-meta Top 3 (g8-92) (32.0%) ===
+
+Sinistcha-Masterpiece @ Choice Scarf
+Ability: Heatproof
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Leaf Storm
+- Shadow Ball
+- Energy Ball
+- Giga Drain
+
+Whimsicott @ Fairy Feather
+Ability: Prankster
+Level: 50
+EVs: 14 HP / 32 SpA / 20 Spe
+Modest Nature
+- Tailwind
+- Moonblast
+- Protect
+- Encore
+
+Venusaur @ Venusaurite
+Ability: Chlorophyll
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Sludge Bomb
+- Giga Drain
+- Protect
+- Earth Power
+
+Chesnaught @ Sitrus Berry
+Ability: Bulletproof
+Level: 50
+EVs: 29 HP / 28 Def / 9 SpD
+Impish Nature
+- Wide Guard
+- Spiky Shield
+- Iron Defense
+- Body Press
+
+Abomasnow @ Focus Sash
+Ability: Snow Warning
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Mild Nature
+- Blizzard
+- Protect
+- Wood Hammer
+- Ice Shard
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 4 Def / 30 SpD
+Sassy Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- U-turn
+
+=== [gen9championsvgc2026regmd] Search Mono Grass/Off-meta Top 4 (g8-58) (38.0%) ===
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 15 Atk / 1 Def / 10 SpD / 8 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Virizion @ Expert Belt
+Ability: Justified
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Swords Dance
+- Stone Edge
+- Close Combat
+- Leaf Blade
+
+Rotom-Mow @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 32 HP / 10 SpA / 3 SpD / 21 Spe
+Modest Nature
+- Leaf Storm
+- Shadow Ball
+- Dark Pulse
+- Thunderbolt
+
+Hydrapple @ Life Orb
+Ability: Supersweet Syrup
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Protect
+- Pollen Puff
+- Fickle Beam
+- Earth Power
+
+Venusaur @ Venusaurite
+Ability: Chlorophyll
+Level: 50
+EVs: 29 HP / 20 SpA / 17 Spe
+Modest Nature
+- Sludge Bomb
+- Sleep Powder
+- Giga Drain
+- Earth Power
+
+Meowscarada @ Focus Sash
+Ability: Overgrow
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Flower Trick
+- Protect
+- Thunder Punch
+- Triple Axel
+
+=== [gen9championsvgc2026regmd] Search Mono Grass/Off-meta Top 5 (g5-80) (36.7%) ===
+
+Tsareena @ Focus Sash
+Ability: Queenly Majesty
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Fling
+- Protect
+- Triple Axel
+- Trop Kick
+
+Sinistcha-Masterpiece @ Choice Scarf
+Ability: Heatproof
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Leaf Storm
+- Shadow Ball
+- Energy Ball
+- Giga Drain
+
+Flapple @ Life Orb
+Ability: Gluttony
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Grav Apple
+- Dragon Rush
+- Sucker Punch
+- Dragon Dance
+
+Meowscarada @ Expert Belt
+Ability: Protean
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Flower Trick
+- U-turn
+- Knock Off
+- Triple Axel
+
+Sceptile @ Sceptilite
+Ability: Overgrow
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dragon Pulse
+- Earth Power
+- Detect
+- Leaf Storm
+
+Venusaur @ Venusaurite
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 1 Def / 28 SpA / 5 SpD
+Quiet Nature
+- Sludge Bomb
+- Giga Drain
+- Protect
+- Earth Power
+
