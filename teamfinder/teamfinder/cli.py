@@ -834,6 +834,47 @@ def cmd_shard(a) -> int:
         return 2
 
 
+def cmd_regret(a) -> int:
+    """Lead regret on finalists: plan (game cost), picks, run (one stage, one shard), report."""
+    from . import benchmark, regret, shards
+    from .battle import policy_context
+    out = Path(a.out or str(localconfig.path("paths", "runs_dir") / "regret"))
+    if a.regret_cmd == "plan":
+        c = regret.game_cost(12)
+        print("per team (90 bring+lead options x 12 Battle Lab opponents, opponents replay the lab's lineups):")
+        for k, v in c.items():
+            print(f"  {k}: {v:,} games")
+        rate = a.rate
+        print(f"  = about {c['total'] / rate / 60:.0f} min per team at {rate:g} games/s; stage 1 is the widest ({c['stage1'] / rate / 60:.0f} min), "
+              f"so split each stage into --shard I/N pieces to keep every piece under 90 min.")
+        return 0
+    spec = _spec(a)
+    ctx = policy_context(spec)
+    tf = TeamFile.load(a.file)
+    team = tf.get(a.team)
+    opps = benchmark.load_pool()[0]
+    if a.regret_cmd == "picks":
+        from . import showdown
+        showdown.ensure_server()
+        picks = regret.policy_picks(spec, ctx, team, opps)
+        p = regret.picks_path(out, a.team)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({str(k): v for k, v in picks.items()}, indent=1), encoding="utf-8")
+        print(f"{len(picks)} picks -> {p}")
+        return 0
+    if a.regret_cmd == "run":
+        path, left = regret.run_stage(spec, ctx, team, a.team, opps, stage=a.stage, shard=shards.parse_shard(a.shard), out=out,
+                                      concurrency=a.concurrency, budget_minutes=a.budget_minutes)
+        print(f"{'finished' if not left else f'{left} cells left, run the same command again'}: {path}")
+        return 0
+    res = [regret.analyse(out, t, [o.name for o in opps]) for t in a.teams]
+    print(chr(10).join(regret.table_lines(res)))
+    if a.json:
+        a.json.write_text(json.dumps(res, indent=1), encoding="utf-8")
+        print(f"saved {a.json}")
+    return 0
+
+
 def cmd_tech(a) -> int:
     """`tech report TEAM...` lists rare options and writes ablation teams; `tech verdict DIR` judges merged shard results."""
     from . import shards, tech
@@ -1080,6 +1121,30 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--json", type=Path)
     q.add_argument("--allow-dirty", action="store_true", help="accept shard files made from a modified working tree")
     p.set_defaults(fn=cmd_shard)
+
+    p = sub.add_parser("regret", help="lead regret and forgiveness of finalists (bring+lead of every option, staged, sharded)")
+    rsub = p.add_subparsers(dest="regret_cmd", required=True)
+    for nm in ("plan", "picks", "run"):
+        q = rsub.add_parser(nm)
+        _format_args(q)
+        q.add_argument("--out")
+        q.add_argument("--file", type=Path, default=DEFAULT_TEAMS)
+        if nm != "plan":
+            q.add_argument("team")
+        if nm == "plan":
+            q.add_argument("--rate", type=float, default=12.0, help="games per second to assume (default 12, three processes)")
+        if nm == "run":
+            q.add_argument("--stage", type=int, choices=[1, 2, 3], required=True)
+            q.add_argument("--shard", default="1/1", metavar="I/N")
+            q.add_argument("--concurrency", type=int, default=8)
+            q.add_argument("--budget-minutes", type=float)
+    q = rsub.add_parser("report")
+    _format_args(q)
+    q.add_argument("teams", nargs="+")
+    q.add_argument("--out")
+    q.add_argument("--file", type=Path, default=DEFAULT_TEAMS)
+    q.add_argument("--json", type=Path)
+    p.set_defaults(fn=cmd_regret)
 
     p = sub.add_parser("tech", help="rare moves/abilities (<5%% usage) of a team: list them, ablate to the standard option, judge")
     tsub = p.add_subparsers(dest="tech_cmd", required=True)
