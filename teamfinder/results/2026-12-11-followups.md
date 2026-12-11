@@ -14,7 +14,7 @@ New rules (`setsanity.py`, `deadweight.py`; tests in `tests/test_setsanity.py`):
 - Choice Band/Specs that boost the stat the main attacks do not use (Choice Specs on a Pluck/Grassy Glide/Knock Off Decidueye).
 `repair_set` makes a second pass because the stat repair can turn a move off-role.
 
-13 current finalists changed (`data/clean-report.json`): e.g. Abomasnow Leek -> Never-Melt Ice, Roserade Hyper Beam/Uproar -> Giga Drain/Protect, Appletun Hard Stone -> Sitrus Berry,
+13 current finalists changed (`results/data/2026-12-11/clean-report.json`): e.g. Abomasnow Leek -> Never-Melt Ice, Roserade Hyper Beam/Uproar -> Giga Drain/Protect, Appletun Hard Stone -> Sitrus Berry,
 Decidueye Choice Specs/Air Slash -> Life Orb/Spirit Shackle, Mimikyu Wood Hammer -> Swords Dance, Sneasler Normal Gem -> Air Balloon, Hippowdon Metal Coat -> Sitrus Berry. The Beat Up
 and off-meta finalists had no problems. Cleaned copies are in `my_teams.txt` under `Search Clean` and `Search Clean Singles`. Only the changed ones were re-scored.
 
