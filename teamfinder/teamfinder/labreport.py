@@ -11,7 +11,8 @@ from pathlib import Path
 
 _CONTRIB = re.compile(r"^- (Your team|Opponent) contribution · (?P<mon>[^:]+): (?P<brought>\d+)/(?P<n>\d+) battles brought, "
                       r"(?P<led>\d+)/\d+ led, (?:(?P<surv>\d+)/\d+|survival unavailable) survived, (?P<ko>\d+) credited KOs")
-_MOVE = re.compile(r"^- (Your team|Opponent) recurring move · (?P<move>[^:]+): (?P<uses>\d+) uses, (?P<app>\d+) Pok")
+_MOVE = re.compile(r"^- (Your team|Opponent) recurring move · (?P<move>[^:]+): (?P<uses>\d+) uses, (?P<app>\d+) Pok.*?, "
+                   r"(?P<dmg>[\d.]+)% HP direct damage, (?P<ko>\d+) credited KOs")
 _REC = re.compile(r"(\d+) wins, (\d+) draws, (\d+) losses / (\d+) battles")
 
 
@@ -34,7 +35,8 @@ def parse_report(text: str) -> dict:
                                              "ko": int(m["ko"])}
             elif m := _MOVE.match(line):
                 if m.group(1) == "Opponent":
-                    d["opp_moves"][m["move"].strip()] = int(m["uses"])
+                    d["opp_moves"][m["move"].strip()] = {"uses": int(m["uses"]), "appearances": int(m["app"]),
+                                                          "dmg": float(m["dmg"]), "ko": int(m["ko"])}
             elif line.startswith("- Best recorded lead: "):
                 d["lead"] = line.split(": ", 1)[1].split(" · ")[0].split(", ")
             elif line.startswith("- Best recorded lineup: "):

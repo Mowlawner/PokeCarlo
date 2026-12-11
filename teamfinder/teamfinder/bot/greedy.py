@@ -221,7 +221,7 @@ class GreedyPolicy:
         support = [self._support_value(v) for v in my_views]
         weather_of = [self._weather_roles(v) for v in my_views]
 
-        def subset_value(sub: tuple[int, ...]) -> float:
+        def parts(sub: tuple[int, ...]) -> dict[str, float]:
             if robust is not None:
                 cover, avg = robust[sub], 0.0
             else:
@@ -236,7 +236,11 @@ class GreedyPolicy:
                 if any(w in weather_of[i][0] for i in sub):
                     synergy += 0.15 * sum(1 for i in sub if w in weather_of[i][1])
             extra = lead_mod.bring_extra(sub, tr, pressure) if self.lead_aware else 0.0
-            return cover + 0.5 * avg + 0.5 * mega_term + sum(sup[:2]) + 0.5 * sum(sup[2:]) + synergy + extra
+            return {"cover": cover, "avg": 0.5 * avg, "mega": 0.5 * mega_term, "support": sum(sup[:2]) + 0.5 * sum(sup[2:]),
+                    "synergy": synergy, "extra": extra}
+
+        def subset_value(sub: tuple[int, ...]) -> float:
+            return sum(parts(sub).values())
 
         pressure = lead_mod.foe_pressure(self.dex, foe_views)
         tr = [lead_mod.traits(self.dex, v) for v in my_views]
@@ -244,6 +248,11 @@ class GreedyPolicy:
         dfnavg = [sum(dfn[i]) / m for i in range(n)]
         bring = min(bring, n)
         best = max(itertools.combinations(range(n), bring), key=subset_value)
+        if self.trace is not None:      # the score breakdown of the best few brings (debugging, results/ notes)
+            top = sorted(itertools.combinations(range(n), bring), key=subset_value, reverse=True)[:6]
+            self.trace.append("preview " + "; ".join(
+                f"{[my_views[i].set.species for i in sub]} {subset_value(sub):.3f} "
+                + " ".join(f"{k}={v:.3f}" for k, v in parts(sub).items()) for sub in top))
         brought_megas = [i for i in best if i in mega_value]
         designated = max(brought_megas, key=lambda i: mega_value[i]) if brought_megas else None
         self.preview[battle.battle_tag] = PreviewInfo(
@@ -716,6 +725,8 @@ class GreedyPolicy:
         if mid == "taunt":
             setup = sum(1 for m in foe.moves if self.dex.moves.get(m, {}).get("category") == "Status")
             return 0.08 * setup
+        if self.ally_cost and target in (-1, -2) and ally and mid != "partingshot" and mid not in ALLY_STATUS_OK:
+            return -1.0              # a real sleep / paralysis / drop on our own partner (the options are normally filtered out already)
         if mid in ("partingshot",):
             return 0.25
         if mid == "encore":
