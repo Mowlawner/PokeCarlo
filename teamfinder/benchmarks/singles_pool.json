@@ -1,0 +1,419 @@
+{
+ "format": "gen9championsbssregmd",
+ "teams": [
+  {
+   "name": "S-Primarina",
+   "kind": "synthetic",
+   "source": "bulky water / fairy",
+   "split": "select",
+   "showdown": "Primarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 13 Def / 21 SpA\nModest Nature\n- Solar Beam\n- Dragon Pulse\n- Weather Ball\n- Roost\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nMeowscarada @ Focus Sash\nAbility: Protean\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Triple Axel\n- Flower Trick\n- Knock Off\n- Sucker Punch\n"
+  },
+  {
+   "name": "S-Garchomp",
+   "kind": "synthetic",
+   "source": "scarf ground offense",
+   "split": "select",
+   "showdown": "Garchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Outrage\n- Rock Tomb\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 13 Def / 21 SpA\nModest Nature\n- Solar Beam\n- Dragon Pulse\n- Weather Ball\n- Roost\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n"
+  },
+  {
+   "name": "S-Hippowdon",
+   "kind": "synthetic",
+   "source": "sand / hazard tank",
+   "split": "held-out",
+   "showdown": "Hippowdon @ Sitrus Berry\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nPrimarina @ Leftovers\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 13 Def / 21 SpA\nModest Nature\n- Solar Beam\n- Dragon Pulse\n- Weather Ball\n- Roost\n\nMeowscarada @ Focus Sash\nAbility: Protean\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Triple Axel\n- Flower Trick\n- Knock Off\n- Sucker Punch\n"
+  },
+  {
+   "name": "S-Mimikyu",
+   "kind": "synthetic",
+   "source": "disguise sweeper",
+   "split": "select",
+   "showdown": "Mimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 13 Def / 21 SpA\nModest Nature\n- Solar Beam\n- Dragon Pulse\n- Weather Ball\n- Roost\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nMeowscarada @ Focus Sash\nAbility: Protean\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Triple Axel\n- Flower Trick\n- Knock Off\n- Sucker Punch\n"
+  },
+  {
+   "name": "S-Salamence-Mega",
+   "kind": "synthetic",
+   "source": "Mega dragon offense",
+   "split": "select",
+   "showdown": "Salamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 SpD / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Double-Edge\n- Roost\n- Earthquake\n\nGholdengo @ Air Balloon\nAbility: Good as Gold\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Make It Rain\n- Nasty Plot\n- Recover\n\nHippowdon @ Sitrus Berry\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nPrimarina @ Leftovers\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n"
+  },
+  {
+   "name": "S-Gholdengo",
+   "kind": "synthetic",
+   "source": "steel / ghost wincon",
+   "split": "held-out",
+   "showdown": "Gholdengo @ Air Balloon\nAbility: Good as Gold\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Make It Rain\n- Nasty Plot\n- Recover\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 SpD / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Double-Edge\n- Roost\n- Earthquake\n\nHippowdon @ Sitrus Berry\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nPrimarina @ Leftovers\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n"
+  },
+  {
+   "name": "S-Corviknight",
+   "kind": "synthetic",
+   "source": "defensive pivot",
+   "split": "select",
+   "showdown": "Corviknight @ Rocky Helmet\nAbility: Pressure\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nImpish Nature\n- Roost\n- U-turn\n- Iron Defense\n- Body Press\n\nGarchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Outrage\n- Rock Tomb\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 13 Def / 21 SpA\nModest Nature\n- Solar Beam\n- Dragon Pulse\n- Weather Ball\n- Roost\n"
+  },
+  {
+   "name": "S-Archaludon",
+   "kind": "synthetic",
+   "source": "rain / bulky steel",
+   "split": "select",
+   "showdown": "Archaludon @ Sitrus Berry\nAbility: Stamina\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Flash Cannon\n- Thunderbolt\n- Stealth Rock\n\nBasculegion @ Choice Scarf\nAbility: Adaptability\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Last Respects\n- Wave Crash\n- Aqua Jet\n- Flip Turn\n\nDragonite @ Dragoninite\nAbility: Multiscale\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nModest Nature\n- Flamethrower\n- Thunderbolt\n- Dragon Pulse\n- Roost\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nPrimarina @ Chesto Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n"
+  },
+  {
+   "name": "S-Golisopod-Mega",
+   "kind": "synthetic",
+   "source": "Mega bug, first impression",
+   "split": "held-out",
+   "showdown": "Golisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 SpD / 32 Spe\nJolly Nature\n- Sucker Punch\n- Leech Life\n- Iron Head\n- Swords Dance\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 SpD / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Double-Edge\n- Roost\n- Earthquake\n\nGholdengo @ Air Balloon\nAbility: Good as Gold\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Make It Rain\n- Nasty Plot\n- Recover\n\nGarchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Outrage\n- Rock Tomb\n"
+  },
+  {
+   "name": "S-Lucario-Mega-Z",
+   "kind": "synthetic",
+   "source": "Mega fighting offense",
+   "split": "select",
+   "showdown": "Lucario @ Lucarionite Z\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Dark Pulse\n- Aura Sphere\n- Vacuum Wave\n- Nasty Plot\n\nHippowdon @ Sitrus Berry\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nPrimarina @ Leftovers\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 SpD / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Double-Edge\n- Roost\n- Earthquake\n\nGholdengo @ Air Balloon\nAbility: Good as Gold\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Make It Rain\n- Nasty Plot\n- Recover\n\nGarchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Outrage\n- Rock Tomb\n"
+  },
+  {
+   "name": "S-Charizard-Mega-Y",
+   "kind": "synthetic",
+   "source": "sun offense",
+   "split": "select",
+   "showdown": "Charizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 13 Def / 21 SpA\nModest Nature\n- Solar Beam\n- Dragon Pulse\n- Weather Ball\n- Roost\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nMeowscarada @ Focus Sash\nAbility: Protean\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Triple Axel\n- Flower Trick\n- Knock Off\n- Sucker Punch\n"
+  },
+  {
+   "name": "S-Metagross-Mega",
+   "kind": "synthetic",
+   "source": "Mega steel offense",
+   "split": "held-out",
+   "showdown": "Metagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 13 Def / 21 SpA\nModest Nature\n- Solar Beam\n- Dragon Pulse\n- Weather Ball\n- Roost\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nMeowscarada @ Focus Sash\nAbility: Protean\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Triple Axel\n- Flower Trick\n- Knock Off\n- Sucker Punch\n"
+  },
+  {
+   "name": "S-Garchomp-Mega-Z",
+   "kind": "synthetic",
+   "source": "Mega ground offense",
+   "split": "select",
+   "showdown": "Garchomp @ Garchompite Z\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Earthquake\n- Flamethrower\n- Fire Blast\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nMeowscarada @ Focus Sash\nAbility: Protean\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Triple Axel\n- Flower Trick\n- Knock Off\n- Sucker Punch\n"
+  },
+  {
+   "name": "S-Dragonite-Mega",
+   "kind": "synthetic",
+   "source": "Mega dragon bulky offense",
+   "split": "select",
+   "showdown": "Dragonite @ Dragoninite\nAbility: Multiscale\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nModest Nature\n- Flamethrower\n- Thunderbolt\n- Dragon Pulse\n- Roost\n\nHippowdon @ Sitrus Berry\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nPrimarina @ Leftovers\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nMeowscarada @ Focus Sash\nAbility: Protean\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Triple Axel\n- Flower Trick\n- Knock Off\n- Sucker Punch\n"
+  },
+  {
+   "name": "S-Meowscarada",
+   "kind": "synthetic",
+   "source": "grass / sash lead",
+   "split": "held-out",
+   "showdown": "Meowscarada @ Focus Sash\nAbility: Protean\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Triple Axel\n- Flower Trick\n- Knock Off\n- Sucker Punch\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 13 Def / 21 SpA\nModest Nature\n- Solar Beam\n- Dragon Pulse\n- Weather Ball\n- Roost\n"
+  },
+  {
+   "name": "S-Aegislash",
+   "kind": "synthetic",
+   "source": "ghost / steel wall",
+   "split": "select",
+   "showdown": "Aegislash @ Focus Sash\nAbility: Stance Change\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 Def / 32 Spe\nAdamant Nature\n- Shadow Sneak\n- Poltergeist\n- Swords Dance\n- Close Combat\n\nHippowdon @ Sitrus Berry\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nPrimarina @ Leftovers\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 13 Def / 21 SpA\nModest Nature\n- Solar Beam\n- Dragon Pulse\n- Weather Ball\n- Roost\n"
+  },
+  {
+   "name": "S-Baxcalibur",
+   "kind": "synthetic",
+   "source": "ice dragon sweeper",
+   "split": "select",
+   "showdown": "Baxcalibur @ Focus Sash\nAbility: Thermal Exchange\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Ice Shard\n- Glaive Rush\n- Icicle Crash\n\nGholdengo @ Air Balloon\nAbility: Good as Gold\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Make It Rain\n- Nasty Plot\n- Recover\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 SpD / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Double-Edge\n- Roost\n- Earthquake\n\nHippowdon @ Sitrus Berry\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nPrimarina @ Leftovers\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n"
+  },
+  {
+   "name": "S-Rillaboom",
+   "kind": "synthetic",
+   "source": "grassy terrain",
+   "split": "held-out",
+   "showdown": "Rillaboom @ Miracle Seed\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Spe\nAdamant Nature\n- Grassy Glide\n- U-turn\n- High Horsepower\n- Drum Beating\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 SpD / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Double-Edge\n- Roost\n- Earthquake\n\nGholdengo @ Air Balloon\nAbility: Good as Gold\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Make It Rain\n- Nasty Plot\n- Recover\n\nLucario @ Lucarionite Z\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Dark Pulse\n- Aura Sphere\n- Vacuum Wave\n- Nasty Plot\n"
+  },
+  {
+   "name": "S-Glimmora",
+   "kind": "synthetic",
+   "source": "hazards / toxic",
+   "split": "select",
+   "showdown": "Glimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Power Gem\n- Stealth Rock\n- Earth Power\n- Sludge Bomb\n\nGolisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 SpD / 32 Spe\nJolly Nature\n- Sucker Punch\n- Leech Life\n- Iron Head\n- Swords Dance\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 SpD / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Double-Edge\n- Roost\n- Earthquake\n\nGholdengo @ Air Balloon\nAbility: Good as Gold\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Make It Rain\n- Nasty Plot\n- Recover\n"
+  },
+  {
+   "name": "S-Sneasler",
+   "kind": "synthetic",
+   "source": "fighting / poison speed",
+   "split": "select",
+   "showdown": "Sneasler @ Air Balloon\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Swords Dance\n- Throat Chop\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 13 Def / 21 SpA\nModest Nature\n- Solar Beam\n- Dragon Pulse\n- Weather Ball\n- Roost\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n"
+  },
+  {
+   "name": "S-Kingambit",
+   "kind": "synthetic",
+   "source": "dark / steel late game",
+   "split": "held-out",
+   "showdown": "Kingambit @ Black Glasses\nAbility: Supreme Overlord\nLevel: 50\nEVs: 32 Atk / 2 Def / 32 Spe\nAdamant Nature\n- Sucker Punch\n- Kowtow Cleave\n- Iron Head\n- Swords Dance\n\nGarchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Outrage\n- Rock Tomb\n\nLucario @ Lucarionite Z\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Dark Pulse\n- Aura Sphere\n- Vacuum Wave\n- Nasty Plot\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 SpD / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Double-Edge\n- Roost\n- Earthquake\n"
+  },
+  {
+   "name": "S-Tyranitar",
+   "kind": "synthetic",
+   "source": "sand rock",
+   "split": "select",
+   "showdown": "Tyranitar @ Smooth Rock\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 9 Atk / 8 Def / 17 SpD\nBrave Nature\n- Stealth Rock\n- Stone Edge\n- Roar\n- Ice Beam\n\nCorviknight @ Rocky Helmet\nAbility: Pressure\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nImpish Nature\n- Roost\n- U-turn\n- Iron Defense\n- Body Press\n\nGarchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Outrage\n- Rock Tomb\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 SpD / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Double-Edge\n- Roost\n- Earthquake\n\nGholdengo @ Air Balloon\nAbility: Good as Gold\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Make It Rain\n- Nasty Plot\n- Recover\n"
+  },
+  {
+   "name": "S-Samurott-Hisui",
+   "kind": "synthetic",
+   "source": "water / dark sash",
+   "split": "select",
+   "showdown": "Samurott-Hisui @ Focus Sash\nAbility: Sharpness\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Ceaseless Edge\n- Encore\n- Sacred Sword\n- Sucker Punch\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 SpD / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Double-Edge\n- Roost\n- Earthquake\n\nHippowdon @ Sitrus Berry\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n\nGholdengo @ Air Balloon\nAbility: Good as Gold\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Make It Rain\n- Nasty Plot\n- Recover\n\nPrimarina @ Leftovers\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nGarchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Outrage\n- Rock Tomb\n"
+  },
+  {
+   "name": "S-Starmie-Mega",
+   "kind": "synthetic",
+   "source": "Mega water / psychic",
+   "split": "held-out",
+   "showdown": "Starmie @ Starminite\nAbility: Natural Cure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Aqua Jet\n- Liquidation\n- Psycho Cut\n- Flip Turn\n\nVolcarona @ Choice Scarf\nAbility: Flame Body\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nModest Nature\n- Fiery Dance\n- Bug Buzz\n- Giga Drain\n- Overheat\n\nGarchomp @ Focus Sash\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Stealth Rock\n- Dragon Tail\n- Outrage\n\nCorviknight @ Rocky Helmet\nAbility: Pressure\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nImpish Nature\n- Roost\n- U-turn\n- Iron Defense\n- Body Press\n\nLucario @ Lucarionite Z\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Dark Pulse\n- Aura Sphere\n- Vacuum Wave\n- Nasty Plot\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n"
+  },
+  {
+   "name": "S-Gyarados-Mega",
+   "kind": "synthetic",
+   "source": "Mega dragon dance",
+   "split": "select",
+   "showdown": "Gyarados @ Gyaradosite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Earthquake\n- Waterfall\n- Ice Fang\n\nGarchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Outrage\n- Rock Tomb\n\nGolisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 SpD / 32 Spe\nJolly Nature\n- Sucker Punch\n- Leech Life\n- Iron Head\n- Swords Dance\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Power Gem\n- Stealth Rock\n- Earth Power\n- Sludge Bomb\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n"
+  },
+  {
+   "name": "S-Hatterene",
+   "kind": "synthetic",
+   "source": "psychic / trick room",
+   "split": "select",
+   "showdown": "Hatterene @ Sitrus Berry\nAbility: Magic Bounce\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nBold Nature\n- Trick Room\n- Draining Kiss\n- Psychic Noise\n- Healing Wish\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 13 Def / 21 SpA\nModest Nature\n- Solar Beam\n- Dragon Pulse\n- Weather Ball\n- Roost\n\nPrimarina @ Leftovers\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Shadow Claw\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nHippowdon @ Rocky Helmet\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n"
+  },
+  {
+   "name": "S-Venusaur-Mega",
+   "kind": "synthetic",
+   "source": "Mega grass / poison",
+   "split": "held-out",
+   "showdown": "Venusaur @ Venusaurite\nAbility: Chlorophyll\nLevel: 50\nEVs: 32 HP / 24 SpD / 10 Spe\nCalm Nature\n- Synthesis\n- Earth Power\n- Sludge Bomb\n- Giga Drain\n\nCorviknight @ Rocky Helmet\nAbility: Pressure\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nImpish Nature\n- Roost\n- U-turn\n- Iron Defense\n- Body Press\n\nGarchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Outrage\n- Rock Tomb\n\nTyranitar @ Smooth Rock\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 9 Atk / 8 Def / 17 SpD\nBrave Nature\n- Stealth Rock\n- Stone Edge\n- Roar\n- Ice Beam\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nLopunny @ Lopunnite\nAbility: Limber\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Triple Axel\n- Encore\n- Swords Dance\n"
+  },
+  {
+   "name": "S-Blaziken-Mega",
+   "kind": "synthetic",
+   "source": "Mega fire / fighting",
+   "split": "select",
+   "showdown": "Blaziken @ Blazikenite\nAbility: Speed Boost\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Flare Blitz\n- Close Combat\n- Thunder Punch\n- Swords Dance\n\nBaxcalibur @ Focus Sash\nAbility: Thermal Exchange\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Ice Shard\n- Glaive Rush\n- Icicle Crash\n\nGholdengo @ Air Balloon\nAbility: Good as Gold\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Make It Rain\n- Nasty Plot\n- Recover\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 SpD / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Double-Edge\n- Roost\n- Earthquake\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Sparkling Aria\n- Encore\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Stealth Rock\n- Slack Off\n"
+  },
+  {
+   "name": "R-275NFGG1ME",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/275NFGG1ME",
+   "split": "select",
+   "showdown": "Gliscor @ Choice Band\nAbility: Hyper Cutter\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Dual Wingbeat\n- Power Whip\n- Ice Fang\n\nGolisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Spe\nAdamant Nature\n- Iron Head\n- Close Combat\n- Drill Run\n- Sucker Punch\n\nSamurott-Hisui @ Choice Scarf\nAbility: Sharpness\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Ceaseless Edge\n- Razor Shell\n- Sacred Sword\n- Flip Turn\n\nMeowscarada @ Focus Sash\nAbility: Protean\nLevel: 50\nEVs: 32 Atk / 2 Def / 32 Spe\nJolly Nature\n- Flower Trick\n- Knock Off\n- Triple Axel\n- Sucker Punch\n\nHeatran @ Assault Vest\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 13 Def / 20 SpA / 1 Spe\nModest Nature\n- Magma Storm\n- Flash Cannon\n- Earth Power\n- Power Gem\n\nDragonite @ Dragoninite\nAbility: Multiscale\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nModest Nature\n- Draco Meteor\n- Air Slash\n- Flamethrower\n- Roost\n"
+  },
+  {
+   "name": "R-28MUH914N6",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/28MUH914N6",
+   "split": "select",
+   "showdown": "Heatran @ Heatranite\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Iron Head\n- Magma Storm\n- Earth Power\n- Power Gem\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 Def / 32 Spe\nJolly Nature\n- Play Rough\n- Shadow Sneak\n- Shadow Claw\n- Swords Dance\n\nPrimarina @ Assault Vest\nAbility: Torrent\nLevel: 50\nEVs: 32 HP / 20 Def / 14 SpA\nModest Nature\n- Calm Mind\n- Moonblast\n- Sparkling Aria\n- Encore\n\nBaxcalibur @ Focus Sash\nAbility: Thermal Exchange\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 Def / 32 Spe\nAdamant Nature\n- Ice Shard\n- Glaive Rush\n- Earthquake\n- Icicle Spear\n\nMeowscarada @ Choice Scarf\nAbility: Protean\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- U-turn\n- Triple Axel\n- Flower Trick\n- Knock Off\n\nGliscor @ Toxic Orb\nAbility: Poison Heal\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nImpish Nature\n- Toxic\n- Earthquake\n- Substitute\n- Protect\n"
+  },
+  {
+   "name": "R-2CL958UUYX",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/2CL958UUYX",
+   "split": "held-out",
+   "showdown": "Grimmsnarl @ Light Clay\nAbility: Prankster\nLevel: 50\nEVs: 31 HP / 32 Def / 3 SpD\nImpish Nature\n- Spirit Break\n- Reflect\n- Light Screen\n- Taunt\n\nFalinks @ Falinksite\nAbility: Defiant\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 SpD / 32 Spe\nAdamant Nature\n- Close Combat\n- Throat Chop\n- Poison Jab\n- No Retreat\n\nHippowdon @ Rocky Helmet\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 22 Def / 12 SpD\nImpish Nature\n- Earthquake\n- Stealth Rock\n- Yawn\n- Slack Off\n\nRotom-Wash @ Choice Scarf\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 3 SpA / 31 Spe\nTimid Nature\n- Hydro Pump\n- Trick\n- Volt Switch\n- Will-O-Wisp\n\nBaxcalibur @ Life Orb\nAbility: Thermal Exchange\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 Def / 32 Spe\nJolly Nature\n- Glaive Rush\n- Swords Dance\n- Ice Shard\n- Earthquake\n\nDragonite @ Assault Vest\nAbility: Multiscale\nLevel: 50\nEVs: 13 HP / 32 Atk / 1 SpD / 20 Spe\nAdamant Nature\n- Scale Shot\n- Extreme Speed\n- Fire Punch\n- Earthquake\n"
+  },
+  {
+   "name": "R-2JMA8T756L",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/2JMA8T756L",
+   "split": "select",
+   "showdown": "Regigigas @ Choice Specs\nAbility: Slow Start\nLevel: 50\nEVs: 32 HP / 1 Def / 32 SpA / 1 Spe\nModest Nature\n- Hyper Beam\n- Thunderbolt\n- Earth Power\n- Icy Wind\n\nGliscor @ Toxic Orb\nAbility: Poison Heal\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nCareful Nature\n- Earthquake\n- Toxic\n- Protect\n- Stealth Rock\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Flamethrower\n- Dragon Pulse\n- Solar Beam\n- Air Slash\n\nRillaboom @ Choice Band\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Spe\nAdamant Nature\n- Grassy Glide\n- High Horsepower\n- Drum Beating\n- Knock Off\n\nPrimarina @ Assault Vest\nAbility: Torrent\nLevel: 50\nEVs: 32 HP / 26 Def / 7 SpA / 1 Spe\nModest Nature\n- Moonblast\n- Surf\n- Energy Ball\n- Aqua Jet\n\nGreninja @ Greninjite\nAbility: Protean\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Surf\n- Ice Beam\n- Sludge Wave\n- Water Shuriken\n"
+  },
+  {
+   "name": "R-2MN4GNCKLY",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/2MN4GNCKLY",
+   "split": "select",
+   "showdown": "Primarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 32 HP / 17 Def / 1 SpA / 9 SpD / 7 Spe\nModest Nature\n- Sparkling Aria\n- Moonblast\n- Aqua Jet\n- Encore\n\nAegislash @ Weakness Policy\nAbility: Stance Change\nLevel: 50\nEVs: 28 HP / 32 Atk / 6 Spe\nAdamant Nature\n- Poltergeist\n- Close Combat\n- Shadow Sneak\n- Swords Dance\n\nGolisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 31 HP / 32 Atk / 3 SpD\nBrave Nature\n- First Impression\n- Iron Head\n- Close Combat\n- U-turn\n\nLatios @ Choice Specs\nAbility: Levitate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Luster Purge\n- Draco Meteor\n- Surf\n- Thunderbolt\n\nGarchomp @ Garchompite Z\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Draco Meteor\n- Flamethrower\n- Dragon Pulse\n- Earth Power\n\nHeatran @ Leftovers\nAbility: Flash Fire\nLevel: 50\nEVs: 27 HP / 1 Def / 28 SpD / 10 Spe\nCalm Nature\n- Flash Cannon\n- Lava Plume\n- Earth Power\n- Metal Sound\n"
+  },
+  {
+   "name": "R-3ES0VSJDSE",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/3ES0VSJDSE",
+   "split": "held-out",
+   "showdown": "Meganium @ Meganiumite\nAbility: Overgrow\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Leaf Storm\n- Dazzling Gleam\n- Earth Power\n- Weather Ball\n\nGolisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 31 HP / 32 Atk / 3 Def\nBrave Nature\n- First Impression\n- Iron Head\n- Close Combat\n- U-turn\n\nTyranitar @ Choice Band\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Stone Edge\n- Knock Off\n- Earthquake\n- Superpower\n\nLatios @ Choice Specs\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Draco Meteor\n- Luster Purge\n- Surf\n- Psychic Noise\n\nSteelix @ Life Orb\nAbility: Sheer Force\nLevel: 50\nEVs: 29 HP / 32 Atk / 5 Def\nAdamant Nature\n- Iron Tail\n- Earthquake\n- Fire Fang\n- Ice Fang\n\nGyarados @ Expert Belt\nAbility: Intimidate\nLevel: 50\nEVs: 31 HP / 32 Atk / 3 Def\nAdamant Nature\n- Aqua Tail\n- Power Whip\n- Temper Flare\n- Avalanche\n"
+  },
+  {
+   "name": "R-3N4V9JMT4K",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/3N4V9JMT4K",
+   "split": "select",
+   "showdown": "Ditto @ Choice Scarf\nAbility: Imposter\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nSerious Nature\n- Transform\n\nGarchomp @ Life Orb\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Swords Dance\n- Earthquake\n- Rock Slide\n- Dragon Claw\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 15 HP / 20 Atk / 31 Spe\nAdamant Nature\n- Roost\n- U-turn\n- Close Combat\n- Brave Bird\n\nMeowscarada @ Focus Sash\nAbility: Protean\nLevel: 50\nEVs: 32 Atk / 2 Def / 32 Spe\nJolly Nature\n- U-turn\n- Sucker Punch\n- Flower Trick\n- Triple Axel\n\nFroslass @ Froslassite\nAbility: Snow Cloak\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Thunderbolt\n- Shadow Ball\n- Aurora Veil\n\nCorviknight @ Leftovers\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 32 Def / 2 Spe\nImpish Nature\n- Iron Defense\n- Roost\n- Iron Head\n- Body Press\n"
+  },
+  {
+   "name": "R-45G45YGQQH",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/45G45YGQQH",
+   "split": "select",
+   "showdown": "Latios @ Choice Specs\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Luster Purge\n- Mystical Fire\n- Flip Turn\n\nScizor @ Scizorite\nAbility: Technician\nLevel: 50\nEVs: 32 HP / 14 Atk / 15 SpD / 5 Spe\nAdamant Nature\n- Bullet Punch\n- U-turn\n- Close Combat\n- Roost\n\nHeatran @ Air Balloon\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 4 Def / 23 SpA / 4 SpD / 3 Spe\nModest Nature\n- Lava Plume\n- Flash Cannon\n- Earth Power\n- Dragon Pulse\n\nArboliva @ Assault Vest\nAbility: Seed Sower\nLevel: 50\nEVs: 32 HP / 27 Def / 5 SpA / 1 SpD / 1 Spe\nBold Nature\n- Giga Drain\n- Alluring Voice\n- Mirror Coat\n- Earth Power\n\nAegislash @ Weakness Policy\nAbility: Stance Change\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Spe\nAdamant Nature\n- Poltergeist\n- Shadow Sneak\n- Sacred Sword\n- King’s Shield\n\nPrimarina @ Sitrus Berry\nAbility: Liquid Voice\nLevel: 50\nEVs: 31 HP / 16 Def / 4 SpA / 14 SpD\nBold Nature\n- Psychic Noise\n- Moonblast\n- Flip Turn\n- Encore\n"
+  },
+  {
+   "name": "R-822C4APML7",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/822C4APML7",
+   "split": "held-out",
+   "showdown": "Meganium @ Meganiumite\nAbility: Overgrow\nLevel: 50\nEVs: 26 HP / 27 SpA / 13 Spe\nModest Nature\n- Solar Beam\n- Weather Ball\n- Dazzling Gleam\n- Earth Power\n\nLatias @ Focus Sash\nAbility: Levitate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Mist Ball\n- Tailwind\n- Healing Wish\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 29 HP / 32 Atk / 5 Def\nBrave Nature\n- Play Rough\n- Shadow Sneak\n- Trick Room\n- Curse\n\nHeatran @ Assault Vest\nAbility: Flash Fire\nLevel: 50\nEVs: 29 HP / 10 SpA / 14 SpD / 13 Spe\nModest Nature\n- Lava Plume\n- Flash Cannon\n- Earth Power\n- Power Gem\n\nPrimarina @ Choice Specs\nAbility: Torrent\nLevel: 50\nEVs: 32 HP / 12 Def / 9 SpA / 13 Spe\nModest Nature\n- Sparkling Aria\n- Moonblast\n- Psychic\n- Hydro Cannon\n\nAegislash @ Weakness Policy\nAbility: Stance Change\nLevel: 50\nEVs: 32 HP / 10 Atk / 24 Def\nAdamant Nature\n- Poltergeist\n- Iron Head\n- Close Combat\n- Shadow Sneak\n"
+  },
+  {
+   "name": "R-8VKS85YS9K",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/8VKS85YS9K",
+   "split": "select",
+   "showdown": "Cinderace @ Choice Scarf\nAbility: Libero\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Pyro Ball\n- High Jump Kick\n- Gunk Shot\n- U-turn\n\nGyarados @ Rocky Helmet\nAbility: Intimidate\nLevel: 50\nEVs: 31 HP / 3 Atk / 32 Def\nImpish Nature\n- Waterfall\n- Power Whip\n- Avalanche\n- Taunt\n\nLucario @ Lucarionite Z\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Dark Pulse\n- Aura Sphere\n- Steel Beam\n- Vacuum Wave\n\nScolipede @ Scolipite\nAbility: Speed Boost\nLevel: 50\nEVs: 20 HP / 14 Atk / 32 Spe\nAdamant Nature\n- Leech Life\n- Poison Jab\n- Earthquake\n- Swords Dance\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Moonblast\n- Freeze-Dry\n- Aurora Veil\n- Encore\n\nSwampert @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nCareful Nature\n- Liquidation\n- Earthquake\n- Stealth Rock\n- Yawn\n"
+  },
+  {
+   "name": "R-9CQ8RN80YF",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/9CQ8RN80YF",
+   "split": "select",
+   "showdown": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nLevel: 50\nEVs: 32 HP / 28 Def / 3 SpD / 3 Spe\nAdamant Nature\n- Earthquake\n- Dragon Tail\n- Flamethrower\n- Stealth Rock\n\nGengar @ Gengarite\nAbility: Cursed Body\nLevel: 50\nEVs: 14 HP / 1 Def / 25 SpA / 26 Spe\nTimid Nature\n- Hex\n- Sludge Wave\n- Will-O-Wisp\n- Hypnosis\n\nEmpoleon @ Assault Vest\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 15 SpA / 19 SpD\nModest Nature\n- Surf\n- Ice Beam\n- Flash Cannon\n- Flip Turn\n\nAegislash @ Weakness Policy\nAbility: Stance Change\nLevel: 50\nEVs: 32 HP / 10 Atk / 24 SpA\nQuiet Nature\n- Shadow Ball\n- Shadow Sneak\n- Iron Head\n- King’s Shield\n\nGreninja-Bond @ Greninjite\nAbility: Battle Bond\nLevel: 50\nEVs: 30 HP / 17 SpA / 2 SpD / 17 Spe\nModest Nature\n- Surf\n- Ice Beam\n- Sludge Wave\n- Water Shuriken\n\nDragonite @ Choice Band\nAbility: Multiscale\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 Def / 32 Spe\nAdamant Nature\n- Extreme Speed\n- Earthquake\n- Outrage\n- Fire Punch\n"
+  },
+  {
+   "name": "R-9SQHLTBJYJ",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/9SQHLTBJYJ",
+   "split": "held-out",
+   "showdown": "Salamence @ White Herb\nAbility: Intimidate\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Flamethrower\n- Air Slash\n- Dragon Pulse\n- Draco Meteor\n\nGarchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 Def / 32 Spe\nJolly Nature\n- Earthquake\n- Outrage\n- Rock Tomb\n- Fire Fang\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 Def / 32 Spe\nJolly Nature\n- Bullet Punch\n- Psychic Fangs\n- Earthquake\n- Ice Punch\n\nLucario @ Lucarionite Z\nAbility: Steadfast\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Steel Beam\n- Aura Sphere\n- Dark Pulse\n- Vacuum Wave\n\nArchaludon @ Sitrus Berry\nAbility: Stamina\nLevel: 50\nEVs: 30 HP / 25 SpA / 1 SpD / 10 Spe\nModest Nature\n- Thunderbolt\n- Dark Pulse\n- Draco Meteor\n- Flash Cannon\n\nPawmot @ Focus Sash\nAbility: Iron Fist\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 Def / 32 Spe\nJolly Nature\n- Double Shock\n- Ice Punch\n- Mach Punch\n- Revival Blessing\n"
+  },
+  {
+   "name": "R-BX32S8DSER",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/BX32S8DSER",
+   "split": "select",
+   "showdown": "Azumarill @ Assault Vest\nAbility: Huge Power\nLevel: 50\nEVs: 21 HP / 32 Atk / 13 Spe\nAdamant Nature\n- Play Rough\n- Aqua Jet\n- Liquidation\n- Ice Spinner\n\nLatios @ Choice Specs\nAbility: Levitate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Luster Purge\n- Thunderbolt\n- Flip Turn\n\nGolisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 31 HP / 32 Atk / 1 Def / 2 SpD\nBrave Nature\n- First Impression\n- U-turn\n- Iron Head\n- Close Combat\n\nMeganium @ Meganiumite\nAbility: Overgrow\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Solar Beam\n- Weather Ball\n- Dazzling Gleam\n- Earth Power\n\nGarchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Outrage\n- Stone Edge\n- Fire Fang\n\nGreninja @ Focus Sash\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Surf\n- Dark Pulse\n- Water Shuriken\n- Counter\n"
+  },
+  {
+   "name": "R-CGVA49PV46",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/CGVA49PV46",
+   "split": "select",
+   "showdown": "Slowking @ Life Orb\nAbility: Regenerator\nLevel: 50\nEVs: 29 HP / 2 Def / 22 SpA / 13 SpD\nQuiet Nature\n- Surf\n- Ice Beam\n- Psyshock\n- Trick Room\n\nMawile @ Mawilite\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Play Rough\n- Fire Fang\n- Knock Off\n- Sucker Punch\n\nGliscor @ Toxic Orb\nAbility: Poison Heal\nLevel: 50\nEVs: 29 HP / 6 Def / 31 SpD\nCareful Nature\n- Earthquake\n- Toxic\n- U-turn\n- Protect\n\nGreninja-Bond @ Greninjite\nAbility: Battle Bond\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hydro Pump\n- Dark Pulse\n- Ice Beam\n- Sludge Wave\n\nDragonite @ Choice Band\nAbility: Multiscale\nLevel: 50\nEVs: 9 HP / 32 Atk / 25 Spe\nAdamant Nature\n- Outrage\n- Earthquake\n- Fire Punch\n- Extreme Speed\n\nRotom-Heat @ Chesto Berry\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 13 SpA / 13 SpD / 8 Spe\nCalm Nature\n- Overheat\n- Discharge\n- Nasty Plot\n- Rest\n"
+  },
+  {
+   "name": "R-EBJA8MHWXK",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/EBJA8MHWXK",
+   "split": "held-out",
+   "showdown": "Mimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 Def / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Claw\n- Shadow Sneak\n- Wood Hammer\n\nRotom-Heat @ Rocky Helmet\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nBold Nature\n- Volt Switch\n- Overheat\n- Will-O-Wisp\n- Pain Split\n\nAegislash @ Weakness Policy\nAbility: Stance Change\nLevel: 50\nEVs: 32 HP / 32 Atk / 1 Def / 1 SpD\nBrave Nature\n- King’s Shield\n- Poltergeist\n- Shadow Sneak\n- Sacred Sword\n\nRillaboom @ Choice Band\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Spe\nAdamant Nature\n- Drum Beating\n- Grassy Glide\n- High Horsepower\n- U-turn\n\nGolisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Leech Life\n- Sucker Punch\n- Close Combat\n- Iron Head\n\nGarchomp @ Garchompite Z\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Earth Power\n- Surf\n- Stealth Rock\n"
+  },
+  {
+   "name": "R-FLWN01LTCV",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/FLWN01LTCV",
+   "split": "select",
+   "showdown": "Golisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 31 HP / 32 Atk / 3 SpD\nAdamant Nature\n- First Impression\n- Iron Head\n- Close Combat\n- U-turn\n\nLatios @ Choice Specs\nAbility: Levitate\nLevel: 50\nEVs: 20 HP / 10 Def / 4 SpA / 32 Spe\nTimid Nature\n- Luster Purge\n- Dragon Pulse\n- Thunderbolt\n- Mystical Fire\n\nCinderace @ Wide Lens\nAbility: Libero\nLevel: 50\nEVs: 32 Atk / 1 Def / 1 SpD / 32 Spe\nAdamant Nature\n- Pyro Ball\n- Gunk Shot\n- Sucker Punch\n- High Jump Kick\n\nMeowscarada @ Choice Band\nAbility: Protean\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Flower Trick\n- Triple Axel\n- Knock Off\n- Low Kick\n\nPrimarina @ Assault Vest\nAbility: Torrent\nLevel: 50\nEVs: 32 HP / 13 SpA / 21 SpD\nModest Nature\n- Sparkling Aria\n- Moonblast\n- Flip Turn\n- Aqua Jet\n\nDitto @ Red Card\nAbility: Imposter\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nSassy Nature\n- Transform\n"
+  },
+  {
+   "name": "R-HKQX8H1AHE",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/HKQX8H1AHE",
+   "split": "select",
+   "showdown": "Golisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Sucker Punch\n- Swords Dance\n- Iron Head\n- Leech Life\n\nDitto @ Choice Scarf\nAbility: Imposter\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nSerious Nature\n- Transform\n\nChandelure @ Focus Sash\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Shadow Ball\n- Energy Ball\n- Flamethrower\n- Overheat\n\nDragalge @ Dragalgite\nAbility: Poison Point\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nSassy Nature\n- Haze\n- Toxic\n- Flip Turn\n- Draco Meteor\n\nCorviknight @ Rocky Helmet\nAbility: Mirror Armor\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nImpish Nature\n- Roost\n- U-turn\n- Iron Defense\n- Body Press\n\nBellibolt @ Leftovers\nAbility: Electromorphosis\nLevel: 50\nEVs: 32 HP / 5 Def / 29 SpD\nCalm Nature\n- Parabolic Charge\n- Soak\n- Slack Off\n- Volt Switch\n"
+  },
+  {
+   "name": "R-J575UKEQ3G",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/J575UKEQ3G",
+   "split": "held-out",
+   "showdown": "Golisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- First Impression\n- Iron Head\n- Drill Run\n- U-turn\n\nRotom-Heat @ Rocky Helmet\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 19 Def / 15 SpD\nCalm Nature\n- Volt Switch\n- Will-O-Wisp\n- Pain Split\n- Overheat\n\nGoodra-Hisui @ Assault Vest\nAbility: Gooey\nLevel: 50\nEVs: 32 HP / 13 Atk / 20 Def / 1 SpA\nSassy Nature\n- Earthquake\n- Flamethrower\n- Heavy Slam\n- Draco Meteor\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 31 HP / 16 Def / 19 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Slack Off\n- Stealth Rock\n\nPrimarina @ Choice Specs\nAbility: Torrent\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Moonblast\n- Sparkling Aria\n- Energy Ball\n- Hydro Cannon\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 1 HP / 13 Atk / 20 SpA / 32 Spe\nNaive Nature\n- Double-Edge\n- Draco Meteor\n- Fire Blast\n- Dragon Dance\n"
+  },
+  {
+   "name": "R-KPVK7PKBD7",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/KPVK7PKBD7",
+   "split": "select",
+   "showdown": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nLevel: 50\nEVs: 32 HP / 32 Def / 2 Spe\nImpish Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes\n\nGengar @ Gengarite\nAbility: Cursed Body\nLevel: 50\nEVs: 26 HP / 1 Def / 13 SpA / 26 Spe\nTimid Nature\n- Hex\n- Sludge Wave\n- Will-O-Wisp\n- Hypnosis\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 10 HP / 30 Def / 26 Spe\nImpish Nature\n- Psychic Fangs\n- Ice Punch\n- Body Press\n- Iron Defense\n\nGreninja-Bond @ Focus Sash\nAbility: Battle Bond\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Ice Beam\n- Dark Pulse\n- Water Shuriken\n- Counter\n\nRillaboom @ Choice Band\nAbility: Grassy Surge\nLevel: 50\nEVs: 26 HP / 32 Atk / 8 Spe\nAdamant Nature\n- Grassy Glide\n- Superpower\n- Drum Beating\n- U-turn\n\nBasculegion @ Assault Vest\nAbility: Adaptability\nLevel: 50\nEVs: 18 HP / 32 Atk / 16 Spe\nAdamant Nature\n- Wave Crash\n- Last Respects\n- Aqua Jet\n- Icy Wind\n"
+  },
+  {
+   "name": "R-KVUKUN7PWE",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/KVUKUN7PWE",
+   "split": "select",
+   "showdown": "Golisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 29 HP / 32 Atk / 5 Spe\nAdamant Nature\n- Leech Life\n- Aqua Jet\n- Sucker Punch\n- Swords Dance\n\nLatios @ Choice Specs\nAbility: Levitate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Luster Purge\n- Trick\n- Flip Turn\n\nHeatran @ Air Balloon\nAbility: Flash Fire\nLevel: 50\nEVs: 31 HP / 13 SpA / 22 Spe\nTimid Nature\n- Magma Storm\n- Earth Power\n- Stealth Rock\n- Taunt\n\nArchaludon @ Wide Lens\nAbility: Sturdy\nLevel: 50\nEVs: 10 HP / 25 SpA / 11 SpD / 20 Spe\nModest Nature\n- Draco Meteor\n- Steel Beam\n- Thunder Wave\n- Stealth Rock\n\nBasculegion @ Life Orb\nAbility: Adaptability\nLevel: 50\nEVs: 4 HP / 32 Atk / 6 Def / 24 Spe\nAdamant Nature\n- Last Respects\n- Aqua Jet\n- Substitute\n- Agility\n\nDitto @ Red Card\nAbility: Imposter\nLevel: 50\nEVs: 32 HP / 32 SpD\nSassy Nature\n- Transform\n"
+  },
+  {
+   "name": "R-LDXCTCBUQS",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/LDXCTCBUQS",
+   "split": "held-out",
+   "showdown": "Heatran @ Assault Vest\nAbility: Flash Fire\nLevel: 50\nEVs: 25 HP / 20 SpA / 21 Spe\nModest Nature\n- Flamethrower\n- Flash Cannon\n- Earth Power\n- Power Gem\n\nClefable @ Clefablite\nAbility: Unaware\nLevel: 50\nEVs: 27 HP / 1 Def / 25 SpA / 13 Spe\nModest Nature\n- Moonblast\n- Encore\n- Flamethrower\n- Moonlight\n\nMimikyu @ Spell Tag\nAbility: Disguise\nLevel: 50\nEVs: 28 HP / 30 Atk / 5 Def / 3 Spe\nAdamant Nature\n- Play Rough\n- Shadow Claw\n- Swords Dance\n- Shadow Sneak\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Last Respects\n- Wave Crash\n- Aqua Jet\n- Endeavor\n\nBlastoise @ Blastoisinite\nAbility: Rain Dish\nLevel: 50\nEVs: 19 HP / 32 SpA / 15 Spe\nModest Nature\n- Water Spout\n- Dark Pulse\n- Aura Sphere\n- Mirror Coat\n\nGarchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Outrage\n- Earthquake\n- Fire Fang\n- Rock Slide\n"
+  },
+  {
+   "name": "R-P4QEDY86Y0",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/P4QEDY86Y0",
+   "split": "select",
+   "showdown": "Dragonite @ Weakness Policy\nAbility: Multiscale\nLevel: 50\nEVs: 31 HP / 32 Atk / 3 Spe\nAdamant Nature\n- Ice Spinner\n- Thunder Punch\n- Earthquake\n- Aqua Jet\n\nHippowdon @ Rocky Helmet\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nImpish Nature\n- Earthquake\n- Yawn\n- Slack Off\n- Protect\n\nGreninja-Bond @ Focus Sash\nAbility: Battle Bond\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nMild Nature\n- Sludge Wave\n- Dark Pulse\n- Water Shuriken\n- Counter\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 4 HP / 1 Atk / 32 Def / 29 Spe\nJolly Nature\n- Psychic Fangs\n- Iron Defense\n- Grass Knot\n- Body Press\n\nHeatran @ Air Balloon\nAbility: Flash Fire\nLevel: 50\nEVs: 31 HP / 2 SpA / 4 SpD / 29 Spe\nTimid Nature\n- Lava Plume\n- Taunt\n- Rock Tomb\n- Stealth Rock\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 Def / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n- Curse\n"
+  },
+  {
+   "name": "R-QQBN18KY0E",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/QQBN18KY0E",
+   "split": "select",
+   "showdown": "Charizard @ Charizardite X\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Flare Blitz\n- Outrage\n- Flame Charge\n- Swords Dance\n\nMamoswine @ Focus Sash\nAbility: Oblivious\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Icicle Spear\n- Endeavor\n- Ice Shard\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 29 HP / 32 Atk / 5 Def\nAdamant Nature\n- Play Rough\n- Wood Hammer\n- Shadow Sneak\n- Swords Dance\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 32 HP / 6 Def / 14 SpA / 14 Spe\nModest Nature\n- Sparkling Aria\n- Moonblast\n- Aqua Jet\n- Encore\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 14 HP / 20 Def / 32 Spe\nJolly Nature\n- Psychic Fangs\n- Ice Punch\n- Body Press\n- Iron Defense\n\nDragonite @ Weakness Policy\nAbility: Multiscale\nLevel: 50\nEVs: 31 HP / 32 Atk / 1 SpD / 2 Spe\nAdamant Nature\n- Scale Shot\n- Earthquake\n- Thunder Punch\n- Extreme Speed\n"
+  },
+  {
+   "name": "R-RNSNVV1W2W",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/RNSNVV1W2W",
+   "split": "held-out",
+   "showdown": "Dragalge @ Dragalgite\nAbility: Poison Point\nLevel: 50\nEVs: 31 HP / 8 Def / 9 SpA / 18 SpD\nSassy Nature\n- Toxic\n- Toxic Spikes\n- Draco Meteor\n- Flip Turn\n\nCorviknight @ Rocky Helmet\nAbility: Pressure\nLevel: 50\nEVs: 32 HP / 1 Atk / 23 Def / 10 SpD\nRelaxed Nature\n- Roost\n- Defog\n- U-turn\n- Iron Head\n\nSamurott-Hisui @ Assault Vest\nAbility: Sharpness\nLevel: 50\nEVs: 28 HP / 13 Atk / 2 Def / 15 SpD / 8 Spe\nAdamant Nature\n- Ceaseless Edge\n- Sacred Sword\n- Sucker Punch\n- Flip Turn\n\nMeganium @ Meganiumite\nAbility: Leaf Guard\nLevel: 50\nEVs: 30 HP / 21 SpA / 15 Spe\nModest Nature\n- Giga Drain\n- Dazzling Gleam\n- Weather Ball\n- Earth Power\n\nDitto @ Choice Scarf\nAbility: Imposter\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nSassy Nature\n- Transform\n\nDondozo @ Chesto Berry\nAbility: Unaware\nLevel: 50\nEVs: 32 HP / 29 Def / 5 SpD\nCareful Nature\n- Avalanche\n- Earthquake\n- Curse\n- Rest\n"
+  },
+  {
+   "name": "R-SQGH44D7D1",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/SQGH44D7D1",
+   "split": "select",
+   "showdown": "Mawile @ Mawilite\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Play Rough\n- Fire Fang\n- Brick Break\n- Sucker Punch\n\nLatias @ Focus Sash\nAbility: Levitate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Draco Meteor\n- Mist Ball\n- Thunderbolt\n- Healing Wish\n\nMeowscarada @ Life Orb\nAbility: Protean\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nNaughty Nature\n- Foul Play\n- Triple Axel\n- Thunder Punch\n- Low Kick\n\nMimikyu @ Fairy Feather\nAbility: Disguise\nLevel: 50\nEVs: 28 HP / 32 Atk / 6 Def\nBrave Nature\n- Play Rough\n- Shadow Sneak\n- Trick Room\n- Curse\n\nPrimarina @ Choice Specs\nAbility: Torrent\nLevel: 50\nEVs: 32 HP / 12 Def / 9 SpA / 13 Spe\nModest Nature\n- Sparkling Aria\n- Moonblast\n- Psychic\n- Hydro Cannon\n\nBasculegion @ Choice Scarf\nAbility: Adaptability\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Wave Crash\n- Last Respects\n- Flip Turn\n- Aqua Jet\n"
+  },
+  {
+   "name": "R-VJWS818D63",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/VJWS818D63",
+   "split": "select",
+   "showdown": "Scovillain @ Scovillainite\nAbility: Moody\nLevel: 50\nEVs: 16 HP / 32 Def / 18 SpD\nBold Nature\n- Leech Seed\n- Giga Drain\n- Flamethrower\n- Protect\n\nIndeedee @ Terrain Extender\nAbility: Psychic Surge\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Encore\n- Expanding Force\n- Future Sight\n- Mystical Fire\n\nPrimarina @ Sitrus Berry\nAbility: Liquid Voice\nLevel: 50\nEVs: 22 HP / 32 Def / 2 SpA / 10 SpD\nBold Nature\n- Encore\n- Calm Mind\n- Psychic Noise\n- Moonblast\n\nKleavor @ Focus Sash\nAbility: Sharpness\nLevel: 50\nEVs: 32 Atk / 2 Def / 32 Spe\nJolly Nature\n- Quick Attack\n- Brick Break\n- Tailwind\n- Stone Axe\n\nBasculegion @ Choice Scarf\nAbility: Adaptability\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Aqua Jet\n- Flip Turn\n- Wave Crash\n- Last Respects\n\nArchaludon @ Scope Lens\nAbility: Sturdy\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Focus Energy\n- Aura Sphere\n- Dark Pulse\n- Draco Meteor\n"
+  },
+  {
+   "name": "R-W5B0H3JNR4",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/W5B0H3JNR4",
+   "split": "held-out",
+   "showdown": "Volcarona @ Sitrus Berry\nAbility: Flame Body\nLevel: 50\nEVs: 32 HP / 23 Def / 11 Spe\nTimid Nature\n- Fiery Dance\n- Giga Drain\n- Quiver Dance\n- Morning Sun\n\nLatias @ Latiasite\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 19 Def / 15 Spe\nTimid Nature\n- Stored Power\n- Aura Sphere\n- Calm Mind\n- Recover\n\nHippowdon @ Rocky Helmet\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nImpish Nature\n- Earthquake\n- Whirlwind\n- Stealth Rock\n- Slack Off\n\nGyarados @ Gyaradosite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Waterfall\n- Power Whip\n- Dragon Dance\n- Taunt\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Shadow Sneak\n- Play Rough\n- Swords Dance\n- Shadow Claw\n\nGoodra-Hisui @ Assault Vest\nAbility: Sap Sipper\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nSassy Nature\n- Thunderbolt\n- Flamethrower\n- Draco Meteor\n- Acid Spray\n"
+  },
+  {
+   "name": "R-W6TWWQU76C",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/W6TWWQU76C",
+   "split": "select",
+   "showdown": "Gyarados @ Rocky Helmet\nAbility: Moxie\nLevel: 50\nEVs: 1 HP / 32 Atk / 1 Def / 32 Spe\nJolly Nature\n- Waterfall\n- Earthquake\n- Dragon Dance\n- Ice Fang\n\nLucario @ Lucarionite Z\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Flash Cannon\n- Aura Sphere\n- Dark Pulse\n- Vacuum Wave\n\nArchaludon @ Leftovers\nAbility: Stamina\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Thunderbolt\n- Flash Cannon\n- Draco Meteor\n- Stealth Rock\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Will-O-Wisp\n- Wood Hammer\n\nPrimarina @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 30 HP / 32 SpA / 4 Spe\nModest Nature\n- Moonblast\n- Sparkling Aria\n- Aqua Jet\n- Encore\n\nTyranitar @ Tyranitarite\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Knock Off\n- Earthquake\n- Rock Slide\n- Ice Punch\n"
+  },
+  {
+   "name": "R-WN8ERSKM4B",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/WN8ERSKM4B",
+   "split": "select",
+   "showdown": "Garchomp @ Sitrus Berry\nAbility: Rough Skin\nLevel: 50\nEVs: 32 HP / 4 Atk / 25 Def / 3 SpD / 2 Spe\nImpish Nature\n- Stealth Rock\n- Earthquake\n- Dragon Tail\n- Rock Tomb\n\nVenusaur @ Venusaurite\nAbility: Chlorophyll\nLevel: 50\nEVs: 32 HP / 14 Def / 8 SpA / 12 Spe\nModest Nature\n- Sludge Bomb\n- Giga Drain\n- Earth Power\n- Synthesis\n\nCinderace @ Focus Sash\nAbility: Libero\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Pyro Ball\n- High Jump Kick\n- Gunk Shot\n- Sucker Punch\n\nClefable @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 32 HP / 27 Def / 5 SpD / 2 Spe\nBold Nature\n- Moonblast\n- Flamethrower\n- Moonlight\n- Cosmic Power\n\nPrimarina @ Assault Vest\nAbility: Torrent\nLevel: 50\nEVs: 32 HP / 9 Def / 24 SpA / 1 Spe\nModest Nature\n- Sparkling Aria\n- Moonblast\n- Aqua Jet\n- Flip Turn\n\nGolisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nBrave Nature\n- First Impression\n- Iron Head\n- Sucker Punch\n- U-turn\n"
+  },
+  {
+   "name": "R-YPPBQLFPNJ",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/YPPBQLFPNJ",
+   "split": "held-out",
+   "showdown": "Golisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- First Impression\n- Iron Head\n- Drill Run\n- Sucker Punch\n\nMimikyu @ Rocky Helmet\nAbility: Disguise\nLevel: 50\nEVs: 31 HP / 3 Atk / 32 Def\nImpish Nature\n- Play Rough\n- Shadow Sneak\n- Curse\n- Endure\n\nGoodra-Hisui @ Assault Vest\nAbility: Gooey\nLevel: 50\nEVs: 32 HP / 13 Atk / 20 Def / 1 SpA\nSassy Nature\n- Earthquake\n- Flamethrower\n- Heavy Slam\n- Draco Meteor\n\nHippowdon @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nCareful Nature\n- Earthquake\n- Yawn\n- Slack Off\n- Stealth Rock\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Shadow Ball\n- Make It Rain\n- Thunderbolt\n- Trick\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 5 HP / 13 Atk / 3 Def / 20 SpA / 25 Spe\nNaive Nature\n- Double-Edge\n- Draco Meteor\n- Fire Blast\n- Dragon Dance\n"
+  },
+  {
+   "name": "R-ZZGGAZ1477",
+   "kind": "real",
+   "source": "https://op.gg/pokemon-champions/replica-teams/ZZGGAZ1477",
+   "split": "select",
+   "showdown": "Beedrill @ Beedrillite\nAbility: Swarm\nLevel: 50\nEVs: 26 HP / 32 Atk / 8 Spe\nAdamant Nature\n- Poison Jab\n- Drill Run\n- Knock Off\n- U-turn\n\nMaushold @ King’s Rock\nAbility: Technician\nLevel: 50\nEVs: 7 HP / 32 Atk / 27 Spe\nJolly Nature\n- Population Bomb\n- Bite\n- Encore\n- Tidy Up\n\nClawitzer @ Life Orb\nAbility: Mega Launcher\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 Spe\nModest Nature\n- Hydro Pump\n- Aura Sphere\n- Dark Pulse\n- Dragon Pulse\n\nAegislash @ Leftovers\nAbility: Stance Change\nLevel: 50\nEVs: 32 HP / 32 Atk\nBrave Nature\n- Poltergeist\n- Sacred Sword\n- Shadow Sneak\n- King’s Shield\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 5 HP / 32 SpA / 29 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Moonblast\n- Freeze-Dry\n\nDragonite @ Dragoninite\nAbility: Multiscale\nLevel: 50\nEVs: 32 HP / 1 Def / 32 SpA / 1 Spe\nModest Nature\n- Draco Meteor\n- Fire Blast\n- Roost\n- Extreme Speed\n"
+  }
+ ],
+ "rejected": []
+}

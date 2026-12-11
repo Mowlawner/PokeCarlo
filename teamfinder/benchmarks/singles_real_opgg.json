@@ -1,0 +1,3767 @@
+{
+ "J575UKEQ3G": [
+  {
+   "species": "Golisopod",
+   "item": "Golisopite",
+   "ability": "Emergency Exit",
+   "nature": "Adamant",
+   "moves": [
+    "First Impression",
+    "Iron Head",
+    "Drill Run",
+    "U-turn"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 2,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Heat Rotom",
+   "item": "Rocky Helmet",
+   "ability": "Levitate",
+   "nature": "Calm",
+   "moves": [
+    "Volt Switch",
+    "Will-O-Wisp",
+    "Pain Split",
+    "Overheat"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 15,
+    "def": 19,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Hisuian Goodra",
+   "item": "Assault Vest",
+   "ability": "Gooey",
+   "nature": "Sassy",
+   "moves": [
+    "Earthquake",
+    "Flamethrower",
+    "Heavy Slam",
+    "Draco Meteor"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 1,
+    "atk": 13,
+    "spd": 0,
+    "def": 20,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Hippowdon",
+   "item": "Leftovers",
+   "ability": "Sand Stream",
+   "nature": "Impish",
+   "moves": [
+    "Earthquake",
+    "Yawn",
+    "Slack Off",
+    "Stealth Rock"
+   ],
+   "sp": {
+    "hp": 31,
+    "spa": 0,
+    "atk": 0,
+    "spd": 19,
+    "def": 16,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Primarina",
+   "item": "Choice Specs",
+   "ability": "Torrent",
+   "nature": "Modest",
+   "moves": [
+    "Moonblast",
+    "Sparkling Aria",
+    "Energy Ball",
+    "Hydro Cannon"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 2,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Salamence",
+   "item": "Salamencite",
+   "ability": "Intimidate",
+   "nature": "Naive",
+   "moves": [
+    "Double-Edge",
+    "Draco Meteor",
+    "Fire Blast",
+    "Dragon Dance"
+   ],
+   "sp": {
+    "hp": 1,
+    "spa": 20,
+    "atk": 13,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  }
+ ],
+ "2JMA8T756L": [
+  {
+   "species": "Regigigas",
+   "item": "Choice Specs",
+   "ability": "Slow Start",
+   "nature": "Modest",
+   "moves": [
+    "Hyper Beam",
+    "Thunderbolt",
+    "Earth Power",
+    "Icy Wind"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 1,
+    "spe": 1
+   }
+  },
+  {
+   "species": "Gliscor",
+   "item": "Toxic Orb",
+   "ability": "Poison Heal",
+   "nature": "Careful",
+   "moves": [
+    "Earthquake",
+    "Toxic",
+    "Protect",
+    "Stealth Rock"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 32,
+    "def": 2,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Charizard",
+   "item": "Charizardite Y",
+   "ability": "Blaze",
+   "nature": "Timid",
+   "moves": [
+    "Flamethrower",
+    "Dragon Pulse",
+    "Solar Beam",
+    "Air Slash"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Rillaboom",
+   "item": "Choice Band",
+   "ability": "Grassy Surge",
+   "nature": "Adamant",
+   "moves": [
+    "Grassy Glide",
+    "High Horsepower",
+    "Drum Beating",
+    "Knock Off"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 2
+   }
+  },
+  {
+   "species": "Primarina",
+   "item": "Assault Vest",
+   "ability": "Torrent",
+   "nature": "Modest",
+   "moves": [
+    "Moonblast",
+    "Surf",
+    "Energy Ball",
+    "Aqua Jet"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 7,
+    "atk": 0,
+    "spd": 0,
+    "def": 26,
+    "spe": 1
+   }
+  },
+  {
+   "species": "Greninja",
+   "item": "Greninjite",
+   "ability": "Protean",
+   "nature": "Timid",
+   "moves": [
+    "Surf",
+    "Ice Beam",
+    "Sludge Wave",
+    "Water Shuriken"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  }
+ ],
+ "BX32S8DSER": [
+  {
+   "species": "Azumarill",
+   "item": "Assault Vest",
+   "ability": "Huge Power",
+   "nature": "Adamant",
+   "moves": [
+    "Play Rough",
+    "Aqua Jet",
+    "Liquidation",
+    "Ice Spinner"
+   ],
+   "sp": {
+    "hp": 21,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 13
+   }
+  },
+  {
+   "species": "Latios",
+   "item": "Choice Specs",
+   "ability": "Levitate",
+   "nature": "Timid",
+   "moves": [
+    "Draco Meteor",
+    "Luster Purge",
+    "Thunderbolt",
+    "Flip Turn"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Golisopod",
+   "item": "Golisopite",
+   "ability": "Emergency Exit",
+   "nature": "Brave",
+   "moves": [
+    "First Impression",
+    "U-turn",
+    "Iron Head",
+    "Close Combat"
+   ],
+   "sp": {
+    "hp": 31,
+    "spa": 0,
+    "atk": 32,
+    "spd": 2,
+    "def": 1,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Meganium",
+   "item": "Meganiumite",
+   "ability": "Overgrow",
+   "nature": "Modest",
+   "moves": [
+    "Solar Beam",
+    "Weather Ball",
+    "Dazzling Gleam",
+    "Earth Power"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Garchomp",
+   "item": "Choice Scarf",
+   "ability": "Rough Skin",
+   "nature": "Adamant",
+   "moves": [
+    "Earthquake",
+    "Outrage",
+    "Stone Edge",
+    "Fire Fang"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Greninja",
+   "item": "Focus Sash",
+   "ability": "Torrent",
+   "nature": "Modest",
+   "moves": [
+    "Surf",
+    "Dark Pulse",
+    "Water Shuriken",
+    "Counter"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  }
+ ],
+ "45G45YGQQH": [
+  {
+   "species": "Latios",
+   "item": "Choice Specs",
+   "ability": "Levitate",
+   "nature": "Timid",
+   "moves": [
+    "Draco Meteor",
+    "Luster Purge",
+    "Mystical Fire",
+    "Flip Turn"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 2,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Scizor",
+   "item": "Scizorite",
+   "ability": "Technician",
+   "nature": "Adamant",
+   "moves": [
+    "Bullet Punch",
+    "U-turn",
+    "Close Combat",
+    "Roost"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 14,
+    "spd": 15,
+    "def": 0,
+    "spe": 5
+   }
+  },
+  {
+   "species": "Heatran",
+   "item": "Air Balloon",
+   "ability": "Flash Fire",
+   "nature": "Modest",
+   "moves": [
+    "Lava Plume",
+    "Flash Cannon",
+    "Earth Power",
+    "Dragon Pulse"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 23,
+    "atk": 0,
+    "spd": 4,
+    "def": 4,
+    "spe": 3
+   }
+  },
+  {
+   "species": "Arboliva",
+   "item": "Assault Vest",
+   "ability": "Seed Sower",
+   "nature": "Bold",
+   "moves": [
+    "Giga Drain",
+    "Alluring Voice",
+    "Mirror Coat",
+    "Earth Power"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 5,
+    "atk": 0,
+    "spd": 1,
+    "def": 27,
+    "spe": 1
+   }
+  },
+  {
+   "species": "Aegislash (Shield Forme)",
+   "item": "Weakness Policy",
+   "ability": "Stance Change",
+   "nature": "Adamant",
+   "moves": [
+    "Poltergeist",
+    "Shadow Sneak",
+    "Sacred Sword",
+    "King\u2019s Shield"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 2
+   }
+  },
+  {
+   "species": "Primarina",
+   "item": "Sitrus Berry",
+   "ability": "Liquid Voice",
+   "nature": "Bold",
+   "moves": [
+    "Psychic Noise",
+    "Moonblast",
+    "Flip Turn",
+    "Encore"
+   ],
+   "sp": {
+    "hp": 31,
+    "spa": 4,
+    "atk": 0,
+    "spd": 14,
+    "def": 16,
+    "spe": 0
+   }
+  }
+ ],
+ "275NFGG1ME": [
+  {
+   "species": "Gliscor",
+   "item": "Choice Band",
+   "ability": "Hyper Cutter",
+   "nature": "Adamant",
+   "moves": [
+    "Earthquake",
+    "Dual Wingbeat",
+    "Power Whip",
+    "Ice Fang"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Golisopod",
+   "item": "Golisopite",
+   "ability": "Emergency Exit",
+   "nature": "Adamant",
+   "moves": [
+    "Iron Head",
+    "Close Combat",
+    "Drill Run",
+    "Sucker Punch"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 2
+   }
+  },
+  {
+   "species": "Hisuian Samurott",
+   "item": "Choice Scarf",
+   "ability": "Sharpness",
+   "nature": "Adamant",
+   "moves": [
+    "Ceaseless Edge",
+    "Razor Shell",
+    "Sacred Sword",
+    "Flip Turn"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 2,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Meowscarada",
+   "item": "Focus Sash",
+   "ability": "Protean",
+   "nature": "Jolly",
+   "moves": [
+    "Flower Trick",
+    "Knock Off",
+    "Triple Axel",
+    "Sucker Punch"
+   ],
+   "sp": {
+    "hp": 0,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 2,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Heatran",
+   "item": "Assault Vest",
+   "ability": "Flash Fire",
+   "nature": "Modest",
+   "moves": [
+    "Magma Storm",
+    "Flash Cannon",
+    "Earth Power",
+    "Power Gem"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 20,
+    "atk": 0,
+    "spd": 0,
+    "def": 13,
+    "spe": 1
+   }
+  },
+  {
+   "species": "Dragonite",
+   "item": "Dragoninite",
+   "ability": "Multiscale",
+   "nature": "Modest",
+   "moves": [
+    "Draco Meteor",
+    "Air Slash",
+    "Flamethrower",
+    "Roost"
+   ],
+   "sp": {
+    "hp": 1,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 1,
+    "spe": 32
+   }
+  }
+ ],
+ "YPPBQLFPNJ": [
+  {
+   "species": "Golisopod",
+   "item": "Golisopite",
+   "ability": "Emergency Exit",
+   "nature": "Adamant",
+   "moves": [
+    "First Impression",
+    "Iron Head",
+    "Drill Run",
+    "Sucker Punch"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 2,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Mimikyu",
+   "item": "Rocky Helmet",
+   "ability": "Disguise",
+   "nature": "Impish",
+   "moves": [
+    "Play Rough",
+    "Shadow Sneak",
+    "Curse",
+    "Endure"
+   ],
+   "sp": {
+    "hp": 31,
+    "spa": 0,
+    "atk": 3,
+    "spd": 0,
+    "def": 32,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Hisuian Goodra",
+   "item": "Assault Vest",
+   "ability": "Gooey",
+   "nature": "Sassy",
+   "moves": [
+    "Earthquake",
+    "Flamethrower",
+    "Heavy Slam",
+    "Draco Meteor"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 1,
+    "atk": 13,
+    "spd": 0,
+    "def": 20,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Hippowdon",
+   "item": "Leftovers",
+   "ability": "Sand Stream",
+   "nature": "Careful",
+   "moves": [
+    "Earthquake",
+    "Yawn",
+    "Slack Off",
+    "Stealth Rock"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 32,
+    "def": 2,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Gholdengo",
+   "item": "Choice Specs",
+   "ability": "Good as Gold",
+   "nature": "Modest",
+   "moves": [
+    "Shadow Ball",
+    "Make It Rain",
+    "Thunderbolt",
+    "Trick"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Salamence",
+   "item": "Salamencite",
+   "ability": "Intimidate",
+   "nature": "Naive",
+   "moves": [
+    "Double-Edge",
+    "Draco Meteor",
+    "Fire Blast",
+    "Dragon Dance"
+   ],
+   "sp": {
+    "hp": 5,
+    "spa": 20,
+    "atk": 13,
+    "spd": 0,
+    "def": 3,
+    "spe": 25
+   }
+  }
+ ],
+ "QQBN18KY0E": [
+  {
+   "species": "Charizard",
+   "item": "Charizardite X",
+   "ability": "Blaze",
+   "nature": "Adamant",
+   "moves": [
+    "Flare Blitz",
+    "Outrage",
+    "Flame Charge",
+    "Swords Dance"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Mamoswine",
+   "item": "Focus Sash",
+   "ability": "Oblivious",
+   "nature": "Adamant",
+   "moves": [
+    "Earthquake",
+    "Icicle Spear",
+    "Endeavor",
+    "Ice Shard"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Mimikyu",
+   "item": "Life Orb",
+   "ability": "Disguise",
+   "nature": "Adamant",
+   "moves": [
+    "Play Rough",
+    "Wood Hammer",
+    "Shadow Sneak",
+    "Swords Dance"
+   ],
+   "sp": {
+    "hp": 29,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 5,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Primarina",
+   "item": "Sitrus Berry",
+   "ability": "Torrent",
+   "nature": "Modest",
+   "moves": [
+    "Sparkling Aria",
+    "Moonblast",
+    "Aqua Jet",
+    "Encore"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 14,
+    "atk": 0,
+    "spd": 0,
+    "def": 6,
+    "spe": 14
+   }
+  },
+  {
+   "species": "Metagross",
+   "item": "Metagrossite",
+   "ability": "Clear Body",
+   "nature": "Jolly",
+   "moves": [
+    "Psychic Fangs",
+    "Ice Punch",
+    "Body Press",
+    "Iron Defense"
+   ],
+   "sp": {
+    "hp": 14,
+    "spa": 0,
+    "atk": 0,
+    "spd": 0,
+    "def": 20,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Dragonite",
+   "item": "Weakness Policy",
+   "ability": "Multiscale",
+   "nature": "Adamant",
+   "moves": [
+    "Scale Shot",
+    "Earthquake",
+    "Thunder Punch",
+    "Extreme Speed"
+   ],
+   "sp": {
+    "hp": 31,
+    "spa": 0,
+    "atk": 32,
+    "spd": 1,
+    "def": 0,
+    "spe": 2
+   }
+  }
+ ],
+ "3ES0VSJDSE": [
+  {
+   "species": "Meganium",
+   "item": "Meganiumite",
+   "ability": "Overgrow",
+   "nature": "Modest",
+   "moves": [
+    "Leaf Storm",
+    "Dazzling Gleam",
+    "Earth Power",
+    "Weather Ball"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 2,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Golisopod",
+   "item": "Golisopite",
+   "ability": "Emergency Exit",
+   "nature": "Brave",
+   "moves": [
+    "First Impression",
+    "Iron Head",
+    "Close Combat",
+    "U-turn"
+   ],
+   "sp": {
+    "hp": 31,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 3,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Tyranitar",
+   "item": "Choice Band",
+   "ability": "Sand Stream",
+   "nature": "Adamant",
+   "moves": [
+    "Stone Edge",
+    "Knock Off",
+    "Earthquake",
+    "Superpower"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 2,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Latios",
+   "item": "Choice Specs",
+   "ability": "Levitate",
+   "nature": "Modest",
+   "moves": [
+    "Draco Meteor",
+    "Luster Purge",
+    "Surf",
+    "Psychic Noise"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 2,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Steelix",
+   "item": "Life Orb",
+   "ability": "Sheer Force",
+   "nature": "Adamant",
+   "moves": [
+    "Iron Tail",
+    "Earthquake",
+    "Fire Fang",
+    "Ice Fang"
+   ],
+   "sp": {
+    "hp": 29,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 5,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Gyarados",
+   "item": "Expert Belt",
+   "ability": "Intimidate",
+   "nature": "Adamant",
+   "moves": [
+    "Aqua Tail",
+    "Power Whip",
+    "Temper Flare",
+    "Avalanche"
+   ],
+   "sp": {
+    "hp": 31,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 3,
+    "spe": 0
+   }
+  }
+ ],
+ "CGVA49PV46": [
+  {
+   "species": "Slowking",
+   "item": "Life Orb",
+   "ability": "Regenerator",
+   "nature": "Quiet",
+   "moves": [
+    "Surf",
+    "Ice Beam",
+    "Psyshock",
+    "Trick Room"
+   ],
+   "sp": {
+    "hp": 29,
+    "spa": 22,
+    "atk": 0,
+    "spd": 13,
+    "def": 2,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Mawile",
+   "item": "Mawilite",
+   "ability": "Intimidate",
+   "nature": "Adamant",
+   "moves": [
+    "Play Rough",
+    "Fire Fang",
+    "Knock Off",
+    "Sucker Punch"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 2,
+    "def": 0,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Gliscor",
+   "item": "Toxic Orb",
+   "ability": "Poison Heal",
+   "nature": "Careful",
+   "moves": [
+    "Earthquake",
+    "Toxic",
+    "U-turn",
+    "Protect"
+   ],
+   "sp": {
+    "hp": 29,
+    "spa": 0,
+    "atk": 0,
+    "spd": 31,
+    "def": 6,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Greninja (Battle Bond)",
+   "item": "Greninjite",
+   "ability": "Battle Bond",
+   "nature": "Modest",
+   "moves": [
+    "Hydro Pump",
+    "Dark Pulse",
+    "Ice Beam",
+    "Sludge Wave"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Dragonite",
+   "item": "Choice Band",
+   "ability": "Multiscale",
+   "nature": "Adamant",
+   "moves": [
+    "Outrage",
+    "Earthquake",
+    "Fire Punch",
+    "Extreme Speed"
+   ],
+   "sp": {
+    "hp": 9,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 25
+   }
+  },
+  {
+   "species": "Heat Rotom",
+   "item": "Chesto Berry",
+   "ability": "Levitate",
+   "nature": "Calm",
+   "moves": [
+    "Overheat",
+    "Discharge",
+    "Nasty Plot",
+    "Rest"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 13,
+    "atk": 0,
+    "spd": 13,
+    "def": 0,
+    "spe": 8
+   }
+  }
+ ],
+ "KPVK7PKBD7": [
+  {
+   "species": "Garchomp",
+   "item": "Rocky Helmet",
+   "ability": "Rough Skin",
+   "nature": "Impish",
+   "moves": [
+    "Earthquake",
+    "Dragon Tail",
+    "Stealth Rock",
+    "Spikes"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 0,
+    "def": 32,
+    "spe": 2
+   }
+  },
+  {
+   "species": "Gengar",
+   "item": "Gengarite",
+   "ability": "Cursed Body",
+   "nature": "Timid",
+   "moves": [
+    "Hex",
+    "Sludge Wave",
+    "Will-O-Wisp",
+    "Hypnosis"
+   ],
+   "sp": {
+    "hp": 26,
+    "spa": 13,
+    "atk": 0,
+    "spd": 0,
+    "def": 1,
+    "spe": 26
+   }
+  },
+  {
+   "species": "Metagross",
+   "item": "Metagrossite",
+   "ability": "Clear Body",
+   "nature": "Impish",
+   "moves": [
+    "Psychic Fangs",
+    "Ice Punch",
+    "Body Press",
+    "Iron Defense"
+   ],
+   "sp": {
+    "hp": 10,
+    "spa": 0,
+    "atk": 0,
+    "spd": 0,
+    "def": 30,
+    "spe": 26
+   }
+  },
+  {
+   "species": "Greninja (Battle Bond)",
+   "item": "Focus Sash",
+   "ability": "Battle Bond",
+   "nature": "Timid",
+   "moves": [
+    "Ice Beam",
+    "Dark Pulse",
+    "Water Shuriken",
+    "Counter"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Rillaboom",
+   "item": "Choice Band",
+   "ability": "Grassy Surge",
+   "nature": "Adamant",
+   "moves": [
+    "Grassy Glide",
+    "Superpower",
+    "Drum Beating",
+    "U-turn"
+   ],
+   "sp": {
+    "hp": 26,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 8
+   }
+  },
+  {
+   "species": "Basculegion (Male)",
+   "item": "Assault Vest",
+   "ability": "Adaptability",
+   "nature": "Adamant",
+   "moves": [
+    "Wave Crash",
+    "Last Respects",
+    "Aqua Jet",
+    "Icy Wind"
+   ],
+   "sp": {
+    "hp": 18,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 16
+   }
+  }
+ ],
+ "FLWN01LTCV": [
+  {
+   "species": "Golisopod",
+   "item": "Golisopite",
+   "ability": "Emergency Exit",
+   "nature": "Adamant",
+   "moves": [
+    "First Impression",
+    "Iron Head",
+    "Close Combat",
+    "U-turn"
+   ],
+   "sp": {
+    "hp": 31,
+    "spa": 0,
+    "atk": 32,
+    "spd": 3,
+    "def": 0,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Latios",
+   "item": "Choice Specs",
+   "ability": "Levitate",
+   "nature": "Timid",
+   "moves": [
+    "Luster Purge",
+    "Dragon Pulse",
+    "Thunderbolt",
+    "Mystical Fire"
+   ],
+   "sp": {
+    "hp": 20,
+    "spa": 4,
+    "atk": 0,
+    "spd": 0,
+    "def": 10,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Cinderace",
+   "item": "Wide Lens",
+   "ability": "Libero",
+   "nature": "Adamant",
+   "moves": [
+    "Pyro Ball",
+    "Gunk Shot",
+    "Sucker Punch",
+    "High Jump Kick"
+   ],
+   "sp": {
+    "hp": 0,
+    "spa": 0,
+    "atk": 32,
+    "spd": 1,
+    "def": 1,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Meowscarada",
+   "item": "Choice Band",
+   "ability": "Protean",
+   "nature": "Adamant",
+   "moves": [
+    "Flower Trick",
+    "Triple Axel",
+    "Knock Off",
+    "Low Kick"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Primarina",
+   "item": "Assault Vest",
+   "ability": "Torrent",
+   "nature": "Modest",
+   "moves": [
+    "Sparkling Aria",
+    "Moonblast",
+    "Flip Turn",
+    "Aqua Jet"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 13,
+    "atk": 0,
+    "spd": 21,
+    "def": 0,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Ditto",
+   "item": "Red Card",
+   "ability": "Imposter",
+   "nature": "Sassy",
+   "moves": [
+    "Transform"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 32,
+    "def": 2,
+    "spe": 0
+   }
+  }
+ ],
+ "SQGH44D7D1": [
+  {
+   "species": "Mawile",
+   "item": "Mawilite",
+   "ability": "Intimidate",
+   "nature": "Adamant",
+   "moves": [
+    "Play Rough",
+    "Fire Fang",
+    "Brick Break",
+    "Sucker Punch"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 2,
+    "def": 0,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Latias",
+   "item": "Focus Sash",
+   "ability": "Levitate",
+   "nature": "Modest",
+   "moves": [
+    "Draco Meteor",
+    "Mist Ball",
+    "Thunderbolt",
+    "Healing Wish"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Meowscarada",
+   "item": "Life Orb",
+   "ability": "Protean",
+   "nature": "Naughty",
+   "moves": [
+    "Foul Play",
+    "Triple Axel",
+    "Thunder Punch",
+    "Low Kick"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Mimikyu",
+   "item": "Fairy Feather",
+   "ability": "Disguise",
+   "nature": "Brave",
+   "moves": [
+    "Play Rough",
+    "Shadow Sneak",
+    "Trick Room",
+    "Curse"
+   ],
+   "sp": {
+    "hp": 28,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 6,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Primarina",
+   "item": "Choice Specs",
+   "ability": "Torrent",
+   "nature": "Modest",
+   "moves": [
+    "Sparkling Aria",
+    "Moonblast",
+    "Psychic",
+    "Hydro Cannon"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 9,
+    "atk": 0,
+    "spd": 0,
+    "def": 12,
+    "spe": 13
+   }
+  },
+  {
+   "species": "Basculegion (Male)",
+   "item": "Choice Scarf",
+   "ability": "Adaptability",
+   "nature": "Jolly",
+   "moves": [
+    "Wave Crash",
+    "Last Respects",
+    "Flip Turn",
+    "Aqua Jet"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  }
+ ],
+ "822C4APML7": [
+  {
+   "species": "Meganium",
+   "item": "Meganiumite",
+   "ability": "Overgrow",
+   "nature": "Modest",
+   "moves": [
+    "Solar Beam",
+    "Weather Ball",
+    "Dazzling Gleam",
+    "Earth Power"
+   ],
+   "sp": {
+    "hp": 26,
+    "spa": 27,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 13
+   }
+  },
+  {
+   "species": "Latias",
+   "item": "Focus Sash",
+   "ability": "Levitate",
+   "nature": "Timid",
+   "moves": [
+    "Draco Meteor",
+    "Mist Ball",
+    "Tailwind",
+    "Healing Wish"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Mimikyu",
+   "item": "Life Orb",
+   "ability": "Disguise",
+   "nature": "Brave",
+   "moves": [
+    "Play Rough",
+    "Shadow Sneak",
+    "Trick Room",
+    "Curse"
+   ],
+   "sp": {
+    "hp": 29,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 5,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Heatran",
+   "item": "Assault Vest",
+   "ability": "Flash Fire",
+   "nature": "Modest",
+   "moves": [
+    "Lava Plume",
+    "Flash Cannon",
+    "Earth Power",
+    "Power Gem"
+   ],
+   "sp": {
+    "hp": 29,
+    "spa": 10,
+    "atk": 0,
+    "spd": 14,
+    "def": 0,
+    "spe": 13
+   }
+  },
+  {
+   "species": "Primarina",
+   "item": "Choice Specs",
+   "ability": "Torrent",
+   "nature": "Modest",
+   "moves": [
+    "Sparkling Aria",
+    "Moonblast",
+    "Psychic",
+    "Hydro Cannon"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 9,
+    "atk": 0,
+    "spd": 0,
+    "def": 12,
+    "spe": 13
+   }
+  },
+  {
+   "species": "Aegislash (Shield Forme)",
+   "item": "Weakness Policy",
+   "ability": "Stance Change",
+   "nature": "Adamant",
+   "moves": [
+    "Poltergeist",
+    "Iron Head",
+    "Close Combat",
+    "Shadow Sneak"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 10,
+    "spd": 0,
+    "def": 24,
+    "spe": 0
+   }
+  }
+ ],
+ "LDXCTCBUQS": [
+  {
+   "species": "Heatran",
+   "item": "Assault Vest",
+   "ability": "Flash Fire",
+   "nature": "Modest",
+   "moves": [
+    "Flamethrower",
+    "Flash Cannon",
+    "Earth Power",
+    "Power Gem"
+   ],
+   "sp": {
+    "hp": 25,
+    "spa": 20,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 21
+   }
+  },
+  {
+   "species": "Clefable",
+   "item": "Clefablite",
+   "ability": "Unaware",
+   "nature": "Modest",
+   "moves": [
+    "Moonblast",
+    "Encore",
+    "Flamethrower",
+    "Moonlight"
+   ],
+   "sp": {
+    "hp": 27,
+    "spa": 25,
+    "atk": 0,
+    "spd": 0,
+    "def": 1,
+    "spe": 13
+   }
+  },
+  {
+   "species": "Mimikyu",
+   "item": "Spell Tag",
+   "ability": "Disguise",
+   "nature": "Adamant",
+   "moves": [
+    "Play Rough",
+    "Shadow Claw",
+    "Swords Dance",
+    "Shadow Sneak"
+   ],
+   "sp": {
+    "hp": 28,
+    "spa": 0,
+    "atk": 30,
+    "spd": 0,
+    "def": 5,
+    "spe": 3
+   }
+  },
+  {
+   "species": "Basculegion (Male)",
+   "item": "Focus Sash",
+   "ability": "Adaptability",
+   "nature": "Adamant",
+   "moves": [
+    "Last Respects",
+    "Wave Crash",
+    "Aqua Jet",
+    "Endeavor"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Blastoise",
+   "item": "Blastoisinite",
+   "ability": "Rain Dish",
+   "nature": "Modest",
+   "moves": [
+    "Water Spout",
+    "Dark Pulse",
+    "Aura Sphere",
+    "Mirror Coat"
+   ],
+   "sp": {
+    "hp": 19,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 15
+   }
+  },
+  {
+   "species": "Garchomp",
+   "item": "Choice Scarf",
+   "ability": "Rough Skin",
+   "nature": "Jolly",
+   "moves": [
+    "Outrage",
+    "Earthquake",
+    "Fire Fang",
+    "Rock Slide"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  }
+ ],
+ "8VKS85YS9K": [
+  {
+   "species": "Cinderace",
+   "item": "Choice Scarf",
+   "ability": "Libero",
+   "nature": "Jolly",
+   "moves": [
+    "Pyro Ball",
+    "High Jump Kick",
+    "Gunk Shot",
+    "U-turn"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Gyarados",
+   "item": "Rocky Helmet",
+   "ability": "Intimidate",
+   "nature": "Impish",
+   "moves": [
+    "Waterfall",
+    "Power Whip",
+    "Avalanche",
+    "Taunt"
+   ],
+   "sp": {
+    "hp": 31,
+    "spa": 0,
+    "atk": 3,
+    "spd": 0,
+    "def": 32,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Lucario",
+   "item": "Lucarionite Z",
+   "ability": "Inner Focus",
+   "nature": "Timid",
+   "moves": [
+    "Dark Pulse",
+    "Aura Sphere",
+    "Steel Beam",
+    "Vacuum Wave"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Scolipede",
+   "item": "Scolipite",
+   "ability": "Speed Boost",
+   "nature": "Adamant",
+   "moves": [
+    "Leech Life",
+    "Poison Jab",
+    "Earthquake",
+    "Swords Dance"
+   ],
+   "sp": {
+    "hp": 20,
+    "spa": 0,
+    "atk": 14,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Alolan Ninetales",
+   "item": "Light Clay",
+   "ability": "Snow Warning",
+   "nature": "Timid",
+   "moves": [
+    "Moonblast",
+    "Freeze-Dry",
+    "Aurora Veil",
+    "Encore"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Swampert",
+   "item": "Sitrus Berry",
+   "ability": "Torrent",
+   "nature": "Careful",
+   "moves": [
+    "Liquidation",
+    "Earthquake",
+    "Stealth Rock",
+    "Yawn"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 32,
+    "def": 2,
+    "spe": 0
+   }
+  }
+ ],
+ "2MN4GNCKLY": [
+  {
+   "species": "Primarina",
+   "item": "Sitrus Berry",
+   "ability": "Torrent",
+   "nature": "Modest",
+   "moves": [
+    "Sparkling Aria",
+    "Moonblast",
+    "Aqua Jet",
+    "Encore"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 1,
+    "atk": 0,
+    "spd": 9,
+    "def": 17,
+    "spe": 7
+   }
+  },
+  {
+   "species": "Aegislash (Shield Forme)",
+   "item": "Weakness Policy",
+   "ability": "Stance Change",
+   "nature": "Adamant",
+   "moves": [
+    "Poltergeist",
+    "Close Combat",
+    "Shadow Sneak",
+    "Swords Dance"
+   ],
+   "sp": {
+    "hp": 28,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 6
+   }
+  },
+  {
+   "species": "Golisopod",
+   "item": "Golisopite",
+   "ability": "Emergency Exit",
+   "nature": "Brave",
+   "moves": [
+    "First Impression",
+    "Iron Head",
+    "Close Combat",
+    "U-turn"
+   ],
+   "sp": {
+    "hp": 31,
+    "spa": 0,
+    "atk": 32,
+    "spd": 3,
+    "def": 0,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Latios",
+   "item": "Choice Specs",
+   "ability": "Levitate",
+   "nature": "Timid",
+   "moves": [
+    "Luster Purge",
+    "Draco Meteor",
+    "Surf",
+    "Thunderbolt"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Garchomp",
+   "item": "Garchompite Z",
+   "ability": "Rough Skin",
+   "nature": "Modest",
+   "moves": [
+    "Draco Meteor",
+    "Flamethrower",
+    "Dragon Pulse",
+    "Earth Power"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Heatran",
+   "item": "Leftovers",
+   "ability": "Flash Fire",
+   "nature": "Calm",
+   "moves": [
+    "Flash Cannon",
+    "Lava Plume",
+    "Earth Power",
+    "Metal Sound"
+   ],
+   "sp": {
+    "hp": 27,
+    "spa": 0,
+    "atk": 0,
+    "spd": 28,
+    "def": 1,
+    "spe": 10
+   }
+  }
+ ],
+ "W5B0H3JNR4": [
+  {
+   "species": "Volcarona",
+   "item": "Sitrus Berry",
+   "ability": "Flame Body",
+   "nature": "Timid",
+   "moves": [
+    "Fiery Dance",
+    "Giga Drain",
+    "Quiver Dance",
+    "Morning Sun"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 0,
+    "def": 23,
+    "spe": 11
+   }
+  },
+  {
+   "species": "Latias",
+   "item": "Latiasite",
+   "ability": "Levitate",
+   "nature": "Timid",
+   "moves": [
+    "Stored Power",
+    "Aura Sphere",
+    "Calm Mind",
+    "Recover"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 0,
+    "def": 19,
+    "spe": 15
+   }
+  },
+  {
+   "species": "Hippowdon",
+   "item": "Rocky Helmet",
+   "ability": "Sand Stream",
+   "nature": "Impish",
+   "moves": [
+    "Earthquake",
+    "Whirlwind",
+    "Stealth Rock",
+    "Slack Off"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 2,
+    "def": 32,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Gyarados",
+   "item": "Gyaradosite",
+   "ability": "Intimidate",
+   "nature": "Jolly",
+   "moves": [
+    "Waterfall",
+    "Power Whip",
+    "Dragon Dance",
+    "Taunt"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Mimikyu",
+   "item": "Life Orb",
+   "ability": "Disguise",
+   "nature": "Adamant",
+   "moves": [
+    "Shadow Sneak",
+    "Play Rough",
+    "Swords Dance",
+    "Shadow Claw"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Hisuian Goodra",
+   "item": "Assault Vest",
+   "ability": "Sap Sipper",
+   "nature": "Sassy",
+   "moves": [
+    "Thunderbolt",
+    "Flamethrower",
+    "Draco Meteor",
+    "Acid Spray"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 2,
+    "spe": 0
+   }
+  }
+ ],
+ "RNSNVV1W2W": [
+  {
+   "species": "Dragalge",
+   "item": "Dragalgite",
+   "ability": "Poison Point",
+   "nature": "Sassy",
+   "moves": [
+    "Toxic",
+    "Toxic Spikes",
+    "Draco Meteor",
+    "Flip Turn"
+   ],
+   "sp": {
+    "hp": 31,
+    "spa": 9,
+    "atk": 0,
+    "spd": 18,
+    "def": 8,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Corviknight",
+   "item": "Rocky Helmet",
+   "ability": "Pressure",
+   "nature": "Relaxed",
+   "moves": [
+    "Roost",
+    "Defog",
+    "U-turn",
+    "Iron Head"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 1,
+    "spd": 10,
+    "def": 23,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Hisuian Samurott",
+   "item": "Assault Vest",
+   "ability": "Sharpness",
+   "nature": "Adamant",
+   "moves": [
+    "Ceaseless Edge",
+    "Sacred Sword",
+    "Sucker Punch",
+    "Flip Turn"
+   ],
+   "sp": {
+    "hp": 28,
+    "spa": 0,
+    "atk": 13,
+    "spd": 15,
+    "def": 2,
+    "spe": 8
+   }
+  },
+  {
+   "species": "Meganium",
+   "item": "Meganiumite",
+   "ability": "Leaf Guard",
+   "nature": "Modest",
+   "moves": [
+    "Giga Drain",
+    "Dazzling Gleam",
+    "Weather Ball",
+    "Earth Power"
+   ],
+   "sp": {
+    "hp": 30,
+    "spa": 21,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 15
+   }
+  },
+  {
+   "species": "Ditto",
+   "item": "Choice Scarf",
+   "ability": "Imposter",
+   "nature": "Sassy",
+   "moves": [
+    "Transform"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 32,
+    "def": 2,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Dondozo",
+   "item": "Chesto Berry",
+   "ability": "Unaware",
+   "nature": "Careful",
+   "moves": [
+    "Avalanche",
+    "Earthquake",
+    "Curse",
+    "Rest"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 5,
+    "def": 29,
+    "spe": 0
+   }
+  }
+ ],
+ "2CL958UUYX": [
+  {
+   "species": "Grimmsnarl",
+   "item": "Light Clay",
+   "ability": "Prankster",
+   "nature": "Impish",
+   "moves": [
+    "Spirit Break",
+    "Reflect",
+    "Light Screen",
+    "Taunt"
+   ],
+   "sp": {
+    "hp": 31,
+    "spa": 0,
+    "atk": 0,
+    "spd": 3,
+    "def": 32,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Falinks",
+   "item": "Falinksite",
+   "ability": "Defiant",
+   "nature": "Adamant",
+   "moves": [
+    "Close Combat",
+    "Throat Chop",
+    "Poison Jab",
+    "No Retreat"
+   ],
+   "sp": {
+    "hp": 1,
+    "spa": 0,
+    "atk": 32,
+    "spd": 1,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Hippowdon",
+   "item": "Rocky Helmet",
+   "ability": "Sand Stream",
+   "nature": "Impish",
+   "moves": [
+    "Earthquake",
+    "Stealth Rock",
+    "Yawn",
+    "Slack Off"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 12,
+    "def": 22,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Wash Rotom",
+   "item": "Choice Scarf",
+   "ability": "Levitate",
+   "nature": "Timid",
+   "moves": [
+    "Hydro Pump",
+    "Trick",
+    "Volt Switch",
+    "Will-O-Wisp"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 3,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 31
+   }
+  },
+  {
+   "species": "Baxcalibur",
+   "item": "Life Orb",
+   "ability": "Thermal Exchange",
+   "nature": "Jolly",
+   "moves": [
+    "Glaive Rush",
+    "Swords Dance",
+    "Ice Shard",
+    "Earthquake"
+   ],
+   "sp": {
+    "hp": 1,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 1,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Dragonite",
+   "item": "Assault Vest",
+   "ability": "Multiscale",
+   "nature": "Adamant",
+   "moves": [
+    "Scale Shot",
+    "Extreme Speed",
+    "Fire Punch",
+    "Earthquake"
+   ],
+   "sp": {
+    "hp": 13,
+    "spa": 0,
+    "atk": 32,
+    "spd": 1,
+    "def": 0,
+    "spe": 20
+   }
+  }
+ ],
+ "9CQ8RN80YF": [
+  {
+   "species": "Garchomp",
+   "item": "Rocky Helmet",
+   "ability": "Rough Skin",
+   "nature": "Adamant",
+   "moves": [
+    "Earthquake",
+    "Dragon Tail",
+    "Flamethrower",
+    "Stealth Rock"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 3,
+    "def": 28,
+    "spe": 3
+   }
+  },
+  {
+   "species": "Gengar",
+   "item": "Gengarite",
+   "ability": "Cursed Body",
+   "nature": "Timid",
+   "moves": [
+    "Hex",
+    "Sludge Wave",
+    "Will-O-Wisp",
+    "Hypnosis"
+   ],
+   "sp": {
+    "hp": 14,
+    "spa": 25,
+    "atk": 0,
+    "spd": 0,
+    "def": 1,
+    "spe": 26
+   }
+  },
+  {
+   "species": "Empoleon",
+   "item": "Assault Vest",
+   "ability": "Competitive",
+   "nature": "Modest",
+   "moves": [
+    "Surf",
+    "Ice Beam",
+    "Flash Cannon",
+    "Flip Turn"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 15,
+    "atk": 0,
+    "spd": 19,
+    "def": 0,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Aegislash (Shield Forme)",
+   "item": "Weakness Policy",
+   "ability": "Stance Change",
+   "nature": "Quiet",
+   "moves": [
+    "Shadow Ball",
+    "Shadow Sneak",
+    "Iron Head",
+    "King\u2019s Shield"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 24,
+    "atk": 10,
+    "spd": 0,
+    "def": 0,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Greninja (Battle Bond)",
+   "item": "Greninjite",
+   "ability": "Battle Bond",
+   "nature": "Modest",
+   "moves": [
+    "Surf",
+    "Ice Beam",
+    "Sludge Wave",
+    "Water Shuriken"
+   ],
+   "sp": {
+    "hp": 30,
+    "spa": 17,
+    "atk": 0,
+    "spd": 2,
+    "def": 0,
+    "spe": 17
+   }
+  },
+  {
+   "species": "Dragonite",
+   "item": "Choice Band",
+   "ability": "Multiscale",
+   "nature": "Adamant",
+   "moves": [
+    "Extreme Speed",
+    "Earthquake",
+    "Outrage",
+    "Fire Punch"
+   ],
+   "sp": {
+    "hp": 1,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 1,
+    "spe": 32
+   }
+  }
+ ],
+ "KVUKUN7PWE": [
+  {
+   "species": "Golisopod",
+   "item": "Golisopite",
+   "ability": "Emergency Exit",
+   "nature": "Adamant",
+   "moves": [
+    "Leech Life",
+    "Aqua Jet",
+    "Sucker Punch",
+    "Swords Dance"
+   ],
+   "sp": {
+    "hp": 29,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 5
+   }
+  },
+  {
+   "species": "Latios",
+   "item": "Choice Specs",
+   "ability": "Levitate",
+   "nature": "Timid",
+   "moves": [
+    "Draco Meteor",
+    "Luster Purge",
+    "Trick",
+    "Flip Turn"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Heatran",
+   "item": "Air Balloon",
+   "ability": "Flash Fire",
+   "nature": "Timid",
+   "moves": [
+    "Magma Storm",
+    "Earth Power",
+    "Stealth Rock",
+    "Taunt"
+   ],
+   "sp": {
+    "hp": 31,
+    "spa": 13,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 22
+   }
+  },
+  {
+   "species": "Archaludon",
+   "item": "Wide Lens",
+   "ability": "Sturdy",
+   "nature": "Modest",
+   "moves": [
+    "Draco Meteor",
+    "Steel Beam",
+    "Thunder Wave",
+    "Stealth Rock"
+   ],
+   "sp": {
+    "hp": 10,
+    "spa": 25,
+    "atk": 0,
+    "spd": 11,
+    "def": 0,
+    "spe": 20
+   }
+  },
+  {
+   "species": "Basculegion (Male)",
+   "item": "Life Orb",
+   "ability": "Adaptability",
+   "nature": "Adamant",
+   "moves": [
+    "Last Respects",
+    "Aqua Jet",
+    "Substitute",
+    "Agility"
+   ],
+   "sp": {
+    "hp": 4,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 6,
+    "spe": 24
+   }
+  },
+  {
+   "species": "Ditto",
+   "item": "Red Card",
+   "ability": "Imposter",
+   "nature": "Sassy",
+   "moves": [
+    "Transform"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 32,
+    "def": 0,
+    "spe": 0
+   }
+  }
+ ],
+ "WN8ERSKM4B": [
+  {
+   "species": "Garchomp",
+   "item": "Sitrus Berry",
+   "ability": "Rough Skin",
+   "nature": "Impish",
+   "moves": [
+    "Stealth Rock",
+    "Earthquake",
+    "Dragon Tail",
+    "Rock Tomb"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 4,
+    "spd": 3,
+    "def": 25,
+    "spe": 2
+   }
+  },
+  {
+   "species": "Venusaur",
+   "item": "Venusaurite",
+   "ability": "Chlorophyll",
+   "nature": "Modest",
+   "moves": [
+    "Sludge Bomb",
+    "Giga Drain",
+    "Earth Power",
+    "Synthesis"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 8,
+    "atk": 0,
+    "spd": 0,
+    "def": 14,
+    "spe": 12
+   }
+  },
+  {
+   "species": "Cinderace",
+   "item": "Focus Sash",
+   "ability": "Libero",
+   "nature": "Adamant",
+   "moves": [
+    "Pyro Ball",
+    "High Jump Kick",
+    "Gunk Shot",
+    "Sucker Punch"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Clefable",
+   "item": "Leftovers",
+   "ability": "Unaware",
+   "nature": "Bold",
+   "moves": [
+    "Moonblast",
+    "Flamethrower",
+    "Moonlight",
+    "Cosmic Power"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 5,
+    "def": 27,
+    "spe": 2
+   }
+  },
+  {
+   "species": "Primarina",
+   "item": "Assault Vest",
+   "ability": "Torrent",
+   "nature": "Modest",
+   "moves": [
+    "Sparkling Aria",
+    "Moonblast",
+    "Aqua Jet",
+    "Flip Turn"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 24,
+    "atk": 0,
+    "spd": 0,
+    "def": 9,
+    "spe": 1
+   }
+  },
+  {
+   "species": "Golisopod",
+   "item": "Golisopite",
+   "ability": "Emergency Exit",
+   "nature": "Brave",
+   "moves": [
+    "First Impression",
+    "Iron Head",
+    "Sucker Punch",
+    "U-turn"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 2,
+    "spe": 0
+   }
+  }
+ ],
+ "P4QEDY86Y0": [
+  {
+   "species": "Dragonite",
+   "item": "Weakness Policy",
+   "ability": "Multiscale",
+   "nature": "Adamant",
+   "moves": [
+    "Ice Spinner",
+    "Thunder Punch",
+    "Earthquake",
+    "Aqua Jet"
+   ],
+   "sp": {
+    "hp": 31,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 3
+   }
+  },
+  {
+   "species": "Hippowdon",
+   "item": "Rocky Helmet",
+   "ability": "Sand Stream",
+   "nature": "Impish",
+   "moves": [
+    "Earthquake",
+    "Yawn",
+    "Slack Off",
+    "Protect"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 2,
+    "def": 32,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Greninja (Battle Bond)",
+   "item": "Focus Sash",
+   "ability": "Battle Bond",
+   "nature": "Mild",
+   "moves": [
+    "Sludge Wave",
+    "Dark Pulse",
+    "Water Shuriken",
+    "Counter"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Metagross",
+   "item": "Metagrossite",
+   "ability": "Clear Body",
+   "nature": "Jolly",
+   "moves": [
+    "Psychic Fangs",
+    "Iron Defense",
+    "Grass Knot",
+    "Body Press"
+   ],
+   "sp": {
+    "hp": 4,
+    "spa": 0,
+    "atk": 1,
+    "spd": 0,
+    "def": 32,
+    "spe": 29
+   }
+  },
+  {
+   "species": "Heatran",
+   "item": "Air Balloon",
+   "ability": "Flash Fire",
+   "nature": "Timid",
+   "moves": [
+    "Lava Plume",
+    "Taunt",
+    "Rock Tomb",
+    "Stealth Rock"
+   ],
+   "sp": {
+    "hp": 31,
+    "spa": 2,
+    "atk": 0,
+    "spd": 4,
+    "def": 0,
+    "spe": 29
+   }
+  },
+  {
+   "species": "Mimikyu",
+   "item": "Life Orb",
+   "ability": "Disguise",
+   "nature": "Adamant",
+   "moves": [
+    "Play Rough",
+    "Shadow Sneak",
+    "Swords Dance",
+    "Curse"
+   ],
+   "sp": {
+    "hp": 1,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 1,
+    "spe": 32
+   }
+  }
+ ],
+ "EBJA8MHWXK": [
+  {
+   "species": "Mimikyu",
+   "item": "Life Orb",
+   "ability": "Disguise",
+   "nature": "Adamant",
+   "moves": [
+    "Play Rough",
+    "Shadow Claw",
+    "Shadow Sneak",
+    "Wood Hammer"
+   ],
+   "sp": {
+    "hp": 1,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 1,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Heat Rotom",
+   "item": "Rocky Helmet",
+   "ability": "Levitate",
+   "nature": "Bold",
+   "moves": [
+    "Volt Switch",
+    "Overheat",
+    "Will-O-Wisp",
+    "Pain Split"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 2,
+    "def": 32,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Aegislash (Shield Forme)",
+   "item": "Weakness Policy",
+   "ability": "Stance Change",
+   "nature": "Brave",
+   "moves": [
+    "King\u2019s Shield",
+    "Poltergeist",
+    "Shadow Sneak",
+    "Sacred Sword"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 1,
+    "def": 1,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Rillaboom",
+   "item": "Choice Band",
+   "ability": "Grassy Surge",
+   "nature": "Adamant",
+   "moves": [
+    "Drum Beating",
+    "Grassy Glide",
+    "High Horsepower",
+    "U-turn"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 2
+   }
+  },
+  {
+   "species": "Golisopod",
+   "item": "Golisopite",
+   "ability": "Emergency Exit",
+   "nature": "Adamant",
+   "moves": [
+    "Leech Life",
+    "Sucker Punch",
+    "Close Combat",
+    "Iron Head"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 2,
+    "def": 0,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Garchomp",
+   "item": "Garchompite Z",
+   "ability": "Rough Skin",
+   "nature": "Timid",
+   "moves": [
+    "Draco Meteor",
+    "Earth Power",
+    "Surf",
+    "Stealth Rock"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  }
+ ],
+ "28MUH914N6": [
+  {
+   "species": "Mega Heatran",
+   "item": null,
+   "ability": "Water Compaction",
+   "nature": "Modest",
+   "moves": [
+    "Iron Head",
+    "Magma Storm",
+    "Earth Power",
+    "Power Gem"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 32,
+    "atk": 0,
+    "spd": 2,
+    "def": 0,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Mimikyu",
+   "item": "Life Orb",
+   "ability": "Disguise",
+   "nature": "Jolly",
+   "moves": [
+    "Play Rough",
+    "Shadow Sneak",
+    "Shadow Claw",
+    "Swords Dance"
+   ],
+   "sp": {
+    "hp": 1,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 1,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Primarina",
+   "item": "Assault Vest",
+   "ability": "Torrent",
+   "nature": "Modest",
+   "moves": [
+    "Calm Mind",
+    "Moonblast",
+    "Sparkling Aria",
+    "Encore"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 14,
+    "atk": 0,
+    "spd": 0,
+    "def": 20,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Baxcalibur",
+   "item": "Focus Sash",
+   "ability": "Thermal Exchange",
+   "nature": "Adamant",
+   "moves": [
+    "Ice Shard",
+    "Glaive Rush",
+    "Earthquake",
+    "Icicle Spear"
+   ],
+   "sp": {
+    "hp": 1,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 1,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Meowscarada",
+   "item": "Choice Scarf",
+   "ability": "Protean",
+   "nature": "Jolly",
+   "moves": [
+    "U-turn",
+    "Triple Axel",
+    "Flower Trick",
+    "Knock Off"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Gliscor",
+   "item": "Toxic Orb",
+   "ability": "Poison Heal",
+   "nature": "Impish",
+   "moves": [
+    "Toxic",
+    "Earthquake",
+    "Substitute",
+    "Protect"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 2,
+    "def": 32,
+    "spe": 0
+   }
+  }
+ ],
+ "3N4V9JMT4K": [
+  {
+   "species": "Ditto",
+   "item": "Choice Scarf",
+   "ability": "Imposter",
+   "nature": "Serious",
+   "moves": [],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 0,
+    "def": 2,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Garchomp",
+   "item": "Life Orb",
+   "ability": "Rough Skin",
+   "nature": "Jolly",
+   "moves": [
+    "Swords Dance",
+    "Earthquake",
+    "Rock Slide",
+    "Dragon Claw"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Mega Staraptor",
+   "item": "Staraptite",
+   "ability": "Contrary",
+   "nature": "Adamant",
+   "moves": [
+    "Roost",
+    "U-turn",
+    "Close Combat",
+    "Brave Bird"
+   ],
+   "sp": {
+    "hp": 15,
+    "spa": 0,
+    "atk": 20,
+    "spd": 0,
+    "def": 0,
+    "spe": 31
+   }
+  },
+  {
+   "species": "Meowscarada",
+   "item": "Focus Sash",
+   "ability": "Protean",
+   "nature": "Jolly",
+   "moves": [
+    "U-turn",
+    "Sucker Punch",
+    "Flower Trick",
+    "Triple Axel"
+   ],
+   "sp": {
+    "hp": 0,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 2,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Mega Froslass",
+   "item": "Froslassite",
+   "ability": "Snow Warning",
+   "nature": "Timid",
+   "moves": [
+    "Blizzard",
+    "Thunderbolt",
+    "Shadow Ball",
+    "Aurora Veil"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Corviknight",
+   "item": "Leftovers",
+   "ability": "Mirror Armor",
+   "nature": "Impish",
+   "moves": [
+    "Iron Defense",
+    "Roost",
+    "Iron Head",
+    "Body Press"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 0,
+    "def": 32,
+    "spe": 2
+   }
+  }
+ ],
+ "W6TWWQU76C": [
+  {
+   "species": "Gyarados",
+   "item": "Rocky Helmet",
+   "ability": "Moxie",
+   "nature": "Jolly",
+   "moves": [
+    "Waterfall",
+    "Earthquake",
+    "Dragon Dance",
+    "Ice Fang"
+   ],
+   "sp": {
+    "hp": 1,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 1,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Lucario",
+   "item": "Lucarionite Z",
+   "ability": "Inner Focus",
+   "nature": "Modest",
+   "moves": [
+    "Flash Cannon",
+    "Aura Sphere",
+    "Dark Pulse",
+    "Vacuum Wave"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Archaludon",
+   "item": "Leftovers",
+   "ability": "Stamina",
+   "nature": "Modest",
+   "moves": [
+    "Thunderbolt",
+    "Flash Cannon",
+    "Draco Meteor",
+    "Stealth Rock"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Mimikyu",
+   "item": "Life Orb",
+   "ability": "Disguise",
+   "nature": "Adamant",
+   "moves": [
+    "Play Rough",
+    "Shadow Sneak",
+    "Will-O-Wisp",
+    "Wood Hammer"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Primarina",
+   "item": "Sitrus Berry",
+   "ability": "Torrent",
+   "nature": "Modest",
+   "moves": [
+    "Moonblast",
+    "Sparkling Aria",
+    "Aqua Jet",
+    "Encore"
+   ],
+   "sp": {
+    "hp": 30,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 4
+   }
+  },
+  {
+   "species": "Tyranitar",
+   "item": "Tyranitarite",
+   "ability": "Sand Stream",
+   "nature": "Adamant",
+   "moves": [
+    "Knock Off",
+    "Earthquake",
+    "Rock Slide",
+    "Ice Punch"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 2,
+    "def": 0,
+    "spe": 0
+   }
+  }
+ ],
+ "VJWS818D63": [
+  {
+   "species": "Scovillain",
+   "item": "Scovillainite",
+   "ability": "Moody",
+   "nature": "Bold",
+   "moves": [
+    "Leech Seed",
+    "Giga Drain",
+    "Flamethrower",
+    "Protect"
+   ],
+   "sp": {
+    "hp": 16,
+    "spa": 0,
+    "atk": 0,
+    "spd": 18,
+    "def": 32,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Indeedee (Male)",
+   "item": "Terrain Extender",
+   "ability": "Psychic Surge",
+   "nature": "Modest",
+   "moves": [
+    "Encore",
+    "Expanding Force",
+    "Future Sight",
+    "Mystical Fire"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Primarina",
+   "item": "Sitrus Berry",
+   "ability": "Liquid Voice",
+   "nature": "Bold",
+   "moves": [
+    "Encore",
+    "Calm Mind",
+    "Psychic Noise",
+    "Moonblast"
+   ],
+   "sp": {
+    "hp": 22,
+    "spa": 2,
+    "atk": 0,
+    "spd": 10,
+    "def": 32,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Kleavor",
+   "item": "Focus Sash",
+   "ability": "Sharpness",
+   "nature": "Jolly",
+   "moves": [
+    "Quick Attack",
+    "Brick Break",
+    "Tailwind",
+    "Stone Axe"
+   ],
+   "sp": {
+    "hp": 0,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 2,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Basculegion (Male)",
+   "item": "Choice Scarf",
+   "ability": "Adaptability",
+   "nature": "Adamant",
+   "moves": [
+    "Aqua Jet",
+    "Flip Turn",
+    "Wave Crash",
+    "Last Respects"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Archaludon",
+   "item": "Scope Lens",
+   "ability": "Sturdy",
+   "nature": "Modest",
+   "moves": [
+    "Focus Energy",
+    "Aura Sphere",
+    "Dark Pulse",
+    "Draco Meteor"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  }
+ ],
+ "ZZGGAZ1477": [
+  {
+   "species": "Beedrill",
+   "item": "Beedrillite",
+   "ability": "Swarm",
+   "nature": "Adamant",
+   "moves": [
+    "Poison Jab",
+    "Drill Run",
+    "Knock Off",
+    "U-turn"
+   ],
+   "sp": {
+    "hp": 26,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 8
+   }
+  },
+  {
+   "species": "Maushold (Family of Four)",
+   "item": "King\u2019s Rock",
+   "ability": "Technician",
+   "nature": "Jolly",
+   "moves": [
+    "Population Bomb",
+    "Bite",
+    "Encore",
+    "Tidy Up"
+   ],
+   "sp": {
+    "hp": 7,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 27
+   }
+  },
+  {
+   "species": "Clawitzer",
+   "item": "Life Orb",
+   "ability": "Mega Launcher",
+   "nature": "Modest",
+   "moves": [
+    "Hydro Pump",
+    "Aura Sphere",
+    "Dark Pulse",
+    "Dragon Pulse"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 2
+   }
+  },
+  {
+   "species": "Aegislash (Blade Forme)",
+   "item": "Leftovers",
+   "ability": "Stance Change",
+   "nature": "Brave",
+   "moves": [
+    "Poltergeist",
+    "Sacred Sword",
+    "Shadow Sneak",
+    "King\u2019s Shield"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 0,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Alolan Ninetales",
+   "item": "Light Clay",
+   "ability": "Snow Warning",
+   "nature": "Timid",
+   "moves": [
+    "Aurora Veil",
+    "Blizzard",
+    "Moonblast",
+    "Freeze-Dry"
+   ],
+   "sp": {
+    "hp": 5,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 29
+   }
+  },
+  {
+   "species": "Dragonite",
+   "item": "Dragoninite",
+   "ability": "Multiscale",
+   "nature": "Modest",
+   "moves": [
+    "Draco Meteor",
+    "Fire Blast",
+    "Roost",
+    "Extreme Speed"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 1,
+    "spe": 1
+   }
+  }
+ ],
+ "HKQX8H1AHE": [
+  {
+   "species": "Mega Golisopod",
+   "item": "Golisopite",
+   "ability": "Tough Claws",
+   "nature": "Adamant",
+   "moves": [
+    "Sucker Punch",
+    "Swords Dance",
+    "Iron Head",
+    "Leech Life"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 32,
+    "spd": 2,
+    "def": 0,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Ditto",
+   "item": "Choice Scarf",
+   "ability": "Imposter",
+   "nature": "Serious",
+   "moves": [
+    "Transform"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 2,
+    "def": 32,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Chandelure",
+   "item": "Focus Sash",
+   "ability": "Flash Fire",
+   "nature": "Modest",
+   "moves": [
+    "Shadow Ball",
+    "Energy Ball",
+    "Flamethrower",
+    "Overheat"
+   ],
+   "sp": {
+    "hp": 2,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 0,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Mega Dragalge",
+   "item": "Dragalgite",
+   "ability": "Regenerator",
+   "nature": "Sassy",
+   "moves": [
+    "Haze",
+    "Toxic",
+    "Flip Turn",
+    "Draco Meteor"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 32,
+    "def": 2,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Corviknight",
+   "item": "Rocky Helmet",
+   "ability": "Mirror Armor",
+   "nature": "Impish",
+   "moves": [
+    "Roost",
+    "U-turn",
+    "Iron Defense",
+    "Body Press"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 2,
+    "def": 32,
+    "spe": 0
+   }
+  },
+  {
+   "species": "Bellibolt",
+   "item": "Leftovers",
+   "ability": "Electromorphosis",
+   "nature": "Calm",
+   "moves": [
+    "Parabolic Charge",
+    "Soak",
+    "Slack Off",
+    "Volt Switch"
+   ],
+   "sp": {
+    "hp": 32,
+    "spa": 0,
+    "atk": 0,
+    "spd": 29,
+    "def": 5,
+    "spe": 0
+   }
+  }
+ ],
+ "9SQHLTBJYJ": [
+  {
+   "species": "Salamence",
+   "item": "White Herb",
+   "ability": "Intimidate",
+   "nature": "Timid",
+   "moves": [
+    "Flamethrower",
+    "Air Slash",
+    "Dragon Pulse",
+    "Draco Meteor"
+   ],
+   "sp": {
+    "hp": 1,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 1,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Garchomp",
+   "item": "Choice Scarf",
+   "ability": "Rough Skin",
+   "nature": "Jolly",
+   "moves": [
+    "Earthquake",
+    "Outrage",
+    "Rock Tomb",
+    "Fire Fang"
+   ],
+   "sp": {
+    "hp": 1,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 1,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Mega Metagross",
+   "item": "Metagrossite",
+   "ability": "Tough Claws",
+   "nature": "Jolly",
+   "moves": [
+    "Bullet Punch",
+    "Psychic Fangs",
+    "Earthquake",
+    "Ice Punch"
+   ],
+   "sp": {
+    "hp": 1,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 1,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Mega Lucario Z",
+   "item": "Lucarionite Z",
+   "ability": "Aura Guard",
+   "nature": "Timid",
+   "moves": [
+    "Steel Beam",
+    "Aura Sphere",
+    "Dark Pulse",
+    "Vacuum Wave"
+   ],
+   "sp": {
+    "hp": 1,
+    "spa": 32,
+    "atk": 0,
+    "spd": 0,
+    "def": 1,
+    "spe": 32
+   }
+  },
+  {
+   "species": "Archaludon",
+   "item": "Sitrus Berry",
+   "ability": "Stamina",
+   "nature": "Modest",
+   "moves": [
+    "Thunderbolt",
+    "Dark Pulse",
+    "Draco Meteor",
+    "Flash Cannon"
+   ],
+   "sp": {
+    "hp": 30,
+    "spa": 25,
+    "atk": 0,
+    "spd": 1,
+    "def": 0,
+    "spe": 10
+   }
+  },
+  {
+   "species": "Pawmot",
+   "item": "Focus Sash",
+   "ability": "Iron Fist",
+   "nature": "Jolly",
+   "moves": [
+    "Double Shock",
+    "Ice Punch",
+    "Mach Punch",
+    "Revival Blessing"
+   ],
+   "sp": {
+    "hp": 1,
+    "spa": 0,
+    "atk": 32,
+    "spd": 0,
+    "def": 1,
+    "spe": 32
+   }
+  }
+ ]
+}
