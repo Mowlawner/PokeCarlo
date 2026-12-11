@@ -40,6 +40,8 @@ ROBUST_TEMP = 0.15        # robust preview: softmax temperature of how plausible
 ROBUST_WORST = 0.5        # robust preview: weight of the worst quarter of their brings (the rest is the plausibility-weighted mean)
 BEATUP_PERSIST = 1.5      # turns the partner's Justified Attack boosts keep paying after the Beat Up turn
 BEATUP_HIT_COST = 0.02    # HP share the partner loses per Beat Up hit (a hit is a few percent)
+# bring-score term weights fitted on measured win rates of every bring of 24 teams x 12 Battle Lab opponents (results/2026-12-11-lead-scorer.md)
+BRING_WEIGHTS_FIT = {"cover": 0.56, "avg": 1.0, "mega": 0.35, "support": 0.10, "synergy": 1.0, "extra": 1.0}
 MEGA_TEMPO = 0.10         # timed Mega: small pull toward evolving now (ties go to the Mega)
 MEGA_HORIZON = 4.0        # timed Mega: turns of advantage the evolution is worth if the holder is still around
 MEGA_ADV_FLOOR = 0.03     # ... and the least per-turn advantage assumed (stat gains are never zero)
@@ -137,7 +139,9 @@ class GreedyPolicy:
                  temperature: float = TEMPERATURE, switch_cost: float = SWITCH_COST,
                  protect_factor: float = PROTECT_FACTOR, belief: str = "sample",
                  lead_aware: bool = True, preview_mode: str = "best", ally_status: bool = True,
-                 ally_cost: bool = False, ally_stay: bool = False, mega_timing: str = "always"):
+                 ally_cost: bool = False, ally_stay: bool = False, mega_timing: str = "always", bring_weights: str = "old"):
+        assert bring_weights in ("old", "fit")
+        self.bring_weights = bring_weights
         assert mega_timing in ("always", "timed")
         assert preview_mode in ("best", "robust")
         self.ally_cost = ally_cost              # price Parting Shot at the partner: it loses the foe drop and the partner takes -1 Atk/SpA (see _ally_drop_cost)
@@ -275,8 +279,11 @@ class GreedyPolicy:
                 if any(w in weather_of[i][0] for i in sub):
                     synergy += 0.15 * sum(1 for i in sub if w in weather_of[i][1])
             extra = lead_mod.bring_extra(sub, tr, pressure) if self.lead_aware else 0.0
-            return {"cover": cover, "avg": 0.5 * avg, "mega": 0.5 * mega_term, "support": sum(sup[:2]) + 0.5 * sum(sup[2:]),
-                    "synergy": synergy, "extra": extra}
+            out = {"cover": cover, "avg": 0.5 * avg, "mega": 0.5 * mega_term, "support": sum(sup[:2]) + 0.5 * sum(sup[2:]),
+                   "synergy": synergy, "extra": extra}
+            if self.bring_weights == "fit":
+                out = {k: v * BRING_WEIGHTS_FIT[k] for k, v in out.items()}
+            return out
 
         def subset_value(sub: tuple[int, ...]) -> float:
             return sum(parts(sub).values())

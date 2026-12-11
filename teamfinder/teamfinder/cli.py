@@ -858,7 +858,7 @@ def cmd_regret(a) -> int:
     if a.regret_cmd == "picks":
         from . import showdown
         showdown.ensure_server()
-        picks = regret.policy_picks(spec, ctx, team, opps)
+        picks = regret.policy_picks(spec, ctx, team, opps, policy=a.policy)
         p = regret.picks_path(out, a.team)
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps({str(k): v for k, v in picks.items()}, indent=1), encoding="utf-8")
@@ -1134,6 +1134,8 @@ def main(argv: list[str] | None = None) -> int:
         q.add_argument("--file", type=Path, default=DEFAULT_TEAMS)
         if nm != "plan":
             q.add_argument("team")
+        if nm == "picks":
+            q.add_argument("--policy", default="search-d1", help="the scorer whose picks are measured (default search-d1)")
         if nm == "plan":
             q.add_argument("--rate", type=float, default=12.0, help="games per second to assume (default 12, three processes)")
         if nm == "run":

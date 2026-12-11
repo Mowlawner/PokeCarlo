@@ -25,6 +25,7 @@ BACK_COVER = 0.35          # share of the Fake Out cost that remains when the bl
 W_BRING_PUNISH = 0.6
 W_BRING_COVER = 0.5
 W_REDIRECT_FOE = 0.15      # single-target lead facing a Follow Me / Rage Powder user
+W_BEATUP_COMBO = 0.6       # a Beat Up user leading with a Justified partner (the partner starts at +2..+4 Attack)
 W_REDIRECT_OWN = 0.3       # a redirector shields its partner from this share of the partner's incoming damage
 
 
@@ -45,6 +46,8 @@ class Traits:
     fo_immune: bool            # a Fake Out does nothing to it (Ghost)
     redirector: bool
     spread_share: float        # share of its damaging moves that hit both foes
+    beatup: bool = False       # has Beat Up (aimed at a Justified partner it gives that partner +1 Attack per healthy member)
+    justified: bool = False    # Justified with a physical attack
 
 
 def _abilities(v) -> set[str]:
@@ -103,7 +106,8 @@ def traits(dex, v) -> Traits:
         hurt = 0.2
     spread = sum(1 for d in cats if d["target"] in ("allAdjacentFoes", "allAdjacent"))
     return Traits(punish + (0.05 if immune else 0.0), hurt, bool(abil & BLOCKERS), "Ghost" in v.calc.types,
-                  bool(set(v.moves) & REDIRECTORS), spread / len(cats) if cats else 0.0)
+                  bool(set(v.moves) & REDIRECTORS), spread / len(cats) if cats else 0.0,
+                  "beatup" in v.moves, "justified" in abil and phys > 0)
 
 
 def bring_extra(sub: tuple[int, ...], tr: list[Traits], p: Pressure) -> float:
@@ -113,6 +117,8 @@ def bring_extra(sub: tuple[int, ...], tr: list[Traits], p: Pressure) -> float:
     need = min(1.0, 0.7 * p.p_fo + 0.15 * p.n_prio)
     if any(tr[i].blocker for i in sub):
         v += W_BRING_COVER * need
+    if any(tr[i].beatup for i in sub) and any(tr[i].justified for i in sub):
+        v += 0.5 * W_BEATUP_COMBO
     return v
 
 
@@ -130,6 +136,8 @@ def lead_extra(pair: tuple[int, int], brought: tuple[int, ...], tr: list[Traits]
             cost *= BACK_COVER
         v -= cost
     v -= p.p_redirect * W_REDIRECT_FOE * (1.0 - sum(tr[i].spread_share for i in pair) / 2.0)
+    if (tr[x].beatup and tr[y].justified) or (tr[y].beatup and tr[x].justified):
+        v += W_BEATUP_COMBO
     for r, o in ((x, y), (y, x)):
         if tr[r].redirector:
             v += W_REDIRECT_OWN * dfn_avg[o]

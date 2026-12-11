@@ -75,3 +75,16 @@ def test_no_justified_no_combo(ctx):
     plain = VIRIZION.replace("Justified", "Overgrow")
     p, view, th, pr, w = scene(ctx, ally_text=plain, bench=(INCINEROAR,))
     assert p._beatup_ally_value(view, 0, view.me[1], w, 1.0) == 0.0
+
+
+def test_scorer_leads_the_combo(ctx):
+    from teamfinder.bot import lead
+    me = mon(ctx.dex, WHIMSICOTT, mine=True, slot=None)
+    vz = mon(ctx.dex, VIRIZION, mine=True, slot=None)
+    gar = mon(ctx.dex, GARCHOMP, mine=True, slot=None)
+    tr = [lead.traits(ctx.dex, v) for v in (me, vz, gar)]
+    assert tr[0].beatup and tr[1].justified and not tr[2].beatup
+    p = lead.Pressure([0.5, 0.5], 0.0, 0.0, 0.0, 0)
+    flat = [0.5] * 3
+    assert lead.lead_extra((0, 1), (0, 1, 2), tr, p, flat, flat) > lead.lead_extra((0, 2), (0, 1, 2), tr, p, flat, flat) + 0.4
+    assert lead.bring_extra((0, 1, 2), tr, p) > lead.bring_extra((0, 2), tr, p)
