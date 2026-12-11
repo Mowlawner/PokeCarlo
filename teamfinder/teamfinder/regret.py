@@ -92,7 +92,9 @@ def survivors(out: Path, team: str, stage: int, n_opps: int, all_keys: list[str]
     res = {}
     for o in range(n_opps):
         ranked = sorted(all_keys, key=lambda k: (-(pooled[(k, o)][0] / max(pooled[(k, o)][1], 1)) if (k, o) in pooled else 1, k))
-        keep = [k for k in ranked if (k, o) in pooled][:KEEP[stage]]
+        # only options that played the whole previous stage compete: a 10-game stage-1 rate must not crowd out a 60-game one
+        full = STAGES[stage - 1][1]
+        keep = [k for k in ranked if (k, o) in pooled and pooled[(k, o)][1] >= full][:KEEP[stage]]
         pk = picks[str(o)]
         if pk not in keep:
             keep.append(pk)
@@ -259,4 +261,36 @@ def table_lines(results: list[dict]) -> list[str]:
         if "mean_regret" in r:
             lines.append(f"  {r['team']}: regret {r['mean_regret']:+.1f} +/- {r['mean_regret_halfwidth']:.1f}  "
                          f"forgiveness SD {r['forgiveness_sd']:.1f}  (pick wins {r['pick_rate_mean']:.1f}% in the confirmation games)")
+    return lines
+
+
+def guide(out: Path, team: str, opp_names: list[str], top: int = 3) -> list[dict]:
+    """Team-preview guide: per opponent the `top` bring+lead options by pooled win rate over all stages (options with the
+    most games only), with the games behind each rate and the policy's own pick for comparison. Selected on the same games
+    it reports, so the rates are optimistic; read the order among close options as a tie."""
+    picks = json.loads(picks_path(out, team).read_text(encoding="utf-8"))
+    pooled = rates([r for s in (1, 2, 3) for r in read_rows(out, team, s)])
+    rows = []
+    for o, name in enumerate(opp_names):
+        cells = [(k, v) for (k, oo), v in pooled.items() if oo == o]
+        deep = max((v[1] for _, v in cells), default=0)
+        best = sorted((c for c in cells if c[1][1] >= 0.5 * deep), key=lambda kv: -kv[1][0] / kv[1][1])[:top]
+        pk = picks[str(o)]
+        pv = pooled.get((pk, o))
+        rows.append({"opponent": name,
+                     "options": [{"lead": k.split("|")[0], "back": k.split("|")[1], "wins": v[0], "games": v[1],
+                                  "rate": round(100 * v[0] / v[1], 1)} for k, v in best],
+                     "pick": {"lead": pk.split("|")[0], "back": pk.split("|")[1],
+                              "rate": round(100 * pv[0] / pv[1], 1) if pv else None, "games": pv[1] if pv else 0}})
+    return rows
+
+
+def guide_lines(team: str, rows: list[dict]) -> list[str]:
+    lines = [f"### {team}", "", "| opponent | best bring (lead pair / back pair) | next | our scorer's pick |", "| --- | --- | --- | --- |"]
+    fmt = lambda o: f"{o['lead'].replace(',', ' + ')} / {o['back'].replace(',', ' + ')} ({o['rate']:.0f}%, n={o['games']})"
+    for r in rows:
+        opts = r["options"]
+        pk = r["pick"]
+        lines.append(f"| {r['opponent']} | {fmt(opts[0])} | " + "<br>".join(fmt(o) for o in opts[1:]) + " | "
+                     + (fmt(pk) if pk["rate"] is not None else f"{pk['lead']} / {pk['back']}") + " |")
     return lines

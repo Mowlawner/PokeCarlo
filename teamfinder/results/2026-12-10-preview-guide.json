@@ -1,0 +1,774 @@
+{
+ "Anti25 Top 2 fixed": [
+  {
+   "opponent": "Charizard Tailwind",
+   "options": [
+    {
+     "lead": "Glimmora,Dragonite",
+     "back": "Drampa,Aerodactyl",
+     "wins": 116.0,
+     "games": 160,
+     "rate": 72.5
+    },
+    {
+     "lead": "Aerodactyl,Dragonite",
+     "back": "Drampa,Samurott-Hisui",
+     "wins": 113.0,
+     "games": 160,
+     "rate": 70.6
+    },
+    {
+     "lead": "Aerodactyl,Dragonite",
+     "back": "Glimmora,Samurott-Hisui",
+     "wins": 97.0,
+     "games": 160,
+     "rate": 60.6
+    }
+   ],
+   "pick": {
+    "lead": "Aerodactyl,Dragonite",
+    "back": "Glimmora,Samurott-Hisui",
+    "rate": 60.6,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Raichu Salamence",
+   "options": [
+    {
+     "lead": "Glimmora,Dragonite",
+     "back": "Aerodactyl,Samurott-Hisui",
+     "wins": 102.0,
+     "games": 160,
+     "rate": 63.8
+    },
+    {
+     "lead": "Aerodactyl,Dragonite",
+     "back": "Glimmora,Samurott-Hisui",
+     "wins": 68.0,
+     "games": 160,
+     "rate": 42.5
+    },
+    {
+     "lead": "Drampa,Samurott-Hisui",
+     "back": "Aerodactyl,Dragonite",
+     "wins": 62.0,
+     "games": 160,
+     "rate": 38.8
+    }
+   ],
+   "pick": {
+    "lead": "Drampa,Dragonite",
+    "back": "Aerodactyl,Glimmora",
+    "rate": 23.1,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Archaludon Rain",
+   "options": [
+    {
+     "lead": "Glimmora,Dragonite",
+     "back": "Drampa,Aerodactyl",
+     "wins": 111.0,
+     "games": 160,
+     "rate": 69.4
+    },
+    {
+     "lead": "Aerodactyl,Dragonite",
+     "back": "Drampa,Glimmora",
+     "wins": 110.0,
+     "games": 160,
+     "rate": 68.8
+    },
+    {
+     "lead": "Drampa,Dragonite",
+     "back": "Aerodactyl,Glimmora",
+     "wins": 106.0,
+     "games": 160,
+     "rate": 66.2
+    }
+   ],
+   "pick": {
+    "lead": "Aerodactyl,Dragonite",
+    "back": "Drampa,Glimmora",
+    "rate": 68.8,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Staraptor Raichu",
+   "options": [
+    {
+     "lead": "Glimmora,Dragonite",
+     "back": "Aerodactyl,Samurott-Hisui",
+     "wins": 80.0,
+     "games": 160,
+     "rate": 50.0
+    },
+    {
+     "lead": "Drampa,Dragonite",
+     "back": "Aerodactyl,Glimmora",
+     "wins": 76.0,
+     "games": 160,
+     "rate": 47.5
+    },
+    {
+     "lead": "Dragonite,Kommo-o",
+     "back": "Glimmora,Samurott-Hisui",
+     "wins": 71.0,
+     "games": 160,
+     "rate": 44.4
+    }
+   ],
+   "pick": {
+    "lead": "Drampa,Dragonite",
+    "back": "Aerodactyl,Glimmora",
+    "rate": 47.5,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Volcarona Glimmora",
+   "options": [
+    {
+     "lead": "Aerodactyl,Dragonite",
+     "back": "Drampa,Samurott-Hisui",
+     "wins": 154.0,
+     "games": 160,
+     "rate": 96.2
+    },
+    {
+     "lead": "Aerodactyl,Dragonite",
+     "back": "Drampa,Glimmora",
+     "wins": 153.0,
+     "games": 160,
+     "rate": 95.6
+    },
+    {
+     "lead": "Aerodactyl,Dragonite",
+     "back": "Glimmora,Samurott-Hisui",
+     "wins": 150.0,
+     "games": 160,
+     "rate": 93.8
+    }
+   ],
+   "pick": {
+    "lead": "Aerodactyl,Dragonite",
+    "back": "Glimmora,Samurott-Hisui",
+    "rate": 93.8,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Sand",
+   "options": [
+    {
+     "lead": "Glimmora,Samurott-Hisui",
+     "back": "Aerodactyl,Dragonite",
+     "wins": 118.0,
+     "games": 160,
+     "rate": 73.8
+    },
+    {
+     "lead": "Glimmora,Samurott-Hisui",
+     "back": "Drampa,Dragonite",
+     "wins": 117.0,
+     "games": 160,
+     "rate": 73.1
+    },
+    {
+     "lead": "Glimmora,Dragonite",
+     "back": "Aerodactyl,Samurott-Hisui",
+     "wins": 103.0,
+     "games": 160,
+     "rate": 64.4
+    }
+   ],
+   "pick": {
+    "lead": "Dragonite,Samurott-Hisui",
+    "back": "Aerodactyl,Glimmora",
+    "rate": 44.4,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Gengar Perish",
+   "options": [
+    {
+     "lead": "Drampa,Dragonite",
+     "back": "Aerodactyl,Samurott-Hisui",
+     "wins": 153.0,
+     "games": 160,
+     "rate": 95.6
+    },
+    {
+     "lead": "Aerodactyl,Dragonite",
+     "back": "Drampa,Glimmora",
+     "wins": 152.0,
+     "games": 160,
+     "rate": 95.0
+    },
+    {
+     "lead": "Drampa,Dragonite",
+     "back": "Glimmora,Samurott-Hisui",
+     "wins": 147.0,
+     "games": 160,
+     "rate": 91.9
+    }
+   ],
+   "pick": {
+    "lead": "Aerodactyl,Dragonite",
+    "back": "Drampa,Glimmora",
+    "rate": 95.0,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Blastoise Salamence",
+   "options": [
+    {
+     "lead": "Drampa,Dragonite",
+     "back": "Aerodactyl,Kommo-o",
+     "wins": 93.0,
+     "games": 160,
+     "rate": 58.1
+    },
+    {
+     "lead": "Aerodactyl,Dragonite",
+     "back": "Glimmora,Samurott-Hisui",
+     "wins": 90.0,
+     "games": 160,
+     "rate": 56.2
+    },
+    {
+     "lead": "Drampa,Dragonite",
+     "back": "Glimmora,Kommo-o",
+     "wins": 80.0,
+     "games": 160,
+     "rate": 50.0
+    }
+   ],
+   "pick": {
+    "lead": "Aerodactyl,Dragonite",
+    "back": "Glimmora,Samurott-Hisui",
+    "rate": 56.2,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Golisopod Raichu",
+   "options": [
+    {
+     "lead": "Drampa,Dragonite",
+     "back": "Samurott-Hisui,Kommo-o",
+     "wins": 106.0,
+     "games": 110,
+     "rate": 96.4
+    },
+    {
+     "lead": "Aerodactyl,Dragonite",
+     "back": "Drampa,Kommo-o",
+     "wins": 154.0,
+     "games": 160,
+     "rate": 96.2
+    },
+    {
+     "lead": "Drampa,Dragonite",
+     "back": "Glimmora,Samurott-Hisui",
+     "wins": 104.0,
+     "games": 110,
+     "rate": 94.5
+    }
+   ],
+   "pick": {
+    "lead": "Drampa,Dragonite",
+    "back": "Aerodactyl,Glimmora",
+    "rate": 86.2,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Sun TR",
+   "options": [
+    {
+     "lead": "Dragonite,Samurott-Hisui",
+     "back": "Aerodactyl,Glimmora",
+     "wins": 117.0,
+     "games": 160,
+     "rate": 73.1
+    },
+    {
+     "lead": "Drampa,Aerodactyl",
+     "back": "Glimmora,Dragonite",
+     "wins": 111.0,
+     "games": 160,
+     "rate": 69.4
+    },
+    {
+     "lead": "Dragonite,Samurott-Hisui",
+     "back": "Drampa,Aerodactyl",
+     "wins": 110.0,
+     "games": 160,
+     "rate": 68.8
+    }
+   ],
+   "pick": {
+    "lead": "Glimmora,Dragonite",
+    "back": "Aerodactyl,Samurott-Hisui",
+    "rate": 55.6,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Tailroom",
+   "options": [
+    {
+     "lead": "Glimmora,Dragonite",
+     "back": "Aerodactyl,Samurott-Hisui",
+     "wins": 104.0,
+     "games": 160,
+     "rate": 65.0
+    },
+    {
+     "lead": "Glimmora,Dragonite",
+     "back": "Aerodactyl,Kommo-o",
+     "wins": 74.0,
+     "games": 160,
+     "rate": 46.2
+    },
+    {
+     "lead": "Glimmora,Samurott-Hisui",
+     "back": "Aerodactyl,Dragonite",
+     "wins": 73.0,
+     "games": 160,
+     "rate": 45.6
+    }
+   ],
+   "pick": {
+    "lead": "Glimmora,Dragonite",
+    "back": "Aerodactyl,Samurott-Hisui",
+    "rate": 65.0,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Snow",
+   "options": [
+    {
+     "lead": "Aerodactyl,Dragonite",
+     "back": "Glimmora,Kommo-o",
+     "wins": 103.0,
+     "games": 160,
+     "rate": 64.4
+    },
+    {
+     "lead": "Aerodactyl,Dragonite",
+     "back": "Drampa,Glimmora",
+     "wins": 99.0,
+     "games": 160,
+     "rate": 61.9
+    },
+    {
+     "lead": "Aerodactyl,Dragonite",
+     "back": "Glimmora,Samurott-Hisui",
+     "wins": 99.0,
+     "games": 160,
+     "rate": 61.9
+    }
+   ],
+   "pick": {
+    "lead": "Dragonite,Samurott-Hisui",
+    "back": "Aerodactyl,Glimmora",
+    "rate": 36.2,
+    "games": 160
+   }
+  }
+ ],
+ "Top 7 Glimmora": [
+  {
+   "opponent": "Charizard Tailwind",
+   "options": [
+    {
+     "lead": "Dragonite,Garchomp",
+     "back": "Glimmora,Incineroar",
+     "wins": 141.0,
+     "games": 160,
+     "rate": 88.1
+    },
+    {
+     "lead": "Glimmora,Garchomp",
+     "back": "Dragonite,Incineroar",
+     "wins": 140.0,
+     "games": 160,
+     "rate": 87.5
+    },
+    {
+     "lead": "Dragonite,Garchomp",
+     "back": "Glimmora,Mudsdale",
+     "wins": 132.0,
+     "games": 160,
+     "rate": 82.5
+    }
+   ],
+   "pick": {
+    "lead": "Rillaboom,Dragonite",
+    "back": "Glimmora,Incineroar",
+    "rate": 79.4,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Raichu Salamence",
+   "options": [
+    {
+     "lead": "Rillaboom,Dragonite",
+     "back": "Glimmora,Garchomp",
+     "wins": 146.0,
+     "games": 160,
+     "rate": 91.2
+    },
+    {
+     "lead": "Glimmora,Dragonite",
+     "back": "Rillaboom,Garchomp",
+     "wins": 131.0,
+     "games": 160,
+     "rate": 81.9
+    },
+    {
+     "lead": "Rillaboom,Dragonite",
+     "back": "Mudsdale,Garchomp",
+     "wins": 129.0,
+     "games": 160,
+     "rate": 80.6
+    }
+   ],
+   "pick": {
+    "lead": "Dragonite,Incineroar",
+    "back": "Rillaboom,Garchomp",
+    "rate": 43.8,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Archaludon Rain",
+   "options": [
+    {
+     "lead": "Dragonite,Incineroar",
+     "back": "Glimmora,Garchomp",
+     "wins": 152.0,
+     "games": 160,
+     "rate": 95.0
+    },
+    {
+     "lead": "Garchomp,Incineroar",
+     "back": "Glimmora,Dragonite",
+     "wins": 151.0,
+     "games": 160,
+     "rate": 94.4
+    },
+    {
+     "lead": "Dragonite,Garchomp",
+     "back": "Glimmora,Rillaboom",
+     "wins": 140.0,
+     "games": 160,
+     "rate": 87.5
+    }
+   ],
+   "pick": {
+    "lead": "Rillaboom,Dragonite",
+    "back": "Glimmora,Incineroar",
+    "rate": 86.9,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Staraptor Raichu",
+   "options": [
+    {
+     "lead": "Rillaboom,Dragonite",
+     "back": "Glimmora,Mudsdale",
+     "wins": 130.0,
+     "games": 160,
+     "rate": 81.2
+    },
+    {
+     "lead": "Glimmora,Dragonite",
+     "back": "Rillaboom,Garchomp",
+     "wins": 130.0,
+     "games": 160,
+     "rate": 81.2
+    },
+    {
+     "lead": "Rillaboom,Dragonite",
+     "back": "Glimmora,Garchomp",
+     "wins": 123.0,
+     "games": 160,
+     "rate": 76.9
+    }
+   ],
+   "pick": {
+    "lead": "Dragonite,Incineroar",
+    "back": "Rillaboom,Garchomp",
+    "rate": 53.8,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Volcarona Glimmora",
+   "options": [
+    {
+     "lead": "Glimmora,Rillaboom",
+     "back": "Dragonite,Garchomp",
+     "wins": 159.0,
+     "games": 160,
+     "rate": 99.4
+    },
+    {
+     "lead": "Glimmora,Dragonite",
+     "back": "Rillaboom,Garchomp",
+     "wins": 156.0,
+     "games": 160,
+     "rate": 97.5
+    },
+    {
+     "lead": "Dragonite,Incineroar",
+     "back": "Glimmora,Garchomp",
+     "wins": 154.0,
+     "games": 160,
+     "rate": 96.2
+    }
+   ],
+   "pick": {
+    "lead": "Dragonite,Incineroar",
+    "back": "Glimmora,Garchomp",
+    "rate": 96.2,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Sand",
+   "options": [
+    {
+     "lead": "Dragonite,Garchomp",
+     "back": "Glimmora,Rillaboom",
+     "wins": 149.0,
+     "games": 160,
+     "rate": 93.1
+    },
+    {
+     "lead": "Mudsdale,Dragonite",
+     "back": "Glimmora,Garchomp",
+     "wins": 145.0,
+     "games": 160,
+     "rate": 90.6
+    },
+    {
+     "lead": "Dragonite,Garchomp",
+     "back": "Glimmora,Mudsdale",
+     "wins": 143.0,
+     "games": 160,
+     "rate": 89.4
+    }
+   ],
+   "pick": {
+    "lead": "Rillaboom,Dragonite",
+    "back": "Mudsdale,Incineroar",
+    "rate": 85.0,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Gengar Perish",
+   "options": [
+    {
+     "lead": "Dragonite,Garchomp",
+     "back": "Glimmora,Rillaboom",
+     "wins": 152.0,
+     "games": 160,
+     "rate": 95.0
+    },
+    {
+     "lead": "Mudsdale,Dragonite",
+     "back": "Glimmora,Garchomp",
+     "wins": 143.0,
+     "games": 160,
+     "rate": 89.4
+    },
+    {
+     "lead": "Mudsdale,Dragonite",
+     "back": "Glimmora,Rillaboom",
+     "wins": 80.0,
+     "games": 110,
+     "rate": 72.7
+    }
+   ],
+   "pick": {
+    "lead": "Rillaboom,Dragonite",
+    "back": "Mudsdale,Incineroar",
+    "rate": 48.1,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Blastoise Salamence",
+   "options": [
+    {
+     "lead": "Mudsdale,Dragonite",
+     "back": "Rillaboom,Garchomp",
+     "wins": 107.0,
+     "games": 110,
+     "rate": 97.3
+    },
+    {
+     "lead": "Dragonite,Incineroar",
+     "back": "Rillaboom,Garchomp",
+     "wins": 155.0,
+     "games": 160,
+     "rate": 96.9
+    },
+    {
+     "lead": "Mudsdale,Dragonite",
+     "back": "Glimmora,Rillaboom",
+     "wins": 104.0,
+     "games": 110,
+     "rate": 94.5
+    }
+   ],
+   "pick": {
+    "lead": "Dragonite,Incineroar",
+    "back": "Rillaboom,Garchomp",
+    "rate": 96.9,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Golisopod Raichu",
+   "options": [
+    {
+     "lead": "Glimmora,Dragonite",
+     "back": "Rillaboom,Incineroar",
+     "wins": 156.0,
+     "games": 160,
+     "rate": 97.5
+    },
+    {
+     "lead": "Glimmora,Dragonite",
+     "back": "Mudsdale,Garchomp",
+     "wins": 151.0,
+     "games": 160,
+     "rate": 94.4
+    },
+    {
+     "lead": "Rillaboom,Dragonite",
+     "back": "Garchomp,Incineroar",
+     "wins": 145.0,
+     "games": 160,
+     "rate": 90.6
+    }
+   ],
+   "pick": {
+    "lead": "Rillaboom,Dragonite",
+    "back": "Garchomp,Incineroar",
+    "rate": 90.6,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Sun TR",
+   "options": [
+    {
+     "lead": "Mudsdale,Garchomp",
+     "back": "Glimmora,Dragonite",
+     "wins": 153.0,
+     "games": 160,
+     "rate": 95.6
+    },
+    {
+     "lead": "Glimmora,Dragonite",
+     "back": "Garchomp,Incineroar",
+     "wins": 94.0,
+     "games": 110,
+     "rate": 85.5
+    },
+    {
+     "lead": "Rillaboom,Garchomp",
+     "back": "Glimmora,Dragonite",
+     "wins": 87.0,
+     "games": 110,
+     "rate": 79.1
+    }
+   ],
+   "pick": {
+    "lead": "Dragonite,Incineroar",
+    "back": "Rillaboom,Garchomp",
+    "rate": 56.2,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Tailroom",
+   "options": [
+    {
+     "lead": "Rillaboom,Dragonite",
+     "back": "Garchomp,Incineroar",
+     "wins": 148.0,
+     "games": 160,
+     "rate": 92.5
+    },
+    {
+     "lead": "Rillaboom,Garchomp",
+     "back": "Dragonite,Incineroar",
+     "wins": 141.0,
+     "games": 160,
+     "rate": 88.1
+    },
+    {
+     "lead": "Rillaboom,Dragonite",
+     "back": "Glimmora,Garchomp",
+     "wins": 132.0,
+     "games": 160,
+     "rate": 82.5
+    }
+   ],
+   "pick": {
+    "lead": "Dragonite,Incineroar",
+    "back": "Rillaboom,Garchomp",
+    "rate": 70.0,
+    "games": 160
+   }
+  },
+  {
+   "opponent": "Snow",
+   "options": [
+    {
+     "lead": "Garchomp,Incineroar",
+     "back": "Glimmora,Rillaboom",
+     "wins": 95.0,
+     "games": 160,
+     "rate": 59.4
+    },
+    {
+     "lead": "Rillaboom,Incineroar",
+     "back": "Glimmora,Garchomp",
+     "wins": 94.0,
+     "games": 160,
+     "rate": 58.8
+    },
+    {
+     "lead": "Garchomp,Incineroar",
+     "back": "Glimmora,Mudsdale",
+     "wins": 89.0,
+     "games": 160,
+     "rate": 55.6
+    }
+   ],
+   "pick": {
+    "lead": "Dragonite,Incineroar",
+    "back": "Rillaboom,Garchomp",
+    "rate": 49.4,
+    "games": 160
+   }
+  }
+ ]
+}

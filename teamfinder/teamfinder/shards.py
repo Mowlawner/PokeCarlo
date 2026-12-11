@@ -327,7 +327,8 @@ def robust(summary: dict, ours: str, group: str | None = None) -> dict[str, dict
     return out
 
 
-def table_lines(m: Merged) -> list[str]:
+def table_lines(m: Merged, regret: dict[str, dict] | None = None) -> list[str]:
+    """`regret`: team -> regret.analyse result; shown beside the robust score as information (and a tiebreak), never as a rank."""
     s = summarize(m)
     cfg = m.meta["config"]
     sizes: dict[str, int] = {}
@@ -352,5 +353,8 @@ def table_lines(m: Merged) -> list[str]:
                 lines.append(f"\nrobust score, {GROUP_TITLE.get(g, g)} ({o} as our pilot; mean and min over opponent "
                              f"policies {', '.join(opp_policies)})")
                 for t, r in sorted(robust(s, o, g).items(), key=lambda kv: -kv[1]["mean"]):
-                    lines.append(f"  {t}: mean {r['mean']:.1f}  min {r['min']:.1f}")
+                    rg = (regret or {}).get(t)
+                    extra = (f"   | lead regret {rg['mean_regret']:+.1f} +/- {rg['mean_regret_halfwidth']:.1f}, forgiveness SD {rg['forgiveness_sd']:.1f}"
+                             if rg and "mean_regret" in rg else "")
+                    lines.append(f"  {t}: mean {r['mean']:.1f}  min {r['min']:.1f}{extra}")
     return lines

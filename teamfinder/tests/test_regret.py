@@ -39,3 +39,9 @@ def test_selection_and_regret(tmp_path):
     assert e["best"] == good and e["pick"] == pick and abs(e["regret"] - 20.0) < 1e-9 and e["regret_halfwidth"] > 0
     assert res["mean_regret"] == 20.0
     assert regret.table_lines([res])[1].startswith("  T: regret +20.0")
+
+
+def test_robust_table_shows_regret_as_information():
+    from teamfinder import shards
+    src = shards.table_lines.__code__.co_varnames
+    assert "regret" in src

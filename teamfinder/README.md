@@ -516,3 +516,11 @@ matchup. See `results/2026-12-10-lab-lineups.md`. `search-d1-noally` stops harmf
 Calibration baseline for the lab teams: `search-d1` vs `search-d1-labopp` (the opponents replay the lab's lineups). The both-sides run is fitted to the
 same reports and is for diagnosis only. Policy tags are unique per policy (see `results/2026-12-10-calibration-followups.md`); `search-d1-allycost`
 (`sdc`) prices Parting Shot at the partner and never aims other harmful status moves at a live partner.
+
+## Lead regret
+
+`python -m teamfinder regret plan|picks|run|report` measures, for a finalist, how much its preview scorer loses against the best
+bring+lead per Battle Lab opponent (90 options, staged with common random numbers, 22,200 games per team, shardable; see
+`results/2026-12-10-lead-regret.md`). `regret report TEAMS --json FILE` writes the numbers; `shard merge ... --regret FILE` shows
+lead regret and forgiveness beside the robust score as information and a tiebreak. `regret.guide` gives the best bring+lead per
+opponent as a team-preview guide (`results/2026-12-10-preview-guide.json`).

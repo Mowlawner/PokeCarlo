@@ -785,7 +785,8 @@ def cmd_shard(a) -> int:
                 f = Path(f)
                 files += sorted(f.glob("shard-*.jsonl")) if f.is_dir() else [f]
             m = shards.merge_files(files, allow_dirty=a.allow_dirty)
-            print("\n".join(shards.table_lines(m)))
+            rg = {r["team"]: r for r in json.loads(a.regret.read_text(encoding="utf-8"))} if a.regret else None
+            print("\n".join(shards.table_lines(m, rg)))
             for n in m.notes:
                 print("note:", n)
             if a.json:
@@ -851,7 +852,7 @@ def cmd_regret(a) -> int:
     spec = _spec(a)
     ctx = policy_context(spec)
     tf = TeamFile.load(a.file)
-    team = tf.get(a.team)
+    team = tf.get(a.team) if a.regret_cmd != "report" else None
     opps = benchmark.load_pool()[0]
     if a.regret_cmd == "picks":
         from . import showdown
@@ -1119,6 +1120,7 @@ def main(argv: list[str] | None = None) -> int:
     q = ssub.add_parser("merge", help="combine shard files into the usual per-team table (refuses mixed commits/configs)")
     q.add_argument("files", nargs="+", help="shard files and/or folders containing shard-*.jsonl")
     q.add_argument("--json", type=Path)
+    q.add_argument("--regret", type=Path, help="`regret report --json` file: show lead regret and forgiveness beside the robust score")
     q.add_argument("--allow-dirty", action="store_true", help="accept shard files made from a modified working tree")
     p.set_defaults(fn=cmd_shard)
 
