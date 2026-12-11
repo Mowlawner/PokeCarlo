@@ -512,3 +512,7 @@ lineups (`benchmarks/lab_lineups.json`). `search-d1-labopp` replays them for the
 teams the reports cover; elsewhere the normal preview is used). `benchmarks/labmeasure.py` measures brought/led/Mega rates and credited KOs per
 matchup. See `results/2026-12-10-lab-lineups.md`. `search-d1-noally` stops harmful single-target status moves being aimed at the partner
 (`ally_status=False`; the default stays `True`).
+
+Calibration baseline for the lab teams: `search-d1` vs `search-d1-labopp` (the opponents replay the lab's lineups). The both-sides run is fitted to the
+same reports and is for diagnosis only. Policy tags are unique per policy (see `results/2026-12-10-calibration-followups.md`); `search-d1-allycost`
+(`sdc`) prices Parting Shot at the partner and never aims other harmful status moves at a live partner.
