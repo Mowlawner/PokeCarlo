@@ -671,8 +671,9 @@ class GreedyPolicy:
         n = min(hits, 6 - stage)
         if n <= 0:
             return 0.0
-        mult = (2 + stage + n) / (2 + stage)
-        cur_mult = (2 + stage) / 2 if stage >= 0 else 2 / (2 - stage)
+        def stage_mult(k: int) -> float:
+            return (2 + k) / 2 if k >= 0 else 2 / (2 - k)
+        mult, cur_mult = stage_mult(stage + n), stage_mult(stage)
         foes = [(j, f) for j, f in enumerate(view.opp) if f]
         if not foes:
             return 0.0
