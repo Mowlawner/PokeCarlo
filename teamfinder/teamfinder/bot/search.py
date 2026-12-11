@@ -599,7 +599,10 @@ class SearchPolicy(GreedyPolicy):
                 alive[t] *= 1 - pko
                 if data.get("drain"):
                     hp[key] = min(mx[key], hp[key] + dmg * data["drain"][0] / data["drain"][1])
-            r += sign * (min(o.misc, 0.0) if mid == "fakeout" else o.misc)   # extras the scorer prices; the flinch is simulated
+            extra = min(o.misc, 0.0) if mid == "fakeout" else o.misc
+            if o.beatup_ally:                    # the hits land only if the partner does not Protect
+                extra *= 1 - prot.get((side_x, 1 - slot_x), 0.0)
+            r += sign * extra   # extras the scorer prices; the flinch is simulated
             if data.get("selfSwitch") is True:
                 pivot(key, pa)
 

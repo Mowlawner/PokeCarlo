@@ -88,3 +88,12 @@ def test_scorer_leads_the_combo(ctx):
     flat = [0.5] * 3
     assert lead.lead_extra((0, 1), (0, 1, 2), tr, p, flat, flat) > lead.lead_extra((0, 2), (0, 1, 2), tr, p, flat, flat) + 0.4
     assert lead.bring_extra((0, 1, 2), tr, p) > lead.bring_extra((0, 2), tr, p)
+
+
+def test_partner_protect_cancels_the_combo(ctx):
+    p, view, th, pr, w = scene(ctx, bench=(INCINEROAR, GARCHOMP))
+    bu = p._move_option(None, view, 0, "beatup", -2, False, th, pr, w)
+    prot = p._move_option(None, view, 1, "protect", 0, False, th, pr, w)
+    cc = p._move_option(None, view, 1, "closecombat", 1, False, th, pr, w)
+    assert bu.beatup_ally and prot.protects
+    assert p._joint_value(bu, prot, w, view) < p._joint_value(bu, cc, w, view) - 1.0

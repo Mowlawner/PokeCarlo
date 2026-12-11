@@ -118,6 +118,7 @@ class Option:
     speed_setter: bool = False              # Tailwind / Trick Room that changes the turn order
     setup_raw: float = 0.0                  # setup move's value if the user were safe
     setup_got: float = 0.0                  # ... and what was counted after the danger discount
+    beatup_ally: bool = False               # Beat Up aimed at a Justified partner: worthless if the partner protects
     ally_drop: tuple | None = None          # Parting Shot at the partner: (persistent cost, lost share per attack category, user moves first[, stay model])
 
 
@@ -649,6 +650,7 @@ class GreedyPolicy:
                                             weights, battle)
             if move == "beatup" and ally_targeted and ally is not None:
                 o.misc += self._beatup_ally_value(view, i, ally, weights, act)
+                o.beatup_ally = ally.calc.ability == "justified"
         else:
             o.misc += self._status_value(battle, view, i, data, target, mega, threats, probs, weights, danger)
             if self.ally_cost and doubles and move == "partingshot" and target in (-1, -2) and self._ally(view, i):
@@ -1055,6 +1057,9 @@ class GreedyPolicy:
         if a.kind == "switch" and b.kind == "switch" and a.switch_to is b.switch_to:
             return float("-inf")
         v = a.misc + b.misc
+        for bu, other in ((a, b), (b, a)):      # the partner's Protect blocks the Beat Up hits: no boost, the turn is wasted
+            if bu.beatup_ally and other.protects:
+                v -= bu.misc + 0.3
         dmg_a, dmg_b = a.dmg, b.dmg
         for helper, other in ((a, b), (b, a)):
             if not helper.helping:
