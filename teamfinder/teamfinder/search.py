@@ -204,8 +204,9 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
     ctx = policy_context(spec)
     dex = ctx.dex
     pool = CandidatePool.build(load_usage(spec), dex, cfg.constraints, include_unused=cfg.include_unused,
-                               rank_stats=load_rank_stats(spec, cfg.constraints))
-    sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate, tech_rate=sc.tech_rate)
+                               rank_stats=load_rank_stats(spec, cfg.constraints), rb_sets=cfg.rb_sets)
+    sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate, tech_rate=sc.tech_rate,
+                          species_prior=cfg.species_prior, sane_sets=cfg.sane_sets)
     rng = random.Random(sc.seed)
     heldout = OpponentPool.sample(ctx, sc.heldout_opponents, seed=sc.heldout_seed, format_id=spec.sim_format)
     stream = OpponentStream(ctx, seed=sc.seed * 7919 + 17, exclude={t.key() for t in heldout.teams},

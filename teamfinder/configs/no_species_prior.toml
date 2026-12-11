@@ -1,0 +1,15 @@
+# Experimental Reg M-D search with no species prior: every legal species is equally likely (species_prior = "even"),
+# including those with no usage data (include_unused), which take their sets from Showdown's Champions random-battle
+# sets (rb_sets). Sets stay sensible: set-sanity repairs every new slot and prior-free draws change the species only.
+# Pair it with configs/usage_prior.toml (same budget) to see whether the search rediscovers the meta on its own.
+format = "doubles-md"
+
+[pool]
+include_unused = true
+rb_sets = true
+
+[generation]
+seed = 31
+prior_free_rate = 0.30
+species_prior = "even"
+sane_sets = true

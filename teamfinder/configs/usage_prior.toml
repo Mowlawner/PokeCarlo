@@ -1,0 +1,6 @@
+# Reference island for configs/no_species_prior.toml: the usual usage-prior generator on unconstrained Reg M-D.
+format = "doubles-md"
+
+[generation]
+seed = 32
+prior_free_rate = 0.20

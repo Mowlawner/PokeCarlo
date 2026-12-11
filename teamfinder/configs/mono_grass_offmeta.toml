@@ -1,0 +1,20 @@
+# Mono-Grass doubles (Reg M-D), second pass: the same pool as mono_grass.toml, but every legal Grass species is equally
+# likely (species_prior = "even"), species with no usage data take their sets from Showdown's Champions random-battle sets
+# (rb_sets), and prior-free draws change the species only (sane_sets), so Virizion is Justified with a real moveset
+# instead of a random one. Compare with the usage-prior run in results/2026-12-11-mono-grass.md.
+format = "doubles-md"
+
+[pool]
+include_unused = true
+rb_sets = true
+
+[generation]
+seed = 22
+prior_free_rate = 0.30
+species_prior = "even"
+sane_sets = true
+
+[constraints]
+allowed_types = ["Grass"]
+type_forme = "both"
+type_match = "any"

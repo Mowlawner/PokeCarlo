@@ -160,6 +160,8 @@ class TeamSampler:
     validate: bool = True                    # Showdown-validate before returning
     sanity: bool = True                      # repair nonsense sets (setsanity.py) in new/changed slots
     tech_rate: float = 0.0                   # share of mutations that draw a rare move/ability from the full legal learnset
+    species_prior: str = "usage"             # "even": every legal species equally likely (then a forme of it, equally)
+    sane_sets: bool = False                  # prior-free draws change the species only; sets keep their sensible priors
     _legal: dict = field(default_factory=dict, repr=False)
 
     def __post_init__(self):
@@ -269,6 +271,8 @@ class TeamSampler:
         options = [c for c in self.pool if to_id(c.base_species) not in bases and (c.is_mega or not megas_only)]
         if not options:
             raise GenerationError("candidate pool too small for a full team" + (" (Megas)" if megas_only else ""))
+        if self.species_prior == "even":
+            return self._even_forme(options, rng)
         if self.prior_free_rate and rng.random() < self.prior_free_rate:
             return rng.choice(options).forme
         # P(x | team) ~ P(x) * prod_m lift(x, m), lifts smoothed: keeps strong cores (sand,
@@ -285,6 +289,13 @@ class TeamSampler:
         if not scores:   # only dex-prior candidates left
             return rng.choice(options).forme
         return _weighted(rng, scores)
+
+    @staticmethod
+    def _even_forme(options, rng: random.Random) -> str:
+        by_base: dict[str, list] = {}
+        for c in options:
+            by_base.setdefault(to_id(c.base_species), []).append(c)
+        return rng.choice(by_base[rng.choice(sorted(by_base))]).forme
 
     def _complete(self, base: Team | None, keep: list[PokemonSet], rng: random.Random, name: str) -> Team:
         """Fill a team around `keep` (sets kept verbatim)."""
@@ -303,7 +314,8 @@ class TeamSampler:
             n_megas += 1
         while len(formes) < self.size:
             if not formes:
-                f = _weighted(rng, self.pool.usage_weights())
+                f = (self._even_forme(list(self.pool), rng) if self.species_prior == "even"
+                     else _weighted(rng, self.pool.usage_weights()))
             else:
                 f = self._next_forme(formes, bases, rng)
             formes.append(f)
@@ -314,7 +326,7 @@ class TeamSampler:
         used = {to_id(s.item) for s in kept if s.item}
         new_idx = sorted(range(len(kept), len(formes)), key=lambda i: not self._candidate(formes[i]).is_mega)
         for i in new_idx:
-            pf = bool(self.prior_free_rate) and rng.random() < self.prior_free_rate
+            pf = bool(self.prior_free_rate) and not self.sane_sets and rng.random() < self.prior_free_rate
             s = sample_set(self._candidate(formes[i]), self.dex, rng, used, self.constraints, prior_free=pf)
             if s.item:
                 used.add(to_id(s.item))
@@ -400,7 +412,7 @@ class TeamSampler:
         if kind is None and self.tech_rate and rng.random() < self.tech_rate:
             kind = TECH_KIND
         kind = kind or rng.choice(MUTATION_KINDS)
-        pf = bool(self.prior_free_rate) and rng.random() < self.prior_free_rate
+        pf = bool(self.prior_free_rate) and not self.sane_sets and rng.random() < self.prior_free_rate
         tag = " (prior-free)" if pf else ""
         build = {b.key() for b in self.constraints.build_around_sets}
         free = [i for i in (targets or []) if team.sets[i].key() not in build]

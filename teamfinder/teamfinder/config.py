@@ -77,6 +77,9 @@ class RunConfig:
     constraints: Constraints = NO_CONSTRAINTS
     include_unused: bool = False
     prior_free_rate: float = 0.2
+    rb_sets: bool = False                 # dex-only species take their sets from Showdown random-battle sets
+    species_prior: str = "usage"          # "usage" | "even" (every legal species equally likely)
+    sane_sets: bool = False               # prior-free draws pick species only; sets keep the sensible priors
     seed: int = 0
     source: str = field(default="defaults", compare=False)
 
@@ -96,8 +99,8 @@ class RunConfig:
         cons = dict(d.get("constraints", {}))
         if "build_around" in cons:
             cons["build_around"] = resolve_build_around(cons["build_around"], team_file)
-        for section, allowed in (("stats", {"month", "cutoff", "format"}), ("pool", {"include_unused"}),
-                                 ("generation", {"seed", "prior_free_rate"})):
+        for section, allowed in (("stats", {"month", "cutoff", "format"}), ("pool", {"include_unused", "rb_sets"}),
+                                 ("generation", {"seed", "prior_free_rate", "species_prior", "sane_sets"})):
             extra = set(d.get(section, {})) - allowed
             if extra:
                 raise ConfigError(f"unknown keys in [{section}]: {sorted(extra)}")
@@ -109,10 +112,14 @@ class RunConfig:
         rate = float(gen.get("prior_free_rate", 0.2))
         if not 0 <= rate <= 1:
             raise ConfigError("prior_free_rate must be in [0, 1]")
+        prior = str(gen.get("species_prior", "usage"))
+        if prior not in ("usage", "even"):
+            raise ConfigError("species_prior must be 'usage' or 'even'")
         return cls(format=fmt, month=stats.get("month"), cutoff=stats.get("cutoff"),
                    stats_format=stats.get("format"), stats_source=src, constraints=constraints_from_dict(cons),
                    include_unused=bool(pool.get("include_unused", False)), prior_free_rate=rate,
-                   seed=int(gen.get("seed", 0)), source=source)
+                   rb_sets=bool(pool.get("rb_sets", False)), species_prior=prior,
+                   sane_sets=bool(gen.get("sane_sets", False)), seed=int(gen.get("seed", 0)), source=source)
 
     @classmethod
     def load(cls, path: str | Path, team_file: TeamFile | None = None) -> "RunConfig":
