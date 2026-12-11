@@ -1,0 +1,30 @@
+{
+ "search-d1-mt": {
+  "0": "Aerodactyl,Dragonite|Glimmora,Samurott-Hisui",
+  "1": "Drampa,Dragonite|Aerodactyl,Glimmora",
+  "2": "Aerodactyl,Dragonite|Drampa,Glimmora",
+  "3": "Drampa,Dragonite|Aerodactyl,Glimmora",
+  "4": "Aerodactyl,Dragonite|Glimmora,Samurott-Hisui",
+  "5": "Dragonite,Samurott-Hisui|Aerodactyl,Glimmora",
+  "6": "Aerodactyl,Dragonite|Drampa,Glimmora",
+  "7": "Aerodactyl,Dragonite|Glimmora,Samurott-Hisui",
+  "8": "Drampa,Dragonite|Aerodactyl,Glimmora",
+  "9": "Glimmora,Dragonite|Aerodactyl,Samurott-Hisui",
+  "10": "Glimmora,Dragonite|Aerodactyl,Samurott-Hisui",
+  "11": "Dragonite,Samurott-Hisui|Aerodactyl,Glimmora"
+ },
+ "search-d1-mtbw": {
+  "0": "Aerodactyl,Dragonite|Glimmora,Samurott-Hisui",
+  "1": "Drampa,Dragonite|Glimmora,Samurott-Hisui",
+  "2": "Aerodactyl,Dragonite|Drampa,Glimmora",
+  "3": "Drampa,Dragonite|Glimmora,Kommo-o",
+  "4": "Drampa,Dragonite|Glimmora,Samurott-Hisui",
+  "5": "Dragonite,Samurott-Hisui|Drampa,Glimmora",
+  "6": "Aerodactyl,Dragonite|Drampa,Glimmora",
+  "7": "Drampa,Dragonite|Glimmora,Samurott-Hisui",
+  "8": "Drampa,Dragonite|Glimmora,Samurott-Hisui",
+  "9": "Glimmora,Dragonite|Aerodactyl,Samurott-Hisui",
+  "10": "Glimmora,Dragonite|Aerodactyl,Samurott-Hisui",
+  "11": "Dragonite,Samurott-Hisui|Drampa,Glimmora"
+ }
+}
