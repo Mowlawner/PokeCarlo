@@ -26,7 +26,7 @@ TEAM_TAGS = {
 POLICY_TAGS = {
     # every policy has its own tag (tests/test_names.py fails on a collision); tags are at most 4 characters
     "random": "rnd", "greedy": "gr", "greedy-argmax": "gra", "greedy-switchy": "grs", "greedy-protective": "grp",
-    "greedy-noprotect": "grn", "greedy-mode": "grm", "greedy-oldlead": "gro", "greedy-rp": "grr",
+    "greedy-noprotect": "grn", "greedy-mode": "grm", "greedy-oldlead": "gro", "greedy-rp": "grr", "greedy-mt": "grt",
     "search": "sr", "search-d1": "sd1", "search-d1-mode": "sdm", "search-d1-rp": "sdr", "search-d1-labopp": "sdl",
     "search-d1-lab": "sdb", "search-d1-noally": "sdn", "search-d1-allycost": "sdc", "search-d1-allystay": "sds", "search-d1-forced": "sdf", "search-d1-mt": "smt", "search-d1-bw": "sbw",
     "search-pos": "sp", "search-minimax": "sm", "search-wide": "sw",

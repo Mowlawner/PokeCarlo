@@ -55,7 +55,7 @@ class SearchConfig:
     seed: int = 0
     workers: int = 8
     pairs: int = 6
-    policy: str = "greedy"
+    policy: str = "greedy-mt"
     dead_slot_threshold: float = 0.0  # members brought in fewer games than this share are mutated first (0 = off)
     dead_slot_focus: float = 0.8      # chance an offspring of a parent with dead slots mutates one of them
     diversity_penalty: float = 0.0    # score points per better kept team sharing a core (0 = plain truncation)

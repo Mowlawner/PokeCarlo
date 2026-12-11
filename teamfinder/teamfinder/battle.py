@@ -127,6 +127,8 @@ POLICIES = {
     "greedy-oldlead": _greedy_variant(lead_aware=False),
     # brings, leads and the Mega scored against several plausible brings of the other side (worst quarter counts half)
     "greedy-rp": _greedy_variant(preview_mode="robust"),
+    # default pilot for searches: partner-aware Parting Shot / stat drops plus timed Mega (matched or beat plain greedy within noise)
+    "greedy-mt": _greedy_variant(ally_cost=True, ally_stay=True, mega_timing="timed"),
     # shallow search over joint actions (doubles; falls back to greedy elsewhere)
     "search": _search_variant(),
     "search-d1": _search_variant(depth=1),
