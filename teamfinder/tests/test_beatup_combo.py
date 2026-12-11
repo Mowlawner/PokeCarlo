@@ -1,0 +1,77 @@
+"""Beat Up at a Justified partner (greedy._beatup_ally_value): each hit is a Dark hit, so the partner gains an Attack stage."""
+
+import pytest
+
+from teamfinder.formats import get_format
+
+from .conftest import needs_showdown
+from .test_bot_rules import GARCHOMP, make_view, mon
+
+pytestmark = needs_showdown
+
+WHIMSICOTT = """Whimsicott @ Focus Sash
+Ability: Prankster
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Beat Up
+- Moonblast
+- Tailwind
+- Protect"""
+VIRIZION = """Virizion @ Life Orb
+Ability: Justified
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Leaf Blade
+- Stone Edge
+- Protect"""
+INCINEROAR = """Incineroar @ Sitrus Berry
+Ability: Intimidate
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Flare Blitz
+- Knock Off
+- Fake Out
+- Parting Shot"""
+
+
+@pytest.fixture(scope="module")
+def ctx():
+    from teamfinder.battle import policy_context
+    return policy_context(get_format("doubles-md"))
+
+
+def scene(ctx, ally_text=VIRIZION, bench=()):
+    from teamfinder.bot.greedy import GreedyPolicy
+    p = GreedyPolicy(ctx.dex, ctx.prior, seed=0, temperature=0)
+    me = mon(ctx.dex, WHIMSICOTT, mine=True, slot=0)
+    ally = mon(ctx.dex, ally_text, mine=True, slot=1)
+    foes = [mon(ctx.dex, INCINEROAR, mine=False, slot=0), mon(ctx.dex, GARCHOMP, mine=False, slot=1)]
+    benched = [mon(ctx.dex, t, mine=True, slot=None) for t in bench]
+    view = make_view(ctx, [me, ally], foes, bench=benched)
+    th = p._threats(view)
+    pr = p._target_probs(view, th)
+    w = {j: p._foe_weight(view, th, pr, j) for j, f in enumerate(view.opp) if f}
+    return p, view, th, pr, w
+
+
+def test_beat_up_at_justified_partner_is_worth_it(ctx):
+    p, view, th, pr, w = scene(ctx, bench=(INCINEROAR, GARCHOMP))
+    at_ally = p._move_option(None, view, 0, "beatup", -2, False, th, pr, w)
+    at_foe = p._move_option(None, view, 0, "beatup", 1, False, th, pr, w)
+    assert at_ally.misc > 0.25
+    assert at_ally.misc > at_foe.misc + 0.2
+
+
+def test_value_saturates_once_the_boost_is_enough(ctx):
+    few = scene(ctx)
+    many = scene(ctx, bench=(INCINEROAR, GARCHOMP))
+    a = few[0]._move_option(None, few[1], 0, "beatup", -2, False, few[2], few[3], few[4]).misc
+    b = many[0]._move_option(None, many[1], 0, "beatup", -2, False, many[2], many[3], many[4]).misc
+    assert a > 0.25 and abs(b - a) < 0.1        # two hits already put most targets in KO range; more hits add little
+
+
+def test_no_justified_no_combo(ctx):
+    plain = VIRIZION.replace("Justified", "Overgrow")
+    p, view, th, pr, w = scene(ctx, ally_text=plain, bench=(INCINEROAR,))
+    assert p._beatup_ally_value(view, 0, view.me[1], w, 1.0) == 0.0

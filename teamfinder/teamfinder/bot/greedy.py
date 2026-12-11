@@ -37,6 +37,8 @@ KO_BONUS = 0.6
 MEGA_BASE = 0.25          # value of the Mega's permanent upgrade beyond this turn
 ROBUST_TEMP = 0.15        # robust preview: softmax temperature of how plausible each of the other side's brings is
 ROBUST_WORST = 0.5        # robust preview: weight of the worst quarter of their brings (the rest is the plausibility-weighted mean)
+BEATUP_PERSIST = 1.5      # turns the partner's Justified Attack boosts keep paying after the Beat Up turn
+BEATUP_HIT_COST = 0.02    # HP share the partner loses per Beat Up hit (a hit is a few percent)
 MEGA_TEMPO = 0.10         # timed Mega: small pull toward evolving now (ties go to the Mega)
 MEGA_HORIZON = 4.0        # timed Mega: turns of advantage the evolution is worth if the holder is still around
 MEGA_ADV_FLOOR = 0.03     # ... and the least per-turn advantage assumed (stat gains are never zero)
@@ -120,6 +122,10 @@ class Option:
 class PreviewInfo:
     mega_value: dict[str, float]            # own team-sheet species id -> Mega matchup value
     designated: str | None = None           # the one Mega to use this battle (team-sheet species id)
+
+
+def me_is_dead(v) -> bool:
+    return v is None or v.hp_frac <= 0
 
 
 class GreedyPolicy:
@@ -625,6 +631,8 @@ class GreedyPolicy:
                     o.ally_dmg = min(1.0, res.mean / max(ally.calc.cur_hp, 1)) * 1.2 + KO_BONUS * res.ko_chance(ally.calc.cur_hp)
             o.misc += self._damaging_extras(view, i, data, [j for j in foe_slots if j in o.dmg], mega, act,
                                             weights, battle)
+            if move == "beatup" and ally_targeted and ally is not None:
+                o.misc += self._beatup_ally_value(view, i, ally, weights, act)
         else:
             o.misc += self._status_value(battle, view, i, data, target, mega, threats, probs, weights, danger)
             if self.ally_cost and doubles and move == "partingshot" and target in (-1, -2) and self._ally(view, i):
@@ -649,6 +657,41 @@ class GreedyPolicy:
         if mega:
             o.misc += self._mega_bonus(battle, view, i, threats, probs)
         return o
+
+    def _beatup_ally_value(self, view: BattleView, i: int, ally: MonView, weights, act: float) -> float:
+        """Beat Up aimed at a Justified partner: one Dark hit per healthy party member, each hit +1 Attack for the partner.
+
+        Worth the partner's extra damage (its best physical attack, boosted, against each foe, capped at a KO) on this turn if
+        it moves after the user and on the following turns, minus the user's lost action and the hits the partner takes."""
+        if ally.calc.ability != "justified" or me_is_dead(ally):
+            return 0.0
+        mine = [m for m in view.me if m] + [b for b in view.my_bench if b]
+        hits = sum(1 for m in mine if m.hp_frac > 0 and not getattr(m.poke, "status", None))
+        stage = ally.calc.boosts.get("atk", 0)
+        n = min(hits, 6 - stage)
+        if n <= 0:
+            return 0.0
+        mult = (2 + stage + n) / (2 + stage)
+        cur_mult = (2 + stage) / 2 if stage >= 0 else 2 / (2 - stage)
+        foes = [(j, f) for j, f in enumerate(view.opp) if f]
+        if not foes:
+            return 0.0
+        gain = 0.0
+        for j, f in foes:
+            best = 0.0
+            for mv in ally.moves:
+                d = self.dex.moves.get(mv)
+                if not d or d["category"] != "Physical":
+                    continue
+                r = view.dmg(ally, f, mv, dfn_mega=bool(f.mega_calc),
+                             spread=self.dex.format.doubles and d["target"] in SPREAD_FOES | SPREAD_ALL)
+                if r.rolls and not r.disguised:
+                    best = max(best, r.mean * _accuracy(d, ally.calc, view) / max(f.calc.cur_hp, 1))
+            gain += weights.get(j, 0.5) * (min(1.0, best * mult / cur_mult) - min(1.0, best))
+        gain /= max(len(foes), 1)
+        p_first = view.moves_first(view.me[i], ally)
+        this_turn, later = p_first * gain, BEATUP_PERSIST * gain
+        return act * (this_turn + later) - BEATUP_HIT_COST * hits
 
     def _ally(self, view: BattleView, i: int) -> MonView | None:
         if len(view.me) < 2:
