@@ -29,6 +29,7 @@ from ..calc import priority_blocked
 from ..dex import Dex, to_id
 from ..pool import CandidatePool
 from ..teams import PokemonSet, Team
+from . import hazards
 from . import lead as lead_mod
 from . import rules
 from .state import BattleView, MonView, SetGuesser, is_trapped, perish_counter
@@ -256,6 +257,7 @@ class GreedyPolicy:
         intimidators = any(f.calc.ability == "intimidate" for f in foe_views)
 
         support = [self._support_value(v) for v in my_views]
+        hazard_setters = [set(v.moves) & set(hazards.SETTERS) for v in my_views]
         weather_of = [self._weather_roles(v) for v in my_views]
 
         def parts(sub: tuple[int, ...]) -> dict[str, float]:
@@ -320,7 +322,14 @@ class GreedyPolicy:
                                  "matchup": matchup, "off": off, "dfn": dfn, "support": support, "mega_value": mega_value,
                                  "foes": [v.set.species for v in foe_views], "best": best}
         else:
-            lead = (max(best, key=lambda i: sum(matchup[i])),)
+            if self.lead_aware and m:
+                lw = [1.0 + pressure.lead_p[j] for j in range(m)]       # foes that start the game (Fake Out, setup, hazards) lead more often
+                lw = [x + 0.6 * bool({"stealthrock", "spikes", "toxicspikes", "stickyweb"} & set(foe_views[j].moves)) for j, x in enumerate(lw)]
+                z = sum(lw)
+                lead = (max(best, key=lambda i: sum(lw[j] * matchup[i][j] for j in range(m)) / z
+                            + 0.1 * bool(hazard_setters[i])),)
+            else:
+                lead = (max(best, key=lambda i: sum(matchup[i])),)
         order = list(lead) + [i for i in best if i not in lead]
         return [i + 1 for i in order]
 
@@ -703,6 +712,8 @@ class GreedyPolicy:
         me = view.me[i]
         v = 0.0
         mid = data["id"]
+        if mid in hazards.REMOVERS and not self.dex.format.doubles:      # Rapid Spin / Mortal Spin clear our side's hazards
+            v += hazards.removal_value(self.dex, view, self.dex.format.picked_team_size) * act
         if mid == "fakeout":
             if not me.poke.first_turn:
                 return -2.0       # fails
@@ -744,6 +755,11 @@ class GreedyPolicy:
                     + rules.low_hp_protect(me.hp_frac, danger, succ) + self._stall_value(view, i, succ))
         if mid == "perishsong":
             return self._perish_song_value(view, i, mega)
+        if not self.dex.format.doubles:
+            if mid in hazards.SETTERS:
+                return hazards.setter_value(view, mid, self.dex.format.picked_team_size) * (1 - danger)
+            if mid in hazards.REMOVERS:
+                return hazards.removal_value(self.dex, view, self.dex.format.picked_team_size) * (1 - danger)
         if mid == "wideguard":
             spread_threat = sum(t[0] for (j, ii), t in threats.items() if t[3])
             return 0.6 * spread_threat - 0.05
@@ -1008,8 +1024,9 @@ class GreedyPolicy:
         off_new = max((self._best_frac(view, cand, f, mega=False, foe_mega=bool(f.mega_calc)) for f in foes),
                       default=0.0)
         in_new = sum(self._best_frac(view, f, cand, mega=bool(f.mega_calc), foe_mega=False) for f in foes) / max(len(foes), 1)
+        hz = 0.0 if self.dex.format.doubles else hazards.entry_cost(self.dex, view, cand, True)
         if forced:
-            return off_new - 0.8 * in_new + 0.1 * (cand.spe > max((f.spe for f in foes), default=0))
+            return off_new - 0.8 * in_new + 0.1 * (cand.spe > max((f.spe for f in foes), default=0)) - hz
         cur = view.me[i]
         off_cur = max((self._best_frac(view, cur, f, mega=False, foe_mega=bool(f.mega_calc)) for f in foes),
                       default=0.0)
@@ -1021,7 +1038,7 @@ class GreedyPolicy:
             if foe:
                 t = self._best_threat(view, foe, cand, my_abilities, bool(foe.mega_calc))
                 in_pred += probs.get((j, i), 0) * (t[0] + KO_BONUS * t[1])
-        return ((in_cur - in_pred) + 0.5 * (off_new - off_cur) - self.switch_cost
+        return ((in_cur - in_pred) + 0.5 * (off_new - off_cur) - self.switch_cost - hz
                 + self._perish_switch_bonus(view, i) + self._priority_cover(view, i, cand, probs))
 
     # ==================================================================== choosing

@@ -63,6 +63,7 @@ class SearchConfig:
     distinct_finalists: bool = False  # finalists: no two share a core while alternatives remain
     archetype_share: float = 0.0      # share of fresh opponents built around a Snow or Trick Room setter
     tech_rate: float = 0.05           # share of mutations drawing a rare move/ability from the full legal M-D learnset
+    opponent_pool: str = ""           # "singles": fresh opponents come from the singles pool's select teams, held-out from its held-out third
 
     def games_per_generation(self) -> int:
         n = self.population + self.offspring + self.immigrants
@@ -133,6 +134,37 @@ class OpponentStream:
             self.counts[kind] = self.counts.get(kind, 0) + 1
             out.append(t)
         return out
+
+
+class PoolStream:
+    """Fresh opponents from a fixed list (the singles pool's select third): a random subset per halving round."""
+
+    def __init__(self, teams: list[Team], seed: int):
+        self.teams, self.rng = list(teams), random.Random(seed)
+        self.exclude: set = set()
+        self.drawn = 0
+        self.counts: dict[str, int] = {}
+        self.anchors: dict = {}
+
+    def draw(self, n: int) -> list[Team]:
+        out = self.rng.sample(self.teams, min(n, len(self.teams)))
+        self.drawn += len(out)
+        self.counts["pool"] = self.counts.get("pool", 0) + len(out)
+        return out
+
+
+def heldout_for(ctx: PolicyContext, sc: "SearchConfig", spec) -> OpponentPool:
+    if sc.opponent_pool == "singles":
+        from . import singlespool
+        return OpponentPool(singlespool.load(singlespool.HELD_OUT), sc.heldout_seed)
+    return OpponentPool.sample(ctx, sc.heldout_opponents, seed=sc.heldout_seed, format_id=spec.sim_format)
+
+
+def stream_for(ctx: PolicyContext, sc: "SearchConfig", seed: int, exclude=frozenset(), archetype_share: float = 0.0):
+    if sc.opponent_pool == "singles":
+        from . import singlespool
+        return PoolStream(singlespool.load(singlespool.SELECT), seed)
+    return OpponentStream(ctx, seed=seed, exclude=exclude, archetype_share=archetype_share)
 
 
 @dataclass
@@ -208,9 +240,8 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
     sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate, tech_rate=sc.tech_rate,
                           species_prior=cfg.species_prior, sane_sets=cfg.sane_sets)
     rng = random.Random(sc.seed)
-    heldout = OpponentPool.sample(ctx, sc.heldout_opponents, seed=sc.heldout_seed, format_id=spec.sim_format)
-    stream = OpponentStream(ctx, seed=sc.seed * 7919 + 17, exclude={t.key() for t in heldout.teams},
-                            archetype_share=sc.archetype_share)
+    heldout = heldout_for(ctx, sc, spec)
+    stream = stream_for(ctx, sc, sc.seed * 7919 + 17, {t.key() for t in heldout.teams}, sc.archetype_share)
     if cfg.constraints.exclude_top_n:
         src = ("Pikalytics Reg M-D, Smogon M-C for species it doesn't cover" if cfg.constraints.exclude_rank == "pikalytics"
                else f"Smogon {cfg.spec.stats.month} {cfg.spec.stats.format}")

@@ -167,7 +167,8 @@ def _search_config(a):
                         seed=a.seed if a.seed is not None else 0, workers=a.workers,
                         diversity_penalty=a.diversity_penalty, diversity_overlap=a.diversity_overlap,
                         distinct_finalists=a.distinct_finalists, archetype_share=a.archetype_share,
-                        dead_slot_threshold=a.dead_slot_threshold, tech_rate=a.tech_rate)
+                        dead_slot_threshold=a.dead_slot_threshold, tech_rate=a.tech_rate,
+                        opponent_pool=a.opponent_pool)
 
 
 def _print_estimate(sc, n_base, ablate_n, exploit_n) -> dict:
@@ -259,7 +260,7 @@ def cmd_search(a) -> int:
     from .exploitcheck import collect_logs, profile, robustness
     from .battlelog import summary_line
     from .generator import TeamSampler
-    from .search import OpponentStream, record_throughput, run_search
+    from .search import OpponentStream, heldout_for, record_throughput, run_search, stream_for
     cfg = _run_config(a)
     sc = _search_config(a)
     if a.island:
@@ -304,7 +305,7 @@ def cmd_search(a) -> int:
 
     pool = _pool_for(cfg)
     sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate)
-    heldout = OpponentPool.sample(ctx, sc.heldout_opponents, seed=sc.heldout_seed, format_id=spec.sim_format)
+    heldout = heldout_for(ctx, sc, spec)
     pid = f"{policy_version(sc.policy)}/vs/{policy_version(sc.policy)}"
     report = {"stats": stats_record(cfg.spec),
               "heldout": [{"team": r.team.name, "rate": r.rate, "ci": r.ci} for r in rows]}
@@ -327,7 +328,7 @@ def cmd_search(a) -> int:
         print("\nEXPLOIT CHECK 2 - behaviour per game (default opponent bot, fresh opponents):")
         logs_dir = run_dir / "logs"
         logs_dir.mkdir(parents=True, exist_ok=True)
-        stream = OpponentStream(ctx, seed=4242, exclude={t.key() for t in heldout.teams})
+        stream = stream_for(ctx, sc, 4242, {t.key() for t in heldout.teams})
         opps = stream.draw(a.log_games)
         report["behaviour"] = {}
         for t in teams:
@@ -1291,6 +1292,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--heldout-opponents", type=int, default=150)
     p.add_argument("--heldout-games", type=int, default=2)
     p.add_argument("--heldout-seed", type=int, default=9001)
+    p.add_argument("--opponent-pool", default="", choices=["", "singles"],
+                   help="singles: opponents are the singles pool's teams (select third in the search, held-out third for the "
+                        "held-out evaluation); default: usage-sampled teams")
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--baselines", nargs="*", default=["Sand", "Pest Control"])
     p.add_argument("--ablate", type=int, default=1, help="ablate the top N teams")
