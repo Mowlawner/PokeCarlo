@@ -178,6 +178,14 @@ class MonView:
     def as_calc(self, mega: bool) -> CalcMon:
         return self.mega_calc if (mega and self.mega_calc) else self.calc
 
+    @property
+    def disguise_up(self) -> bool:
+        return self.calc.species == "Mimikyu" and self.calc.ability == "disguise"
+
+    def busted(self) -> "MonView":
+        """The same Pokemon once its Disguise is gone (the form later hits are calculated against)."""
+        return replace(self, calc=replace(self.calc, species="Mimikyu-Busted"))
+
 
 @dataclass
 class BattleView:

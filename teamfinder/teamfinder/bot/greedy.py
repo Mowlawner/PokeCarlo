@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from poke_env.battle import AbstractBattle, DoubleBattle
 from poke_env.player import BattleOrder, DefaultBattleOrder, DoubleBattleOrder, PassBattleOrder, SingleBattleOrder
 
-from ..calc import priority_blocked
+from ..calc import DamageResult, priority_blocked
 from ..dex import Dex, to_id
 from ..pool import CandidatePool
 from ..teams import PokemonSet, Team
@@ -35,6 +35,8 @@ from . import rules
 from .state import BattleView, MonView, SetGuesser, is_trapped, perish_counter
 
 KO_BONUS = 0.6
+DISGUISE_CHIP = 1 / 8     # a hit that pops Disguise still costs the user this share of max HP
+DISGUISE_POP = 0.12       # extra value of removing the shield (the next hit on it will land in full)
 MEGA_BASE = 0.25          # value of the Mega's permanent upgrade beyond this turn
 ROBUST_TEMP = 0.15        # robust preview: softmax temperature of how plausible each of the other side's brings is
 ROBUST_WORST = 0.5        # robust preview: weight of the worst quarter of their brings (the rest is the plausibility-weighted mean)
@@ -581,7 +583,13 @@ class GreedyPolicy:
                 if priority_blocked(data, mc, foe.calc, side_abilities, view.field_against(foe)):
                     return None
                 res = view.dmg(me, foe, move, atk_mega=mega, dfn_mega=bool(foe.mega_calc), spread=spread_flag)
-                if not res.rolls or res.disguised:
+                popped = bool(res.rolls) and res.disguised
+                if popped:      # intact Disguise: this hit only pops it (1/8 HP); extra hits of a multi-hit move land
+                    bres = view.dmg(me, foe.busted(), move, atk_mega=mega, dfn_mega=False, spread=spread_flag)
+                    n = res.expected_hits if res.expected_hits > 1 else 1.0
+                    extra = (bres.mean * (n - 1) / n) if (bres.rolls and n > 1) else 0.0
+                    res = DamageResult([max(1, round(foe.calc.max_hp * DISGUISE_CHIP)) + extra], res.move_type, 1, 1.0)
+                if not res.rolls:
                     return None
                 hp = max(foe.as_calc(bool(foe.mega_calc)).cur_hp, 1)
                 p_prot = FOE_PROTECT_P if (_has_protect(foe) and foe.poke.protect_counter == 0) else 0.0
@@ -592,6 +600,9 @@ class GreedyPolicy:
                     p_prot = 1 - (1 - p_prot) * FOE_ATTACKS_P
                 exp = min(1.0, res.mean / hp) * acc * act * (1 - p_prot)
                 pko = res.ko_chance(hp) * acc * act * (1 - p_prot)
+                if popped:
+                    exp += DISGUISE_POP * acc * act * (1 - p_prot)
+                    pko = 0.0
                 q = view.illusion_q(j)
                 if q > 0:       # the displayed foe may really be an unrevealed Zoroark
                     zoro = view.illusion_view(j)

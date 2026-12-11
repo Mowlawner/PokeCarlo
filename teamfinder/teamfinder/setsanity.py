@@ -29,13 +29,55 @@ BAD_IN_DOUBLES = {"stealthrock", "spikes", "toxicspikes", "swagger", "attract", 
                   "nightmare", "dreameater", "splash", "celebrate"}
 BAD_IN_SINGLES = {"followme", "ragepowder", "helpinghand", "allyswitch", "wideguard", "quickguard", "matblock", "afteryou",
                   "decorate", "coaching"}
+JUNK_MOVES = {"hyperbeam", "gigaimpact", "uproar", "struggle", "tackle", "scratch", "pound", "splash", "bide"}   # recharge / locks / no-ops
 SLOW_SP = 8          # Speed points at or above this make a Speed-lowering nature a mistake
 UNUSED_SP = 0        # any point in an attack stat nothing uses is wasted
 
 
 def bad_moves(set_, dex: Dex) -> list[str]:
     bad = BAD_IN_DOUBLES if dex.format.doubles else BAD_IN_SINGLES
-    return [m for m in set_.moves if to_id(m) in bad]
+    out = [m for m in set_.moves if to_id(m) in bad or to_id(m) in JUNK_MOVES]
+    out += [m for m in off_role_moves(set_, dex) if m not in out]
+    return out
+
+
+def _is_stab(set_, dex: Dex, mv: dict) -> bool:
+    sp = dex.get_species(set_.species) or {}
+    types = set(sp.get("types") or [])
+    if dex.mega_forme(set_.species, set_.item):
+        types |= set((dex.get_species(dex.mega_forme(set_.species, set_.item)) or {}).get("types") or [])
+    return mv.get("type") in types
+
+
+def off_role_moves(set_, dex: Dex) -> list[str]:
+    """Damaging moves that do not fit the set: they use an attack stat the set has not invested in (the main attack stat
+    holds 20+ points, this one at most 2 and its nature does not raise it), or a non-STAB recoil move that is the fourth
+    attack beside three STAB attacks (Wood Hammer on a Mimikyu with Play Rough / Shadow Sneak / Shadow Claw)."""
+    users = attack_users(set_, dex)
+    prim = primary_attack(set_, users)
+    out = []
+    plus = dex.natures.get(to_id(set_.nature), {}).get("plus")
+    damaging = []
+    for m in set_.moves:
+        mv = dex.moves.get(to_id(m))
+        if mv and mv["category"] != "Status" and (mv.get("basePower") or 0) > 0 and not (
+                mv.get("overrideOffensivePokemon") == "target" or mv.get("overrideOffensiveStat") in ("def", "spd")):
+            damaging.append((m, mv))
+    if prim:
+        other = "spa" if prim == "atk" else "atk"
+        oi, pi = STATS.index(other), STATS.index(prim)
+        if set_.evs[pi] >= 20 and set_.evs[oi] <= 2 and plus != other:
+            for m, mv in damaging:
+                utility = (mv.get("priority", 0) > 0 or mv.get("selfSwitch") or mv.get("forceSwitch")
+                           or (mv.get("self") or {}).get("boosts") or (mv.get("secondary") or {}).get("self"))
+                if (mv["category"] == "Physical") == (other == "atk") and len(damaging) > 1 and not utility:
+                    out.append(m)
+    stab = [m for m, mv in damaging if _is_stab(set_, dex, mv)]
+    if len(damaging) >= 4 or len(stab) >= 3:
+        for m, mv in damaging:
+            if not _is_stab(set_, dex, mv) and mv.get("recoil") and len(stab) >= 3 and m not in out:
+                out.append(m)
+    return out
 
 
 def attack_users(set_, dex: Dex) -> dict[str, int]:
@@ -62,8 +104,16 @@ def primary_attack(set_, users: dict[str, int]) -> str | None:
 def check_set(set_, dex: Dex) -> list[tuple[str, str]]:
     """(code, text) per problem in one set (item triggering is checked at team level by `check_team`)."""
     out: list[tuple[str, str]] = []
+    bad = BAD_IN_DOUBLES if dex.format.doubles else BAD_IN_SINGLES
+    off = set(off_role_moves(set_, dex))
     for m in bad_moves(set_, dex):
-        out.append(("bad-move", f"{set_.species}: {m} is {'singles-only/useless in doubles' if dex.format.doubles else 'doubles-only'}"))
+        if to_id(m) in bad:
+            out.append(("bad-move", f"{set_.species}: {m} is {'singles-only/useless in doubles' if dex.format.doubles else 'doubles-only'}"))
+        elif to_id(m) in JUNK_MOVES:
+            out.append(("junk-move", f"{set_.species}: {m} (recharge, lock-in or no-op move)"))
+        elif m in off:
+            out.append(("off-role-move", f"{set_.species}: {m} does not fit the set (uses an attack stat it has not invested in, "
+                        f"or a non-STAB recoil move as the fourth attack)"))
     users = attack_users(set_, dex)
     for stat, idx in (("atk", 1), ("spa", 3)):
         if not users[stat] and set_.evs[idx] > UNUSED_SP:
@@ -83,6 +133,9 @@ def check_set(set_, dex: Dex) -> list[tuple[str, str]]:
         out.append(("slow-nature", f"{set_.species}: {set_.nature} lowers Speed with {set_.evs[5]} Speed points"))
     item = to_id(set_.item)
     status = [m for m in set_.moves if dex.moves.get(to_id(m), {}).get("category") == "Status"]
+    prim = primary_attack(set_, users)
+    if (item == "choiceband" and prim == "spa") or (item == "choicespecs" and prim == "atk"):
+        out.append(("item-mismatch", f"{set_.species}: {set_.item} boosts a stat its main attacks do not use"))
     if item == "choiceband" and not users["atk"] or item == "choicespecs" and not users["spa"]:
         out.append(("item-mismatch", f"{set_.species}: {set_.item} without a move that uses the boosted stat"))
     if item == "assaultvest" and status:
@@ -129,7 +182,7 @@ def _nature_for(dex: Dex, plus: str | None, minus: str | None, fallback: str) ->
 
 
 def repair_set(set_, dex: Dex, rng: random.Random, move_pool: dict[str, float] | None = None,
-               protected_moves: frozenset[str] = frozenset(), banned_moves: frozenset[str] = frozenset()):
+               protected_moves: frozenset[str] = frozenset(), banned_moves: frozenset[str] = frozenset(), _again: bool = True):
     """A repaired copy (or the same object when nothing was wrong). Moves, then stat points, then nature."""
     from .generator import PROTECT_LIKE, LOCKED_ITEMS, legal_moves
 
@@ -203,11 +256,13 @@ def repair_set(set_, dex: Dex, rng: random.Random, move_pool: dict[str, float] |
         plus = prim
     if (plus, minus) != (nat.get("plus"), nat.get("minus")):
         s = replace(s, nature=_nature_for(dex, plus, minus, s.nature))
+    if _again and {to_id(m) for m in off_role_moves(s, dex)} - protected_moves:     # stat repair can make a move off-role
+        s = repair_set(s, dex, rng, move_pool, protected_moves, banned_moves, _again=False)
     return set_ if s == set_ else s
 
 
 def bad_set(dex: Dex) -> set[str]:
-    return BAD_IN_DOUBLES if dex.format.doubles else BAD_IN_SINGLES
+    return (BAD_IN_DOUBLES if dex.format.doubles else BAD_IN_SINGLES) | JUNK_MOVES
 
 
 def repair_items(sets: list, idxs, dex: Dex, item_pools: dict[int, dict[str, float]],

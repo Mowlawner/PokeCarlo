@@ -70,3 +70,37 @@ def test_uninvested_attack_is_an_advisory_only(dex_md):
     assert ss.repair_set(s, dex_md, random.Random(0)) == s        # and never auto-fixed
     assert not ss.advisories(pset("Kommo-o", ["X-Scissor", "Facade"], "Adamant", (32, 0, 2, 0, 0, 32)), dex_md)
     assert not ss.advisories(pset("Kommo-o", ["X-Scissor", "Facade"], "Impish", (32, 20, 2, 0, 0, 12)), dex_md)
+
+
+# ---- dead items and off-role moves (the finalists' leftovers: Leek, Hyper Beam, Wood Hammer, Normal Gem) -----------------------
+
+def team_of(*sets):
+    from teamfinder.teams import Team
+    return Team(tuple(sets), name="t", format="gen9championsvgc2026regmd")
+
+
+def test_dead_items_are_flagged(dex_md):
+    from teamfinder.deadweight import unusable_items
+    leek = pset("Abomasnow", ["Facade", "Ice Punch", "Solar Beam", "Body Slam"], "Hasty", (0, 2, 0, 0, 32, 32), "Leek")
+    gem = pset("Sneasler", ["Close Combat", "Dire Claw", "Swords Dance", "Throat Chop"], "Adamant", (14, 10, 29, 0, 0, 13), "Normal Gem")
+    seed = pset("Hippowdon", ["Earth Power", "Rock Tomb", "Bite", "Crunch"], "Impish", (32, 0, 17, 0, 17, 0), "Metal Coat")
+    ok = pset("Sneasler", ["Close Combat", "Fake Out", "Swords Dance", "Throat Chop"], "Adamant", (14, 10, 29, 0, 0, 13), "Fighting Gem")
+    flagged = {sp for sp, _, _ in unusable_items(team_of(leek, gem, seed), dex_md)}
+    assert flagged == {"Abomasnow", "Sneasler", "Hippowdon"}
+    assert not unusable_items(team_of(ok), dex_md)
+
+
+def test_junk_and_off_role_moves(dex_md):
+    rose = pset("Roserade", ["Petal Dance", "Leaf Storm", "Hyper Beam", "Uproar"], "Timid", (2, 0, 0, 32, 0, 32), "Sitrus Berry")
+    assert {m for m in ss.bad_moves(rose, dex_md)} == {"Hyper Beam", "Uproar"}
+    mimi = pset("Mimikyu", ["Play Rough", "Shadow Sneak", "Wood Hammer", "Shadow Claw"], "Adamant", (31, 30, 5, 0, 0, 0), "Life Orb")
+    assert ss.off_role_moves(mimi, dex_md) == ["Wood Hammer"]
+    pivot = pset("Greninja", ["Ice Beam", "Dark Pulse", "Flip Turn", "Water Shuriken"], "Timid", (7, 0, 0, 32, 0, 27), "Focus Sash")
+    assert ss.off_role_moves(pivot, dex_md) == []        # a pivot / priority move on the wrong stat is utility, not junk
+    r = ss.repair_set(mimi, dex_md, random.Random(0))
+    assert "Wood Hammer" not in r.moves
+
+
+def test_choice_item_on_the_minor_stat(dex_md):
+    s = pset("Decidueye", ["Pluck", "Air Slash", "Grassy Glide", "Knock Off"], "Adamant", (2, 32, 0, 0, 0, 32), "Choice Specs")
+    assert "item-mismatch" in codes(s, dex_md)

@@ -397,6 +397,7 @@ class SearchPolicy(GreedyPolicy):
         alive = {k: 1.0 if m else 0.0 for k, m in cur.items()}
         boosts = {k: dict(m.calc.boosts) if m else {} for k, m in cur.items()}
         prot = {k: 0.0 for k in cur}
+        popped = {k: 0.0 for k in cur}      # P(Disguise already popped this turn), for intact-Disguise Mimikyu
         helped = {k: False for k in cur}
         redirect: dict[str, tuple[int, float] | None] = {"a": None, "b": None}
         stalled = set()
@@ -579,11 +580,22 @@ class SearchPolicy(GreedyPolicy):
                 side_abilities = [x.calc.ability for kk, x in cur.items() if x is not None and kk[0] == t[0]]
                 if priority_blocked(data, mc, tm.calc, side_abilities, V.field_against(tm)):
                     continue
-                res = V.dmg(m, tm, mid, spread=spread, helping=helped[key])
-                if not res.rolls or res.disguised:
+                disg = tm.disguise_up
+                res = V.dmg(m, tm.busted() if (disg and popped[t] >= 0.5) else tm, mid, spread=spread, helping=helped[key])
+                if not res.rolls:
                     continue
                 p_prot = 0.0 if mid == "feint" else prot[t]
                 before = max(hp[t], 1.0)
+                if res.disguised:       # the first hit only pops Disguise (1/8 HP); later hits this turn land in full
+                    n = res.expected_hits if res.expected_hits > 1 else 1.0
+                    bres = V.dmg(m, tm.busted(), mid, spread=spread, helping=helped[key]) if n > 1 else None
+                    chip = max(1.0, mx[t] / 8) + (bres.mean * (n - 1) / n if bres is not None and bres.rolls else 0.0)
+                    eff = pa * acc * wt * (1 - p_prot) if rng is None else (
+                        1.0 if (pa > 0.5 and rng.random() < acc * wt * (1 - p_prot)) else 0.0)
+                    popped[t] = popped[t] + (1 - popped[t]) * eff
+                    dmg = min(before, chip) * eff
+                    hp[t] -= dmg
+                    continue
                 if rng is None:
                     eff = pa * acc * wt * (1 - p_prot)
                     dmg = min(before, res.mean) * eff

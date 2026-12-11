@@ -1,0 +1,3245 @@
+##### vs Sneasler, Basculegion, Floette-Eternal, Salamence, Incineroar, Kingambit - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Sneasler (100/100)
+  OPP sends Incineroar (100/100)
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+-- turn 1 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  US  Charizard: Protect -> US Charizard
+  OPP Sneasler: Fake Out -> US Charizard
+      US  Charizard protected
+  OPP Incineroar: Fake Out -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Play Rough -> OPP Sneasler
+      miss: US  Mimikyu
+-- turn 2 --
+  OPP Sneasler: Dire Claw -> US Charizard
+      US  Charizard -> 95/185
+  US  Mimikyu: Play Rough -> OPP Incineroar
+      OPP Incineroar -> 67/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  US  Charizard: Weather Ball -> OPP Sneasler
+      OPP Sneasler -> 0 fnt
+      OPP Sneasler FAINTED
+  OPP Incineroar: Flare Blitz -> US Charizard
+      US  Charizard -> 13/185
+      OPP Incineroar -> 53/100 [Recoil]
+  OPP sends Salamence (100/100)
+-- turn 3 --
+      OPP Salamence MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Salamence: Hyper Voice -> US Mimikyu
+      US  Charizard protected
+      US  Mimikyu -> 119/132
+      US  Mimikyu -> 103/132 [pokemon: Mimikyu-Busted]
+  US  Mimikyu: Play Rough -> OPP Incineroar
+      OPP Incineroar -> 18/100
+      OPP Incineroar healed -> 43/100
+      US  Mimikyu -> 90/132 [item: Life Orb]
+  OPP Incineroar: Flare Blitz -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+      OPP Incineroar -> 28/100 [Recoil]
+  US  sends Empoleon (191/191)
+-- turn 4 --
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+  OPP Salamence: Hyper Voice -> US Empoleon
+      US  Empoleon -> 158/191
+      US  Tyranitar -> 180/203
+  US  Empoleon: Ice Beam -> OPP Salamence
+      OPP Salamence -> 0 fnt
+      OPP Salamence FAINTED
+  OPP Incineroar: Flare Blitz -> US Empoleon
+      US  Empoleon -> 29/191
+      OPP Incineroar -> 7/100 [Recoil]
+      OPP Incineroar -> 1/100 [Sandstorm]
+  OPP sends Floette-Eternal (100/100)
+-- turn 5 --
+  US  Empoleon: Protect -> US Empoleon
+  OPP Floette: Moonblast -> US Empoleon
+      US  Empoleon protected
+  US  Tyranitar: Ice Punch -> OPP Incineroar
+      OPP Incineroar -> 0 fnt
+      OPP Incineroar FAINTED
+      OPP Floette -> 93/100 [Sandstorm]
+-- turn 6 --
+  US  Empoleon: Protect
+      fail: US  Empoleon
+  OPP Floette: Moonblast -> US Empoleon
+      US  Empoleon -> 0 fnt
+      US  Empoleon FAINTED
+  US  Tyranitar: Rock Slide -> OPP Floette
+      OPP Floette -> 49/100
+      OPP Floette -> 42/100 [Sandstorm]
+  US  sends Charizard-Mega-Y (13/185)
+      weather: SunnyDay
+-- turn 7 --
+  OPP Floette: Protect -> OPP Floette
+  US  Charizard: Weather Ball -> OPP Floette
+      OPP Floette protected
+  US  Tyranitar: Rock Slide -> OPP Floette
+      OPP Floette protected
+-- turn 8 --
+  US  Charizard: Weather Ball -> OPP Floette
+      OPP Floette -> 0 fnt
+      OPP Floette FAINTED
+== winner: Top1 sds 0x01
+
+##### vs Sableye, Excadrill, Sneasler, Garchomp, Espathra, Sinistcha - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Garchomp (100/100)
+  OPP sends Sinistcha (100/100)
+-- turn 1 --
+      OPP Garchomp MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Garchomp: Power Gem -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Play Rough -> OPP Garchomp
+      miss: US  Mimikyu
+  OPP Sinistcha: Matcha Gotcha -> US Mimikyu
+      US  Charizard protected
+      US  Mimikyu -> 132/132
+      US  Mimikyu -> 116/132 [pokemon: Mimikyu-Busted]
+-- turn 2 --
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+  OPP Garchomp: Power Gem -> US Tyranitar
+      US  Tyranitar -> 167/203
+  US  Mimikyu: Play Rough -> OPP Garchomp
+      OPP Garchomp -> 0 fnt
+      OPP Garchomp FAINTED
+      US  Mimikyu -> 103/132 [item: Life Orb]
+  OPP Sinistcha: Shadow Ball -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+      OPP Sinistcha -> 93/100 [Sandstorm]
+  OPP sends Sneasler (100/100)
+  US  sends Charizard (132/132)
+-- turn 3 --
+  US  Tyranitar: Protect -> US Tyranitar
+  US  Charizard: Shadow Ball -> OPP Sinistcha
+      OPP Sinistcha -> 14/100
+  OPP Sneasler: Gunk Shot -> US Charizard
+      miss: OPP Sneasler
+  OPP Sinistcha: Matcha Gotcha -> US Tyranitar
+      US  Tyranitar protected
+      US  Charizard -> 66/132
+      OPP Sinistcha healed -> 33/100
+      US  Charizard is brn
+      US  Zoroark -> 58/132 brn [Sandstorm]
+      OPP Sneasler -> 94/100 [Sandstorm]
+      OPP Sinistcha -> 27/100 [Sandstorm]
+      US  Zoroark -> 50/132 brn [brn]
+-- turn 4 --
+  US  sends Charizard (185/185)
+  OPP sends Sableye (100/100)
+  US  Zoroark: Shadow Ball -> OPP Sableye
+      OPP Sableye -> 57/100
+  OPP Sneasler: Close Combat -> US Charizard
+      US  Charizard -> 119/185
+      OPP Sneasler def -1
+      OPP Sneasler spd -1
+      US  Zoroark -> 42/132 brn [Sandstorm]
+      OPP Sneasler -> 88/100 [Sandstorm]
+      US  Charizard -> 108/185 [Sandstorm]
+      OPP Sableye -> 52/100 [Sandstorm]
+      US  Zoroark -> 34/132 brn [brn]
+-- turn 5 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  US  Charizard: Protect -> US Charizard
+  OPP Sableye: Fake Out -> US Charizard
+      US  Charizard protected
+  US  Zoroark: Shadow Ball -> OPP Sneasler
+      OPP Sneasler -> 26/100
+  OPP Sneasler: Gunk Shot -> US Charizard
+      US  Charizard protected
+      US  Zoroark -> 26/132 brn [brn]
+-- turn 6 --
+  OPP Sneasler: Protect -> OPP Sneasler
+  OPP Sableye: Light Screen -> OPP Sableye
+move: Light Screen p2: Sbly#1 gr 0x04 starts
+  US  Zoroark: Shadow Ball -> OPP Sneasler
+      OPP Sneasler protected
+  US  Charizard: Weather Ball -> OPP Sableye
+      OPP Sableye -> 0 fnt
+      OPP Sableye FAINTED
+      US  Zoroark -> 18/132 brn [brn]
+  OPP sends Sinistcha (27/100)
+      OPP Sneasler healed -> 50/100g
+-- turn 7 --
+  OPP Sinistcha: Rage Powder -> OPP Sinistcha
+  US  Zoroark: Shadow Ball -> OPP Sinistcha
+      OPP Sinistcha -> 0 fnt
+      OPP Sinistcha FAINTED
+  OPP Sneasler: Gunk Shot -> US Zoroark
+      US  Zoroark -> 0 fnt
+      US  Zoroark FAINTED
+  US  Charizard: Heat Wave -> OPP Sneasler
+      OPP Sneasler -> 0 fnt
+      OPP Sneasler FAINTED
+== winner: Top1 sds 0x03
+
+##### vs Basculegion, Whimsicott, Garchomp, Charizard, Scizor, Aerodactyl - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Scizor (100/100)
+  OPP sends Aerodactyl (100/100)
+-- turn 1 --
+      OPP Aerodactyl MEGA EVOLVED
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  US  Charizard: Protect -> US Charizard
+  OPP Scizor: Bullet Punch -> US Charizard
+      US  Charizard protected
+  OPP Aerodactyl: Rock Slide -> US Charizard
+      US  Charizard protected
+      US  Mimikyu -> 132/132
+      US  Mimikyu -> 116/132 [pokemon: Mimikyu-Busted]
+  US  Mimikyu: Play Rough -> OPP Aerodactyl
+      OPP Aerodactyl -> 35/100
+      US  Mimikyu -> 103/132 [item: Life Orb]
+-- turn 2 --
+  US  sends Empoleon (191/191)
+  OPP Scizor: Bullet Punch -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+      OPP Scizor -> 90/100 [item: Life Orb]
+  OPP Aerodactyl: Rock Slide -> US Empoleon
+      US  Empoleon -> 149/191
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+-- turn 3 --
+  OPP Aerodactyl: Protect -> OPP Aerodactyl
+  US  Tyranitar: Rock Slide -> OPP Scizor
+      OPP Aerodactyl protected
+      OPP Scizor -> 56/100
+  OPP Scizor: Close Combat -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      OPP Scizor def -1
+      OPP Scizor spd -1
+      US  Tyranitar FAINTED
+      OPP Scizor -> 46/100 [item: Life Orb]
+  US  Empoleon: Hydro Pump -> OPP Scizor
+      miss: US  Empoleon
+  US  sends Charizard-Mega-Y (185/185)
+      weather: SunnyDay
+-- turn 4 --
+  US  Charizard: Protect -> US Charizard
+  OPP Scizor: Bullet Punch -> US Empoleon
+      US  Empoleon -> 128/191
+      OPP Scizor -> 37/100 [item: Life Orb]
+  OPP Aerodactyl: Rock Slide -> US Empoleon
+      US  Charizard protected
+      US  Empoleon -> 98/191
+  US  Empoleon: Flash Cannon -> OPP Aerodactyl
+      OPP Aerodactyl -> 0 fnt
+      OPP Aerodactyl FAINTED
+  OPP sends Charizard (100/100)
+-- turn 5 --
+  US  Empoleon: Protect -> US Empoleon
+  OPP Scizor: Protect -> OPP Scizor
+  OPP Charizard: Heat Wave -> US Empoleon
+      US  Empoleon protected
+      US  Charizard -> 118/185
+  US  Charizard: Ancient Power -> OPP Charizard
+      OPP Charizard -> 0 fnt
+      OPP Charizard FAINTED
+  OPP sends Whimsicott (100/100)
+-- turn 6 --
+  OPP Scizor: Bullet Punch -> US Charizard
+      US  Charizard -> 75/185
+      OPP Scizor -> 27/100 [item: Life Orb]
+  OPP Whimsicott: Moonblast -> US Empoleon
+      US  Empoleon -> 47/191
+  US  Charizard: Heat Wave -> OPP Whimsicott
+      OPP Scizor -> 0 fnt
+      OPP Whimsicott -> 1/100
+      OPP Whimsicott is brn
+      OPP Scizor FAINTED
+  US  Empoleon: Flash Cannon -> OPP Whimsicott
+      OPP Whimsicott -> 0 fnt
+      OPP Whimsicott FAINTED
+== winner: Top1 sds 0x05
+
+##### vs Venusaur, Pelipper, Ampharos, Dragonite, Archaludon, Raichu - LOSS
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Ampharos (100/100)
+  OPP sends Raichu (100/100)
+-- turn 1 --
+      OPP Ampharos MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Raichu: Volt Tackle -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Play Rough -> OPP Ampharos
+      OPP Ampharos -> 9/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP Ampharos: Thunderbolt -> US Mimikyu
+      US  Mimikyu -> 4/132
+-- turn 2 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  OPP Ampharos: Protect -> OPP Ampharos
+  OPP Raichu: Volt Tackle -> US Charizard
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+      OPP Raichu -> 55/100 [Recoil]
+  US  Mimikyu: Play Rough -> OPP Raichu
+      OPP Raichu -> 0 fnt
+      OPP Raichu FAINTED
+      US  Mimikyu -> 0 fnt [item: Life Orb]
+      US  Mimikyu FAINTED
+  OPP sends Archaludon (100/100)
+  US  sends Tyranitar (203/203)
+  US  sends Zoroark-Hisui (132/132)
+      weather: Sandstorm
+-- turn 3 --
+  OPP sends Pelipper (100/100)
+      weather: RainDance
+  US  Zoroark: Hyper Voice -> OPP Archaludon
+      OPP Pelipper -> 51/100
+      OPP Archaludon -> 83/100
+  OPP Archaludon: Electro Shot
+      OPP Archaludon spa +1
+      US  Zoroark -> 0 fnt
+      US  Zoroark FAINTED
+  US  Tyranitar: Knock Off -> OPP Archaludon
+      OPP Archaludon -> 43/100
+-- turn 4 --
+  OPP Archaludon: Flash Cannon -> US Tyranitar
+      US  Tyranitar -> 21/203
+  US  Tyranitar: Rock Slide -> OPP Archaludon
+      OPP Pelipper -> 0 fnt
+      OPP Archaludon -> 31/100
+      OPP Pelipper FAINTED
+  OPP sends Ampharos-Mega (9/100)
+-- turn 5 --
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Ampharos: Protect -> OPP Ampharos
+  OPP Archaludon: Dragon Pulse -> US Tyranitar
+      US  Tyranitar protected
+-- turn 6 --
+  OPP Ampharos: Protect
+      fail: OPP Ampharos
+  OPP Archaludon: Flash Cannon -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      US  Tyranitar FAINTED
+== winner: Amph#3 gr 0x08
+
+##### vs Gardevoir, Indeedee-F, Whimsicott, Sneasler, Mamoswine, Meowstic - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Gardevoir (100/100)
+  OPP sends Indeedee-F (100/100)
+Psychic Terrain starts
+-- turn 1 --
+      OPP Gardevoir MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Gardevoir: Expanding Force -> US Mimikyu
+      US  Charizard protected
+      US  Mimikyu -> 132/132
+      US  Mimikyu -> 116/132 [pokemon: Mimikyu-Busted]
+  US  Mimikyu: Play Rough -> OPP Gardevoir
+      OPP Gardevoir -> 4/100
+      US  Mimikyu -> 103/132 [item: Life Orb]
+  OPP Indeedee: Psychic -> US Charizard
+      US  Charizard protected
+-- turn 2 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  OPP Indeedee: Follow Me -> OPP Indeedee
+  OPP Gardevoir: Expanding Force -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Charizard -> 76/185
+      US  Mimikyu FAINTED
+  US  Charizard: Heat Wave -> OPP Gardevoir
+      OPP Gardevoir -> 0 fnt
+      OPP Indeedee -> 41/100
+      OPP Gardevoir FAINTED
+  OPP sends Sneasler (100/100)
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+-- turn 3 --
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Sneasler: Close Combat -> US Tyranitar
+      US  Tyranitar protected
+  US  Charizard: Heat Wave -> OPP Indeedee
+      OPP Sneasler -> 48/100
+      OPP Indeedee -> 2/100
+  OPP Indeedee: Psychic -> US Charizard
+      US  Charizard -> 18/185
+      US  Charizard spd -1
+      OPP Sneasler -> 42/100 [Sandstorm]
+      US  Charizard -> 7/185 [Sandstorm]
+      OPP Indeedee -> 0 fnt [Sandstorm]
+      OPP Indeedee FAINTED
+  OPP sends Whimsicott (100/100)
+-- turn 4 --
+  US  sends Tyranitar (132/132)
+  US  Charizard: Protect -> US Charizard
+  OPP Sneasler: Close Combat -> US Tyranitar
+      immune: US  Tyranitar
+  OPP Whimsicott: Moonblast -> US Charizard
+      US  Charizard protected
+      US  Tyranitar -> 124/132 [Sandstorm]
+      OPP Sneasler -> 36/100 [Sandstorm]
+      OPP Whimsicott -> 94/100 [Sandstorm]
+      US  Charizard -> 0 fnt [Sandstorm]
+      US  Charizard FAINTED
+  US  sends Tyranitar (203/203)
+-- turn 5 --
+  US  Tyranitar: Hyper Voice -> OPP Whimsicott
+      OPP Sneasler -> 0 fnt
+      OPP Whimsicott -> 35/100
+      OPP Sneasler FAINTED
+  OPP Whimsicott: Moonblast -> US Tyranitar
+      US  Tyranitar -> 125/203
+  US  Tyranitar: Ice Punch -> OPP Whimsicott
+      OPP Whimsicott -> 0 fnt
+      OPP Whimsicott FAINTED
+== winner: Top1 sds 0x09
+
+##### vs Excadrill, Politoed, Meganium, Tyranitar, Sinistcha, Staraptor - LOSS
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Tyranitar (100/100)
+  OPP sends Staraptor (100/100)
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+      weather: Sandstorm
+-- turn 1 --
+      OPP Staraptor MEGA EVOLVED
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  OPP Staraptor: Protect -> OPP Staraptor
+  US  Charizard: Protect -> US Charizard
+  US  Mimikyu: Will-O-Wisp -> OPP Tyranitar
+      OPP Tyranitar is brn
+  OPP Tyranitar: Rock Slide -> US Charizard
+      US  Charizard protected
+      US  Mimikyu -> 132/132
+      US  Mimikyu -> 116/132 [pokemon: Mimikyu-Busted]
+      OPP Tyranitar -> 93/100 brn [brn]
+-- turn 2 --
+  OPP Staraptor: Brave Bird -> US Charizard
+      US  Charizard -> 86/185
+      OPP Staraptor -> 82/100 [Recoil]
+  US  Mimikyu: Play Rough -> OPP Staraptor
+      OPP Staraptor -> 15/100
+      US  Mimikyu -> 103/132 [item: Life Orb]
+  US  Charizard: Heat Wave -> OPP Tyranitar
+      miss: US  Charizard
+      OPP Staraptor -> 0 fnt
+      OPP Staraptor FAINTED
+  OPP Tyranitar: Rock Slide -> US Mimikyu
+      US  Mimikyu -> 76/132
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+      OPP Tyranitar -> 87/100 brn [brn]
+  OPP sends Meganium (100/100)
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+-- turn 3 --
+  US  Mimikyu: Play Rough -> OPP Tyranitar
+      OPP Tyranitar -> 26/100 brn
+      US  Mimikyu -> 63/132 [item: Life Orb]
+  OPP Tyranitar: Rock Slide -> US Tyranitar
+      US  Mimikyu -> 32/132
+      US  Tyranitar -> 179/203
+  OPP Meganium: Dazzling Gleam -> US Tyranitar
+      US  Mimikyu -> 3/132
+      US  Tyranitar -> 141/203
+  US  Tyranitar: Rock Slide -> OPP Meganium
+      OPP Tyranitar -> 0 fnt
+      OPP Meganium -> 68/100
+      OPP Tyranitar FAINTED
+      US  Mimikyu -> 0 fnt [Sandstorm]
+      OPP Meganium -> 62/100 [Sandstorm]
+      US  Mimikyu FAINTED
+  US  sends Tyranitar (132/132)
+  OPP sends Politoed (100/100)
+      weather: RainDance
+-- turn 4 --
+  US  Tyranitar: Protect -> US Tyranitar
+  US  Tyranitar: Hyper Voice -> OPP Meganium
+      OPP Politoed -> 69/100
+      OPP Meganium -> 28/100
+  OPP Meganium: Weather Ball -> US Tyranitar
+      US  Tyranitar protected
+  OPP Politoed: Muddy Water -> US Tyranitar
+      US  Tyranitar protected
+      US  Tyranitar -> 29/132
+      OPP Politoed healed -> 75/100
+-- turn 5 --
+  OPP Meganium: Protect -> OPP Meganium
+  US  Tyranitar: Protect
+      fail: US  Tyranitar
+  US  Zoroark: Hyper Voice -> OPP Politoed
+      OPP Meganium protected
+      OPP Politoed -> 41/100
+  OPP Politoed: Weather Ball -> US Zoroark
+      US  Zoroark -> 0 fnt
+      US  Zoroark FAINTED
+      OPP Politoed healed -> 47/100
+-- turn 6 --
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Meganium: Weather Ball -> US Tyranitar
+      US  Tyranitar protected
+  OPP Politoed: Hypnosis -> OPP Meganium
+      miss: OPP Politoed
+      OPP Politoed healed -> 53/100
+-- turn 7 --
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Meganium: Solar Beam
+  OPP Politoed: Muddy Water -> US Tyranitar
+      US  Tyranitar protected
+      OPP Politoed healed -> 59/100
+-- turn 8 --
+  US  Tyranitar: Protect
+      fail: US  Tyranitar
+  OPP Meganium: Solar Beam -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      US  Tyranitar FAINTED
+== winner: Mgnm#5 gr 0x0c
+
+##### vs Absol, Armarouge, Kommo-o, Gardevoir, Indeedee-F, Hydrapple - LOSS
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Gardevoir (100/100)
+  OPP sends Indeedee-F (100/100)
+Psychic Terrain starts
+-- turn 1 --
+      OPP Gardevoir MEGA EVOLVED
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  US  Charizard: Protect -> US Charizard
+  OPP Gardevoir: Expanding Force -> US Charizard
+      US  Charizard protected
+      US  Mimikyu -> 132/132
+      US  Mimikyu -> 116/132 [pokemon: Mimikyu-Busted]
+  US  Mimikyu: Play Rough -> OPP Gardevoir
+      miss: US  Mimikyu
+  OPP Indeedee: Psychic -> US Mimikyu
+      US  Mimikyu -> 46/132
+-- turn 2 --
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+  OPP Gardevoir: Hyper Voice -> US Tyranitar
+      US  Mimikyu -> 0 fnt
+      US  Tyranitar -> 81/203
+      US  Mimikyu FAINTED
+  OPP Indeedee: Psychic -> US Tyranitar
+      immune: US  Tyranitar
+      OPP Gardevoir -> 94/100 [Sandstorm]
+      OPP Indeedee -> 93/100 [Sandstorm]
+  US  sends Charizard-Mega-Y (132/132)
+-- turn 3 --
+  US  sends Charizard-Mega-Y (185/185)
+      weather: SunnyDay
+  OPP sends Kommo-o (100/100)
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Gardevoir: Hyper Voice -> US Charizard
+      US  Tyranitar protected
+      US  Charizard -> 137/185
+-- turn 4 --
+  US  sends Tyranitar (132/132)
+  US  Charizard: Protect -> US Charizard
+  OPP Gardevoir: Hyper Voice -> US Charizard
+      US  Charizard protected
+      US  Tyranitar -> 0 fnt
+      US  Zoroark FAINTED
+  OPP Kommo-o: Clanging Scales -> US Charizard
+      US  Charizard protected
+  US  sends Tyranitar (81/203)
+      weather: Sandstorm
+-- turn 5 --
+  US  Charizard: Protect
+      fail: US  Charizard
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Gardevoir: Expanding Force -> US Tyranitar
+      US  Tyranitar protected
+      US  Charizard -> 8/185
+  OPP Kommo-o: Aura Sphere -> US Tyranitar
+      US  Tyranitar protected
+      OPP Gardevoir -> 88/100 [Sandstorm]
+      OPP Kommo-o -> 93/100 [Sandstorm]
+      US  Charizard -> 0 fnt [Sandstorm]
+      US  Charizard FAINTED
+      OPP Kommo-o healed -> 100/100
+-- turn 6 --
+  OPP Gardevoir: Protect -> OPP Gardevoir
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Kommo-o: Aura Sphere -> US Tyranitar
+      US  Tyranitar protected
+      OPP Gardevoir -> 83/100 [Sandstorm]
+      OPP Kommo-o -> 93/100 [Sandstorm]
+      OPP Kommo-o healed -> 100/100
+-- turn 7 --
+  US  Tyranitar: Protect
+      fail: US  Tyranitar
+  OPP Gardevoir: Hyper Voice -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      US  Tyranitar FAINTED
+== winner: Grdv#6 gr 0x0e
+
+##### vs Gardevoir, Skarmory, Milotic, Tyranitar, Excadrill, Sinistcha - LOSS
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Tyranitar (100/100)
+  OPP sends Sinistcha (100/100)
+      weather: Sandstorm
+-- turn 1 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+      OPP Tyranitar MEGA EVOLVED
+      weather: Sandstorm
+  US  Charizard: Protect -> US Charizard
+  OPP Sinistcha: Protect -> OPP Sinistcha
+  US  Mimikyu: Play Rough -> OPP Tyranitar
+      OPP Tyranitar -> 38/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP Tyranitar: Rock Slide -> US Charizard
+      US  Charizard protected
+      US  Mimikyu -> 119/132
+      US  Mimikyu -> 103/132 [pokemon: Mimikyu-Busted]
+      US  Mimikyu -> 95/132 [Sandstorm]
+      US  Charizard -> 174/185 [Sandstorm]
+      OPP Sinistcha -> 93/100 [Sandstorm]
+-- turn 2 --
+  OPP Sinistcha: Rage Powder -> OPP Sinistcha
+  US  Mimikyu: Will-O-Wisp -> OPP Sinistcha
+      OPP Sinistcha is brn
+  US  Charizard: Heat Wave -> OPP Sinistcha
+      OPP Tyranitar -> 28/100
+      OPP Sinistcha -> 0 fnt
+      OPP Sinistcha FAINTED
+  OPP Tyranitar: Rock Slide -> US Mimikyu
+      US  Mimikyu -> 13/132
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+      US  Mimikyu -> 5/132 [Sandstorm]
+  US  sends Tyranitar (203/203)
+  OPP sends Excadrill (100/100)
+-- turn 3 --
+  OPP Tyranitar: Protect -> OPP Tyranitar
+  OPP Excadrill: Earthquake -> US Tyranitar
+      OPP Tyranitar protected
+      US  Mimikyu -> 0 fnt
+      US  Tyranitar -> 136/203
+      US  Mimikyu FAINTED
+  US  Tyranitar: Knock Off -> OPP Excadrill
+      OPP Excadrill -> 24/100
+  US  sends Tyranitar (132/132)
+-- turn 4 --
+  OPP Excadrill: Earthquake -> US Tyranitar
+      OPP Tyranitar -> 0 fnt
+      US  Tyranitar -> 2/132
+      US  Tyranitar -> 0 fnt
+      OPP Tyranitar FAINTED
+      US  Tyranitar FAINTED
+  US  Zoroark: Bitter Malice -> OPP Excadrill
+      OPP Excadrill -> 0 fnt
+      OPP Excadrill FAINTED
+      US  Zoroark -> 0 fnt [Sandstorm]
+      US  Zoroark FAINTED
+== winner: Grdv#7 gr 0x0g
+
+##### vs Indeedee, Incineroar, Froslass, Tsareena, Salamence, Glimmora - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Incineroar (100/100)
+  OPP sends Salamence (100/100)
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+-- turn 1 --
+      OPP Salamence MEGA EVOLVED
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  US  Charizard: Protect -> US Charizard
+  OPP Incineroar: Fake Out -> US Charizard
+      US  Charizard protected
+  OPP Salamence: Tailwind -> OPP Salamence
+move: Tailwind p2: Frsl#8 gr 0x0i starts
+  US  Mimikyu: Trick Room -> US Mimikyu
+Trick Room starts
+-- turn 2 --
+  US  Charizard: Heat Wave -> OPP Salamence
+      OPP Incineroar -> 75/100
+      OPP Salamence -> 66/100
+  US  Mimikyu: Play Rough -> OPP Salamence
+      OPP Salamence -> 16/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP Incineroar: Flare Blitz -> US Charizard
+      US  Charizard -> 121/185
+      OPP Incineroar -> 65/100 [Recoil]
+  OPP Salamence: Hyper Voice -> US Charizard
+      US  Mimikyu -> 119/132
+      US  Charizard -> 54/185
+      US  Mimikyu -> 103/132 [pokemon: Mimikyu-Busted]
+-- turn 3 --
+  US  Charizard: Protect -> US Charizard
+  OPP Salamence: Protect -> OPP Salamence
+  US  Mimikyu: Play Rough -> OPP Salamence
+      OPP Salamence protected
+  OPP Incineroar: Flare Blitz -> US Charizard
+      US  Charizard protected
+-- turn 4 --
+  OPP sends Tsareena (100/100)
+  US  Charizard: Heat Wave -> OPP Tsareena
+      OPP Incineroar -> 43/100
+      OPP Tsareena -> 0 fnt
+      OPP Incineroar healed -> 68/100
+      OPP Tsareena FAINTED
+  US  Mimikyu: Play Rough -> OPP Incineroar
+      miss: US  Mimikyu
+  OPP Incineroar: Flare Blitz -> US Charizard
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+      OPP Incineroar -> 59/100 [Recoil]
+  US  sends Tyranitar (203/203)
+  OPP sends Salamence-Mega (16/100)
+      weather: Sandstorm
+-- turn 5 --
+  OPP Salamence: Protect -> OPP Salamence
+  OPP Incineroar: Throat Chop -> US Tyranitar
+      US  Tyranitar -> 177/203
+  US  Tyranitar: Rock Slide -> OPP Salamence
+      OPP Salamence protected
+      OPP Incineroar -> 4/100
+  US  Mimikyu: Play Rough -> OPP Incineroar
+      OPP Incineroar -> 0 fnt
+      OPP Incineroar FAINTED
+      US  Mimikyu -> 90/132 [item: Life Orb]
+      US  Mimikyu -> 82/132 [Sandstorm]
+      OPP Salamence -> 10/100 [Sandstorm]
+  OPP sends Froslass (100/100)
+-- turn 6 --
+  OPP Salamence: Hyper Voice -> US Mimikyu
+      US  Mimikyu -> 7/132
+      US  Tyranitar -> 156/203
+  OPP Froslass: Shadow Ball -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+  US  Tyranitar: Rock Slide -> OPP Froslass
+      OPP Froslass -> 1/100
+      OPP Salamence -> 0 fnt
+      OPP Salamence FAINTED
+      OPP Froslass -> 0 fnt [Sandstorm]
+      OPP Froslass FAINTED
+== winner: Top1 sds 0x0h
+
+##### vs Rillaboom, Metagross, Annihilape, Gholdengo, Indeedee-F, Gardevoir - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Rillaboom (100/100)
+  OPP sends Metagross (100/100)
+Grassy Terrain starts
+-- turn 1 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+      OPP Metagross MEGA EVOLVED
+  OPP Rillaboom: Fake Out -> US Charizard
+      US  Charizard -> 155/185
+  OPP Metagross: Psychic Fangs -> US Charizard
+      US  Charizard -> 34/185
+  US  Mimikyu: Play Rough -> OPP Rillaboom
+      OPP Rillaboom -> 44/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+      US  Charizard can't move (flinch)
+      US  Mimikyu healed -> 127/132
+      OPP Rillaboom healed -> 50/100g
+-- turn 2 --
+  US  Charizard: Protect -> US Charizard
+  OPP Metagross: Psychic Fangs -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Play Rough -> OPP Rillaboom
+      OPP Rillaboom -> 0 fnt
+      OPP Rillaboom FAINTED
+      US  Mimikyu -> 114/132 [item: Life Orb]
+      US  Mimikyu healed -> 122/132
+  OPP sends Gardevoir (100/100)
+-- turn 3 --
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+  OPP Gardevoir: Protect -> OPP Gardevoir
+  OPP Metagross: Ice Punch -> US Tyranitar
+      US  Tyranitar -> 138/203
+  US  Mimikyu: Play Rough -> OPP Gardevoir
+      OPP Gardevoir protected
+      US  Mimikyu -> 114/132 [Sandstorm]
+      OPP Gardevoir -> 94/100 [Sandstorm]
+      US  Mimikyu healed -> 122/132
+      OPP Gardevoir healed -> 100/100
+      US  Tyranitar healed -> 150/203
+-- turn 4 --
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Metagross: Body Press -> US Tyranitar
+      US  Tyranitar protected
+  US  Mimikyu: Will-O-Wisp -> OPP Metagross
+      OPP Metagross is brn
+  OPP Gardevoir: Trick Room -> OPP Gardevoir
+Trick Room starts
+      OPP Gardevoir -> 94/100 [Sandstorm]
+      US  Mimikyu -> 114/132 [Sandstorm]
+      US  Tyranitar healed -> 162/203
+      OPP Gardevoir healed -> 100/100
+      US  Mimikyu healed -> 122/132
+      OPP Metagross -> 93/100 brn [brn]
+-- turn 5 --
+  OPP Gardevoir: Protect -> OPP Gardevoir
+  US  Mimikyu: Shadow Sneak -> OPP Metagross
+      OPP Metagross -> 55/100 brn
+      US  Mimikyu -> 109/132 [item: Life Orb]
+  US  Tyranitar: Knock Off -> OPP Metagross
+      OPP Metagross -> 0 fnt
+      OPP Metagross FAINTED
+      OPP Gardevoir -> 94/100 [Sandstorm]
+      US  Mimikyu -> 101/132 [Sandstorm]
+      US  Tyranitar healed -> 174/203
+      OPP Gardevoir healed -> 100/100
+      US  Mimikyu healed -> 109/132
+  OPP sends Indeedee-F (100/100)
+Psychic Terrain starts
+-- turn 6 --
+  OPP Gardevoir: Protect
+      fail: OPP Gardevoir
+  US  Tyranitar: Knock Off -> OPP Indeedee
+      OPP Indeedee -> 0 fnt
+      OPP Indeedee FAINTED
+  US  Mimikyu: Will-O-Wisp -> OPP Gardevoir
+      OPP Gardevoir is brn
+      OPP Gardevoir -> 94/100 brn [Sandstorm]
+      US  Mimikyu -> 101/132 [Sandstorm]
+      OPP Gardevoir -> 88/100 brn [brn]
+-- turn 7 --
+  OPP Gardevoir: Protect -> OPP Gardevoir
+  US  Tyranitar: Rock Slide -> OPP Gardevoir
+      OPP Gardevoir protected
+  US  Mimikyu: Play Rough -> OPP Gardevoir
+      OPP Gardevoir protected
+      OPP Gardevoir -> 82/100 brn [brn]
+-- turn 8 --
+  OPP Gardevoir: Protect
+      fail: OPP Gardevoir
+  US  Tyranitar: Rock Slide -> OPP Gardevoir
+      OPP Gardevoir -> 21/100 brn
+  US  Mimikyu: Play Rough -> OPP Gardevoir
+      OPP Gardevoir -> 0 fnt
+      OPP Gardevoir FAINTED
+      US  Mimikyu -> 88/132 [item: Life Orb]
+== winner: Top1 sds 0x0j
+
+##### vs Garchomp, Steelix, Primarina, Raichu, Pyroar, Tyranitar - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Steelix (100/100)
+  OPP sends Raichu (100/100)
+-- turn 1 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+      OPP Steelix MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Steelix: Protect -> OPP Steelix
+  OPP Raichu: Volt Tackle -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Will-O-Wisp -> OPP Steelix
+      OPP Steelix protected
+-- turn 2 --
+  OPP Raichu: Volt Tackle -> US Charizard
+      US  Charizard -> 17/185
+      OPP Raichu -> 59/100 [Recoil]
+  US  Mimikyu: Play Rough -> OPP Raichu
+      OPP Raichu -> 0 fnt
+      OPP Raichu FAINTED
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  US  Charizard: Heat Wave -> OPP Steelix
+      OPP Steelix -> 0 fnt
+      OPP Steelix FAINTED
+  OPP sends Pyroar (100/100)
+  OPP sends Tyranitar (100/100)
+      weather: Sandstorm
+-- turn 3 --
+  OPP Pyroar: Protect -> OPP Pyroar
+  US  Charizard: Protect -> US Charizard
+  US  Mimikyu: Play Rough -> OPP Tyranitar
+      OPP Tyranitar -> 19/100
+      US  Mimikyu -> 106/132 [item: Life Orb]
+  OPP Tyranitar: Rock Slide -> US Charizard
+      US  Charizard protected
+      miss: OPP Tyranitar
+      OPP Pyroar -> 93/100 [Sandstorm]
+      US  Mimikyu -> 98/132 [Sandstorm]
+      US  Charizard -> 6/185 [Sandstorm]
+-- turn 4 --
+  US  sends Tyranitar (203/203)
+  OPP Tyranitar: Protect -> OPP Tyranitar
+  OPP Pyroar: Heat Wave -> US Tyranitar
+      US  Mimikyu -> 98/132
+      US  Tyranitar -> 188/203
+      US  Mimikyu -> 82/132 [pokemon: Mimikyu-Busted]
+  US  Mimikyu: Play Rough -> OPP Pyroar
+      OPP Pyroar -> 57/100
+      US  Mimikyu -> 69/132 [item: Life Orb]
+      OPP Pyroar -> 50/100g [Sandstorm]
+      US  Mimikyu -> 61/132 [Sandstorm]
+-- turn 5 --
+  OPP Pyroar: Overheat -> US Tyranitar
+      US  Tyranitar -> 162/203
+      OPP Pyroar spa -2
+  US  Mimikyu: Will-O-Wisp -> OPP Tyranitar
+      OPP Tyranitar is brn
+  US  Tyranitar: Rock Slide -> OPP Pyroar
+      OPP Tyranitar -> 0 fnt
+      OPP Pyroar -> 0 fnt
+      OPP Tyranitar FAINTED
+      OPP Pyroar FAINTED
+== winner: Top1 sds 0x0l
+
+##### vs Garchomp, Incineroar, Basculegion, Sneasler, Charizard, Whimsicott - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Garchomp (100/100)
+  OPP sends Sneasler (100/100)
+-- turn 1 --
+      OPP Garchomp MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Sneasler: Fake Out -> US Charizard
+      US  Charizard protected
+  OPP Garchomp: Power Gem -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Play Rough -> OPP Garchomp
+      OPP Garchomp -> 0 fnt
+      OPP Garchomp FAINTED
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP sends Incineroar (100/100)
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+-- turn 2 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  OPP Incineroar: Fake Out -> US Charizard
+      US  Charizard -> 160/185
+  OPP Sneasler: Throat Chop -> US Charizard
+      US  Charizard -> 109/185
+  US  Mimikyu: Play Rough -> OPP Sneasler
+      OPP Sneasler -> 44/100
+      OPP Sneasler atk -1
+      US  Mimikyu -> 106/132 [item: Life Orb]
+      US  Charizard can't move (flinch)
+-- turn 3 --
+  US  Charizard: Protect -> US Charizard
+  OPP Sneasler: Throat Chop -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Play Rough -> OPP Sneasler
+      OPP Sneasler -> 0 fnt
+      OPP Sneasler FAINTED
+      US  Mimikyu -> 93/132 [item: Life Orb]
+  OPP Incineroar: Flare Blitz -> US Charizard
+      US  Charizard protected
+  OPP sends Charizard (100/100)
+-- turn 4 --
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+  OPP Charizard: Heat Wave -> US Tyranitar
+      US  Mimikyu -> 93/132
+      US  Tyranitar -> 188/203
+      US  Mimikyu -> 77/132 [pokemon: Mimikyu-Busted]
+  OPP Incineroar: Flare Blitz -> US Tyranitar
+      US  Tyranitar -> 134/203
+      OPP Incineroar -> 91/100 [Recoil]
+  US  Mimikyu: Trick Room -> US Mimikyu
+Trick Room starts
+      OPP Incineroar -> 85/100 [Sandstorm]
+      OPP Charizard -> 94/100 [Sandstorm]
+      US  Mimikyu -> 69/132 [Sandstorm]
+-- turn 5 --
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Charizard: Protect -> OPP Charizard
+  OPP Incineroar: Close Combat -> US Tyranitar
+      US  Tyranitar protected
+  US  Mimikyu: Play Rough -> OPP Charizard
+      OPP Charizard protected
+      OPP Incineroar -> 79/100 [Sandstorm]
+      OPP Charizard -> 88/100 [Sandstorm]
+      US  Mimikyu -> 61/132 [Sandstorm]
+-- turn 6 --
+  US  sends Empoleon (191/191)
+  OPP Incineroar: Close Combat -> US Empoleon
+      US  Empoleon -> 106/191
+      OPP Incineroar def -1
+      OPP Incineroar spd -1
+  OPP Charizard: Heat Wave -> US Empoleon
+      US  Mimikyu -> 9/132
+      US  Empoleon -> 52/191
+  US  Mimikyu: Play Rough -> OPP Incineroar
+      OPP Incineroar -> 30/100
+      OPP Incineroar healed -> 54/100
+      US  Mimikyu -> 0 fnt [item: Life Orb]
+      US  Mimikyu FAINTED
+      OPP Incineroar -> 49/100 [Sandstorm]
+      OPP Charizard -> 82/100 [Sandstorm]
+  US  sends Tyranitar (134/203)
+-- turn 7 --
+  US  sends Charizard-Mega-Y (109/185)
+      weather: SunnyDay
+  OPP Charizard: Protect -> OPP Charizard
+  OPP Incineroar: Close Combat -> US Charizard
+      US  Charizard -> 74/185
+      OPP Incineroar def -1
+      OPP Incineroar spd -1
+  US  Empoleon: Hydro Pump -> OPP Incineroar
+      miss: US  Empoleon
+      OPP Charizard -> 70/100 [ability: Solar Power]
+-- turn 8 --
+  OPP Incineroar: Flare Blitz -> US Charizard
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+      OPP Incineroar -> 37/100 [Recoil]
+  US  Empoleon: Hydro Pump -> OPP Charizard
+      OPP Charizard -> 4/100
+  OPP Charizard: Heat Wave -> US Empoleon
+      US  Empoleon -> 0 fnt
+      US  Empoleon FAINTED
+      OPP Charizard -> 0 fnt [ability: Solar Power]
+      OPP Charizard FAINTED
+  US  sends Tyranitar (134/203)
+      weather: Sandstorm
+-- turn 9 --
+  US  Tyranitar: Rock Slide -> OPP Incineroar
+      OPP Incineroar -> 0 fnt
+      OPP Incineroar FAINTED
+== winner: Top1 sds 0x0n
+
+##### vs Whimsicott, Rillaboom, Garchomp, Sneasler, Floette-Eternal, Delphox - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Rillaboom (100/100)
+  OPP sends Floette-Eternal (100/100)
+Grassy Terrain starts
+-- turn 1 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+      OPP Floette MEGA EVOLVED
+  OPP Rillaboom: Fake Out -> US Charizard
+      US  Charizard -> 157/185
+      US  Charizard can't move (flinch)
+  OPP Floette: Moonblast -> US Charizard
+      US  Charizard -> 97/185
+      US  Charizard spa -1
+  US  Mimikyu: Trick Room -> US Mimikyu
+Trick Room starts
+-- turn 2 --
+  OPP Rillaboom: Wood Hammer -> US Charizard
+      US  Charizard -> 49/185
+      OPP Rillaboom -> 92/100 [Recoil]
+  US  Charizard: Weather Ball -> OPP Rillaboom
+      OPP Rillaboom -> 0 fnt
+      OPP Rillaboom FAINTED
+  OPP Floette: Dazzling Gleam -> US Mimikyu
+      US  Mimikyu -> 132/132
+      US  Charizard -> 9/185
+      US  Mimikyu -> 116/132 [pokemon: Mimikyu-Busted]
+  US  Mimikyu: Play Rough -> OPP Floette
+      OPP Floette -> 31/100
+      US  Mimikyu -> 103/132 [item: Life Orb]
+      OPP Floette healed -> 37/100
+      US  Mimikyu healed -> 111/132
+  OPP sends Delphox (100/100)
+-- turn 3 --
+  OPP Floette: Protect -> OPP Floette
+  US  Mimikyu: Shadow Sneak -> OPP Delphox
+      OPP Delphox -> 0 fnt
+      OPP Delphox FAINTED
+      US  Mimikyu -> 98/132 [item: Life Orb]
+  US  Charizard: Weather Ball -> OPP Floette
+      OPP Floette protected
+      OPP Floette healed -> 42/100
+      US  Mimikyu healed -> 106/132
+  OPP sends Whimsicott (100/100)
+-- turn 4 --
+  US  Charizard: Weather Ball -> OPP Floette
+      OPP Floette -> 0 fnt
+      OPP Floette FAINTED
+  US  Mimikyu: Play Rough -> OPP Whimsicott
+      OPP Whimsicott -> 21/100
+      US  Mimikyu -> 93/132 [item: Life Orb]
+  OPP Whimsicott: Moonblast -> US Charizard
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+      US  Mimikyu healed -> 101/132
+      OPP Whimsicott healed -> 27/100
+  US  sends Empoleon (191/191)
+-- turn 5 --
+  OPP Whimsicott: Protect -> OPP Whimsicott
+  US  Mimikyu: Shadow Sneak -> OPP Whimsicott
+      OPP Whimsicott protected
+  US  Empoleon: Flash Cannon -> OPP Whimsicott
+      OPP Whimsicott protected
+      US  Mimikyu healed -> 109/132
+      OPP Whimsicott healed -> 33/100
+-- turn 6 --
+  OPP Whimsicott: Moonblast -> US Mimikyu
+      US  Mimikyu -> 37/132
+  US  Empoleon: Flash Cannon -> OPP Whimsicott
+      OPP Whimsicott -> 0 fnt
+      OPP Whimsicott FAINTED
+== winner: Top1 sds 0x0p
+
+##### vs Charizard, Salamence, Incineroar, Rhyperior, Venusaur, Heliolisk - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Salamence (100/100)
+  OPP sends Incineroar (100/100)
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+-- turn 1 --
+      OPP Salamence MEGA EVOLVED
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  US  Charizard: Protect -> US Charizard
+  OPP Incineroar: Fake Out -> US Charizard
+      US  Charizard protected
+  OPP Salamence: Tailwind -> OPP Salamence
+move: Tailwind p2: Slmn#13 gr 0x0s starts
+  US  Mimikyu: Trick Room -> US Mimikyu
+Trick Room starts
+-- turn 2 --
+  US  Charizard: Weather Ball -> OPP Incineroar
+      OPP Incineroar -> 64/100
+  US  Mimikyu: Play Rough -> OPP Salamence
+      OPP Salamence -> 57/100
+      OPP Salamence atk -1
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP Incineroar: Flare Blitz -> US Charizard
+      US  Charizard -> 125/185
+      OPP Incineroar -> 54/100 [Recoil]
+  OPP Salamence: Hyper Voice -> US Charizard
+      US  Mimikyu -> 119/132
+      US  Charizard -> 64/185
+      US  Mimikyu -> 103/132 [pokemon: Mimikyu-Busted]
+-- turn 3 --
+  US  Charizard: Heat Wave -> OPP Salamence
+      miss: US  Charizard
+      OPP Salamence -> 28/100
+  US  Mimikyu: Play Rough -> OPP Salamence
+      OPP Salamence -> 0 fnt
+      OPP Salamence FAINTED
+      US  Mimikyu -> 90/132 [item: Life Orb]
+  OPP Incineroar: Flare Blitz -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+      OPP Incineroar -> 38/100 [Recoil]
+      OPP Incineroar healed -> 63/100
+  US  sends Tyranitar (203/203)
+  OPP sends Venusaur (100/100)
+      weather: Sandstorm
+-- turn 4 --
+  OPP Incineroar: Protect -> OPP Incineroar
+  US  Tyranitar: Rock Slide -> OPP Incineroar
+      OPP Incineroar protected
+      OPP Venusaur -> 57/100
+  US  Charizard: Heat Wave -> OPP Incineroar
+      OPP Incineroar protected
+      OPP Venusaur -> 0 fnt
+      OPP Venusaur FAINTED
+      US  Charizard -> 53/185 [Sandstorm]
+      OPP Incineroar -> 57/100 [Sandstorm]
+  OPP sends Charizard (100/100)
+-- turn 5 --
+  US  Charizard: Protect -> US Charizard
+  OPP Charizard: Protect -> OPP Charizard
+  US  Tyranitar: Rock Slide -> OPP Charizard
+      OPP Charizard protected
+      OPP Incineroar -> 0 fnt
+      OPP Incineroar FAINTED
+      US  Charizard -> 42/185 [Sandstorm]
+      OPP Charizard -> 94/100 [Sandstorm]
+-- turn 6 --
+  US  sends Empoleon (191/191)
+  OPP Charizard: Weather Ball -> US Empoleon
+      US  Empoleon -> 166/191
+  US  Tyranitar: Rock Slide -> OPP Charizard
+      OPP Charizard -> 0 fnt
+      OPP Charizard FAINTED
+== winner: Top1 sds 0x0r
+
+##### vs Sneasler, Blaziken, Gardevoir, Whimsicott, Froslass, Clefable - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Sneasler (100/100)
+  OPP sends Gardevoir (100/100)
+-- turn 1 --
+      OPP Gardevoir MEGA EVOLVED
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  US  Charizard: Protect -> US Charizard
+  OPP Sneasler: Fake Out -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Shadow Sneak -> OPP Gardevoir
+      OPP Gardevoir -> 0 fnt
+      OPP Gardevoir FAINTED
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP sends Froslass (100/100)
+-- turn 2 --
+  OPP Sneasler: Dire Claw -> US Charizard
+      US  Charizard -> 107/185
+  OPP Froslass: Blizzard -> US Mimikyu
+      US  Mimikyu -> 119/132
+      US  Charizard -> 61/185
+      US  Mimikyu -> 103/132 [pokemon: Mimikyu-Busted]
+  US  Mimikyu: Play Rough -> OPP Sneasler
+      OPP Sneasler -> 17/100
+      US  Mimikyu -> 90/132 [item: Life Orb]
+  US  Charizard: Heat Wave -> OPP Froslass
+      OPP Sneasler -> 0 fnt
+      OPP Froslass -> 0 fnt
+      OPP Sneasler FAINTED
+      OPP Froslass FAINTED
+  OPP sends Clefable (100/100)
+-- turn 3 --
+  US  Mimikyu: Shadow Sneak -> OPP Clefable
+      OPP Clefable -> 80/100
+      US  Mimikyu -> 77/132 [item: Life Orb]
+  US  Charizard: Heat Wave -> OPP Clefable
+      OPP Clefable -> 2/100
+      OPP Clefable healed -> 27/100
+  OPP Clefable: Moonblast -> US Charizard
+      US  Charizard -> 37/185
+-- turn 4 --
+  OPP Clefable: Protect -> OPP Clefable
+  US  Mimikyu: Play Rough -> OPP Clefable
+      OPP Clefable protected
+  US  Charizard: Heat Wave -> OPP Clefable
+      OPP Clefable protected
+-- turn 5 --
+  OPP Clefable: Protect
+      fail: OPP Clefable
+  US  Mimikyu: Play Rough -> OPP Clefable
+      OPP Clefable -> 0 fnt
+      OPP Clefable FAINTED
+      US  Mimikyu -> 64/132 [item: Life Orb]
+== winner: Top1 sds 0x0t
+
+##### vs Rillaboom, Sylveon, Farigiraf, Camerupt, Sneasler, Incineroar - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Rillaboom (100/100)
+  OPP sends Camerupt (100/100)
+Grassy Terrain starts
+-- turn 1 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+      OPP Camerupt MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Rillaboom: Fake Out -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Shadow Sneak -> OPP Camerupt
+      OPP Camerupt -> 64/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP Camerupt: Ancient Power -> US Charizard
+      US  Charizard protected
+      US  Mimikyu healed -> 127/132
+      OPP Camerupt healed -> 71/100
+-- turn 2 --
+  OPP sends Incineroar (100/100)
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+  US  Mimikyu: Play Rough -> OPP Camerupt
+      OPP Camerupt -> 54/100
+      US  Mimikyu -> 114/132 [item: Life Orb]
+  US  Charizard: Heat Wave -> OPP Camerupt
+      OPP Incineroar -> 75/100
+      OPP Camerupt -> 24/100
+  OPP Camerupt: Ancient Power -> US Charizard
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+      US  Mimikyu healed -> 122/132
+      OPP Incineroar healed -> 81/100
+      OPP Camerupt healed -> 30/100
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+-- turn 3 --
+  OPP sends Rillaboom (100/100)
+  OPP Incineroar: Fake Out -> US Tyranitar
+      US  Tyranitar -> 194/203
+  US  Mimikyu: Play Rough -> OPP Incineroar
+      OPP Incineroar -> 48/100
+      US  Mimikyu -> 109/132 [item: Life Orb]
+      US  Tyranitar can't move (flinch)
+      US  Mimikyu -> 101/132 [Sandstorm]
+      OPP Rillaboom -> 94/100 [Sandstorm]
+      OPP Incineroar -> 42/100 [Sandstorm]
+      US  Mimikyu healed -> 109/132
+      OPP Rillaboom healed -> 100/100
+      OPP Incineroar healed -> 48/100
+      US  Tyranitar healed -> 203/203
+-- turn 4 --
+  OPP Incineroar: Protect -> OPP Incineroar
+  US  Tyranitar: Protect -> US Tyranitar
+  US  Mimikyu: Will-O-Wisp -> OPP Rillaboom
+      miss: US  Mimikyu
+  OPP Rillaboom: Wood Hammer -> US Tyranitar
+      US  Tyranitar protected
+      US  Mimikyu -> 101/132 [Sandstorm]
+      OPP Rillaboom -> 94/100 [Sandstorm]
+      OPP Incineroar -> 42/100 [Sandstorm]
+      US  Mimikyu healed -> 109/132
+      OPP Rillaboom healed -> 100/100
+      OPP Incineroar healed -> 48/100
+-- turn 5 --
+  OPP Incineroar: Protect
+      fail: OPP Incineroar
+  US  Tyranitar: Protect -> US Tyranitar
+  US  Mimikyu: Will-O-Wisp -> OPP Rillaboom
+      OPP Rillaboom is brn
+  OPP Rillaboom: Wood Hammer -> US Tyranitar
+      US  Tyranitar protected
+      US  Mimikyu -> 101/132 [Sandstorm]
+      OPP Rillaboom -> 94/100 brn [Sandstorm]
+      OPP Incineroar -> 42/100 [Sandstorm]
+      US  Mimikyu healed -> 109/132
+      OPP Rillaboom healed -> 100/100 brn
+      OPP Incineroar healed -> 48/100
+      OPP Rillaboom -> 94/100 brn [brn]
+-- turn 6 --
+  US  Mimikyu: Play Rough -> OPP Rillaboom
+      OPP Rillaboom -> 59/100 brn
+      US  Mimikyu -> 96/132 [item: Life Orb]
+  OPP Rillaboom: Wood Hammer -> US Tyranitar
+      US  Tyranitar -> 51/203
+      OPP Rillaboom -> 35/100 brn [Recoil]
+      OPP Rillaboom -> 26/100 brn [item: Life Orb]
+  OPP Incineroar: Flare Blitz -> US Tyranitar
+      US  Tyranitar -> 11/203
+      OPP Incineroar -> 42/100 [Recoil]
+  US  Tyranitar: Ice Punch -> OPP Rillaboom
+      OPP Rillaboom -> 0 fnt
+      OPP Rillaboom FAINTED
+      US  Mimikyu -> 88/132 [Sandstorm]
+      OPP Incineroar -> 36/100 [Sandstorm]
+  OPP sends Camerupt-Mega (30/100)
+-- turn 7 --
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Camerupt: Protect -> OPP Camerupt
+  US  Mimikyu: Play Rough -> OPP Incineroar
+      OPP Incineroar -> 1/100
+      US  Mimikyu -> 75/132 [item: Life Orb]
+  OPP Incineroar: Flare Blitz -> US Tyranitar
+      US  Tyranitar protected
+-- turn 8 --
+  OPP sends Farigiraf (100/100)
+  US  Mimikyu: Shadow Sneak
+      OPP Farigiraf can't move (ability: Armor Tail)
+  US  Tyranitar: Rock Slide -> OPP Farigiraf
+      OPP Farigiraf -> 76/100
+      OPP Camerupt -> 0 fnt
+      OPP Camerupt FAINTED
+  OPP sends Incineroar (1/100)
+      US  Mimikyu atk -1
+      US  Tyranitar atk -1
+-- turn 9 --
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Incineroar: Fake Out -> US Tyranitar
+      US  Tyranitar protected
+  US  Mimikyu: Play Rough -> OPP Incineroar
+      OPP Incineroar -> 0 fnt
+      OPP Incineroar FAINTED
+      US  Mimikyu -> 62/132 [item: Life Orb]
+  OPP Farigiraf: Trick Room -> OPP Farigiraf
+Trick Room starts
+-- turn 10 --
+  OPP Farigiraf: Psychic -> US Mimikyu
+      US  Mimikyu -> 62/132
+      US  Mimikyu -> 46/132 [pokemon: Mimikyu-Busted]
+  US  Tyranitar: Knock Off -> OPP Farigiraf
+      OPP Farigiraf -> 20/100y
+  US  Mimikyu: Play Rough -> OPP Farigiraf
+      OPP Farigiraf -> 0 fnt
+      OPP Farigiraf FAINTED
+      US  Mimikyu -> 33/132 [item: Life Orb]
+== winner: Top1 sds 0x0v
+
+##### vs Sneasler, Charizard, Armarouge, Salamence, Kingambit, Indeedee-F - WIN
+  US  sends Empoleon (191/191)
+  US  sends Charizard (185/185)
+  OPP sends Salamence (100/100)
+  OPP sends Indeedee-F (100/100)
+      US  Empoleon atk -1
+      US  Empoleon spa +2
+      US  Charizard atk -1
+Psychic Terrain starts
+      OPP Indeedee spd +1
+-- turn 1 --
+      OPP Salamence MEGA EVOLVED
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  OPP Indeedee: Follow Me -> OPP Indeedee
+  OPP Salamence: Hyper Voice -> US Charizard
+      US  Empoleon -> 152/191
+      US  Charizard -> 112/185
+  US  Charizard: Heat Wave -> OPP Salamence
+      miss: US  Charizard
+      OPP Indeedee -> 58/100
+  US  Empoleon: Flash Cannon -> OPP Indeedee
+      OPP Indeedee -> 7/100
+-- turn 2 --
+  US  Charizard: Protect -> US Charizard
+  OPP Salamence: Hyper Voice -> US Empoleon
+      US  Charizard protected
+      US  Empoleon -> 118/191
+  OPP Indeedee: Psychic -> US Empoleon
+      US  Empoleon -> 85/191
+  US  Empoleon: Ice Beam -> OPP Salamence
+      OPP Salamence -> 0 fnt
+      OPP Salamence FAINTED
+  OPP sends Sneasler (100/100)
+-- turn 3 --
+  US  Empoleon: Protect -> US Empoleon
+  OPP Sneasler: Close Combat -> US Empoleon
+      US  Empoleon protected
+  US  Charizard: Heat Wave -> OPP Indeedee
+      OPP Sneasler -> 16/100
+      OPP Indeedee -> 0 fnt
+      OPP Indeedee FAINTED
+  OPP sends Charizard (100/100)
+-- turn 4 --
+  US  sends Mimikyu (132/132)
+  OPP Sneasler: Dire Claw -> US Charizard
+      US  Charizard -> 42/185
+  OPP Charizard: Heat Wave -> US Charizard
+      US  Mimikyu -> 132/132
+      US  Charizard -> 0 fnt
+      US  Mimikyu -> 116/132 [pokemon: Mimikyu-Busted]
+      US  Charizard FAINTED
+      OPP Charizard -> 87/100 [ability: Solar Power]
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+-- turn 5 --
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Sneasler: Close Combat -> US Tyranitar
+      US  Tyranitar protected
+  US  Mimikyu: Play Rough -> OPP Sneasler
+      OPP Sneasler -> 0 fnt
+      OPP Sneasler FAINTED
+      US  Mimikyu -> 103/132 [item: Life Orb]
+  OPP Charizard: Heat Wave -> US Mimikyu
+      US  Tyranitar protected
+      US  Mimikyu -> 55/132
+      US  Mimikyu -> 47/132 [Sandstorm]
+      OPP Charizard -> 82/100 [Sandstorm]
+-- turn 6 --
+  US  Mimikyu: Play Rough -> OPP Charizard
+      OPP Charizard -> 56/100
+      US  Mimikyu -> 34/132 [item: Life Orb]
+  OPP Charizard: Heat Wave -> US Tyranitar
+      miss: OPP Charizard
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+  US  Tyranitar: Rock Slide -> OPP Charizard
+      OPP Charizard -> 0 fnt
+      OPP Charizard FAINTED
+== winner: Top1 sds 0x0x
+
+##### vs Basculegion-F, Politoed, Raichu, Archaludon, Golisopod, Pelipper - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Raichu (100/100)
+  OPP sends Golisopod (100/100)
+-- turn 1 --
+      OPP Golisopod MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Golisopod: Aqua Jet -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Play Rough -> OPP Raichu
+      OPP Raichu -> 22/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP Raichu: Volt Tackle -> US Charizard
+      US  Charizard protected
+-- turn 2 --
+  OPP sends Basculegion-F (100/100)
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  OPP Golisopod: Aqua Jet -> US Charizard
+      US  Charizard -> 151/185
+  US  Mimikyu: Will-O-Wisp -> OPP Basculegion
+      OPP Basculegion is brn
+  US  Charizard: Heat Wave -> OPP Basculegion
+      OPP Basculegion -> 63/100 brn
+      OPP Golisopod -> 0 fnt
+      OPP Golisopod FAINTED
+      OPP Basculegion -> 57/100 brn [brn]
+  OPP sends Raichu (22/100)
+-- turn 3 --
+  OPP Raichu: Fake Out -> US Charizard
+      US  Charizard -> 132/185
+  US  Mimikyu: Shadow Sneak -> OPP Basculegion
+      OPP Basculegion -> 0 fnt
+      OPP Basculegion FAINTED
+      US  Mimikyu -> 106/132 [item: Life Orb]
+      US  Charizard can't move (flinch)
+  OPP sends Pelipper (100/100)
+      weather: RainDance
+-- turn 4 --
+  OPP Raichu: Protect -> OPP Raichu
+  US  Charizard: Protect -> US Charizard
+  US  Mimikyu: Play Rough -> OPP Raichu
+      OPP Raichu protected
+  OPP Pelipper: Hurricane -> US Charizard
+      US  Charizard protected
+-- turn 5 --
+  OPP Raichu: Protect
+      fail: OPP Raichu
+  US  Mimikyu: Shadow Sneak -> OPP Raichu
+      OPP Raichu -> 0 fnt
+      OPP Raichu FAINTED
+      US  Mimikyu -> 93/132 [item: Life Orb]
+  US  Charizard: Ancient Power -> OPP Pelipper
+      OPP Pelipper -> 31/100
+  OPP Pelipper: Hurricane -> US Charizard
+      US  Charizard -> 50/185
+-- turn 6 --
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+  US  Mimikyu: Play Rough -> OPP Pelipper
+      OPP Pelipper -> 0 fnt
+      OPP Pelipper FAINTED
+      US  Mimikyu -> 80/132 [item: Life Orb]
+== winner: Top1 sds 0x0z
+
+##### vs Venusaur, Garchomp, Kingambit, Charizard, Grimmsnarl, Inteleon - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Kingambit (100/100)
+  OPP sends Charizard (100/100)
+-- turn 1 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+      OPP Charizard MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Charizard: Protect -> OPP Charizard
+  US  Mimikyu: Will-O-Wisp -> OPP Kingambit
+      OPP Kingambit is brn
+  OPP Kingambit: Kowtow Cleave -> US Charizard
+      US  Charizard protected
+      OPP Kingambit -> 94/100 brn [brn]
+-- turn 2 --
+  US  Mimikyu: Shadow Sneak -> OPP Charizard
+      OPP Charizard -> 76/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP Kingambit: Sucker Punch -> US Charizard
+      US  Charizard -> 144/185
+  US  Charizard: Ancient Power -> OPP Charizard
+      OPP Charizard -> 0 fnt
+      OPP Charizard FAINTED
+      OPP Kingambit -> 88/100 brn [brn]
+  OPP sends Venusaur (100/100)
+-- turn 3 --
+  US  Mimikyu: Shadow Sneak -> OPP Venusaur
+      OPP Venusaur -> 51/100
+      US  Mimikyu -> 106/132 [item: Life Orb]
+  OPP Venusaur: Sludge Bomb -> US Charizard
+      US  Charizard -> 49/185
+      US  Charizard is psn
+      OPP Venusaur -> 41/100 [item: Life Orb]
+  US  Charizard: Heat Wave -> OPP Kingambit
+      OPP Kingambit -> 0 fnt
+      OPP Venusaur -> 0 fnt
+      OPP Kingambit FAINTED
+      OPP Venusaur FAINTED
+      US  Charizard -> 26/185 psn [psn]
+  OPP sends Grimmsnarl (100/100)
+-- turn 4 --
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+  OPP Grimmsnarl: Fake Out -> US Tyranitar
+      US  Tyranitar -> 195/203
+  US  Mimikyu: Play Rough -> OPP Grimmsnarl
+      OPP Grimmsnarl -> 0 fnt
+      OPP Grimmsnarl FAINTED
+      US  Mimikyu -> 93/132 [item: Life Orb]
+== winner: Top1 sds 0x11
+
+##### vs Raichu, Incineroar, Metagross, Rillaboom, Primarina, Arcanine-Hisui - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Raichu (100/100)
+  OPP sends Incineroar (100/100)
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+-- turn 1 --
+      OPP Raichu MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Incineroar: Fake Out -> US Charizard
+      US  Charizard protected
+  OPP Raichu: Zap Cannon -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Play Rough -> OPP Raichu
+      OPP Raichu -> 44/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+-- turn 2 --
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+  OPP Raichu: Zap Cannon -> US Tyranitar
+      US  Tyranitar -> 128/203
+      US  Tyranitar is par
+  US  Mimikyu: Play Rough -> OPP Raichu
+      OPP Raichu -> 0 fnt
+      OPP Raichu FAINTED
+      US  Mimikyu -> 106/132 [item: Life Orb]
+  OPP Incineroar: Darkest Lariat -> US Mimikyu
+      US  Mimikyu -> 106/132
+      US  Mimikyu -> 90/132 [pokemon: Mimikyu-Busted]
+      US  Mimikyu -> 82/132 [Sandstorm]
+      OPP Incineroar -> 94/100 [Sandstorm]
+  OPP sends Metagross (100/100)
+-- turn 3 --
+      US  Tyranitar can't move (par)
+  US  Mimikyu: Will-O-Wisp -> OPP Metagross
+      OPP Metagross is brn
+  OPP Metagross: Meteor Mash -> US Tyranitar
+      US  Tyranitar -> 41/203 par
+  OPP Incineroar: Flare Blitz -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+      OPP Incineroar -> 80/100 [Recoil]
+      OPP Incineroar -> 74/100 [Sandstorm]
+      OPP Metagross -> 94/100 brn [brn]
+  US  sends Empoleon (191/191)
+-- turn 4 --
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Metagross: Meteor Mash -> US Tyranitar
+      US  Tyranitar protected
+  US  Empoleon: Hydro Pump -> OPP Incineroar
+      OPP Incineroar -> 0 fnt
+      OPP Incineroar FAINTED
+      OPP Metagross -> 88/100 brn [brn]
+  OPP sends Rillaboom (100/100)
+Grassy Terrain starts
+-- turn 5 --
+  US  sends Charizard (185/185)
+  OPP Rillaboom: Fake Out -> US Charizard
+      US  Charizard -> 165/185
+  OPP Metagross: Meteor Mash -> US Charizard
+      US  Charizard -> 141/185
+      OPP Metagross atk +1
+  US  Empoleon: Ice Beam -> OPP Rillaboom
+      OPP Rillaboom -> 55/100
+      US  Charizard -> 130/185 [Sandstorm]
+      OPP Rillaboom -> 49/100 [Sandstorm]
+      OPP Metagross healed -> 94/100 brn
+      OPP Rillaboom healed -> 55/100
+      OPP Metagross -> 88/100 brn [brn]
+-- turn 6 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  OPP Rillaboom: Protect -> OPP Rillaboom
+  US  Charizard: Heat Wave -> OPP Metagross
+      OPP Rillaboom protected
+      OPP Metagross -> 0 fnt
+      OPP Metagross FAINTED
+  US  Empoleon: Hydro Pump -> OPP Rillaboom
+      OPP Rillaboom protected
+      OPP Rillaboom healed -> 61/100
+-- turn 7 --
+  OPP Rillaboom: Protect
+      fail: OPP Rillaboom
+  US  Charizard: Weather Ball -> OPP Rillaboom
+      OPP Rillaboom -> 0 fnt
+      OPP Rillaboom FAINTED
+== winner: Top1 sds 0x13
+
+##### vs Kingambit, Whimsicott, Gardevoir, Sneasler, Raichu, Vanilluxe - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Sneasler (100/100)
+  OPP sends Raichu (100/100)
+-- turn 1 --
+      OPP Raichu MEGA EVOLVED
+Electric Terrain starts
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  US  Charizard: Protect -> US Charizard
+  OPP Sneasler: Fake Out -> US Charizard
+      US  Charizard protected
+  OPP Raichu: Volt Tackle -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Play Rough -> OPP Sneasler
+      OPP Sneasler -> 32/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+-- turn 2 --
+  US  sends Mamoswine (187/187)
+  US  Mimikyu: Shadow Sneak -> OPP Sneasler
+      OPP Sneasler -> 0 fnt
+      OPP Sneasler FAINTED
+      US  Mimikyu -> 106/132 [item: Life Orb]
+  OPP Raichu: Volt Tackle -> US Mamoswine
+      immune: US  Mamoswine
+  OPP sends Kingambit (100/100)
+-- turn 3 --
+  OPP Raichu: Volt Tackle -> US Mimikyu
+      US  Mimikyu -> 106/132
+      US  Mimikyu -> 90/132 [pokemon: Mimikyu-Busted]
+  US  Mimikyu: Play Rough -> OPP Kingambit
+      OPP Kingambit -> 61/100
+      US  Mimikyu -> 77/132 [item: Life Orb]
+  US  Mamoswine: High Horsepower -> OPP Kingambit
+      OPP Kingambit -> 0 fnt
+      OPP Kingambit FAINTED
+  OPP sends Gardevoir (100/100)
+-- turn 4 --
+  OPP Gardevoir: Protect -> OPP Gardevoir
+  US  Mimikyu: Shadow Sneak -> OPP Gardevoir
+      OPP Gardevoir protected
+  OPP Raichu: Volt Tackle -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+      OPP Raichu -> 85/100 [Recoil]
+  US  Mamoswine: High Horsepower -> OPP Raichu
+      OPP Raichu -> 0 fnt
+      OPP Raichu FAINTED
+  US  sends Charizard-Mega-Y (185/185)
+-- turn 5 --
+  US  Mamoswine: Icicle Crash -> OPP Gardevoir
+      OPP Gardevoir -> 25/100
+  OPP Gardevoir: Hyper Voice -> US Charizard
+      US  Charizard -> 148/185
+      US  Mamoswine -> 123/187
+  US  Charizard: Heat Wave -> OPP Gardevoir
+      OPP Gardevoir -> 0 fnt
+      OPP Gardevoir FAINTED
+== winner: Top1 sds 0x15
+
+##### vs Indeedee, Sneasler, Armarouge, Gardevoir, Torkoal, Absol - LOSS
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Sneasler (100/100)
+  OPP sends Gardevoir (100/100)
+-- turn 1 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+      OPP Gardevoir MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Sneasler: Rock Tomb -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Play Rough -> OPP Gardevoir
+      miss: US  Mimikyu
+  OPP Gardevoir: Hyper Voice -> US Mimikyu
+      US  Charizard protected
+      US  Mimikyu -> 132/132
+      US  Mimikyu -> 116/132 [pokemon: Mimikyu-Busted]
+-- turn 2 --
+  US  sends Charizard-Mega-Y (132/132)
+  OPP Sneasler: Rock Tomb -> US Charizard
+      miss: OPP Sneasler
+  US  Mimikyu: Play Rough -> OPP Sneasler
+      OPP Sneasler -> 12/100
+      US  Mimikyu -> 103/132 [item: Life Orb]
+  OPP Gardevoir: Hyper Voice -> US Charizard
+      US  Mimikyu -> 7/132
+      US  Charizard -> 0 fnt
+      US  Zoroark FAINTED
+  US  sends Charizard-Mega-Y (185/185)
+-- turn 3 --
+  OPP sends Torkoal (100/100)
+  US  Mimikyu: Play Rough -> OPP Gardevoir
+      OPP Gardevoir -> 14/100
+      US  Mimikyu -> 0 fnt [item: Life Orb]
+      US  Mimikyu FAINTED
+  OPP Gardevoir: Hyper Voice -> US Charizard
+      US  Charizard -> 122/185
+  US  Charizard: Heat Wave -> OPP Gardevoir
+      OPP Torkoal -> 61/100
+      OPP Gardevoir -> 0 fnt
+      OPP Gardevoir FAINTED
+  US  sends Tyranitar (203/203)
+  OPP sends Sneasler (12/100)
+      weather: Sandstorm
+-- turn 4 --
+  OPP sends Absol (100/100)
+  OPP Sneasler: Close Combat -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      OPP Sneasler def -1
+      OPP Sneasler spd -1
+      US  Tyranitar FAINTED
+  US  Charizard: Heat Wave -> OPP Absol
+      OPP Absol -> 25/100
+      OPP Sneasler -> 0 fnt
+      OPP Sneasler FAINTED
+      OPP Absol -> 19/100 [Sandstorm]
+      US  Charizard -> 111/185 [Sandstorm]
+  OPP sends Torkoal (61/100)
+      weather: SunnyDay
+-- turn 5 --
+  OPP Absol: Night Slash -> US Charizard
+      US  Charizard -> 39/185
+  US  Charizard: Ancient Power -> OPP Torkoal
+      OPP Torkoal -> 6/100
+  OPP Torkoal: Heat Wave -> US Charizard
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+== winner: Grdv#21 gr 0x18
+
+##### vs Primarina, Charizard, Floette-Eternal, Garchomp, Kingambit, Whimsicott - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Floette-Eternal (100/100)
+  OPP sends Garchomp (100/100)
+-- turn 1 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+      OPP Floette MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Garchomp: Rock Slide -> US Charizard
+      US  Charizard protected
+      US  Mimikyu -> 132/132
+      US  Mimikyu -> 116/132 [pokemon: Mimikyu-Busted]
+  US  Mimikyu: Play Rough -> OPP Garchomp
+      OPP Garchomp -> 0 fnt
+      US  Mimikyu -> 100/132 [ability: Rough Skin]
+      OPP Garchomp FAINTED
+      US  Mimikyu -> 87/132 [item: Life Orb]
+  OPP Floette: Light of Ruin -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+      OPP Floette -> 72/100 [Recoil]
+  OPP sends Charizard (100/100)
+  US  sends Empoleon (191/191)
+-- turn 2 --
+  US  Empoleon: Protect -> US Empoleon
+  OPP Floette: Light of Ruin -> US Charizard
+      US  Charizard -> 90/185
+      OPP Floette -> 42/100 [Recoil]
+  US  Charizard: Ancient Power -> OPP Charizard
+      OPP Charizard -> 0 fnt
+      OPP Charizard FAINTED
+  OPP sends Whimsicott (100/100)
+-- turn 3 --
+  US  Charizard: Protect -> US Charizard
+  OPP Whimsicott: Moonblast -> US Charizard
+      US  Charizard protected
+  OPP Floette: Moonblast -> US Empoleon
+      US  Empoleon -> 118/191
+  US  Empoleon: Flash Cannon -> OPP Floette
+      OPP Floette -> 0 fnt
+      OPP Floette FAINTED
+-- turn 4 --
+  OPP Whimsicott: Moonblast -> US Charizard
+      US  Charizard -> 51/185
+  US  Charizard: Heat Wave -> OPP Whimsicott
+      OPP Whimsicott -> 1/100
+  US  Empoleon: Flash Cannon -> OPP Whimsicott
+      OPP Whimsicott -> 0 fnt
+      OPP Whimsicott FAINTED
+== winner: Top1 sds 0x19
+
+##### vs Sneasler, Salamence, Incineroar, Toxapex, Volcarona, Raichu - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Salamence (100/100)
+  OPP sends Volcarona (100/100)
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+-- turn 1 --
+      OPP Salamence MEGA EVOLVED
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  OPP Volcarona: Rage Powder -> OPP Volcarona
+  OPP Salamence: Tailwind -> OPP Salamence
+move: Tailwind p2: Slmn#23 gr 0x1c starts
+  US  Charizard: Ancient Power -> OPP Volcarona
+      OPP Volcarona -> 8/100
+  US  Mimikyu: Trick Room -> US Mimikyu
+Trick Room starts
+-- turn 2 --
+  OPP sends Incineroar (100/100)
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+  US  Charizard: Heat Wave -> OPP Incineroar
+      OPP Salamence -> 64/100
+      OPP Incineroar -> 80/100
+  US  Mimikyu: Play Rough -> OPP Salamence
+      OPP Salamence -> 0 fnt
+      OPP Salamence FAINTED
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP sends Sneasler (100/100)
+-- turn 3 --
+  OPP Incineroar: Fake Out -> US Charizard
+      US  Charizard -> 166/185
+      US  Charizard can't move (flinch)
+  US  Mimikyu: Play Rough -> OPP Sneasler
+      OPP Sneasler -> 59/100
+      US  Mimikyu -> 106/132 [item: Life Orb]
+  OPP Sneasler: Rock Tomb -> US Charizard
+      US  Charizard -> 38/185
+      US  Charizard spe -1
+-- turn 4 --
+  US  Charizard: Heat Wave -> OPP Incineroar
+      OPP Sneasler -> 0 fnt
+      OPP Incineroar -> 61/100
+      OPP Sneasler FAINTED
+  US  Mimikyu: Will-O-Wisp -> OPP Incineroar
+      immune: OPP Incineroar
+  OPP Incineroar: Flare Blitz -> US Charizard
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+      OPP Incineroar -> 54/100 [Recoil]
+  US  sends Tyranitar (203/203)
+  OPP sends Volcarona (8/100)
+      weather: Sandstorm
+-- turn 5 --
+  OPP Volcarona: Protect -> OPP Volcarona
+  US  Mimikyu: Shadow Sneak -> OPP Incineroar
+      OPP Incineroar -> 49/100
+      OPP Incineroar healed -> 73/100
+      US  Mimikyu -> 93/132 [item: Life Orb]
+  OPP Incineroar: Flare Blitz -> US Tyranitar
+      US  Tyranitar -> 162/203
+      OPP Incineroar -> 66/100 [Recoil]
+  US  Tyranitar: Rock Slide -> OPP Volcarona
+      OPP Volcarona protected
+      OPP Incineroar -> 6/100
+      OPP Incineroar -> 1/100 [Sandstorm]
+      US  Mimikyu -> 85/132 [Sandstorm]
+      OPP Volcarona -> 3/100 [Sandstorm]
+-- turn 6 --
+  OPP Volcarona: Rage Powder -> OPP Volcarona
+  US  Mimikyu: Play Rough -> OPP Volcarona
+      OPP Volcarona -> 0 fnt
+      US  Mimikyu -> 63/132 [item: Rocky Helmet]
+      OPP Volcarona FAINTED
+      US  Mimikyu -> 50/132 [item: Life Orb]
+  US  Tyranitar: Rock Slide -> OPP Incineroar
+      OPP Incineroar -> 0 fnt
+      OPP Incineroar FAINTED
+== winner: Top1 sds 0x1b
+
+##### vs Rillaboom, Archaludon, Gengar, Politoed, Incineroar, Swampert - LOSS
+  US  sends Mimikyu (132/132)
+  US  sends Empoleon (191/191)
+  OPP sends Rillaboom (100/100)
+  OPP sends Swampert (100/100)
+Grassy Terrain starts
+-- turn 1 --
+      OPP Swampert MEGA EVOLVED
+  US  Empoleon: Protect -> US Empoleon
+  US  Mimikyu: Will-O-Wisp -> OPP Rillaboom
+      miss: US  Mimikyu
+  OPP Rillaboom: Wood Hammer -> US Empoleon
+      US  Empoleon protected
+  OPP Swampert: Earthquake -> US Empoleon
+      US  Empoleon protected
+      OPP Rillaboom -> 89/100
+      US  Mimikyu -> 132/132
+      US  Mimikyu -> 116/132 [pokemon: Mimikyu-Busted]
+      US  Mimikyu healed -> 124/132
+      OPP Rillaboom healed -> 95/100
+-- turn 2 --
+  US  sends Charizard (185/185)
+  US  Mimikyu: Play Rough -> OPP Rillaboom
+      OPP Rillaboom -> 41/100
+      OPP Rillaboom atk -1
+      US  Mimikyu -> 111/132 [item: Life Orb]
+  OPP Rillaboom: Wood Hammer -> US Charizard
+      US  Charizard -> 154/185
+      OPP Rillaboom -> 36/100 [Recoil]
+  OPP Swampert: Wave Crash -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+      OPP Swampert -> 80/100 [Recoil]
+      OPP Rillaboom healed -> 42/100
+      OPP Swampert healed -> 86/100
+  US  sends Empoleon (191/191)
+-- turn 3 --
+  OPP sends Politoed (100/100)
+      weather: RainDance
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  US  Charizard: Heat Wave -> OPP Politoed
+      OPP Politoed -> 75/100
+      OPP Swampert -> 58/100
+  OPP Swampert: Wave Crash -> US Charizard
+      US  Charizard -> 26/185
+      OPP Swampert -> 35/100 [Recoil]
+  US  Empoleon: Ice Beam -> OPP Swampert
+      OPP Swampert -> 9/100
+      OPP Swampert healed -> 15/100
+      OPP Politoed healed -> 81/100
+-- turn 4 --
+  OPP sends Incineroar (100/100)
+      US  Empoleon atk -1
+      US  Empoleon spa +2
+      US  Charizard atk -1
+  US  Charizard: Protect -> US Charizard
+  OPP Politoed: Muddy Water -> US Charizard
+      US  Charizard protected
+      US  Empoleon -> 182/191
+  US  Empoleon: Flash Cannon -> OPP Incineroar
+      OPP Incineroar -> 69/100
+      OPP Incineroar healed -> 75/100
+      OPP Politoed healed -> 87/100
+      US  Empoleon healed -> 191/191
+-- turn 5 --
+  OPP Incineroar: Fake Out -> US Empoleon
+      US  Empoleon -> 181/191
+  US  Charizard: Weather Ball -> OPP Politoed
+      OPP Politoed -> 53/100
+  OPP Politoed: Muddy Water -> US Charizard
+      US  Empoleon -> 171/191
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+      US  Empoleon can't move (flinch)
+      OPP Incineroar healed -> 81/100
+      OPP Politoed healed -> 59/100
+      US  Empoleon healed -> 182/191
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+-- turn 6 --
+  OPP Incineroar: Darkest Lariat -> US Empoleon
+      US  Empoleon -> 76/191
+  OPP Politoed: Muddy Water -> US Tyranitar
+      miss: OPP Politoed
+      US  Tyranitar -> 149/203
+  US  Empoleon: Hydro Pump -> OPP Incineroar
+      OPP Incineroar -> 0 fnt
+      OPP Incineroar FAINTED
+  US  Tyranitar: Knock Off -> OPP Politoed
+      OPP Politoed -> 7/100
+      OPP Politoed -> 1/100 [Sandstorm]
+  OPP sends Rillaboom (42/100)
+Grassy Terrain starts
+-- turn 7 --
+  OPP Rillaboom: Wood Hammer -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      US  Tyranitar FAINTED
+      OPP Rillaboom -> 18/100 [Recoil]
+  OPP Politoed: Muddy Water -> US Empoleon
+      US  Empoleon -> 49/191
+  US  Empoleon: Ice Beam -> OPP Rillaboom
+      OPP Rillaboom -> 0 fnt
+      OPP Rillaboom FAINTED
+      OPP Politoed -> 0 fnt [Sandstorm]
+      OPP Politoed FAINTED
+      US  Empoleon healed -> 60/191
+  OPP sends Swampert-Mega (15/100)
+-- turn 8 --
+  US  Empoleon: Protect -> US Empoleon
+  OPP Swampert: Wave Crash -> US Empoleon
+      US  Empoleon protected
+      OPP Swampert healed -> 20/100y
+      US  Empoleon healed -> 71/191
+-- turn 9 --
+  OPP Swampert: Earthquake -> US Empoleon
+      US  Empoleon -> 0 fnt
+      US  Empoleon FAINTED
+== winner: Gngr#24 gr 0x1e
+
+##### vs Charizard, Tyranitar, Venusaur, Sylveon, Garchomp, Whimsicott - LOSS
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Tyranitar (100/100)
+  OPP sends Whimsicott (100/100)
+      weather: Sandstorm
+-- turn 1 --
+      OPP Tyranitar MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Whimsicott: Tailwind -> OPP Whimsicott
+move: Tailwind p2: Tyrn#25 gr 0x1g starts
+  OPP Tyranitar: Rock Slide -> US Mimikyu
+      US  Charizard protected
+      US  Mimikyu -> 132/132
+      US  Mimikyu -> 116/132 [pokemon: Mimikyu-Busted]
+  US  Mimikyu: Play Rough -> OPP Tyranitar
+      OPP Tyranitar -> 33/100
+      US  Mimikyu -> 103/132 [item: Life Orb]
+      OPP Whimsicott -> 94/100 [Sandstorm]
+      US  Mimikyu -> 95/132 [Sandstorm]
+      US  Charizard -> 174/185 [Sandstorm]
+-- turn 2 --
+  US  sends Tyranitar (203/203)
+  OPP Whimsicott: Moonblast -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+  OPP Tyranitar: Rock Slide -> US Tyranitar
+      US  Tyranitar -> 130/203
+      OPP Whimsicott -> 88/100 [Sandstorm]
+  US  sends Charizard (132/132)
+-- turn 3 --
+  OPP Whimsicott: Moonblast -> US Tyranitar
+      US  Tyranitar -> 38/203
+  OPP Tyranitar: Rock Slide -> US Charizard
+      US  Charizard -> 35/132
+      US  Tyranitar -> 0 fnt
+      US  Tyranitar FAINTED
+  US  Zoroark: Hyper Voice -> OPP Tyranitar
+      OPP Tyranitar -> 24/100
+      OPP Whimsicott -> 33/100
+      OPP Whimsicott -> 27/100 [Sandstorm]
+      US  Zoroark -> 27/132 [Sandstorm]
+  US  sends Charizard (174/185)
+-- turn 4 --
+  OPP sends Charizard (100/100)
+  US  Charizard: Protect -> US Charizard
+  OPP Tyranitar: Rock Slide -> US Zoroark
+      US  Charizard protected
+      US  Zoroark -> 0 fnt
+      US  Zoroark FAINTED
+      OPP Charizard -> 94/100 [Sandstorm]
+      US  Charizard -> 163/185 [Sandstorm]
+-- turn 5 --
+  US  Charizard: Protect
+      fail: US  Charizard
+  OPP Tyranitar: Rock Slide -> US Charizard
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+== winner: Tyrn#25 gr 0x1g
+
+##### vs Floette-Eternal, Basculegion, Salamence, Kingambit, Sneasler, Garchomp - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Empoleon (191/191)
+  OPP sends Floette-Eternal (100/100)
+  OPP sends Basculegion (100/100)
+-- turn 1 --
+      OPP Floette MEGA EVOLVED
+  OPP Basculegion: Last Respects -> US Mimikyu
+      US  Mimikyu -> 132/132
+      US  Mimikyu -> 116/132 [pokemon: Mimikyu-Busted]
+  OPP Floette: Moonblast -> US Empoleon
+      US  Empoleon -> 131/191
+      US  Empoleon spa -1
+      US  Empoleon spa +2
+  US  Empoleon: Hydro Pump -> OPP Basculegion
+      miss: US  Empoleon
+  US  Mimikyu: Trick Room -> US Mimikyu
+Trick Room starts
+-- turn 2 --
+  US  Empoleon: Ice Beam -> OPP Basculegion
+      OPP Basculegion -> 71/100
+  OPP Floette: Moonblast -> US Empoleon
+      US  Empoleon -> 71/191
+  US  Mimikyu: Play Rough -> OPP Basculegion
+      OPP Basculegion -> 0 fnt
+      OPP Basculegion FAINTED
+      US  Mimikyu -> 103/132 [item: Life Orb]
+  OPP sends Sneasler (100/100)
+-- turn 3 --
+  OPP Sneasler: Protect -> OPP Sneasler
+  US  Empoleon: Flash Cannon -> OPP Floette
+      OPP Floette -> 5/100
+  OPP Floette: Moonblast -> US Empoleon
+      US  Empoleon -> 3/191
+  US  Mimikyu: Play Rough -> OPP Sneasler
+      OPP Sneasler protected
+-- turn 4 --
+  OPP Floette: Protect -> OPP Floette
+  US  Empoleon: Flash Cannon -> OPP Floette
+      OPP Floette protected
+  US  Mimikyu: Play Rough -> OPP Sneasler
+      OPP Sneasler -> 1/100
+      US  Mimikyu -> 90/132 [item: Life Orb]
+  OPP Sneasler: Close Combat -> US Empoleon
+      US  Empoleon -> 0 fnt
+      OPP Sneasler def -1
+      OPP Sneasler spd -1
+      US  Empoleon FAINTED
+  US  sends Charizard (185/185)
+-- turn 5 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  OPP Sneasler: Protect -> OPP Sneasler
+  US  Mimikyu: Shadow Sneak -> OPP Sneasler
+      OPP Sneasler protected
+  US  Charizard: Weather Ball -> OPP Floette
+      OPP Floette -> 0 fnt
+      OPP Floette FAINTED
+  OPP sends Salamence (100/100)
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+-- turn 6 --
+  OPP Sneasler: Protect
+      fail: OPP Sneasler
+  OPP Salamence: Draco Meteor -> US Charizard
+      US  Charizard -> 86/185
+      OPP Salamence spa -2
+  US  Mimikyu: Play Rough -> OPP Salamence
+      OPP Salamence -> 7/100
+      US  Mimikyu -> 77/132 [item: Life Orb]
+  US  Charizard: Heat Wave -> OPP Sneasler
+      OPP Salamence -> 0 fnt
+      OPP Sneasler -> 0 fnt
+      OPP Salamence FAINTED
+      OPP Sneasler FAINTED
+== winner: Top1 sds 0x1h
+
+##### vs Charizard, Torkoal, Alakazam, Whimsicott, Excadrill, Indeedee - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Charizard (100/100)
+  OPP sends Excadrill (100/100)
+-- turn 1 --
+      OPP Charizard MEGA EVOLVED
+      weather: SunnyDay
+      US  Charizard MEGA EVOLVED
+  US  Mimikyu: Shadow Sneak -> OPP Charizard
+      OPP Charizard -> 66/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP Charizard: Hurricane -> US Charizard
+      miss: OPP Charizard
+  OPP Excadrill: Iron Head -> US Charizard
+      US  Charizard -> 140/185
+  US  Charizard: Ancient Power -> OPP Charizard
+      OPP Charizard -> 0 fnt
+      OPP Charizard FAINTED
+  OPP sends Torkoal (100/100)
+-- turn 2 --
+  US  Mimikyu: Will-O-Wisp -> OPP Excadrill
+      OPP Excadrill is brn
+  OPP Excadrill: Iron Head -> US Mimikyu
+      US  Mimikyu -> 119/132
+      US  Mimikyu -> 103/132 [pokemon: Mimikyu-Busted]
+  US  Charizard: Heat Wave -> OPP Excadrill
+      miss: US  Charizard
+      OPP Excadrill -> 0 fnt
+      OPP Excadrill FAINTED
+  OPP Torkoal: Eruption -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Charizard -> 77/185
+      US  Mimikyu FAINTED
+  US  sends Tyranitar (203/203)
+  OPP sends Whimsicott (100/100)
+      weather: Sandstorm
+-- turn 3 --
+  OPP Whimsicott: Moonblast -> US Charizard
+      US  Charizard -> 51/185
+  US  Charizard: Weather Ball -> OPP Torkoal
+      OPP Torkoal -> 0 fnt
+      OPP Torkoal FAINTED
+  US  Tyranitar: Knock Off -> OPP Whimsicott
+      OPP Whimsicott -> 54/100
+      OPP Whimsicott -> 48/100 [Sandstorm]
+      US  Charizard -> 40/185 [Sandstorm]
+-- turn 4 --
+  OPP Whimsicott: Moonblast -> US Charizard
+      US  Charizard -> 14/185
+  US  Charizard: Weather Ball -> OPP Whimsicott
+      OPP Whimsicott -> 0 fnt
+      OPP Whimsicott FAINTED
+== winner: Top1 sds 0x1j
+
+##### vs Venusaur, Incineroar, Charizard, Toxapex, Garchomp, Sylveon - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Incineroar (100/100)
+  OPP sends Garchomp (100/100)
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+-- turn 1 --
+      OPP Garchomp MEGA EVOLVED
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  US  Charizard: Protect -> US Charizard
+  OPP Incineroar: Fake Out -> US Charizard
+      US  Charizard protected
+  OPP Garchomp: Power Gem -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Play Rough -> OPP Garchomp
+      OPP Garchomp -> 14/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+-- turn 2 --
+  OPP Garchomp: Protect -> OPP Garchomp
+  US  Charizard: Protect -> US Charizard
+  US  Mimikyu: Shadow Sneak -> OPP Garchomp
+      OPP Garchomp protected
+  OPP Incineroar: Darkest Lariat -> US Charizard
+      US  Charizard protected
+-- turn 3 --
+  OPP sends Charizard (100/100)
+  US  Mimikyu: Shadow Sneak -> OPP Charizard
+      OPP Charizard -> 84/100
+      US  Mimikyu -> 106/132 [item: Life Orb]
+  US  Charizard: Heat Wave -> OPP Incineroar
+      OPP Incineroar -> 73/100
+      OPP Charizard -> 50/100g
+  OPP Incineroar: Darkest Lariat -> US Charizard
+      US  Charizard -> 124/185
+      OPP Charizard -> 38/100 [ability: Solar Power]
+-- turn 4 --
+  US  Mimikyu: Shadow Sneak -> OPP Charizard
+      OPP Charizard -> 21/100
+      US  Mimikyu -> 93/132 [item: Life Orb]
+  OPP Charizard: Heat Wave -> US Mimikyu
+      miss: OPP Charizard
+      US  Mimikyu -> 93/132
+      US  Mimikyu -> 77/132 [pokemon: Mimikyu-Busted]
+  US  Charizard: Heat Wave -> OPP Incineroar
+      OPP Incineroar -> 49/100
+      OPP Charizard -> 0 fnt
+      OPP Incineroar healed -> 74/100
+      OPP Charizard FAINTED
+  OPP Incineroar: Flare Blitz -> US Charizard
+      US  Charizard -> 59/185
+      OPP Incineroar -> 63/100 [Recoil]
+  OPP sends Garchomp-Mega-Z (14/100)
+-- turn 5 --
+  OPP Garchomp: Protect -> OPP Garchomp
+  US  Charizard: Protect -> US Charizard
+  US  Mimikyu: Shadow Sneak -> OPP Garchomp
+      OPP Garchomp protected
+  OPP Incineroar: Flare Blitz -> US Charizard
+      US  Charizard protected
+-- turn 6 --
+  OPP sends Venusaur (100/100)
+  US  Charizard: Protect -> US Charizard
+  US  Mimikyu: Shadow Sneak -> OPP Venusaur
+      OPP Venusaur -> 77/100
+      US  Mimikyu -> 64/132 [item: Life Orb]
+  OPP Incineroar: Darkest Lariat -> US Charizard
+      US  Charizard protected
+-- turn 7 --
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+  US  Mimikyu: Play Rough -> OPP Incineroar
+      OPP Incineroar -> 30/100
+      US  Mimikyu -> 51/132 [item: Life Orb]
+  OPP Venusaur: Sludge Bomb -> US Tyranitar
+      US  Tyranitar -> 180/203
+  OPP Incineroar: Darkest Lariat -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+      OPP Venusaur -> 71/100 [Sandstorm]
+      OPP Incineroar -> 24/100 [Sandstorm]
+  US  sends Charizard-Mega-Y (59/185)
+      weather: SunnyDay
+-- turn 8 --
+  US  sends Empoleon (191/191)
+  OPP Venusaur: Leaf Storm -> US Empoleon
+      US  Empoleon -> 91/191
+      OPP Venusaur spa -2
+  US  Charizard: Heat Wave -> OPP Venusaur
+      OPP Incineroar -> 0 fnt
+      OPP Venusaur -> 0 fnt
+      OPP Incineroar FAINTED
+      OPP Venusaur FAINTED
+  OPP sends Garchomp-Mega-Z (14/100)
+-- turn 9 --
+  OPP Garchomp: Power Gem -> US Charizard
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+  US  Empoleon: Flash Cannon -> OPP Garchomp
+      OPP Garchomp -> 0 fnt
+      OPP Garchomp FAINTED
+== winner: Top1 sds 0x1l
+
+##### vs Kingambit, Farigiraf, Sylveon, Camerupt, Raichu, Kangaskhan - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Raichu (100/100)
+  OPP sends Kangaskhan (100/100)
+-- turn 1 --
+      OPP Raichu MEGA EVOLVED
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  US  Charizard: Protect -> US Charizard
+  OPP Kangaskhan: Fake Out -> US Charizard
+      US  Charizard protected
+  OPP Raichu: Zap Cannon -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Play Rough -> OPP Raichu
+      OPP Raichu -> 22/100
+      OPP Raichu atk -1
+      US  Mimikyu -> 119/132 [item: Life Orb]
+-- turn 2 --
+  OPP sends Farigiraf (100/100)
+  US  Mimikyu: Shadow Sneak
+      OPP Farigiraf can't move (ability: Armor Tail)
+  US  Charizard: Heat Wave -> OPP Farigiraf
+      OPP Farigiraf -> 33/100
+      OPP Kangaskhan -> 11/100
+      OPP Farigiraf is brn
+      OPP Kangaskhan is brn
+      OPP Farigiraf healed -> 57/100 brn
+  OPP Kangaskhan: Double-Edge -> US Charizard
+      US  Charizard -> 130/185
+      OPP Kangaskhan -> 3/100 brn [Recoil]
+      OPP Kangaskhan -> 0 fnt [brn]
+      OPP Kangaskhan FAINTED
+      OPP Farigiraf -> 51/100 brn [brn]
+  OPP sends Raichu-Mega-Y (22/100)
+-- turn 3 --
+  US  Charizard: Protect -> US Charizard
+  OPP Raichu: Zap Cannon -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Play Rough -> OPP Raichu
+      OPP Raichu -> 0 fnt
+      OPP Raichu FAINTED
+      US  Mimikyu -> 106/132 [item: Life Orb]
+  OPP Farigiraf: Trick Room -> OPP Farigiraf
+Trick Room starts
+      OPP Farigiraf -> 45/100 brn [brn]
+  OPP sends Camerupt (100/100)
+-- turn 4 --
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+  OPP Camerupt: Heat Wave -> US Mimikyu
+      US  Mimikyu -> 106/132
+      US  Tyranitar -> 182/203
+      US  Mimikyu -> 90/132 [pokemon: Mimikyu-Busted]
+  OPP Farigiraf: Psychic -> US Tyranitar
+      immune: US  Tyranitar
+  US  Mimikyu: Trick Room -> US Mimikyu
+      US  Mimikyu -> 82/132 [Sandstorm]
+      OPP Farigiraf -> 39/100 brn [Sandstorm]
+      OPP Farigiraf -> 33/100 brn [brn]
+-- turn 5 --
+  US  Mimikyu: Play Rough -> OPP Farigiraf
+      OPP Farigiraf -> 0 fnt
+      OPP Farigiraf FAINTED
+      US  Mimikyu -> 69/132 [item: Life Orb]
+  US  Tyranitar: Knock Off -> OPP Camerupt
+      OPP Camerupt -> 50/100g
+  OPP Camerupt: Heat Wave -> US Mimikyu
+      US  Mimikyu -> 11/132
+      US  Tyranitar -> 160/203
+      US  Mimikyu -> 3/132 [Sandstorm]
+-- turn 6 --
+  OPP Camerupt: Protect -> OPP Camerupt
+  US  Mimikyu: Play Rough -> OPP Camerupt
+      OPP Camerupt protected
+  US  Tyranitar: Rock Slide -> OPP Camerupt
+      OPP Camerupt protected
+      US  Mimikyu -> 0 fnt [Sandstorm]
+      US  Mimikyu FAINTED
+  US  sends Mamoswine (187/187)
+-- turn 7 --
+  OPP Camerupt: Protect
+      fail: OPP Camerupt
+  US  Mamoswine: High Horsepower -> OPP Camerupt
+      OPP Camerupt -> 0 fnt
+      OPP Camerupt FAINTED
+== winner: Top1 sds 0x1n
+
+##### vs Floette-Eternal, Sinistcha, Kingambit, Incineroar, Dragalge, Delphox - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Floette-Eternal (100/100)
+  OPP sends Sinistcha (100/100)
+-- turn 1 --
+      OPP Floette MEGA EVOLVED
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  US  Mimikyu: Shadow Sneak -> OPP Sinistcha
+      OPP Sinistcha -> 60/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP Floette: Moonblast -> US Charizard
+      US  Charizard -> 130/185
+  US  Charizard: Heat Wave -> OPP Sinistcha
+      miss: US  Charizard
+      OPP Floette -> 50/100g
+  OPP Sinistcha: Matcha Gotcha -> US Mimikyu
+      US  Mimikyu -> 119/132
+      US  Charizard -> 121/185
+      OPP Sinistcha healed -> 62/100
+      US  Mimikyu -> 103/132 [pokemon: Mimikyu-Busted]
+-- turn 2 --
+  OPP Sinistcha: Rage Powder -> OPP Sinistcha
+  US  Mimikyu: Shadow Sneak -> OPP Sinistcha
+      OPP Sinistcha -> 25/100
+      US  Mimikyu -> 90/132 [item: Life Orb]
+  OPP Floette: Moonblast -> US Charizard
+      US  Charizard -> 58/185
+  US  Charizard: Heat Wave -> OPP Sinistcha
+      OPP Floette -> 0 fnt
+      OPP Sinistcha -> 0 fnt
+      OPP Floette FAINTED
+      OPP Sinistcha FAINTED
+  OPP sends Delphox (100/100)
+  OPP sends Incineroar (100/100)
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+-- turn 3 --
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+  OPP Incineroar: Fake Out -> US Tyranitar
+      US  Tyranitar -> 194/203
+  US  Mimikyu: Shadow Sneak -> OPP Delphox
+      OPP Delphox -> 59/100
+      US  Mimikyu -> 77/132 [item: Life Orb]
+  OPP Delphox: Heat Wave -> US Tyranitar
+      US  Mimikyu -> 26/132
+      US  Tyranitar -> 176/203
+      OPP Delphox -> 53/100 [Sandstorm]
+      US  Mimikyu -> 18/132 [Sandstorm]
+      OPP Incineroar -> 94/100 [Sandstorm]
+-- turn 4 --
+  OPP Delphox: Protect -> OPP Delphox
+  US  Mimikyu: Shadow Sneak -> OPP Incineroar
+      OPP Incineroar -> 88/100
+      US  Mimikyu -> 5/132 [item: Life Orb]
+  US  Tyranitar: Rock Slide -> OPP Incineroar
+      OPP Delphox protected
+      OPP Incineroar -> 28/100
+      OPP Incineroar healed -> 53/100
+      OPP Incineroar can't move (flinch)
+      OPP Delphox -> 46/100 [Sandstorm]
+      US  Mimikyu -> 0 fnt [Sandstorm]
+      OPP Incineroar -> 47/100 [Sandstorm]
+      US  Mimikyu FAINTED
+  US  sends Empoleon (191/191)
+-- turn 5 --
+  US  Empoleon: Protect -> US Empoleon
+  OPP Delphox: Heat Wave -> US Tyranitar
+      US  Empoleon protected
+      US  Tyranitar -> 158/203
+  US  Tyranitar: Rock Slide -> OPP Incineroar
+      OPP Delphox -> 0 fnt
+      OPP Incineroar -> 0 fnt
+      OPP Delphox FAINTED
+      OPP Incineroar FAINTED
+== winner: Top1 sds 0x1p
+
+##### vs Camerupt, Incineroar, Rillaboom, Raichu, Kingambit, Sylveon - WIN
+  US  sends Tyranitar (203/203)
+  US  sends Mimikyu (132/132)
+  OPP sends Camerupt (100/100)
+  OPP sends Rillaboom (100/100)
+Grassy Terrain starts
+      weather: Sandstorm
+-- turn 1 --
+      OPP Camerupt MEGA EVOLVED
+  US  Tyranitar: Protect -> US Tyranitar
+  US  Mimikyu: Will-O-Wisp -> OPP Rillaboom
+      OPP Rillaboom is brn
+  OPP Rillaboom: Wood Hammer -> US Tyranitar
+      US  Tyranitar protected
+  OPP Camerupt: Heat Wave -> US Mimikyu
+      US  Tyranitar protected
+      US  Mimikyu -> 132/132
+      US  Mimikyu -> 116/132 [pokemon: Mimikyu-Busted]
+      US  Mimikyu -> 108/132 [Sandstorm]
+      OPP Rillaboom -> 94/100 brn [Sandstorm]
+      US  Mimikyu healed -> 116/132
+      OPP Rillaboom healed -> 100/100 brn
+      OPP Rillaboom -> 94/100 brn [brn]
+-- turn 2 --
+  US  Mimikyu: Play Rough -> OPP Rillaboom
+      OPP Rillaboom -> 48/100 brn
+      US  Mimikyu -> 103/132 [item: Life Orb]
+  OPP Rillaboom: Wood Hammer -> US Tyranitar
+      US  Tyranitar -> 23/203
+      OPP Rillaboom -> 20/100y brn [Recoil]
+  US  Tyranitar: Ice Punch -> OPP Rillaboom
+      OPP Rillaboom -> 0 fnt
+      OPP Rillaboom FAINTED
+  OPP Camerupt: Heat Wave -> US Tyranitar
+      miss: OPP Camerupt
+      US  Tyranitar -> 0 fnt
+      US  Tyranitar FAINTED
+      US  Mimikyu -> 95/132 [Sandstorm]
+      US  Mimikyu healed -> 103/132
+  OPP sends Incineroar (100/100)
+  US  sends Empoleon (191/191)
+      US  Empoleon atk -1
+      US  Empoleon spa +2
+      US  Mimikyu atk -1
+-- turn 3 --
+  US  sends Charizard (185/185)
+  OPP Incineroar: Fake Out -> US Charizard
+      US  Charizard -> 158/185
+  US  Mimikyu: Shadow Sneak -> OPP Camerupt
+      OPP Camerupt -> 84/100
+      US  Mimikyu -> 90/132 [item: Life Orb]
+  OPP Camerupt: Earth Power -> US Charizard
+      immune: US  Charizard
+      US  Mimikyu -> 82/132 [Sandstorm]
+      US  Charizard -> 147/185 [Sandstorm]
+      OPP Incineroar -> 94/100 [Sandstorm]
+      US  Mimikyu healed -> 90/132
+      OPP Incineroar healed -> 100/100
+      OPP Camerupt healed -> 90/100
+-- turn 4 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  US  Charizard: Protect -> US Charizard
+  US  Mimikyu: Play Rough -> OPP Incineroar
+      OPP Incineroar -> 76/100
+      US  Mimikyu -> 77/132 [item: Life Orb]
+  OPP Incineroar: Darkest Lariat -> US Charizard
+      US  Charizard protected
+  OPP Camerupt: Heat Wave -> US Charizard
+      US  Charizard protected
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+      OPP Incineroar healed -> 82/100
+      OPP Camerupt healed -> 95/100
+  US  sends Empoleon (191/191)
+-- turn 5 --
+  US  Charizard: Ancient Power -> OPP Incineroar
+      OPP Incineroar -> 37/100
+      OPP Incineroar healed -> 61/100
+  US  Empoleon: Hydro Pump -> OPP Camerupt
+      OPP Camerupt -> 0 fnt
+      OPP Camerupt FAINTED
+  OPP Incineroar: Flare Blitz -> US Empoleon
+      US  Empoleon -> 56/191
+      OPP Incineroar -> 39/100 [Recoil]
+      US  Empoleon healed -> 67/191
+      OPP Incineroar healed -> 45/100
+  OPP sends Raichu (100/100)
+-- turn 6 --
+  OPP Raichu: Fake Out -> US Charizard
+      US  Charizard -> 133/185
+      US  Charizard can't move (flinch)
+  US  Empoleon: Hydro Pump -> OPP Incineroar
+      OPP Incineroar -> 0 fnt
+      OPP Incineroar FAINTED
+-- turn 7 --
+  OPP Raichu: Zap Cannon -> US Charizard
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+  US  Empoleon: Ice Beam -> OPP Raichu
+      OPP Raichu -> 54/100
+-- turn 8 --
+  US  Empoleon: Protect -> US Empoleon
+  OPP Raichu: Zap Cannon -> US Empoleon
+      US  Empoleon protected
+-- turn 9 --
+  OPP Raichu: Zap Cannon -> US Empoleon
+      miss: OPP Raichu
+  US  Empoleon: Hydro Pump -> OPP Raichu
+      OPP Raichu -> 0 fnt
+      OPP Raichu FAINTED
+== winner: Top1 sds 0x1r
+
+##### vs Kingambit, Floette-Eternal, Farigiraf, Dragonite, Basculegion, Sneasler - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Floette-Eternal (100/100)
+  OPP sends Dragonite (100/100)
+-- turn 1 --
+  OPP sends Farigiraf (100/100)
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+      OPP Floette MEGA EVOLVED
+  US  Mimikyu: Play Rough -> OPP Floette
+      OPP Floette -> 9/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  US  Charizard: Heat Wave -> OPP Farigiraf
+      OPP Floette -> 0 fnt
+      OPP Farigiraf -> 49/100
+      OPP Farigiraf healed -> 73/100
+      OPP Floette FAINTED
+  OPP sends Sneasler (100/100)
+-- turn 2 --
+  OPP Sneasler: Throat Chop -> US Charizard
+      US  Charizard -> 137/185
+  US  Mimikyu: Play Rough -> OPP Farigiraf
+      miss: US  Mimikyu
+  US  Charizard: Weather Ball -> OPP Sneasler
+      OPP Sneasler -> 3/100
+  OPP Farigiraf: Trick Room -> OPP Farigiraf
+Trick Room starts
+-- turn 3 --
+  OPP Sneasler: Protect -> OPP Sneasler
+  OPP Farigiraf: Expanding Force -> US Charizard
+      US  Charizard -> 89/185
+  US  Charizard: Heat Wave -> OPP Farigiraf
+      OPP Sneasler protected
+      OPP Farigiraf -> 24/100
+  US  Mimikyu: Play Rough -> OPP Farigiraf
+      OPP Farigiraf -> 0 fnt
+      OPP Farigiraf FAINTED
+      US  Mimikyu -> 106/132 [item: Life Orb]
+  OPP sends Dragonite (100/100)
+-- turn 4 --
+  OPP Sneasler: Protect
+      fail: OPP Sneasler
+  US  Charizard: Ancient Power -> OPP Sneasler
+      OPP Sneasler -> 0 fnt
+      OPP Sneasler FAINTED
+  OPP Dragonite: Heat Wave -> US Charizard
+      US  Mimikyu -> 106/132
+      US  Charizard -> 62/185
+      US  Mimikyu -> 90/132 [pokemon: Mimikyu-Busted]
+  US  Mimikyu: Play Rough -> OPP Dragonite
+      OPP Dragonite -> 0 fnt
+      OPP Dragonite FAINTED
+      US  Mimikyu -> 77/132 [item: Life Orb]
+== winner: Top1 sds 0x1t
+
+##### vs Kingambit, Meganium, Blaziken, Sneasler, Froslass, Aegislash - LOSS
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Blaziken (100/100)
+  OPP sends Sneasler (100/100)
+-- turn 1 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+      OPP Blaziken MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Sneasler: Fake Out -> US Charizard
+      US  Charizard protected
+  OPP Blaziken: Rock Slide -> US Mimikyu
+      US  Charizard protected
+      US  Mimikyu -> 132/132
+      US  Mimikyu -> 116/132 [pokemon: Mimikyu-Busted]
+  US  Mimikyu: Play Rough -> OPP Sneasler
+      OPP Sneasler -> 17/100
+      US  Mimikyu -> 103/132 [item: Life Orb]
+      OPP Blaziken spe +1
+-- turn 2 --
+  OPP sends Meganium (100/100)
+  US  Mimikyu: Shadow Sneak -> OPP Meganium
+      OPP Meganium -> 71/100
+      US  Mimikyu -> 90/132 [item: Life Orb]
+  OPP Blaziken: Rock Slide -> US Mimikyu
+      US  Mimikyu -> 37/132
+      US  Charizard -> 9/185
+  US  Charizard: Weather Ball -> OPP Blaziken
+      OPP Blaziken -> 50/100g
+      OPP Blaziken spe +1
+-- turn 3 --
+  US  Charizard: Protect -> US Charizard
+  OPP Blaziken: Rock Slide -> US Mimikyu
+      US  Charizard protected
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+  OPP Meganium: Dazzling Gleam -> US Charizard
+      US  Charizard protected
+      OPP Blaziken spe +1
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+-- turn 4 --
+  US  sends Tyranitar (132/132)
+  OPP Meganium: Protect -> OPP Meganium
+  US  Charizard: Protect
+      fail: US  Charizard
+  OPP Blaziken: Rock Slide -> US Tyranitar
+      miss: OPP Blaziken
+      US  Tyranitar -> 62/132
+      OPP Blaziken -> 44/100 [Sandstorm]
+      US  Zoroark -> 54/132 [Sandstorm]
+      OPP Meganium -> 66/100 [Sandstorm]
+      US  Charizard -> 0 fnt [Sandstorm]
+      US  Charizard FAINTED
+      OPP Blaziken spe +1
+  US  sends Tyranitar (203/203)
+-- turn 5 --
+  OPP Blaziken: Close Combat -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      OPP Blaziken def -1
+      OPP Blaziken spd -1
+      US  Tyranitar FAINTED
+  US  Zoroark: Hyper Voice -> OPP Meganium
+      OPP Blaziken -> 0 fnt
+      OPP Meganium -> 24/100
+      OPP Blaziken FAINTED
+  OPP Meganium: Solar Beam
+      US  Zoroark -> 46/132 [Sandstorm]
+      OPP Meganium -> 18/100 [Sandstorm]
+  OPP sends Sneasler (17/100)
+-- turn 6 --
+  US  Zoroark: Hyper Voice -> OPP Meganium
+      OPP Sneasler -> 0 fnt
+      OPP Meganium -> 0 fnt
+      OPP Sneasler FAINTED
+      OPP Meganium FAINTED
+      US  Zoroark -> 38/132 [Sandstorm]
+  OPP sends Froslass (100/100)
+-- turn 7 --
+  US  Zoroark: Hyper Voice -> OPP Froslass
+      immune: OPP Froslass
+  OPP Froslass: Blizzard -> US Zoroark
+      US  Zoroark -> 0 fnt
+      US  Zoroark FAINTED
+== winner: Mgnm#33 gr 0x1w
+
+##### vs Grimmsnarl, Swampert, Pelipper, Archaludon, Venusaur, Basculegion-F - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Grimmsnarl (100/100)
+  OPP sends Swampert (100/100)
+-- turn 1 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+      OPP Swampert MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Grimmsnarl: Fake Out -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Play Rough -> OPP Grimmsnarl
+      OPP Grimmsnarl -> 0 fnt
+      OPP Grimmsnarl FAINTED
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP Swampert: Wave Crash -> US Charizard
+      US  Charizard protected
+  OPP sends Basculegion-F (100/100)
+-- turn 2 --
+  US  Mimikyu: Play Rough -> OPP Basculegion
+      OPP Basculegion -> 0 fnt
+      OPP Basculegion FAINTED
+      US  Mimikyu -> 106/132 [item: Life Orb]
+  US  Charizard: Weather Ball -> OPP Swampert
+      OPP Swampert -> 59/100
+  OPP Swampert: Wave Crash -> US Charizard
+      US  Charizard -> 41/185
+      OPP Swampert -> 32/100 [Recoil]
+  OPP sends Pelipper (100/100)
+      weather: RainDance
+-- turn 3 --
+  OPP Swampert: Protect -> OPP Swampert
+  US  Charizard: Protect -> US Charizard
+  US  Mimikyu: Play Rough -> OPP Swampert
+      OPP Swampert protected
+  OPP Pelipper: Hurricane -> US Charizard
+      US  Charizard protected
+-- turn 4 --
+  US  Charizard: Protect
+      fail: US  Charizard
+  OPP Swampert: Wave Crash -> US Mimikyu
+      US  Mimikyu -> 106/132
+      US  Mimikyu -> 90/132 [pokemon: Mimikyu-Busted]
+  US  Mimikyu: Play Rough -> OPP Swampert
+      OPP Swampert -> 0 fnt
+      OPP Swampert FAINTED
+      US  Mimikyu -> 77/132 [item: Life Orb]
+  OPP Pelipper: Hurricane -> US Charizard
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+-- turn 5 --
+  US  Mimikyu: Play Rough -> OPP Pelipper
+      OPP Pelipper -> 50/100g
+      US  Mimikyu -> 64/132 [item: Life Orb]
+  OPP Pelipper: Tailwind -> OPP Pelipper
+move: Tailwind p2: Swmp#34 gr 0x1y starts
+  US  Tyranitar: Rock Slide -> OPP Pelipper
+      OPP Pelipper -> 0 fnt
+      OPP Pelipper FAINTED
+== winner: Top1 sds 0x1x
+
+##### vs Araquanid, Gholdengo, Ceruledge, Farigiraf, Rillaboom, Salamence - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Gholdengo (100/100)
+  OPP sends Salamence (100/100)
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+-- turn 1 --
+      OPP Salamence MEGA EVOLVED
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  OPP Salamence: Draco Meteor -> US Charizard
+      US  Charizard -> 83/185
+      OPP Salamence spa -2
+  US  Mimikyu: Play Rough -> OPP Salamence
+      OPP Salamence -> 45/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP Gholdengo: Make It Rain -> US Charizard
+      miss: OPP Gholdengo
+      US  Mimikyu -> 119/132
+      OPP Gholdengo spa -2
+      US  Mimikyu -> 103/132 [pokemon: Mimikyu-Busted]
+      OPP Gholdengo -> 90/100 [item: Life Orb]
+  US  Charizard: Heat Wave -> OPP Gholdengo
+      miss: US  Charizard
+      OPP Salamence -> 9/100
+-- turn 2 --
+  OPP sends Farigiraf (100/100)
+  US  Mimikyu: Shadow Sneak
+      OPP Farigiraf can't move (ability: Armor Tail)
+  OPP Gholdengo: Make It Rain -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Charizard -> 60/185
+      OPP Gholdengo spa -2
+      US  Mimikyu FAINTED
+      OPP Gholdengo -> 81/100 [item: Life Orb]
+  US  Charizard: Heat Wave -> OPP Farigiraf
+      miss: US  Charizard
+      OPP Farigiraf -> 36/100
+      OPP Farigiraf is brn
+      OPP Farigiraf healed -> 60/100 brn
+      OPP Farigiraf -> 54/100 brn [brn]
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+-- turn 3 --
+  OPP Gholdengo: Make It Rain -> US Tyranitar
+      US  Tyranitar -> 161/203
+      US  Charizard -> 46/185
+      OPP Gholdengo spa -2
+      OPP Gholdengo -> 71/100 [item: Life Orb]
+  US  Charizard: Heat Wave -> OPP Gholdengo
+      OPP Gholdengo -> 0 fnt
+      OPP Farigiraf -> 14/100 brn
+      OPP Gholdengo FAINTED
+  US  Tyranitar: Rock Slide -> OPP Farigiraf
+      OPP Farigiraf -> 0 fnt
+      OPP Farigiraf FAINTED
+      US  Charizard -> 35/185 [Sandstorm]
+  OPP sends Araquanid (100/100)
+  OPP sends Salamence-Mega (9/100)
+-- turn 4 --
+  US  Charizard: Protect -> US Charizard
+  OPP Salamence: Hyper Voice -> US Charizard
+      US  Charizard protected
+      US  Tyranitar -> 137/203
+  US  Tyranitar: Rock Slide -> OPP Araquanid
+      OPP Araquanid -> 38/100
+      OPP Salamence -> 0 fnt
+      OPP Salamence FAINTED
+  OPP Araquanid: Liquidation -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      US  Tyranitar FAINTED
+      US  Charizard -> 24/185 [Sandstorm]
+      OPP Araquanid -> 32/100 [Sandstorm]
+  US  sends Empoleon (191/191)
+-- turn 5 --
+  US  Charizard: Ancient Power -> OPP Araquanid
+      OPP Araquanid -> 0 fnt
+      OPP Araquanid FAINTED
+== winner: Top1 sds 0x1z
+
+##### vs Kingambit, Charizard, Annihilape, Farigiraf, Aegislash, Torkoal - LOSS
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Charizard (100/100)
+  OPP sends Annihilape (100/100)
+-- turn 1 --
+      OPP Charizard MEGA EVOLVED
+      weather: SunnyDay
+      US  Charizard MEGA EVOLVED
+  OPP Charizard: Protect -> OPP Charizard
+  US  Mimikyu: Play Rough -> OPP Annihilape
+      miss: US  Mimikyu
+  US  Charizard: Ancient Power -> OPP Charizard
+      OPP Charizard protected
+  OPP Annihilape: Rock Tomb -> US Charizard
+      US  Charizard -> 37/185
+      US  Charizard spe -1
+-- turn 2 --
+  OPP Annihilape: Protect -> OPP Annihilape
+  US  Charizard: Protect -> US Charizard
+  US  Mimikyu: Play Rough -> OPP Annihilape
+      OPP Annihilape protected
+  OPP Charizard: Heat Wave -> US Mimikyu
+      US  Charizard protected
+      US  Mimikyu -> 132/132
+      US  Mimikyu -> 116/132 [pokemon: Mimikyu-Busted]
+-- turn 3 --
+  OPP sends Farigiraf (100/100)
+  US  Charizard: Protect -> US Charizard
+  US  Mimikyu: Play Rough -> OPP Farigiraf
+      OPP Farigiraf -> 51/100
+      US  Mimikyu -> 103/132 [item: Life Orb]
+  OPP Charizard: Heat Wave -> US Charizard
+      US  Charizard protected
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+-- turn 4 --
+  OPP Charizard: Heat Wave -> US Tyranitar
+      US  Tyranitar -> 178/203
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+  US  Tyranitar: Rock Slide -> OPP Farigiraf
+      OPP Charizard -> 0 fnt
+      OPP Farigiraf -> 20/100y
+      OPP Charizard FAINTED
+  OPP Farigiraf: Trick Room -> OPP Farigiraf
+Trick Room starts
+      OPP Farigiraf -> 14/100 [Sandstorm]
+  US  sends Zoroark-Hisui (132/132)
+  OPP sends Annihilape (100/100)
+-- turn 5 --
+  OPP Farigiraf: Psychic -> US Zoroark
+      US  Zoroark -> 45/132
+  US  Tyranitar: Knock Off -> OPP Farigiraf
+      OPP Farigiraf -> 0 fnt
+      OPP Farigiraf FAINTED
+  OPP Annihilape: Drain Punch -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      US  Tyranitar FAINTED
+  US  Zoroark: Bitter Malice -> OPP Annihilape
+      OPP Annihilape -> 40/100
+      OPP Annihilape atk -1
+      OPP Annihilape atk +2
+      OPP Annihilape -> 34/100 [Sandstorm]
+      US  Zoroark -> 37/132 [Sandstorm]
+  OPP sends Aegislash (100/100)
+-- turn 6 --
+  OPP Annihilape: Protect -> OPP Annihilape
+  OPP Aegislash: Iron Head -> US Zoroark
+      US  Zoroark -> 0 fnt
+      US  Zoroark FAINTED
+== winner: Kngm#36 gr 0x22
+
+##### vs Incineroar, Hatterene, Camerupt, Primarina, Torkoal, Farigiraf - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Incineroar (100/100)
+  OPP sends Camerupt (100/100)
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+-- turn 1 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+      OPP Camerupt MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Incineroar: Fake Out -> US Charizard
+      US  Charizard protected
+  US  Mimikyu: Play Rough -> OPP Camerupt
+      OPP Camerupt -> 81/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP Camerupt: Ancient Power -> US Charizard
+      US  Charizard protected
+-- turn 2 --
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+  US  Mimikyu: Shadow Sneak -> OPP Camerupt
+      OPP Camerupt -> 64/100
+      US  Mimikyu -> 106/132 [item: Life Orb]
+  OPP Incineroar: Darkest Lariat -> US Mimikyu
+      US  Mimikyu -> 106/132
+      US  Mimikyu -> 90/132 [pokemon: Mimikyu-Busted]
+  OPP Camerupt: Heat Wave -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Tyranitar -> 171/203
+      US  Mimikyu FAINTED
+      OPP Incineroar -> 94/100 [Sandstorm]
+  US  sends Empoleon (191/191)
+-- turn 3 --
+  US  Empoleon: Hydro Pump -> OPP Camerupt
+      OPP Camerupt -> 0 fnt
+      OPP Camerupt FAINTED
+  US  Tyranitar: Rock Slide -> OPP Incineroar
+      OPP Incineroar -> 18/100
+  OPP Incineroar: Flare Blitz -> US Empoleon
+      US  Empoleon -> 80/191
+      OPP Incineroar -> 1/100 [Recoil]
+      OPP Incineroar -> 0 fnt [Sandstorm]
+      OPP Incineroar FAINTED
+  OPP sends Torkoal (100/100)
+  OPP sends Hatterene (100/100)
+      weather: SunnyDay
+-- turn 4 --
+  US  Tyranitar: Rock Slide -> OPP Torkoal
+      OPP Torkoal -> 52/100
+      OPP Hatterene -> 60/100
+  US  Empoleon: Flash Cannon -> OPP Hatterene
+      OPP Hatterene -> 0 fnt
+      OPP Hatterene FAINTED
+  OPP Torkoal: Eruption -> US Empoleon
+      US  Empoleon -> 10/191
+      US  Tyranitar -> 139/203
+-- turn 5 --
+  OPP Torkoal: Protect -> OPP Torkoal
+  US  Tyranitar: Rock Slide -> OPP Torkoal
+      OPP Torkoal protected
+  US  Empoleon: Flash Cannon -> OPP Torkoal
+      OPP Torkoal protected
+-- turn 6 --
+  US  Tyranitar: Rock Slide -> OPP Torkoal
+      OPP Torkoal -> 0 fnt
+      OPP Torkoal FAINTED
+== winner: Top1 sds 0x23
+
+##### vs Raichu, Staraptor, Rillaboom, Volcarona, Gholdengo, Arcanine-Hisui - WIN
+  US  sends Mimikyu (132/132)
+  US  sends Charizard (185/185)
+  OPP sends Raichu (100/100)
+  OPP sends Staraptor (100/100)
+      US  Mimikyu atk -1
+      US  Charizard atk -1
+-- turn 1 --
+      OPP Raichu MEGA EVOLVED
+  US  Charizard: Protect -> US Charizard
+  OPP Raichu: Zap Cannon -> US Charizard
+      US  Charizard protected
+  OPP Staraptor: Tailwind -> OPP Staraptor
+move: Tailwind p2: Strp#38 gr 0x26 starts
+  US  Mimikyu: Play Rough -> OPP Raichu
+      OPP Raichu -> 37/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+-- turn 2 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  OPP Raichu: Zap Cannon -> US Charizard
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+  OPP Staraptor: Brave Bird -> US Mimikyu
+      US  Mimikyu -> 119/132
+      US  Mimikyu -> 103/132 [pokemon: Mimikyu-Busted]
+  US  Mimikyu: Play Rough -> OPP Raichu
+      OPP Raichu -> 0 fnt
+      OPP Raichu FAINTED
+      US  Mimikyu -> 90/132 [item: Life Orb]
+  OPP sends Volcarona (100/100)
+  US  sends Empoleon (191/191)
+-- turn 3 --
+  US  Empoleon: Protect -> US Empoleon
+  OPP Staraptor: Brave Bird -> US Empoleon
+      US  Empoleon protected
+  OPP Volcarona: Heat Wave -> US Empoleon
+      US  Empoleon protected
+      US  Mimikyu -> 3/132
+  US  Mimikyu: Trick Room -> US Mimikyu
+Trick Room starts
+-- turn 4 --
+  OPP Staraptor: Protect -> OPP Staraptor
+  US  Empoleon: Ice Beam -> OPP Staraptor
+      OPP Staraptor protected
+  US  Mimikyu: Play Rough -> OPP Staraptor
+      OPP Staraptor protected
+  OPP Volcarona: Heat Wave -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Empoleon -> 112/191
+      US  Mimikyu FAINTED
+  US  sends Tyranitar (203/203)
+      weather: Sandstorm
+-- turn 5 --
+  OPP Volcarona: Protect -> OPP Volcarona
+  US  Tyranitar: Rock Slide -> OPP Staraptor
+      OPP Volcarona protected
+      OPP Staraptor -> 8/100
+  US  Empoleon: Ice Beam -> OPP Staraptor
+      OPP Staraptor -> 0 fnt
+      OPP Staraptor FAINTED
+      OPP Volcarona -> 93/100 [Sandstorm]
+  OPP sends Rillaboom (100/100)
+Grassy Terrain starts
+-- turn 6 --
+  US  Empoleon: Ice Beam -> OPP Rillaboom
+      OPP Rillaboom -> 28/100
+  US  Tyranitar: Rock Slide -> OPP Rillaboom
+      OPP Volcarona -> 0 fnt
+      OPP Rillaboom -> 1/100
+      OPP Volcarona FAINTED
+  OPP Rillaboom: Wood Hammer -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      US  Tyranitar FAINTED
+      OPP Rillaboom -> 0 fnt [Recoil]
+      OPP Rillaboom FAINTED
+== winner: Top1 sds 0x25
+
+##### vs Annihilape, Incineroar, Milotic, Gholdengo, Tyranitar, Excadrill - LOSS
+  US  sends Mimikyu (132/132)
+  US  sends Empoleon (191/191)
+  OPP sends Incineroar (100/100)
+  OPP sends Tyranitar (100/100)
+      weather: Sandstorm
+      US  Mimikyu atk -1
+      US  Empoleon atk -1
+      US  Empoleon spa +2
+-- turn 1 --
+      OPP Tyranitar MEGA EVOLVED
+  OPP Incineroar: Fake Out -> US Empoleon
+      US  Empoleon -> 180/191
+  US  Mimikyu: Play Rough -> OPP Tyranitar
+      OPP Tyranitar -> 47/100
+      US  Mimikyu -> 119/132 [item: Life Orb]
+  OPP Tyranitar: Knock Off -> US Empoleon
+      US  Empoleon -> 60/191
+      US  Empoleon can't move (flinch)
+      US  Mimikyu -> 111/132 [Sandstorm]
+      OPP Incineroar -> 94/100 [Sandstorm]
+-- turn 2 --
+  OPP Tyranitar: Protect -> OPP Tyranitar
+  US  Empoleon: Protect -> US Empoleon
+  US  Mimikyu: Play Rough -> OPP Incineroar
+      OPP Incineroar -> 61/100
+      US  Mimikyu -> 98/132 [item: Life Orb]
+  OPP Incineroar: Throat Chop -> US Empoleon
+      US  Empoleon protected
+      US  Mimikyu -> 90/132 [Sandstorm]
+      OPP Incineroar -> 55/100 [Sandstorm]
+-- turn 3 --
+  US  Empoleon: Protect -> US Empoleon
+  US  Mimikyu: Play Rough -> OPP Tyranitar
+      OPP Tyranitar -> 1/100
+      OPP Tyranitar atk -1
+      US  Mimikyu -> 77/132 [item: Life Orb]
+  OPP Tyranitar: Knock Off -> US Mimikyu
+      US  Mimikyu -> 77/132
+      US  Mimikyu -> 61/132 [pokemon: Mimikyu-Busted]
+  OPP Incineroar: Flare Blitz -> US Empoleon
+      US  Empoleon protected
+      US  Mimikyu -> 53/132 [Sandstorm]
+      OPP Incineroar -> 49/100 [Sandstorm]
+      OPP Incineroar healed -> 74/100
+-- turn 4 --
+  US  sends Tyranitar (203/203)
+  OPP Tyranitar: Protect -> OPP Tyranitar
+  US  Mimikyu: Shadow Sneak -> OPP Tyranitar
+      OPP Tyranitar protected
+  OPP Incineroar: Throat Chop -> US Tyranitar
+      US  Tyranitar -> 178/203
+      US  Mimikyu -> 45/132 [Sandstorm]
+      OPP Incineroar -> 68/100 [Sandstorm]
+-- turn 5 --
+  OPP sends Excadrill (100/100)
+  US  Mimikyu: Shadow Sneak -> OPP Excadrill
+      OPP Excadrill -> 83/100
+  OPP Incineroar: Flare Blitz -> US Mimikyu
+      US  Mimikyu -> 0 fnt
+      US  Mimikyu FAINTED
+      OPP Incineroar -> 60/100 [Recoil]
+  US  Tyranitar: Rock Slide -> OPP Excadrill
+      OPP Incineroar -> 0 fnt
+      OPP Excadrill -> 71/100
+      OPP Incineroar FAINTED
+  US  sends Empoleon (60/191)
+  OPP sends Annihilape (100/100)
+-- turn 6 --
+  US  sends Charizard (185/185)
+  US  Empoleon: Protect -> US Empoleon
+  OPP Annihilape: Storm Throw -> US Charizard
+      US  Charizard -> 138/185
+  OPP Excadrill: High Horsepower -> US Empoleon
+      US  Empoleon protected
+-- turn 7 --
+      US  Charizard MEGA EVOLVED
+      weather: SunnyDay
+  US  Charizard: Protect -> US Charizard
+  OPP Annihilape: Storm Throw -> US Empoleon
+      US  Empoleon -> 0 fnt
+      US  Empoleon FAINTED
+  OPP Excadrill: Rock Slide -> US Charizard
+      US  Charizard protected
+  US  sends Tyranitar (178/203)
+      weather: Sandstorm
+-- turn 8 --
+  US  Charizard: Protect
+      fail: US  Charizard
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Excadrill: Rock Slide -> US Charizard
+      US  Tyranitar protected
+      US  Charizard -> 0 fnt
+      US  Charizard FAINTED
+  OPP Annihilape: Storm Throw -> US Tyranitar
+      US  Tyranitar protected
+      OPP Annihilape -> 94/100 [Sandstorm]
+-- turn 9 --
+  US  Tyranitar: Protect -> US Tyranitar
+  OPP Excadrill: Iron Head -> US Tyranitar
+      US  Tyranitar protected
+  OPP Annihilape: Storm Throw -> US Tyranitar
+      US  Tyranitar protected
+      OPP Annihilape -> 88/100 [Sandstorm]
+-- turn 10 --
+  US  Tyranitar: Protect
+      fail: US  Tyranitar
+  OPP Excadrill: High Horsepower -> US Tyranitar
+      US  Tyranitar -> 91/203
+  OPP Annihilape: Storm Throw -> US Tyranitar
+      US  Tyranitar -> 0 fnt
+      US  Tyranitar FAINTED
+== winner: Tyrn#39 gr 0x28

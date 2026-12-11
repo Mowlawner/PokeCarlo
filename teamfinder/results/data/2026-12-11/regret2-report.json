@@ -1,0 +1,296 @@
+[
+ {
+  "team": "Top 7 Glimmora",
+  "opponents": {
+   "Charizard Tailwind": {
+    "opponent": "Charizard Tailwind",
+    "pick": "Dragonite,Incineroar|Glimmora,Garchomp",
+    "best": "Dragonite,Garchomp|Glimmora,Incineroar",
+    "forgiveness_sd": 19.5,
+    "all_options_mean": 50.9,
+    "best_rate": 87.0,
+    "pick_rate": 70.0,
+    "regret": 17.0,
+    "regret_halfwidth": 11.1
+   },
+   "Raichu Salamence": {
+    "opponent": "Raichu Salamence",
+    "pick": "Dragonite,Incineroar|Glimmora,Garchomp",
+    "best": "Rillaboom,Dragonite|Glimmora,Garchomp",
+    "forgiveness_sd": 22.8,
+    "all_options_mean": 38.1,
+    "best_rate": 88.0,
+    "pick_rate": 50.0,
+    "regret": 38.0,
+    "regret_halfwidth": 11.7
+   },
+   "Archaludon Rain": {
+    "opponent": "Archaludon Rain",
+    "pick": "Rillaboom,Dragonite|Glimmora,Incineroar",
+    "best": "Dragonite,Incineroar|Glimmora,Garchomp",
+    "forgiveness_sd": 18.1,
+    "all_options_mean": 61.8,
+    "best_rate": 95.0,
+    "pick_rate": 87.0,
+    "regret": 8.0,
+    "regret_halfwidth": 7.9
+   },
+   "Staraptor Raichu": {
+    "opponent": "Staraptor Raichu",
+    "pick": "Dragonite,Incineroar|Rillaboom,Garchomp",
+    "best": "Rillaboom,Dragonite|Glimmora,Mudsdale",
+    "forgiveness_sd": 16.3,
+    "all_options_mean": 45.3,
+    "best_rate": 82.0,
+    "pick_rate": 56.0,
+    "regret": 26.0,
+    "regret_halfwidth": 12.3
+   },
+   "Volcarona Glimmora": {
+    "opponent": "Volcarona Glimmora",
+    "pick": "Dragonite,Incineroar|Glimmora,Garchomp",
+    "best": "Glimmora,Rillaboom|Dragonite,Garchomp",
+    "forgiveness_sd": 23.2,
+    "all_options_mean": 66.0,
+    "best_rate": 99.0,
+    "pick_rate": 98.0,
+    "regret": 1.0,
+    "regret_halfwidth": 3.4
+   },
+   "Sand": {
+    "opponent": "Sand",
+    "pick": "Rillaboom,Dragonite|Mudsdale,Incineroar",
+    "best": "Dragonite,Garchomp|Glimmora,Rillaboom",
+    "forgiveness_sd": 15.0,
+    "all_options_mean": 65.2,
+    "best_rate": 92.0,
+    "pick_rate": 85.0,
+    "regret": 7.0,
+    "regret_halfwidth": 8.8
+   },
+   "Gengar Perish": {
+    "opponent": "Gengar Perish",
+    "pick": "Rillaboom,Dragonite|Mudsdale,Garchomp",
+    "best": "Mudsdale,Dragonite|Glimmora,Garchomp",
+    "forgiveness_sd": 16.8,
+    "all_options_mean": 57.9,
+    "best_rate": 87.0,
+    "pick_rate": 61.0,
+    "regret": 26.0,
+    "regret_halfwidth": 11.6
+   },
+   "Blastoise Salamence": {
+    "opponent": "Blastoise Salamence",
+    "pick": "Dragonite,Incineroar|Rillaboom,Garchomp",
+    "best": "Dragonite,Incineroar|Glimmora,Garchomp",
+    "forgiveness_sd": 26.0,
+    "all_options_mean": 63.6,
+    "best_rate": 96.0,
+    "pick_rate": 97.0,
+    "regret": -1.0,
+    "regret_halfwidth": 5.1
+   },
+   "Golisopod Raichu": {
+    "opponent": "Golisopod Raichu",
+    "pick": "Rillaboom,Dragonite|Garchomp,Incineroar",
+    "best": "Glimmora,Dragonite|Rillaboom,Incineroar",
+    "forgiveness_sd": 18.2,
+    "all_options_mean": 63.0,
+    "best_rate": 97.0,
+    "pick_rate": 93.0,
+    "regret": 4.0,
+    "regret_halfwidth": 6.0
+   },
+   "Sun TR": {
+    "opponent": "Sun TR",
+    "pick": "Dragonite,Incineroar|Glimmora,Garchomp",
+    "best": "Mudsdale,Garchomp|Glimmora,Dragonite",
+    "forgiveness_sd": 16.3,
+    "all_options_mean": 68.8,
+    "best_rate": 93.0,
+    "pick_rate": 75.0,
+    "regret": 18.0,
+    "regret_halfwidth": 9.9
+   },
+   "Tailroom": {
+    "opponent": "Tailroom",
+    "pick": "Rillaboom,Dragonite|Glimmora,Garchomp",
+    "best": "Rillaboom,Dragonite|Garchomp,Incineroar",
+    "forgiveness_sd": 24.6,
+    "all_options_mean": 42.0,
+    "best_rate": 93.0,
+    "pick_rate": 82.0,
+    "regret": 11.0,
+    "regret_halfwidth": 9.0
+   },
+   "Snow": {
+    "opponent": "Snow",
+    "pick": "Dragonite,Incineroar|Mudsdale,Garchomp",
+    "best": "Rillaboom,Incineroar|Glimmora,Garchomp",
+    "forgiveness_sd": 17.5,
+    "all_options_mean": 31.1,
+    "best_rate": 56.0,
+    "pick_rate": 53.0,
+    "regret": 3.0,
+    "regret_halfwidth": 13.8
+   }
+  },
+  "cost": {
+   "stage1": 10800,
+   "stage2": 6600,
+   "stage3": 4800,
+   "total": 22200
+  },
+  "mean_regret": 13.2,
+  "mean_regret_halfwidth": 2.8,
+  "forgiveness_sd": 19.5,
+  "pick_rate_mean": 75.6
+ },
+ {
+  "team": "Anti25 Top 2 fixed",
+  "opponents": {
+   "Charizard Tailwind": {
+    "opponent": "Charizard Tailwind",
+    "pick": "Aerodactyl,Dragonite|Glimmora,Samurott-Hisui",
+    "best": "Glimmora,Dragonite|Drampa,Aerodactyl",
+    "forgiveness_sd": 17.9,
+    "all_options_mean": 32.0,
+    "best_rate": 68.0,
+    "pick_rate": 60.0,
+    "regret": 8.0,
+    "regret_halfwidth": 13.3
+   },
+   "Raichu Salamence": {
+    "opponent": "Raichu Salamence",
+    "pick": "Drampa,Dragonite|Glimmora,Samurott-Hisui",
+    "best": "Glimmora,Dragonite|Aerodactyl,Samurott-Hisui",
+    "forgiveness_sd": 10.8,
+    "all_options_mean": 13.0,
+    "best_rate": 66.0,
+    "pick_rate": 37.0,
+    "regret": 29.0,
+    "regret_halfwidth": 13.3
+   },
+   "Archaludon Rain": {
+    "opponent": "Archaludon Rain",
+    "pick": "Aerodactyl,Dragonite|Drampa,Glimmora",
+    "best": "Aerodactyl,Dragonite|Drampa,Glimmora",
+    "forgiveness_sd": 15.3,
+    "all_options_mean": 26.6,
+    "best_rate": 65.0,
+    "pick_rate": 65.0,
+    "regret": 0.0,
+    "regret_halfwidth": 13.2
+   },
+   "Staraptor Raichu": {
+    "opponent": "Staraptor Raichu",
+    "pick": "Drampa,Dragonite|Glimmora,Kommo-o",
+    "best": "Glimmora,Dragonite|Aerodactyl,Samurott-Hisui",
+    "forgiveness_sd": 13.4,
+    "all_options_mean": 18.7,
+    "best_rate": 50.0,
+    "pick_rate": 32.0,
+    "regret": 18.0,
+    "regret_halfwidth": 13.4
+   },
+   "Volcarona Glimmora": {
+    "opponent": "Volcarona Glimmora",
+    "pick": "Drampa,Dragonite|Glimmora,Samurott-Hisui",
+    "best": "Aerodactyl,Dragonite|Drampa,Samurott-Hisui",
+    "forgiveness_sd": 25.8,
+    "all_options_mean": 41.4,
+    "best_rate": 96.0,
+    "pick_rate": 77.0,
+    "regret": 19.0,
+    "regret_halfwidth": 9.1
+   },
+   "Sand": {
+    "opponent": "Sand",
+    "pick": "Dragonite,Samurott-Hisui|Drampa,Glimmora",
+    "best": "Glimmora,Samurott-Hisui|Aerodactyl,Dragonite",
+    "forgiveness_sd": 16.1,
+    "all_options_mean": 34.2,
+    "best_rate": 74.0,
+    "pick_rate": 37.0,
+    "regret": 37.0,
+    "regret_halfwidth": 12.8
+   },
+   "Gengar Perish": {
+    "opponent": "Gengar Perish",
+    "pick": "Aerodactyl,Dragonite|Drampa,Glimmora",
+    "best": "Drampa,Dragonite|Glimmora,Samurott-Hisui",
+    "forgiveness_sd": 28.5,
+    "all_options_mean": 55.2,
+    "best_rate": 89.0,
+    "pick_rate": 94.0,
+    "regret": -5.0,
+    "regret_halfwidth": 7.7
+   },
+   "Blastoise Salamence": {
+    "opponent": "Blastoise Salamence",
+    "pick": "Drampa,Dragonite|Glimmora,Samurott-Hisui",
+    "best": "Drampa,Dragonite|Aerodactyl,Kommo-o",
+    "forgiveness_sd": 16.0,
+    "all_options_mean": 19.9,
+    "best_rate": 53.0,
+    "pick_rate": 45.0,
+    "regret": 8.0,
+    "regret_halfwidth": 13.8
+   },
+   "Golisopod Raichu": {
+    "opponent": "Golisopod Raichu",
+    "pick": "Drampa,Dragonite|Glimmora,Samurott-Hisui",
+    "best": "Aerodactyl,Dragonite|Drampa,Kommo-o",
+    "forgiveness_sd": 26.4,
+    "all_options_mean": 65.2,
+    "best_rate": 94.0,
+    "pick_rate": 94.0,
+    "regret": 0.0,
+    "regret_halfwidth": 6.6
+   },
+   "Sun TR": {
+    "opponent": "Sun TR",
+    "pick": "Glimmora,Dragonite|Aerodactyl,Samurott-Hisui",
+    "best": "Drampa,Aerodactyl|Glimmora,Dragonite",
+    "forgiveness_sd": 12.9,
+    "all_options_mean": 45.7,
+    "best_rate": 61.0,
+    "pick_rate": 54.0,
+    "regret": 7.0,
+    "regret_halfwidth": 13.7
+   },
+   "Tailroom": {
+    "opponent": "Tailroom",
+    "pick": "Glimmora,Dragonite|Aerodactyl,Samurott-Hisui",
+    "best": "Glimmora,Dragonite|Aerodactyl,Samurott-Hisui",
+    "forgiveness_sd": 13.4,
+    "all_options_mean": 13.0,
+    "best_rate": 64.0,
+    "pick_rate": 64.0,
+    "regret": 0.0,
+    "regret_halfwidth": 13.3
+   },
+   "Snow": {
+    "opponent": "Snow",
+    "pick": "Dragonite,Samurott-Hisui|Drampa,Glimmora",
+    "best": "Aerodactyl,Dragonite|Drampa,Glimmora",
+    "forgiveness_sd": 14.0,
+    "all_options_mean": 22.6,
+    "best_rate": 59.0,
+    "pick_rate": 31.0,
+    "regret": 28.0,
+    "regret_halfwidth": 13.2
+   }
+  },
+  "cost": {
+   "stage1": 10800,
+   "stage2": 6600,
+   "stage3": 4800,
+   "total": 22200
+  },
+  "mean_regret": 12.4,
+  "mean_regret_halfwidth": 3.5,
+  "forgiveness_sd": 17.5,
+  "pick_rate_mean": 57.5
+ }
+]

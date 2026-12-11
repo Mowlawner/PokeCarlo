@@ -1,0 +1,191 @@
+{
+ "search-d1-allystay": {
+  "rate": 0.44907407407407407,
+  "turn_chances": 216,
+  "turn_waits": 0,
+  "battles_with_a_chance": 216,
+  "battles_waited_first_chance": 0,
+  "battles_never_evolved": 0,
+  "examples": []
+ },
+ "search-d1-mt": {
+  "rate": 0.4722222222222222,
+  "turn_chances": 232,
+  "turn_waits": 17,
+  "battles_with_a_chance": 216,
+  "battles_waited_first_chance": 17,
+  "battles_never_evolved": 1,
+  "examples": [
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1586170",
+    "turn": 1,
+    "mon": "Dragonite",
+    "now": false,
+    "advantage": 0.201,
+    "p_lost": 0.0,
+    "flinch": -0.0,
+    "bonus": 0.1
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1586424",
+    "turn": 1,
+    "mon": "Dragonite",
+    "now": false,
+    "advantage": 0.25,
+    "p_lost": 0.0,
+    "flinch": -0.08,
+    "bonus": 0.02
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1586836",
+    "turn": 1,
+    "mon": "Dragonite",
+    "now": false,
+    "advantage": 0.173,
+    "p_lost": 0.0,
+    "flinch": -0.148,
+    "bonus": -0.048
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1586838",
+    "turn": 1,
+    "mon": "Dragonite",
+    "now": false,
+    "advantage": 0.154,
+    "p_lost": 0.0,
+    "flinch": -0.148,
+    "bonus": -0.048
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1586889",
+    "turn": 1,
+    "mon": "Dragonite",
+    "now": false,
+    "advantage": 0.177,
+    "p_lost": 0.0,
+    "flinch": -0.175,
+    "bonus": -0.075
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1586895",
+    "turn": 1,
+    "mon": "Dragonite",
+    "now": false,
+    "advantage": 0.177,
+    "p_lost": 0.0,
+    "flinch": -0.175,
+    "bonus": -0.075
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1586899",
+    "turn": 1,
+    "mon": "Dragonite",
+    "now": false,
+    "advantage": 0.177,
+    "p_lost": 0.0,
+    "flinch": -0.175,
+    "bonus": -0.075
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1587041",
+    "turn": 1,
+    "mon": "Venusaur",
+    "now": false,
+    "advantage": 0.049,
+    "p_lost": 0.5,
+    "flinch": 0.0,
+    "bonus": 0.198
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1587135",
+    "turn": 1,
+    "mon": "Venusaur",
+    "now": false,
+    "advantage": 0.099,
+    "p_lost": 0.0,
+    "flinch": 0.0,
+    "bonus": 0.1
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1587146",
+    "turn": 1,
+    "mon": "Venusaur",
+    "now": false,
+    "advantage": 0.099,
+    "p_lost": 0.0,
+    "flinch": 0.0,
+    "bonus": 0.1
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1587156",
+    "turn": 1,
+    "mon": "Venusaur",
+    "now": false,
+    "advantage": 0.099,
+    "p_lost": 0.0,
+    "flinch": 0.0,
+    "bonus": 0.1
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1587167",
+    "turn": 1,
+    "mon": "Venusaur",
+    "now": false,
+    "advantage": 0.099,
+    "p_lost": 0.0,
+    "flinch": 0.0,
+    "bonus": 0.1
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1587490",
+    "turn": 1,
+    "mon": "Venusaur",
+    "now": false,
+    "advantage": 0.11,
+    "p_lost": 0.0,
+    "flinch": 0.0,
+    "bonus": 0.1
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1587513",
+    "turn": 1,
+    "mon": "Venusaur",
+    "now": false,
+    "advantage": 0.095,
+    "p_lost": 0.0,
+    "flinch": 0.0,
+    "bonus": 0.1
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1587516",
+    "turn": 1,
+    "mon": "Venusaur",
+    "now": false,
+    "advantage": 0.095,
+    "p_lost": 0.0,
+    "flinch": 0.0,
+    "bonus": 0.1
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1587526",
+    "turn": 1,
+    "mon": "Venusaur",
+    "now": false,
+    "advantage": 0.095,
+    "p_lost": 0.0,
+    "flinch": 0.0,
+    "bonus": 0.1
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-1587549",
+    "turn": 1,
+    "mon": "Venusaur",
+    "now": false,
+    "advantage": 0.095,
+    "p_lost": 0.0,
+    "flinch": 0.0,
+    "bonus": 0.1
+   }
+  ]
+ }
+}

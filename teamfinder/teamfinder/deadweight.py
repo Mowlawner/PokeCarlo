@@ -17,6 +17,17 @@ TERRAIN_ABILITY = {"electricsurge": "electricterrain", "hadronengine": "electric
                    "mistysurge": "mistyterrain", "psychicsurge": "psychicterrain"}
 ROCK_WEATHER = {"damprock": ("raindance", {"drizzle", "primordialsea"}), "heatrock": ("sunnyday", {"drought", "desolateland"}),
                 "smoothrock": ("sandstorm", {"sandstream"}), "icyrock": ("snowscape", {"snowwarning"})}
+TYPE_BOOST = {"miracleseed": "Grass", "charcoal": "Fire", "mysticwater": "Water", "magnet": "Electric", "hardstone": "Rock",
+              "metalcoat": "Steel", "blackglasses": "Dark", "blackbelt": "Fighting", "dragonfang": "Dragon",
+              "fairyfeather": "Fairy", "nevermeltice": "Ice", "poisonbarb": "Poison", "sharpbeak": "Flying",
+              "silkscarf": "Normal", "silverpowder": "Bug", "softsand": "Ground", "spelltag": "Ghost",
+              "twistedspoon": "Psychic"}
+SPECIES_ITEMS = {"leek": {"farfetchd", "sirfetchd", "farfetchdgalar"}, "stick": {"farfetchd", "sirfetchd", "farfetchdgalar"},
+                 "lightball": {"pikachu"}, "thickclub": {"cubone", "marowak", "marowakalola"},
+                 "luckypunch": {"chansey"}, "metalpowder": {"ditto"}, "quickpowder": {"ditto"},
+                 "deepseatooth": {"clamperl"}, "deepseascale": {"clamperl"}}
+FIXED_TYPE_MOVES_IGNORED = {"weatherball", "judgment", "multiattack", "terrainpulse", "revelationdance", "ivycudgel",
+                            "ragingbull", "hiddenpower", "naturalgift", "technoblast", "tera blast", "terablast"}
 CONSUMABLE_HINT = ("berry", "seed", "herb", "sash", "gem", "policy", "button", "pack", "booster")
 
 
@@ -32,6 +43,23 @@ def team_terrains(team) -> set[str]:
     return out
 
 
+def _dead_item_for_set(s, item: str, dex) -> str | None:
+    """Why an item can never matter on this holder alone (species-locked items, type boosters and gems with no move of
+    the type), or None. Needs the dex for move types."""
+    if item in SPECIES_ITEMS and to_id(dex.base_species(s.species)) not in SPECIES_ITEMS[item] and to_id(s.species) not in SPECIES_ITEMS[item]:
+        return "holder is not the species this item works for"
+    boost = TYPE_BOOST.get(item) or (item[:-3].capitalize() if item.endswith("gem") and item[:-3].capitalize() in
+                                     {"Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting", "Poison", "Ground",
+                                      "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy"} else None)
+    if boost:
+        ms = _moves(s)
+        if ms & FIXED_TYPE_MOVES_IGNORED:
+            return None
+        if not any(dex.moves.get(m, {}).get("type") == boost and dex.moves[m].get("category") != "Status" for m in ms):
+            return f"holder has no damaging {boost} move"
+    return None
+
+
 def unusable_items(team, dex=None) -> list[tuple[str, str, str]]:
     """(species, item, why) for each item that cannot trigger on this team."""
     terrains = team_terrains(team)
@@ -39,7 +67,10 @@ def unusable_items(team, dex=None) -> list[tuple[str, str, str]]:
     out = []
     for s in team.sets:
         item, ability = to_id(s.item), to_id(s.ability)
-        if item in SEED_TERRAIN and SEED_TERRAIN[item] not in terrains:
+        why_dead = _dead_item_for_set(s, item, dex) if dex is not None and item else None
+        if why_dead:
+            out.append((s.species, s.item, why_dead))
+        elif item in SEED_TERRAIN and SEED_TERRAIN[item] not in terrains:
             why = f"no {SEED_TERRAIN[item].replace('terrain', ' Terrain')} setter on the team"
             if ability == "unburden":
                 why += " (so Unburden never activates from it)"
