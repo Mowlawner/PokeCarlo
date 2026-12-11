@@ -138,6 +138,7 @@ POLICIES = {
     "search-d1-forced": _forced_variant(),
     "search-d1-allycost": _search_variant(depth=1, ally_cost=True),
     "search-d1-allystay": _search_variant(depth=1, ally_cost=True, ally_stay=True),
+    "search-d1-mt": _search_variant(depth=1, ally_cost=True, ally_stay=True, mega_timing="timed"),
     "search-d1-noally": _search_variant(depth=1, ally_status=False),
     "search-d1-rp": _search_variant(depth=1, preview_mode="robust"),
     # replay the real Battle Lab's fixed lineups (benchmarks/lab_lineups.json): -labopp for the lab's opponents, -lab for both sides

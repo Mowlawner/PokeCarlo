@@ -5,6 +5,8 @@ Mega among the brought) is the normal search-d1 play."""
 
 from __future__ import annotations
 
+import itertools
+
 from ..dex import to_id
 from .greedy import PreviewInfo
 from .lablineup import _same
@@ -13,18 +15,23 @@ from .search import SearchPolicy
 
 class ForcedSearch(SearchPolicy):
     force: tuple[str, ...] | None = None
+    force_bring: tuple[str, ...] | None = None      # four species: the bring is forced, the lead pair is the scorer's own
 
     def _preview_choice(self, battle, bring):
         order = super()._preview_choice(battle, bring)
-        if not self.force:
+        if not self.force and not self.force_bring:
             return order
-        mine = list(battle.team.values())
+        mine = list(battle.team.values())[:self.dex.format.team_size]
         idx = []
-        for name in self.force:
+        for name in (self.force or self.force_bring):
             hit = next((i for i, p in enumerate(mine) if _same(name, p.species) and i not in idx), None)
             if hit is None:
                 return order
             idx.append(hit)
+        if not self.force and getattr(self, "last_preview", None):      # the scorer's best lead pair for this bring
+            lp = self.last_preview
+            pair = max(itertools.combinations(idx, 2), key=lambda pr: lp["lead_value"](pr, tuple(idx)))
+            idx = list(pair) + [i for i in idx if i not in pair]
         info = self.preview.get(battle.battle_tag)
         if info is not None:
             brought = {to_id(mine[i].species) for i in idx}

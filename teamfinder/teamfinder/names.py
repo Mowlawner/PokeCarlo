@@ -28,7 +28,7 @@ POLICY_TAGS = {
     "random": "rnd", "greedy": "gr", "greedy-argmax": "gra", "greedy-switchy": "grs", "greedy-protective": "grp",
     "greedy-noprotect": "grn", "greedy-mode": "grm", "greedy-oldlead": "gro", "greedy-rp": "grr",
     "search": "sr", "search-d1": "sd1", "search-d1-mode": "sdm", "search-d1-rp": "sdr", "search-d1-labopp": "sdl",
-    "search-d1-lab": "sdb", "search-d1-noally": "sdn", "search-d1-allycost": "sdc", "search-d1-allystay": "sds", "search-d1-forced": "sdf",
+    "search-d1-lab": "sdb", "search-d1-noally": "sdn", "search-d1-allycost": "sdc", "search-d1-allystay": "sds", "search-d1-forced": "sdf", "search-d1-mt": "smt",
     "search-pos": "sp", "search-minimax": "sm", "search-wide": "sw",
     "mcts": "mcts", "mcts-fast": "mcf", "mcts-deep": "mcd", "mcts-search": "mcs", "mcts-closed": "mcc"}
 NOT_MEGA_STONES = {"eviolite"}

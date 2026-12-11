@@ -37,6 +37,10 @@ KO_BONUS = 0.6
 MEGA_BASE = 0.25          # value of the Mega's permanent upgrade beyond this turn
 ROBUST_TEMP = 0.15        # robust preview: softmax temperature of how plausible each of the other side's brings is
 ROBUST_WORST = 0.5        # robust preview: weight of the worst quarter of their brings (the rest is the plausibility-weighted mean)
+MEGA_TEMPO = 0.10         # timed Mega: small pull toward evolving now (ties go to the Mega)
+MEGA_HORIZON = 4.0        # timed Mega: turns of advantage the evolution is worth if the holder is still around
+MEGA_ADV_FLOOR = 0.03     # ... and the least per-turn advantage assumed (stat gains are never zero)
+FLINCH_COST = 0.4         # timed Mega: value of the turn a Fake Out flinch would waste
 HOLD_PENALTY = 1.0        # a non-designated Mega holds its stone while the designated one can still use it
 SWITCH_COST = 0.25
 PROTECT_COST = 0.05
@@ -126,9 +130,13 @@ class GreedyPolicy:
                  temperature: float = TEMPERATURE, switch_cost: float = SWITCH_COST,
                  protect_factor: float = PROTECT_FACTOR, belief: str = "sample",
                  lead_aware: bool = True, preview_mode: str = "best", ally_status: bool = True,
-                 ally_cost: bool = False, ally_stay: bool = False):
+                 ally_cost: bool = False, ally_stay: bool = False, mega_timing: str = "always"):
+        assert mega_timing in ("always", "timed")
         assert preview_mode in ("best", "robust")
         self.ally_cost = ally_cost              # price Parting Shot at the partner: it loses the foe drop and the partner takes -1 Atk/SpA (see _ally_drop_cost)
+        self.mega_timing = mega_timing          # "timed": Mega now or later is priced by the form's real gain and the risk of losing it (see _mega_bonus)
+        self._mega_seen: dict = {}
+        self.mega_events: list[dict] = []       # one row per turn the designated Mega could evolve: did it, advantage, risk
         self.ally_stay = ally_stay              # with ally_cost: charge the drop by how long its holder is expected to stay in (see _ally_drop_cost)
         self.ally_status = ally_status          # False: never aim a harmful single-target status move (Parting Shot, Hypnosis ...) at the partner
         self.preview_mode = preview_mode        # "robust": score brings, leads and the Mega against several plausible brings of the other side
@@ -175,7 +183,10 @@ class GreedyPolicy:
         try:
             view = BattleView.build(battle, self.dex, self.guesser, self.own_sets)
             if isinstance(battle, DoubleBattle):
-                return self._choose_doubles(battle, view)
+                self._mega_seen = {}
+                order = self._choose_doubles(battle, view)
+                self._log_mega(battle, view, order)
+                return order
             return self._choose_singles(battle, view)
         except Exception:   # never forfeit a game over a policy bug; fall back to a legal move
             self.failures += 1
@@ -184,9 +195,25 @@ class GreedyPolicy:
             from poke_env.player import Player
             return Player.choose_random_move(battle)
 
+    def _log_mega(self, battle, view: BattleView, order) -> None:
+        """One row per turn the designated Mega could evolve: whether it did (for the delay counts and example turns)."""
+        info = self.preview.get(battle.battle_tag)
+        if not info or not info.designated or not hasattr(order, "first_order"):
+            return
+        for i, single in enumerate((order.first_order, order.second_order)):
+            m = view.me[i] if i < len(view.me) else None
+            if m is None or not m.mega_calc or not battle.can_mega_evolve[i] or to_id(m.set.species) != info.designated:
+                continue
+            adv, lost, flinch, bonus = self._mega_seen.get(i, (None, None, None, None))
+            self.mega_events.append({"battle": battle.battle_tag, "turn": battle.turn, "mon": m.set.species,
+                                     "now": bool(getattr(single, "mega", False)), "advantage": adv, "p_lost": lost,
+                                     "flinch": flinch, "bonus": bonus})
+
     # ==================================================================== team preview
     def _preview_choice(self, battle: AbstractBattle, bring: int) -> list[int]:
-        mine = list(battle.team.values())
+        # poke-env lists a regional forme twice at preview ("p1: Samurott" and, last, a duplicate "Samurott-Hisui"): the
+        # request's slots are the first team_size entries, and slot 7 does not exist
+        mine = list(battle.team.values())[:self.dex.format.team_size]
         foes = list(battle.teampreview_opponent_team)
         view = BattleView(battle, self.dex, self.guesser, self.own_sets)
         my_views = [view._own(p, None, can_mega=True) for p in mine]
@@ -263,7 +290,10 @@ class GreedyPolicy:
             {to_id(my_views[i].set.species): v for i, v in mega_value.items()},
             to_id(my_views[designated].set.species) if designated is not None else None)
         if self.dex.format.doubles and bring >= 2:
-            def lead_value(pair: tuple[int, int]) -> float:
+            def lead_value(pair: tuple[int, int], brought: tuple[int, ...] | None = None) -> float:
+                brought = best if brought is None else brought
+                megas_in = [i for i in brought if i in mega_value]
+                desig = max(megas_in, key=lambda i: mega_value[i]) if megas_in else None
                 if foe_w is not None:      # weight foes by how likely they are to be brought and to lead
                     lw = [foe_w[j] * (1.0 + pressure.lead_p[j]) for j in range(m)]
                     z = sum(lw) or 1.0
@@ -276,10 +306,13 @@ class GreedyPolicy:
                     if not self.lead_aware and intimidators and my_views[i].calc.ability in ("competitive", "defiant"):
                         v += 0.1
                 if self.lead_aware:
-                    v += lead_mod.lead_extra(pair, best, tr, pressure, offavg, dfnavg)
-                v += 0.15 * (designated in pair)
+                    v += lead_mod.lead_extra(pair, brought, tr, pressure, offavg, dfnavg)
+                v += 0.15 * (desig in pair)
                 return v
             lead = max(itertools.combinations(best, 2), key=lead_value)
+            self.last_preview = {"names": [v.set.species for v in my_views], "parts": parts, "lead_value": lead_value,
+                                 "matchup": matchup, "off": off, "dfn": dfn, "support": support, "mega_value": mega_value,
+                                 "foes": [v.set.species for v in foe_views], "best": best}
         else:
             lead = (max(best, key=lambda i: sum(matchup[i])),)
         order = list(lead) + [i for i in best if i not in lead]
@@ -614,7 +647,7 @@ class GreedyPolicy:
 
         # ---- Mega Evolution
         if mega:
-            o.misc += self._mega_bonus(battle, view, i)
+            o.misc += self._mega_bonus(battle, view, i, threats, probs)
         return o
 
     def _ally(self, view: BattleView, i: int) -> MonView | None:
@@ -853,21 +886,75 @@ class GreedyPolicy:
         scale = 0.6 / max(len(mine), 1)
         return gain * scale - 0.05
 
-    def _mega_bonus(self, battle, view: BattleView, i: int) -> float:
-        """Only the Mega designated at team preview Mega Evolves while it can still do so."""
+    def _mega_bonus(self, battle, view: BattleView, i: int, threats=None, probs=None) -> float:
+        """Only the Mega designated at team preview Mega Evolves while it can still do so.
+
+        "always" (default): a flat bonus, so the designated Mega evolves on its first chance. "timed": evolving now is worth
+        the form's real lasting gain (this board's offence and defence advantage over MEGA_HORIZON turns) times the chance
+        that waiting loses it (the holder is KO'd this turn), plus a small tempo pull and the flinch a Fake Out would cost
+        when only the current ability blocks it (Inner Focus Dragonite). The turn's own gain or loss from the form (damage
+        dealt, speed, the type and ability it takes on) is already in the option's damage and in the search's simulation."""
         me = view.me[i]
         info = self.preview.get(battle.battle_tag)
         if not info or not info.designated:
             return MEGA_BASE
         mine = to_id(me.set.species)
+        fixed = None
         if mine == info.designated:
-            return MEGA_BASE + 0.2
-        alive = {to_id(v.set.species) for v in view.me + view.my_bench if v and v.mega_calc}
-        if info.designated in alive:
-            return -HOLD_PENALTY
-        # the designated Mega is gone: the best remaining one takes over
-        best = max(alive, key=lambda sp: info.mega_value.get(sp, 0.0), default=mine)
-        return MEGA_BASE if best == mine else -HOLD_PENALTY
+            fixed = MEGA_BASE + 0.2
+        else:
+            alive = {to_id(v.set.species) for v in view.me + view.my_bench if v and v.mega_calc}
+            if info.designated in alive:
+                return -HOLD_PENALTY
+            # the designated Mega is gone: the best remaining one takes over
+            best = max(alive, key=lambda sp: info.mega_value.get(sp, 0.0), default=mine)
+            if best != mine:
+                return -HOLD_PENALTY
+            fixed = MEGA_BASE
+        if self.mega_timing != "timed" or threats is None:
+            return fixed
+        adv = self._mega_advantage(view, i)
+        lasting = MEGA_HORIZON * max(MEGA_ADV_FLOOR, adv)
+        p_lost = 1.0
+        for (j, ii), t in threats.items():
+            if ii == i:
+                p_lost *= 1 - probs.get((j, i), 0) * t[1]
+        p_lost = 1 - p_lost
+        flinch = self._flinch_swing(view, i, probs)
+        bonus = MEGA_TEMPO + lasting * p_lost + flinch
+        self._mega_seen[i] = (round(adv, 3), round(p_lost, 3), round(flinch, 3), round(bonus, 3))
+        return bonus
+
+    def _mega_advantage(self, view: BattleView, i: int) -> float:
+        """Per-turn gain of this Pokemon's Mega form against the foes on the field: damage dealt up, damage taken down."""
+        me = view.me[i]
+        foes = [f for f in view.opp if f]
+        if not foes or me is None or me.mega_calc is None:
+            return 0.0
+        gain = 0.0
+        for f in foes:
+            fm = bool(f.mega_calc)
+            gain += (self._best_frac(view, me, f, mega=True, foe_mega=fm) - self._best_frac(view, me, f, mega=False, foe_mega=fm)) / 2
+            gain += (self._best_frac(view, f, me, mega=fm, foe_mega=False) - self._best_frac(view, f, me, mega=fm, foe_mega=True)) / 2
+            if me.mega_spe > f.spe >= me.spe:
+                gain += 0.1                      # the form outspeeds a foe the current one does not
+        return gain / len(foes)
+
+    def _flinch_swing(self, view: BattleView, i: int, probs) -> float:
+        """Value of the Fake Out flinch the evolution avoids (+) or walks into (-), by which form's ability blocks it."""
+        me = view.me[i]
+        block = ("innerfocus", "shielddust")
+        if me is None or me.mega_calc is None:
+            return 0.0
+        now = me.calc.ability in block or me.calc.item == "covertcloak"
+        then = me.mega_calc.ability in block or me.calc.item == "covertcloak"
+        if now == then:
+            return 0.0
+        p = 0.0
+        for j, f in enumerate(view.opp):
+            if f and "fakeout" in f.moves and f.poke.first_turn and "Ghost" not in me.calc.types:
+                p = max(p, probs.get((j, i), 0.5) if probs else 0.5)
+        return FLINCH_COST * p * (1 if then else -1)
 
     def _switch_value(self, view: BattleView, threats, probs, i: int, sw, forced: bool = False) -> float:
         cand = next((b for b in view.my_bench if b.poke is sw), None)
