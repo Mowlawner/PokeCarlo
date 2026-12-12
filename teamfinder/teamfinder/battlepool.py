@@ -39,6 +39,7 @@ class JobResult:
     ties: int
     turns: float
     brought: dict = field(default_factory=dict)    # species id -> games our side brought it (bring rates)
+    fired: dict = field(default_factory=dict)      # species id -> games its item did something (itemuse.py)
 
     @property
     def games(self) -> int:
@@ -85,7 +86,8 @@ class BattlePool:
                         m = await self.runners[slot].play(j.team, j.opponent, j.games, timeout=self.PLAY_TIMEOUT)
                         turns = sum(g.turns for g in m.games) / max(len(m.games), 1)
                         brought = Counter(to_id(sp) for g in m.games for sp in g.brought_a)
-                        out[i] = JobResult(j.tag, m.wins_a, m.wins_b, m.ties, turns, dict(brought))
+                        fired = Counter(sp for g in m.games for sp in g.fired_a)
+                        out[i] = JobResult(j.tag, m.wins_a, m.wins_b, m.ties, turns, dict(brought), dict(fired))
                         break
                     except Exception as e:      # timeouts, dropped connections: fresh players, retry once
                         log.warning("battle job failed (attempt %d): %r; replacing player pair", attempt + 1, e)

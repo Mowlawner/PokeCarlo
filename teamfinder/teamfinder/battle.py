@@ -181,6 +181,7 @@ class _Tracking:
     errors: dict[str, list[str]] = field(default_factory=dict)
     switched_in: dict[str, dict[str, list[str]]] = field(default_factory=dict)  # tag -> side -> species
     log: dict[str, list[list[str]]] | None = None   # raw protocol per battle, when enabled
+    items: dict = field(default_factory=dict)       # battle tag -> ItemObserver (itemuse.py)
     seeded: set[str] = field(default_factory=set)
     announced: set[str] = field(default_factory=set)
 
@@ -270,6 +271,14 @@ class PolicyPlayer(Player):
                 await self.ps_client.send_message(f"/editbattle reseed sodium,{digest}", tag)
         if self.tracking.log is not None:
             self.tracking.log.setdefault(tag, []).extend(m for m in split_messages[1:] if len(m) > 1)
+        if tag:
+            obs = self.tracking.items.get(tag)
+            if obs is None and self.dex is not None:
+                from .itemuse import ItemObserver
+                obs = self.tracking.items[tag] = ItemObserver(self.dex)
+            if obs is not None:
+                for msg in split_messages[1:]:
+                    obs.feed(msg)
         for msg in split_messages:
             if len(msg) > 2 and msg[1] == "-mega":
                 self.tracking.megas.setdefault(tag, []).append(msg[2])
@@ -297,6 +306,8 @@ class GameResult:
     mega_a: str | None              # who Mega Evolved (pokemon ident) for each side
     mega_b: str | None
     errors: tuple[str, ...] = ()
+    fired_a: tuple[str, ...] = ()           # species ids of our members whose item did something this game (itemuse.py)
+    items_a: tuple[tuple[str, bool | None], ...] = ()   # species id -> fired / None (unobservable item), for every member
 
 
 @dataclass
@@ -419,21 +430,24 @@ class MatchRunner:
         before = set(self.player_a.battles)
         coro = self.player_a.battle_against(self.player_b, n_battles=n_games)
         await asyncio.wait_for(coro, timeout or 60 + 5 * n_games)
-        games = [self._result(tag, b) for tag, b in self.player_a.battles.items() if tag not in before]
+        games = [self._result(tag, b, team_a) for tag, b in self.player_a.battles.items() if tag not in before]
         return MatchResult(team_a, team_b, self.format, games)
 
-    def _result(self, tag: str, b: AbstractBattle) -> GameResult:
+    def _result(self, tag: str, b: AbstractBattle, team_a: Team | None = None) -> GameResult:
         role_a = b.player_role or "p1"
         megas = self.player_a.tracking.megas.get(tag, [])
         mega_a = next((m for m in megas if m.startswith(role_a)), None)
         mega_b = next((m for m in megas if not m.startswith(role_a)), None)
         errors = tuple(self.player_a.tracking.errors.get(tag, []) + self.player_b.tracking.errors.get(tag, []))
+        observer = self.player_a.tracking.items.pop(tag, None)
+        items = tuple(observer.fired(role_a, team_a).items()) if observer is not None and team_a is not None else ()
         return GameResult(
             battle_tag=tag, winner="a" if b.won else ("b" if b.lost else None), turns=b.turn,
             brought_a=self.player_a.tracking.brought.get(tag, ()),
             brought_b=tuple(self.player_a.tracking.switched_in.get(tag, {}).get(
                 "p2" if role_a == "p1" else "p1", [])),
             mega_a=mega_a, mega_b=mega_b, errors=errors,
+            fired_a=tuple(k for k, v in items if v), items_a=items,
         )
 
 

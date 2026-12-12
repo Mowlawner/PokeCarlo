@@ -41,5 +41,5 @@ Each cell is 200 games (sd about 3 points), so the Golisopod gain and the Starap
 
 **Result: Scovillain solves the matchup it was added for (+21 and +34 points) and loses more elsewhere (lab mean -6.3 and -3.1), so neither variant is better overall.** The net is negative because Scovillain's slot was doing other
 work (Gourgeist's Ghost typing and speed, Appletun's bulk and Dragon typing). Replacing Appletun is the cheaper trade (best Golisopod cell, smallest loss) but is still a loss of 3.1 on the lab mean. These were single sets
-written by hand, not searched; a search that includes Scovillain with Fire coverage already exists in the pool and did not select it, which is consistent with this result.
+written by hand, not searched; Scovillain is in the search pool and two finalists carry it as a Rage Powder/Leech Seed supporter, but no finalist runs it as a Fire attacker; I did not check why.
 Not tried: Earthquake/High Horsepower on more members (Ground hits Golisopod for 2x but Earthquake hits our own partner), a Taunt or anti-drain answer (none exists on Grass types), and a full re-search with a Golisopod-weighted opponent pool.

@@ -29,6 +29,8 @@ from .battlepool import Job, ProcessBattlePool
 from .config import RunConfig
 from .constraints import NO_CONSTRAINTS, Constraints
 from .deadweight import bring_rates, dead_slots, unusable_items
+from .dex import to_id
+from .itemuse import observable, rare_items
 from .diversity import archetype_anchors, clusters, core_species, diverse_select
 from .evaluate import EvalResult, MatchupStat, OpponentPool, ResultCache, policy_version, team_hash
 from .generator import GenerationError, TeamSampler
@@ -57,6 +59,8 @@ class SearchConfig:
     pairs: int = 6
     policy: str = "greedy-mt"
     dead_slot_threshold: float = 0.0  # members brought in fewer games than this share are mutated first (0 = off)
+    item_threshold: float = 0.0       # observable items that did something in fewer than this share of the games their holder was brought are mutated first (0 = off)
+    item_focus: float = 0.5           # chance an offspring of a parent with such items mutates one of them (diagnostic-guided; never enters the score)
     dead_slot_focus: float = 0.8      # chance an offspring of a parent with dead slots mutates one of them
     diversity_penalty: float = 0.0    # score points per better kept team sharing a core (0 = plain truncation)
     diversity_overlap: int = 4        # species two teams must share to count as the same core
@@ -86,6 +90,7 @@ class Record:
     born: int = 0
     origin: str = "init"
     brought: dict = field(default_factory=dict)    # species id -> games brought (our side, during the search)
+    fired: dict = field(default_factory=dict)      # species id -> games its item did something (itemuse.py)
 
     @property
     def score(self) -> float:
@@ -299,7 +304,11 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
                 parent = max(rng.sample(population, min(sc.tournament, len(population))), key=lambda r: r.score)
                 dead = dead_slots(parent.team, parent.brought, parent.games, sc.dead_slot_threshold)
                 try:
-                    if dead and rng.random() < sc.dead_slot_focus:
+                    rare = rare_items(parent.team, getattr(parent, "fired", {}), parent.brought, dex, sc.item_threshold) if sc.item_threshold else []
+                    if rare and not dead and rng.random() < sc.item_focus:
+                        child, desc = sampler.mutate(parent.team, rng, kind="item", name=f"g{gen}-{len(children)}", targets=rare)
+                        op = f"mutate rare item {desc}"
+                    elif dead and rng.random() < sc.dead_slot_focus:
                         child, desc = sampler.mutate(parent.team, rng, kind=rng.choice(("member",) * 4 + ("item", "move")),
                                                      name=f"g{gen}-{len(children)}", targets=dead)
                         op = f"mutate dead slot {desc}"
@@ -329,6 +338,10 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
                     rec.games += res.games
                     for sp, n in res.brought.items():
                         rec.brought[sp] = rec.brought.get(sp, 0) + n
+                    if not hasattr(rec, "fired"):
+                        rec.fired = {}
+                    for sp, n in getattr(res, "fired", {}).items():
+                        rec.fired[sp] = rec.fired.get(sp, 0) + n
                 search_games += len(jobs) * sc.games
                 rounds.append(len(survivors))
                 survivors.sort(key=lambda r: -r.score)
@@ -378,7 +391,11 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
     for nt, orig in zip(named, finalists):
         rec = records[orig.key()]
         rates = bring_rates(nt, rec.brought, rec.games)
+        fired = getattr(rec, "fired", {})
         notes.append({"team": nt.name, "games": rec.games, "bring_rate": {k: round(v, 3) for k, v in rates.items()},
+                      "item_fire_rate": {s.species: (round(fired.get(to_id(s.species), 0) / rec.brought[to_id(s.species)], 3)
+                                                     if observable(s.item, dex) and rec.brought.get(to_id(s.species)) else None)
+                                         for s in nt.sets},
                       "unusable_items": [list(x) for x in unusable_items(nt, dex)]})
     result = SearchResult(evals[:len(named)], evals[len(named):], history, search_games, new,
                           time.perf_counter() - t_start, records, notes)
