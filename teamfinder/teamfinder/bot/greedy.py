@@ -144,7 +144,8 @@ class GreedyPolicy:
                  protect_factor: float = PROTECT_FACTOR, belief: str = "sample",
                  lead_aware: bool = True, preview_mode: str = "best", ally_status: bool = True,
                  ally_cost: bool = False, ally_stay: bool = False, mega_timing: str = "always", bring_weights: str = "old",
-                 disguise_preview: float = 0.0, lead_fragility: float = 0.0, bring_punish: float | None = None):
+                 disguise_preview: float = 0.0, lead_fragility: float = 0.0, bring_punish: float | None = None, lead_weak: float = 0.0):
+        self.lead_weak = lead_weak              # lead pair: per foe, (1-w) x the better member's matchup + w x the weaker member's (0: best member only)
         self.lead_fragility = lead_fragility    # lead pair penalty: lead-weighted damage above FRAG_FLOOR each lead member is expected to take (0: off)
         self.bring_punish = lead_mod.W_BRING_PUNISH if bring_punish is None else bring_punish
         self.disguise_preview = disguise_preview    # preview matchups: share of an intact-Disguise target's damage that lands as full busted-form hits (0: treated as untouchable)
@@ -313,6 +314,10 @@ class GreedyPolicy:
             {to_id(my_views[i].set.species): v for i, v in mega_value.items()},
             to_id(my_views[designated].set.species) if designated is not None else None)
         if self.dex.format.doubles and bring >= 2:
+            def pair_term(pair, j):
+                a, b = matchup[pair[0]][j], matchup[pair[1]][j]
+                return max(a, b) - self.lead_weak * (max(a, b) - min(a, b))
+
             def lead_value(pair: tuple[int, int], brought: tuple[int, ...] | None = None) -> float:
                 brought = best if brought is None else brought
                 megas_in = [i for i in brought if i in mega_value]
@@ -320,9 +325,9 @@ class GreedyPolicy:
                 if foe_w is not None:      # weight foes by how likely they are to be brought and to lead
                     lw = [foe_w[j] * (1.0 + pressure.lead_p[j]) for j in range(m)]
                     z = sum(lw) or 1.0
-                    v = sum(lw[j] * max(matchup[pair[0]][j], matchup[pair[1]][j]) for j in range(m)) / z
+                    v = sum(lw[j] * pair_term(pair, j) for j in range(m)) / z
                 else:
-                    v = sum(max(matchup[pair[0]][j], matchup[pair[1]][j]) for j in range(m)) / m
+                    v = sum(pair_term(pair, j) for j in range(m)) / m
                 for i in pair:
                     mv = my_views[i].moves
                     v += 0.15 * ("fakeout" in mv) + 0.1 * bool({"tailwind", "trickroom"} & set(mv))
