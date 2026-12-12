@@ -30,11 +30,20 @@ def _slot(mine, name):
 class Edited(SearchPolicy):
     edit = "base"
 
+    def _sandy_foe(self, battle_) -> bool:
+        """Rule fixed before testing: some foe species can set Sand (Sand Stream / Sand Spit), or two or more foes are Rock-type."""
+        foes = [self.dex.get_species(p.species) for p in battle_.teampreview_opponent_team]
+        setter = any({"Sand Stream", "Sand Spit"} & set(f.get("abilities", ())) for f in foes)
+        rocks = sum("Rock" in f.get("types", ()) for f in foes)
+        return setter or rocks >= 2
+
     def _preview_choice(self, battle_, bring):
         order = list(super()._preview_choice(battle_, bring))
         mine = list(battle_.team.values())[:self.dex.format.team_size]
         emp, mam, chz = _slot(mine, "empoleon"), _slot(mine, "mamoswine"), _slot(mine, "charizard")
         e = self.edit
+        if e == "cond-mamo":     # pre-specified rule: Mamoswine for Empoleon only vs sand / Rock-heavy foes
+            e = "mamo" if self._sandy_foe(battle_) else "base"
         if e in ("mamo", "mamo-lead-ty", "mamo-lead-emp") and emp in order and mam is not None and mam not in order:
             order[order.index(emp)] = mam
         if e.endswith("lead-ty") and chz in order[:2]:
