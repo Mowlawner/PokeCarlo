@@ -106,6 +106,13 @@ def _search_variant(**kw):
     return make
 
 
+def _simprev_variant(**kw):
+    def make(ctx: PolicyContext, seed: int | None = None):
+        from .bot.simpreview import SimPreview
+        return SimPreview(ctx.dex, ctx.prior, seed=seed, depth=1, ally_cost=True, ally_stay=True, **kw)
+    return make
+
+
 def _mcts_variant(**kw):
     def make(ctx: PolicyContext, seed: int | None = None):
         from .bot.mcts import MCTSPolicy
@@ -141,6 +148,7 @@ POLICIES = {
     "search-d1-allycost": _search_variant(depth=1, ally_cost=True),
     "search-d1-allystay": _search_variant(depth=1, ally_cost=True, ally_stay=True),
     "search-d1-mt": _search_variant(depth=1, ally_cost=True, ally_stay=True, mega_timing="timed"),
+    "search-d1-simprev": _simprev_variant(sims=4, sim_depth=8),     # preview by playouts of the scorer's top candidates (bot/simpreview.py)
     "search-d1-bw": _search_variant(depth=1, ally_cost=True, ally_stay=True, bring_weights="fit"),
     "search-d1-mtbw": _search_variant(depth=1, ally_cost=True, ally_stay=True, mega_timing="timed", bring_weights="fit"),
     "search-d1-noally": _search_variant(depth=1, ally_status=False),
