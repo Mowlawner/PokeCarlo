@@ -1,0 +1,98 @@
+{
+ "base|Charizard Tailwind|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 228.0,
+  "games": 300
+ },
+ "base|Raichu Salamence|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 275.0,
+  "games": 300
+ },
+ "base|Archaludon Rain|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 292.0,
+  "games": 300
+ },
+ "base|Staraptor Raichu|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 259.0,
+  "games": 300
+ },
+ "base|Volcarona Glimmora|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 246.0,
+  "games": 300
+ },
+ "base|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 42.0,
+  "games": 300
+ },
+ "base|Gengar Perish|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 220.0,
+  "games": 300
+ },
+ "base|Blastoise Salamence|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 174.0,
+  "games": 300
+ },
+ "base|Golisopod Raichu|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 284.0,
+  "games": 300
+ },
+ "base|Sun TR|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 255.0,
+  "games": 300
+ },
+ "base|Tailroom|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 259.0,
+  "games": 300
+ },
+ "base|Snow|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 214.0,
+  "games": 300
+ },
+ "cond-mamo|Charizard Tailwind|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 228.0,
+  "games": 300
+ },
+ "cond-mamo|Raichu Salamence|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 275.0,
+  "games": 300
+ },
+ "cond-mamo|Archaludon Rain|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 292.0,
+  "games": 300
+ },
+ "cond-mamo|Staraptor Raichu|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 259.0,
+  "games": 300
+ },
+ "cond-mamo|Volcarona Glimmora|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 246.0,
+  "games": 300
+ },
+ "cond-mamo|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 63.0,
+  "games": 300
+ },
+ "cond-mamo|Gengar Perish|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 220.0,
+  "games": 300
+ },
+ "cond-mamo|Blastoise Salamence|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 174.0,
+  "games": 300
+ },
+ "cond-mamo|Golisopod Raichu|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 284.0,
+  "games": 300
+ },
+ "cond-mamo|Sun TR|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 255.0,
+  "games": 300
+ },
+ "cond-mamo|Tailroom|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 259.0,
+  "games": 300
+ },
+ "cond-mamo|Snow|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 214.0,
+  "games": 300
+ }
+}
