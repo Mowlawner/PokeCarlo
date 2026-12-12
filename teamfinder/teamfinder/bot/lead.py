@@ -110,10 +110,10 @@ def traits(dex, v) -> Traits:
                   "beatup" in v.moves, "justified" in abil and phys > 0)
 
 
-def bring_extra(sub: tuple[int, ...], tr: list[Traits], p: Pressure) -> float:
+def bring_extra(sub: tuple[int, ...], tr: list[Traits], p: Pressure, punish_w: float = W_BRING_PUNISH) -> float:
     """Extra value of bringing `sub`: something that profits from Intimidate, something that can block Fake Out and
     priority (kept in the back it covers the whole game)."""
-    v = W_BRING_PUNISH * p.p_int * max((tr[i].punish for i in sub), default=0.0)
+    v = punish_w * p.p_int * max((tr[i].punish for i in sub), default=0.0)
     need = min(1.0, 0.7 * p.p_fo + 0.15 * p.n_prio)
     if any(tr[i].blocker for i in sub):
         v += W_BRING_COVER * need

@@ -35,6 +35,7 @@ from . import rules
 from .state import BattleView, MonView, SetGuesser, is_trapped, perish_counter
 
 KO_BONUS = 0.6
+FRAG_FLOOR = 0.5          # lead fragility counts only damage above this share of max HP
 DISGUISE_CHIP = 1 / 8     # a hit that pops Disguise still costs the user this share of max HP
 DISGUISE_POP = 0.12       # extra value of removing the shield (the next hit on it will land in full)
 MEGA_BASE = 0.25          # value of the Mega's permanent upgrade beyond this turn
@@ -142,7 +143,11 @@ class GreedyPolicy:
                  temperature: float = TEMPERATURE, switch_cost: float = SWITCH_COST,
                  protect_factor: float = PROTECT_FACTOR, belief: str = "sample",
                  lead_aware: bool = True, preview_mode: str = "best", ally_status: bool = True,
-                 ally_cost: bool = False, ally_stay: bool = False, mega_timing: str = "always", bring_weights: str = "old"):
+                 ally_cost: bool = False, ally_stay: bool = False, mega_timing: str = "always", bring_weights: str = "old",
+                 disguise_preview: float = 0.0, lead_fragility: float = 0.0, bring_punish: float | None = None):
+        self.lead_fragility = lead_fragility    # lead pair penalty: lead-weighted damage above FRAG_FLOOR each lead member is expected to take (0: off)
+        self.bring_punish = lead_mod.W_BRING_PUNISH if bring_punish is None else bring_punish
+        self.disguise_preview = disguise_preview    # preview matchups: share of an intact-Disguise target's damage that lands as full busted-form hits (0: treated as untouchable)
         assert bring_weights in ("old", "fit")
         self.bring_weights = bring_weights
         assert mega_timing in ("always", "timed")
@@ -281,7 +286,7 @@ class GreedyPolicy:
             for w in {"sun", "rain", "sand", "snow"}:
                 if any(w in weather_of[i][0] for i in sub):
                     synergy += 0.15 * sum(1 for i in sub if w in weather_of[i][1])
-            extra = lead_mod.bring_extra(sub, tr, pressure) if self.lead_aware else 0.0
+            extra = lead_mod.bring_extra(sub, tr, pressure, self.bring_punish) if self.lead_aware else 0.0
             out = {"cover": cover, "avg": 0.5 * avg, "mega": 0.5 * mega_term, "support": sum(sup[:2]) + 0.5 * sum(sup[2:]),
                    "synergy": synergy, "extra": extra}
             if self.bring_weights == "fit":
@@ -326,6 +331,10 @@ class GreedyPolicy:
                 if self.lead_aware:
                     v += lead_mod.lead_extra(pair, brought, tr, pressure, offavg, dfnavg)
                 v += 0.15 * (desig in pair)
+                if self.lead_fragility:
+                    fw = [1.0 + pressure.lead_p[j] for j in range(m)]
+                    fz = sum(fw) or 1.0
+                    v -= self.lead_fragility * sum(fw[j] * max(0.0, dfn[i][j] - FRAG_FLOOR) for i in pair for j in range(m)) / fz
                 return v
             lead = max(itertools.combinations(best, 2), key=lead_value)
             self.last_preview = {"names": [v.set.species for v in my_views], "parts": parts, "lead_value": lead_value,
@@ -395,6 +404,13 @@ class GreedyPolicy:
             res = view.dmg(a, b, mv, atk_mega=mega, dfn_mega=foe_mega,
                            spread=self.dex.format.doubles and data["target"] in SPREAD_FOES | SPREAD_ALL)
             if res.disguised:
+                if not self.disguise_preview:
+                    continue
+                bres = view.dmg(a, b.busted(), mv, atk_mega=mega, dfn_mega=foe_mega,
+                                spread=self.dex.format.doubles and data["target"] in SPREAD_FOES | SPREAD_ALL)
+                share = self.disguise_preview
+                best = max(best, min(1.0, share * bres.mean * _accuracy(data, a.as_calc(mega), view) / max(tgt.max_hp, 1)
+                                     + (1 - share) * DISGUISE_CHIP))
                 continue
             best = max(best, min(1.0, res.mean * _accuracy(data, a.as_calc(mega), view) / max(tgt.max_hp, 1)))
         return best
