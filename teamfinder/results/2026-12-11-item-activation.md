@@ -66,3 +66,16 @@ Each interval is about ±2 points, so differences between items of 1-2 points ar
 ## Recommendation
 Use `--item-threshold 0.05` (or lower) as a cheap screen for dead items (resist berries, unused type boosters): the ablation says those are safe to replace. Do not read the activation rate as an item's value, and keep it out of the score.
 Not run: a real search with the flag against one without it (that is the test of whether the targeting finds better items; it needs the multi-hour run).
+
+## A/B: rare-item mutation on vs off (mono-Grass, small search)
+
+Same seed (4242), same budget, nice 19, 2 workers. Population 16, offspring 24, 3 immigrants, 5 generations, 12 opponents per round, 2 games, held-out 60 opponents x 2 games (seed 9001). `ab-off`: defaults. `ab-on`: `--item-threshold 0.5 --item-focus 0.5`. Run dirs `data/runs/*-ab-off|ab-on` (gitignored); about 5 minutes each.
+
+| arm | best finalist (held-out) | finalists, held-out (n=120 each) |
+|---|---|---|
+| off | 35.8% [27.8, 44.7] | 35.8, 35.8, 35.0, 28.3, 19.2 |
+| on | 33.3% [25.5, 42.2] | 33.3, 29.2, 28.3, 23.3, 18.3 |
+
+Baselines on the same pool: Sand 60.8% [51.9, 69.1], Pest Control 51.7% [42.8, 60.4]. No finalist in either arm beats them.
+
+Reading: **no difference**. The best finalists differ by 2.5 points with overlapping intervals, and the on-arm finalist set is slightly lower. This is one seed and a tiny search (the held-out intervals are about +-9 points), so it can neither show a gain nor rule out a small one. The on-arm search mutated rare items as designed but also converged on a different (Scovillain/Chesnaught) core, so the runs diverge for reasons beyond the items; the off-arm used the same seed but the random stream shifts once the first rare-item mutation fires. The held-out pool also overlaps the search's selection only in the sense that finalists were picked by search score, so these numbers carry the usual winner's-curse optimism (it does not matter for an equal-or-worse result). Conclusion: the flag stays off by default; a real test needs several seeds per arm.
