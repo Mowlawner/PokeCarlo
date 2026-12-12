@@ -85,7 +85,8 @@ def loo(train, feats, lam):
 
 def main():
     ms = matchups(); print(len(ms), "complete matchups")
-    train = [m for m in ms if m["opp_idx"] % 2 == 0]; test = [m for m in ms if m["opp_idx"] % 2 == 1]
+    ALL = len(sys.argv) > 1 and sys.argv[1] == "all"     # `all`: fit on every matchup (no held-out half), writes fit_all.json
+    train = ms if ALL else [m for m in ms if m["opp_idx"] % 2 == 0]; test = [] if ALL else [m for m in ms if m["opp_idx"] % 2 == 1]
     print("train", len(train), "test", len(test))
     cur6 = np.ones(6)
     cands = {}
@@ -126,9 +127,11 @@ def main():
     bl = max(resL, key=resL.get)
     wl = ridge(X, y, bl * len(y) / 1000, scale)
     print("lead weights", dict(zip(FL, np.round(wl, 3))), "lambda", bl)
-    Path(D / "fit.json").write_text(json.dumps({"bring_feats": feats, "bring_w": wb.tolist(), "lead_feats": FL, "lead_w": wl.tolist(),
+    Path(D / ("fit_all.json" if ALL else "fit.json")).write_text(json.dumps({"bring_feats": feats, "bring_w": wb.tolist(), "lead_feats": FL, "lead_w": wl.tolist(),
                                                 "bring_model": [best_name, best_lam], "lead_lambda": bl,
                                                 "train_opps": sorted({m["opp"] for m in train}), "test_opps": sorted({m["opp"] for m in test})}, indent=1))
+    if ALL:
+        return
     # offline test on the held-out opponents
     rows = []
     for m in test:
