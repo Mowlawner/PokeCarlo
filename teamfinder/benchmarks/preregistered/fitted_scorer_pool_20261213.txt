@@ -1,0 +1,11338 @@
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-0 ===
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 31 Atk / 1 SpD / 32 Spe
+Adamant Nature
+- Dragon Claw
+- Stomping Tantrum
+- Earthquake
+- Rock Slide
+
+Farigiraf @ Colbur Berry
+Ability: Armor Tail
+Level: 50
+EVs: 19 HP / 22 Def / 5 SpA / 19 SpD / 1 Spe
+Modest Nature
+- Trick Room
+- Helping Hand
+- Psychic
+- Protect
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Hyper Voice
+- Quick Attack
+- Detect
+- Moonblast
+
+Blaziken @ Blazikenite
+Ability: Speed Boost
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Flare Blitz
+- Protect
+- Rock Slide
+
+Corviknight @ Sharp Beak
+Ability: Mirror Armor
+Level: 50
+EVs: 32 HP / 5 Atk / 14 Def / 15 SpD
+Careful Nature
+- Brave Bird
+- Roost
+- Taunt
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-1 ===
+
+Basculegion @ Colbur Berry
+Ability: Adaptability
+Level: 50
+EVs: 5 HP / 26 Atk / 4 Def / 16 SpD / 15 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Liquidation
+- Wave Crash
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 32 HP / 30 Def / 4 SpD
+Bold Nature
+- Trick Room
+- Hyper Voice
+- Protect
+- Helping Hand
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Poison Jab
+- Fake Out
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 25 Atk / 6 Def / 2 SpD / 1 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Low Kick
+
+Hippowdon @ Leftovers
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 4 Atk / 12 Def / 18 SpD
+Careful Nature
+- Protect
+- High Horsepower
+- Body Press
+- Yawn
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Superpower
+- Wood Hammer
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-2 ===
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Ancient Power
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Low Kick
+
+Basculegion @ Life Orb
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Flip Turn
+- Protect
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 14 HP / 20 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Rock Slide
+- Protect
+- Dire Claw
+
+Persian-Alola @ King's Rock
+Ability: Fur Coat
+Level: 50
+EVs: 21 HP / 1 Def / 15 SpD / 29 Spe
+Jolly Nature
+- Fake Out
+- Parting Shot
+- Feint
+- Foul Play
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 30 Atk / 2 SpD / 32 Spe
+Adamant Nature
+- Dragon Claw
+- Stomping Tantrum
+- Dragon Rush
+- Rock Slide
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-3 ===
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Power Gem
+- Earth Power
+- Flamethrower
+
+Tyranitar @ Shuca Berry
+Ability: Sand Stream
+Level: 50
+EVs: 30 HP / 22 Atk / 10 Def / 4 Spe
+Adamant Nature
+- Rock Slide
+- Knock Off
+- Protect
+- Low Kick
+
+Annihilape @ Choice Scarf
+Ability: Defiant
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Gunk Shot
+- Rage Fist
+- Phantom Force
+- Ice Punch
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Relaxed Nature
+- Trick Room
+- Helping Hand
+- Rain Dance
+- Thunderbolt
+
+Houndoom @ Houndoominite
+Ability: Flash Fire
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Heat Wave
+- Dark Pulse
+- Protect
+- Overheat
+
+Torkoal @ Charcoal
+Ability: Drought
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Eruption
+- Sunny Day
+- Earth Power
+- Weather Ball
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-4 ===
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Dragon Claw
+- Rock Slide
+- Earthquake
+- Stomping Tantrum
+
+Sableye @ Light Clay
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Sassy Nature
+- Quash
+- Reflect
+- Will-O-Wisp
+- Foul Play
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Scorching Sands
+
+Torkoal @ Heat Rock
+Ability: Drought
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Eruption
+- Protect
+- Earth Power
+- Yawn
+
+Sceptile @ Sceptilite
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dragon Pulse
+- Earth Power
+- Energy Ball
+- Detect
+
+Grimmsnarl @ Leftovers
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 1 Atk / 17 Def / 15 SpD / 1 Spe
+Careful Nature
+- Light Screen
+- Reflect
+- Parting Shot
+- Spirit Break
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-5 ===
+
+Zoroark-Hisui @ Focus Sash
+Ability: Illusion
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Icy Wind
+- Memento
+- Will-O-Wisp
+- Taunt
+
+Chesnaught @ Leftovers
+Ability: Bulletproof
+Level: 50
+EVs: 29 HP / 28 Def / 9 SpD
+Impish Nature
+- Wide Guard
+- Spiky Shield
+- Body Press
+- Wood Hammer
+
+Snorlax @ Sitrus Berry
+Ability: Thick Fat
+Level: 50
+EVs: 25 HP / 10 Atk / 31 Def
+Brave Nature
+- Self-Destruct
+- Protect
+- Body Press
+- Fissure
+
+Audino @ Mental Herb
+Ability: Healer
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Trick Room
+- Heal Pulse
+- Simple Beam
+- Hyper Voice
+
+Maushold @ Wide Lens
+Ability: Technician
+Level: 50
+EVs: 32 HP / 1 Def / 1 SpD / 32 Spe
+Jolly Nature
+- Follow Me
+- Taunt
+- Baton Pass
+- Population Bomb
+
+Venusaur @ Venusaurite
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Sludge Bomb
+- Giga Drain
+- Protect
+- Sleep Powder
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-6 ===
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 2 Atk / 32 Spe
+Jolly Nature
+- Fake Out
+- Volt Tackle
+- Feint
+- Volt Switch
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 32 SpD / 2 Spe
+Modest Nature
+- Electro Shot
+- Protect
+- Dragon Pulse
+- Aura Sphere
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+EVs: 25 HP / 9 Def / 32 SpA
+Quiet Nature
+- Hyper Voice
+- Detect
+- Moonblast
+- Quick Attack
+
+Venusaur @ Focus Sash
+Ability: Chlorophyll
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Sludge Bomb
+- Protect
+- Sleep Powder
+- Leaf Storm
+
+Politoed @ Mystic Water
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 2 SpA / 32 SpD
+Calm Nature
+- Protect
+- Muddy Water
+- Encore
+- Icy Wind
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Leech Life
+- Iron Head
+- Swords Dance
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-7 ===
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+EVs: 21 HP / 32 Def / 10 SpA / 3 Spe
+Modest Nature
+- Hyper Voice
+- Detect
+- Quick Attack
+- Moonblast
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Dragon Claw
+- Rock Slide
+- Stomping Tantrum
+- Earthquake
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Trick Room
+- Imprison
+- Protect
+- Thunderbolt
+
+Incineroar @ Leftovers
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 2 Atk / 32 SpD
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Protect
+
+Venusaur @ Focus Sash
+Ability: Chlorophyll
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Sludge Bomb
+- Protect
+- Leaf Storm
+- Earth Power
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-8 ===
+
+Sylveon @ Life Orb
+Ability: Pixilate
+Level: 50
+EVs: 7 HP / 32 Def / 27 SpA
+Quiet Nature
+- Hyper Voice
+- Detect
+- Calm Mind
+- Helping Hand
+
+Lucario @ Lucarionite Z
+Ability: Inner Focus
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Aura Sphere
+- Protect
+- Nasty Plot
+- Flash Cannon
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Helping Hand
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 3 Atk / 1 Def / 30 SpD
+Sassy Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- Protect
+
+Tyranitar @ Chople Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 20 Atk / 10 Def / 4 Spe
+Adamant Nature
+- Rock Slide
+- Knock Off
+- Protect
+- Ice Punch
+
+Toxapex @ Leftovers
+Ability: Regenerator
+Level: 50
+EVs: 32 HP / 18 Def / 16 SpD
+Relaxed Nature
+- Toxic
+- Infestation
+- Baneful Bunker
+- Wide Guard
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-9 ===
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 13 HP / 15 SpA / 6 SpD / 32 Spe
+Timid Nature
+- Protect
+- Hyper Voice
+- Draco Meteor
+- Tailwind
+
+Excadrill @ Focus Sash
+Ability: Sand Rush
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Protect
+- Iron Head
+- High Horsepower
+- Earthquake
+
+Sinistcha @ Colbur Berry
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 4 Def / 30 SpD
+Bold Nature
+- Matcha Gotcha
+- Rage Powder
+- Strength Sap
+- Protect
+
+Milotic @ Sitrus Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 27 Def / 5 SpD / 2 Spe
+Calm Nature
+- Coil
+- Scald
+- Hypnosis
+- Muddy Water
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 18 HP / 16 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Protect
+- Knock Off
+- Dragon Dance
+
+Gholdengo @ Life Orb
+Ability: Good as Gold
+Level: 50
+EVs: 27 HP / 2 Def / 7 SpA / 17 SpD / 13 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Protect
+- Nasty Plot
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-10 ===
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 32 HP / 15 SpD / 19 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 31 HP / 15 Def / 20 SpD
+Calm Nature
+- Trick Room
+- Helping Hand
+- Imprison
+- Psychic
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Dragon Claw
+- Rock Slide
+- Earthquake
+- Stomping Tantrum
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 24 HP / 2 Def / 10 SpA / 30 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+Swampert @ Swampertite
+Ability: Torrent
+Level: 50
+EVs: 30 HP / 11 Atk / 14 Def / 11 Spe
+Adamant Nature
+- Protect
+- Wave Crash
+- Ice Punch
+- Earthquake
+
+Incineroar @ Life Orb
+Ability: Intimidate
+Level: 50
+EVs: 31 HP / 4 Def / 20 SpD / 11 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Helping Hand
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-11 ===
+
+Basculegion @ Mystic Water
+Ability: Swift Swim
+Level: 50
+EVs: 5 HP / 26 Atk / 4 Def / 16 SpD / 15 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Liquidation
+- Wave Crash
+
+Armarouge @ Focus Sash
+Ability: Weak Armor
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Modest Nature
+- Expanding Force
+- Armor Cannon
+- Aura Sphere
+- Wide Guard
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Fake Out
+- Dire Claw
+- Protect
+
+Meowstic-F @ Meowsticite
+Ability: Keen Eye
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Expanding Force
+- Thunderbolt
+- Fake Out
+
+Indeedee-F @ Rocky Helmet
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 26 Def / 8 SpD
+Bold Nature
+- Follow Me
+- Imprison
+- Psychic
+- Helping Hand
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 16 HP / 20 Def / 5 SpA / 25 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Ancient Power
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-12 ===
+
+Arcanine-Hisui @ Focus Sash
+Ability: Rock Head
+Level: 50
+EVs: 32 Atk / 1 SpD / 32 Spe
+Jolly Nature
+- Flare Blitz
+- Protect
+- Wild Charge
+- Extreme Speed
+
+Indeedee-F @ Psychic Seed
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Follow Me
+- Trick Room
+- Imprison
+- Psychic
+
+Lycanroc-Dusk @ Life Orb
+Ability: Tough Claws
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Accelerock
+- Protect
+- Close Combat
+- Rock Slide
+
+Gholdengo @ Sitrus Berry
+Ability: Good as Gold
+Level: 50
+EVs: 27 HP / 12 Def / 17 SpD / 10 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Protect
+- Nasty Plot
+
+Scovillain @ Scovillainite
+Ability: Moody
+Level: 50
+EVs: 32 HP / 15 Def / 19 SpD
+Bold Nature
+- Rage Powder
+- Protect
+- Giga Drain
+- Leech Seed
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 32 HP / 2 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Will-O-Wisp
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-13 ===
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 16 HP / 22 Def / 28 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Pelipper @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Hurricane
+- Weather Ball
+- Tailwind
+- Wide Guard
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Electro Shot
+- Protect
+- Dragon Pulse
+- Aura Sphere
+
+Farigiraf @ Colbur Berry
+Ability: Armor Tail
+Level: 50
+EVs: 30 HP / 24 Def / 8 SpD / 4 Spe
+Bold Nature
+- Trick Room
+- Expanding Force
+- Helping Hand
+- Psychic
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Leech Life
+- Sucker Punch
+- Protect
+- Swords Dance
+
+Basculegion-F @ Focus Sash
+Ability: Swift Swim
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Modest Nature
+- Shadow Ball
+- Muddy Water
+- Ice Beam
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-14 ===
+
+Arcanine-Hisui @ Focus Sash
+Ability: Rock Head
+Level: 50
+EVs: 32 Atk / 1 Def / 1 SpD / 32 Spe
+Jolly Nature
+- Flare Blitz
+- Protect
+- Extreme Speed
+- Rock Slide
+
+Hydreigon @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Pulse
+- Dark Pulse
+- Snarl
+- Flamethrower
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 26 HP / 11 Def / 29 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- U-turn
+- High Horsepower
+
+Gholdengo @ Life Orb
+Ability: Good as Gold
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Make It Rain
+- Shadow Ball
+- Protect
+- Nasty Plot
+
+Corviknight @ Leftovers
+Ability: Mirror Armor
+Level: 50
+EVs: 32 HP / 15 Def / 18 SpD / 1 Spe
+Impish Nature
+- Body Press
+- Power Trip
+- Iron Head
+- Brave Bird
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-15 ===
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 14 HP / 32 SpA / 20 Spe
+Modest Nature
+- Tailwind
+- Moonblast
+- Protect
+- Encore
+
+Tyranitar @ Choice Scarf
+Ability: Sand Stream
+Level: 50
+EVs: 30 HP / 22 Atk / 10 Def / 4 SpD
+Adamant Nature
+- Rock Slide
+- Knock Off
+- Ice Punch
+- Low Kick
+
+Indeedee-F @ Rocky Helmet
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Follow Me
+- Psychic
+- Protect
+- Mystical Fire
+
+Dragapult @ Wide Lens
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Mild Nature
+- Protect
+- U-turn
+- Shadow Ball
+- Dragon Darts
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 8 HP / 32 SpA / 26 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Pyroar @ Pyroarite
+Ability: Rivalry
+Level: 50
+EVs: 4 HP / 1 Def / 32 SpA / 2 SpD / 27 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Overheat
+- Will-O-Wisp
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-16 ===
+
+Annihilape @ Choice Scarf
+Ability: Defiant
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Shadow Claw
+- Rock Slide
+- Phantom Force
+- Close Combat
+
+Indeedee-F @ Sitrus Berry
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 1 SpA / 1 SpD
+Relaxed Nature
+- Follow Me
+- Helping Hand
+- Trick Room
+- Psychic
+
+Excadrill @ Focus Sash
+Ability: Sand Rush
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Protect
+- Iron Head
+- High Horsepower
+- Rock Slide
+
+Tyranitar @ Life Orb
+Ability: Sand Stream
+Level: 50
+EVs: 30 HP / 22 Atk / 10 Def / 4 SpD
+Adamant Nature
+- Rock Slide
+- Knock Off
+- Protect
+- Low Kick
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 6 HP / 32 Atk / 28 Spe
+Jolly Nature
+- Psychic Fangs
+- Bullet Punch
+- Body Press
+- Iron Head
+
+Lycanroc @ Muscle Band
+Ability: Sand Rush
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Adamant Nature
+- Rock Slide
+- Close Combat
+- Protect
+- Psychic Fangs
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-17 ===
+
+Basculegion @ Life Orb
+Ability: Adaptability
+Level: 50
+EVs: 23 Atk / 16 Def / 27 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Protect
+- Flip Turn
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 31 HP / 4 Def / 20 SpD / 11 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Darkest Lariat
+
+Camerupt @ Cameruptite
+Ability: Magma Armor
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Earth Power
+- Protect
+- Heat Wave
+- Ancient Power
+
+Farigiraf @ Colbur Berry
+Ability: Armor Tail
+Level: 50
+EVs: 31 HP / 20 Def / 15 SpD
+Bold Nature
+- Trick Room
+- Twin Beam
+- Thunderbolt
+- Hyper Voice
+
+Sylveon @ Leftovers
+Ability: Pixilate
+Level: 50
+EVs: 19 HP / 1 Def / 30 SpA / 16 Spe
+Modest Nature
+- Hyper Voice
+- Detect
+- Calm Mind
+- Quick Attack
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 24 HP / 32 Atk / 1 Def / 1 SpD / 8 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- U-turn
+- Wood Hammer
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-18 ===
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Coaching
+- Rock Slide
+- Poison Jab
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Tailwind
+- Draco Meteor
+
+Kingambit @ Black Glasses
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Charm
+- Encore
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Flip Turn
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-19 ===
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Rock Slide
+- Protect
+- Knock Off
+- Low Kick
+
+Delphox @ Delphoxite
+Ability: Blaze
+Level: 50
+EVs: 10 HP / 9 Def / 15 SpA / 32 Spe
+Timid Nature
+- Protect
+- Heat Wave
+- Nasty Plot
+- Psyshock
+
+Sinistcha @ Occa Berry
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 14 Def / 19 SpD / 1 Spe
+Bold Nature
+- Matcha Gotcha
+- Rage Powder
+- Protect
+- Life Dew
+
+Corviknight @ Leftovers
+Ability: Mirror Armor
+Level: 50
+EVs: 32 HP / 2 Atk / 32 SpD
+Careful Nature
+- Tailwind
+- Brave Bird
+- Body Press
+- Bulk Up
+
+Excadrill @ Focus Sash
+Ability: Sand Rush
+Level: 50
+EVs: 32 Atk / 1 Def / 1 SpD / 32 Spe
+Adamant Nature
+- Protect
+- Iron Head
+- High Horsepower
+- Rock Slide
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 29 HP / 1 Atk / 4 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Tailwind
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-20 ===
+
+Gliscor @ Grassy Seed
+Ability: Hyper Cutter
+Level: 50
+EVs: 9 HP / 32 Atk / 25 Spe
+Jolly Nature
+- High Horsepower
+- Protect
+- Acrobatics
+- Sunny Day
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 32 HP / 26 SpD / 8 Spe
+Modest Nature
+- Shadow Ball
+- Protect
+- Substitute
+- Skill Swap
+
+Sneasler @ White Herb
+Ability: Poison Touch
+Level: 50
+EVs: 7 HP / 20 Atk / 1 Def / 6 SpD / 32 Spe
+Adamant Nature
+- Close Combat
+- Gunk Shot
+- Dire Claw
+- Fake Out
+
+Annihilape @ Choice Scarf
+Ability: Defiant
+Level: 50
+EVs: 23 HP / 3 Atk / 16 Def / 20 SpD / 4 Spe
+Careful Nature
+- Close Combat
+- Phantom Force
+- U-turn
+- Rage Fist
+
+Talonflame @ Expert Belt
+Ability: Gale Wings
+Level: 50
+EVs: 6 HP / 32 Atk / 28 Spe
+Jolly Nature
+- Tailwind
+- Protect
+- Brave Bird
+- Overheat
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-21 ===
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Impish Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+Volcarona @ Focus Sash
+Ability: Flame Body
+Level: 50
+EVs: 12 HP / 31 Def / 5 SpA / 18 Spe
+Modest Nature
+- Struggle Bug
+- Overheat
+- Bug Buzz
+- Rage Powder
+
+Rillaboom @ Life Orb
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 15 Atk / 19 SpD
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+Vanilluxe @ Never-Melt Ice
+Ability: Snow Warning
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Blizzard
+- Freeze-Dry
+- Icy Wind
+- Ally Switch
+
+Basculegion @ Colbur Berry
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Protect
+- Flip Turn
+
+Meganium @ Meganiumite
+Ability: Overgrow
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Solar Beam
+- Weather Ball
+- Protect
+- Dazzling Gleam
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-22 ===
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 30 HP / 4 Def / 32 Spe
+Jolly Nature
+- Fake Out
+- Volt Tackle
+- Volt Switch
+- Feint
+
+Meowstic-F @ Meowsticite
+Ability: Keen Eye
+Level: 50
+EVs: 23 HP / 12 SpA / 31 Spe
+Timid Nature
+- Protect
+- Expanding Force
+- Thunderbolt
+- Fake Out
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Leech Life
+- Iron Head
+- Sucker Punch
+- Protect
+
+Basculegion-F @ Focus Sash
+Ability: Swift Swim
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Shadow Ball
+- Muddy Water
+- Ice Beam
+- Protect
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Power Gem
+- Earth Power
+- Dragon Pulse
+
+Sneasler @ White Herb
+Ability: Poison Touch
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Close Combat
+- Rock Slide
+- Protect
+- Poison Jab
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-23 ===
+
+Basculegion @ Focus Sash
+Ability: Adaptability
+Level: 50
+EVs: 4 HP / 28 Atk / 3 Def / 15 SpD / 16 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Protect
+
+Whimsicott @ Occa Berry
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Sunny Day
+- Encore
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Rock Slide
+- Stomping Tantrum
+- Protect
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 32 HP / 9 Def / 1 SpA / 13 SpD / 11 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Ancient Power
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 29 HP / 1 Atk / 4 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Roost
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Iron Head
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-24 ===
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 25 HP / 11 Def / 30 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Swampert @ Swampertite
+Ability: Torrent
+Level: 50
+EVs: 12 HP / 32 Atk / 22 Spe
+Adamant Nature
+- Protect
+- Wave Crash
+- Substitute
+- High Horsepower
+
+Blaziken @ Blazikenite
+Ability: Speed Boost
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Flare Blitz
+- Detect
+- Rock Slide
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 32 HP / 2 SpA / 32 Spe
+Timid Nature
+- Shadow Ball
+- Protect
+- Sludge Bomb
+- Disable
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 30 HP / 16 Def / 20 SpD
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Darkest Lariat
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Fake Out
+- Grassy Glide
+- U-turn
+- High Horsepower
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-25 ===
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 29 HP / 2 Atk / 1 Def / 2 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Tailwind
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Impish Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Helping Hand
+
+Delphox @ Delphoxite
+Ability: Magician
+Level: 50
+EVs: 10 HP / 9 Def / 15 SpA / 32 Spe
+Timid Nature
+- Protect
+- Heat Wave
+- Psychic
+- Nasty Plot
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Earthquake
+- Protect
+- Rock Slide
+
+Ceruledge @ Grassy Seed
+Ability: Flash Fire
+Level: 50
+EVs: 31 HP / 7 Atk / 24 Def / 3 SpD / 1 Spe
+Adamant Nature
+- Bitter Blade
+- Shadow Sneak
+- Protect
+- Bulk Up
+
+Rillaboom @ Eject Button
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 3 Atk / 1 Def / 30 SpD
+Sassy Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-26 ===
+
+Armarouge @ Choice Scarf
+Ability: Weak Armor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Expanding Force
+- Armor Cannon
+- Psyshock
+- Heat Wave
+
+Torkoal @ Charcoal
+Ability: Drought
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Eruption
+- Weather Ball
+- Heat Wave
+- Body Press
+
+Indeedee-F @ Rocky Helmet
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Follow Me
+- Helping Hand
+- Imprison
+- Psychic
+
+Drampa @ Haban Berry
+Ability: Cloud Nine
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Dragon Pulse
+- Heat Wave
+- Ice Beam
+- Flamethrower
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 10 HP / 31 Atk / 25 Spe
+Jolly Nature
+- Psychic Fangs
+- Stomping Tantrum
+- Steel Roller
+- Protect
+
+Gardevoir @ Gardevoirite
+Ability: Telepathy
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Hyper Voice
+- Protect
+- Thunderbolt
+- Expanding Force
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-27 ===
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Iron Head
+
+Sinistcha @ Occa Berry
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 4 Def / 30 SpD
+Bold Nature
+- Matcha Gotcha
+- Rage Powder
+- Trick Room
+- Protect
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Dazzling Gleam
+- Moonblast
+- Light of Ruin
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 15 HP / 17 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Dire Claw
+- Fake Out
+
+Delphox @ Delphoxite
+Ability: Blaze
+Level: 50
+EVs: 10 HP / 9 Def / 15 SpA / 32 Spe
+Timid Nature
+- Protect
+- Heat Wave
+- Psychic
+- Nasty Plot
+
+Incineroar @ Black Glasses
+Ability: Intimidate
+Level: 50
+EVs: 30 HP / 13 Def / 21 SpD / 2 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-28 ===
+
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Power Gem
+- Earth Power
+- Sludge Bomb
+- Spiky Shield
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Modest Nature
+- Protect
+- Dazzling Gleam
+- Moonblast
+- Light of Ruin
+
+Sinistcha @ Leftovers
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 14 Def / 19 SpD / 1 Spe
+Bold Nature
+- Matcha Gotcha
+- Rage Powder
+- Protect
+- Trick Room
+
+Delphox @ Delphoxite
+Ability: Magician
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Heat Wave
+- Psychic
+- Nasty Plot
+
+Kingambit @ Occa Berry
+Ability: Defiant
+Level: 50
+EVs: 26 HP / 25 Atk / 6 Def / 9 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Swords Dance
+- Iron Head
+
+Incineroar @ Chople Berry
+Ability: Intimidate
+Level: 50
+EVs: 28 HP / 2 Def / 10 SpD / 26 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-29 ===
+
+Oranguru @ Mental Herb
+Ability: Inner Focus
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Calm Nature
+- Trick Room
+- Instruct
+- Psychic
+- Protect
+
+Basculegion @ Focus Sash
+Ability: Adaptability
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Protect
+
+Milotic @ Sitrus Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 12 Def / 10 SpA / 12 Spe
+Modest Nature
+- Protect
+- Icy Wind
+- Muddy Water
+- Scald
+
+Sinistcha @ Colbur Berry
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Bold Nature
+- Matcha Gotcha
+- Rage Powder
+- Protect
+- Strength Sap
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Protect
+- Dire Claw
+- Fake Out
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 10 HP / 25 Def / 16 SpA / 15 Spe
+Modest Nature
+- Protect
+- Dazzling Gleam
+- Moonblast
+- Calm Mind
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-30 ===
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 28 HP / 2 Def / 10 SpD / 26 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Darkest Lariat
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 3 Atk / 1 Def / 30 SpD
+Sassy Nature
+- Fake Out
+- Grassy Glide
+- Snarl
+- Wood Hammer
+
+Azumarill @ Mystic Water
+Ability: Huge Power
+Level: 50
+EVs: 31 HP / 15 Def / 20 SpD
+Sassy Nature
+- Protect
+- Play Rough
+- Liquidation
+- Aqua Jet
+
+Basculegion-F @ Focus Sash
+Ability: Swift Swim
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Modest Nature
+- Shadow Ball
+- Muddy Water
+- Ice Beam
+- Protect
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 11 Def / 23 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Perrserker @ Occa Berry
+Ability: Steely Spirit
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Fake Out
+- Close Combat
+- Play Rough
+- Knock Off
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-31 ===
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 15 HP / 17 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Dire Claw
+- Protect
+- Coaching
+
+Lycanroc-Dusk @ Focus Sash
+Ability: Tough Claws
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Jolly Nature
+- Accelerock
+- Protect
+- Close Combat
+- Rock Slide
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 5 HP / 26 Atk / 4 Def / 16 SpD / 15 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Flip Turn
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 27 Atk / 2 Def / 5 SpD
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Low Kick
+
+Scovillain @ Scovillainite
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 19 Def / 15 SpD
+Bold Nature
+- Rage Powder
+- Protect
+- Giga Drain
+- Overheat
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-32 ===
+
+Armarouge @ Life Orb
+Ability: Weak Armor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Expanding Force
+- Armor Cannon
+- Flamethrower
+- Wide Guard
+
+Blastoise @ Blastoisinite
+Ability: Rain Dish
+Level: 50
+EVs: 31 HP / 3 Def / 32 SpA
+Quiet Nature
+- Water Spout
+- Fake Out
+- Shell Smash
+- Dark Pulse
+
+Kommo-o @ Leftovers
+Ability: Soundproof
+Level: 50
+EVs: 10 HP / 24 SpA / 32 Spe
+Modest Nature
+- Clanging Scales
+- Protect
+- Aura Sphere
+- Flamethrower
+
+Indeedee-F @ Colbur Berry
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Follow Me
+- Protect
+- Helping Hand
+- Psychic
+
+Gardevoir @ Gardevoirite
+Ability: Telepathy
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Hyper Voice
+- Protect
+- Expanding Force
+- Trick Room
+
+Torkoal @ Charcoal
+Ability: Drought
+Level: 50
+EVs: 32 HP / 1 Def / 32 SpA / 1 SpD
+Quiet Nature
+- Eruption
+- Protect
+- Earth Power
+- Helping Hand
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-33 ===
+
+Blastoise @ Blastoisinite
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Water Spout
+- Protect
+- Dark Pulse
+- Shell Smash
+
+Garchomp @ Garchompite
+Ability: Rough Skin
+Level: 50
+EVs: 16 HP / 29 Atk / 11 Def / 10 SpD
+Adamant Nature
+- Protect
+- Rock Slide
+- Scale Shot
+- Stomping Tantrum
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 28 HP / 2 Def / 10 SpD / 26 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 28 HP / 14 Def / 15 SpA / 9 Spe
+Modest Nature
+- Protect
+- Light of Ruin
+- Dazzling Gleam
+- Draining Kiss
+
+Rillaboom @ Occa Berry
+Ability: Grassy Surge
+Level: 50
+EVs: 18 HP / 32 Atk / 2 Def / 6 SpD / 8 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 32 HP / 1 Def / 13 SpA / 20 Spe
+Modest Nature
+- Shadow Ball
+- Protect
+- Sludge Bomb
+- Icy Wind
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-34 ===
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Heat Wave
+- Draco Meteor
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 32 HP / 14 SpD / 20 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 1 Def / 2 SpA / 20 SpD / 11 Spe
+Calm Nature
+- Electro Shot
+- Protect
+- Dragon Pulse
+- Flash Cannon
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Protect
+- Taunt
+
+Rotom-Wash @ Sitrus Berry
+Ability: Levitate
+Level: 50
+EVs: 32 HP / 4 Def / 8 SpA / 16 SpD / 6 Spe
+Modest Nature
+- Hydro Pump
+- Will-O-Wisp
+- Thunderbolt
+- Volt Switch
+
+Glimmora @ Glimmoranite
+Ability: Toxic Debris
+Level: 50
+EVs: 32 HP / 10 SpA / 6 SpD / 18 Spe
+Modest Nature
+- Power Gem
+- Sludge Bomb
+- Earth Power
+- Spiky Shield
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-35 ===
+
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Power Gem
+- Earth Power
+- Sludge Bomb
+- Spiky Shield
+
+Annihilape @ Choice Scarf
+Ability: Defiant
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Shadow Claw
+- Ice Punch
+- Gunk Shot
+
+Slurpuff @ Psychic Seed
+Ability: Unburden
+Level: 50
+EVs: 32 HP / 20 SpD / 14 Spe
+Timid Nature
+- Fake Tears
+- After You
+- String Shot
+- Dazzling Gleam
+
+Tyranitar @ Air Balloon
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Rock Slide
+- Knock Off
+- Protect
+- Ice Punch
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Moonblast
+- Draining Kiss
+- Calm Mind
+
+Indeedee @ Life Orb
+Ability: Psychic Surge
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Expanding Force
+- Trick Room
+- Trick
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-36 ===
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Naive Nature
+- Fake Out
+- Volt Tackle
+- Feint
+- Volt Switch
+
+Pelipper @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Hurricane
+- Wide Guard
+- Weather Ball
+- U-turn
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 31 Atk / 2 SpD / 1 Spe
+Adamant Nature
+- Leech Life
+- Protect
+- Iron Head
+- Swords Dance
+
+Basculegion-F @ Focus Sash
+Ability: Swift Swim
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Modest Nature
+- Shadow Ball
+- Muddy Water
+- Ice Beam
+- Protect
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 1 Def / 1 SpA / 21 SpD / 11 Spe
+Calm Nature
+- Electro Shot
+- Protect
+- Flash Cannon
+- Dragon Pulse
+
+Grimmsnarl @ Bright Powder
+Ability: Prankster
+Level: 50
+EVs: 30 HP / 20 Def / 15 SpD / 1 Spe
+Impish Nature
+- Light Screen
+- Reflect
+- Parting Shot
+- Fake Out
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-37 ===
+
+Incineroar @ Passho Berry
+Ability: Intimidate
+Level: 50
+EVs: 30 HP / 13 Def / 21 SpD / 2 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 29 HP / 8 Def / 29 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Manectric @ Manectite
+Ability: Lightning Rod
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Timid Nature
+- Protect
+- Thunderbolt
+- Snarl
+- Volt Switch
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 17 HP / 31 Atk / 10 SpD / 8 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Protect
+- High Horsepower
+
+Inteleon @ Focus Sash
+Ability: Sniper
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Snipe Shot
+- Protect
+- Icy Wind
+- Muddy Water
+
+Aerodactyl @ Aerodactylite
+Ability: Unnerve
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Dual Wingbeat
+- Tailwind
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-38 ===
+
+Staraptor @ Choice Scarf
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 17 Atk / 17 Spe
+Jolly Nature
+- Final Gambit
+- Close Combat
+- U-turn
+- Dual Wingbeat
+
+Azumarill @ Sitrus Berry
+Ability: Huge Power
+Level: 50
+EVs: 29 HP / 32 Atk / 5 Spe
+Adamant Nature
+- Protect
+- Aqua Jet
+- Belly Drum
+- Play Rough
+
+Incineroar @ Passho Berry
+Ability: Intimidate
+Level: 50
+EVs: 30 HP / 16 Def / 20 SpD
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Darkest Lariat
+
+Camerupt @ Cameruptite
+Ability: Magma Armor
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Earth Power
+- Protect
+- Heat Wave
+- Ancient Power
+
+Blastoise @ White Herb
+Ability: Rain Dish
+Level: 50
+EVs: 32 HP / 7 Def / 2 SpA / 25 SpD
+Gentle Nature
+- Fake Out
+- Water Spout
+- Yawn
+- Ice Beam
+
+Rillaboom @ Life Orb
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 25 Atk / 9 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-39 ===
+
+Mudsdale @ Life Orb
+Ability: Inner Focus
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Protect
+- High Horsepower
+- Heavy Slam
+- Rock Slide
+
+Sylveon @ Leftovers
+Ability: Pixilate
+Level: 50
+EVs: 7 HP / 32 Def / 20 SpA / 7 Spe
+Modest Nature
+- Hyper Voice
+- Quick Attack
+- Detect
+- Yawn
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 32 HP / 19 Def / 15 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 18 Atk / 16 Def
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Iron Head
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Close Combat
+- Rock Tomb
+- Dire Claw
+- Throat Chop
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-40 ===
+
+Oranguru @ Colbur Berry
+Ability: Telepathy
+Level: 50
+EVs: 32 HP / 32 Def / 2 Spe
+Relaxed Nature
+- Trick Room
+- Instruct
+- Psychic
+- Psychic Noise
+
+Camerupt @ Cameruptite
+Ability: Magma Armor
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Earth Power
+- Protect
+- Heat Wave
+- Ancient Power
+
+Incineroar @ Chople Berry
+Ability: Intimidate
+Level: 50
+EVs: 31 HP / 24 Def / 11 SpD
+Sassy Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+Rillaboom @ Occa Berry
+Ability: Grassy Surge
+Level: 50
+EVs: 18 HP / 32 Atk / 2 Def / 6 SpD / 8 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+Gengar @ Focus Sash
+Ability: Cursed Body
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Trick Room
+- Dark Pulse
+- Shadow Ball
+- Taunt
+
+Dragapult @ Life Orb
+Ability: Clear Body
+Level: 50
+EVs: 5 HP / 32 SpA / 29 Spe
+Hasty Nature
+- Protect
+- Will-O-Wisp
+- Draco Meteor
+- Shadow Ball
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-41 ===
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Rock Slide
+- Earthquake
+- Substitute
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 20 HP / 32 Def / 1 SpA / 13 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Swords Dance
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Encore
+- Helping Hand
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Protect
+- Rock Tomb
+- Fake Out
+
+Basculegion @ Colbur Berry
+Ability: Adaptability
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Protect
+- Wave Crash
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-42 ===
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Fake Out
+- Grassy Glide
+- Protect
+- Wood Hammer
+
+Sableye @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Rain Dance
+- Disable
+- Reflect
+- Foul Play
+
+Baxcalibur @ Baxcalibrite
+Ability: Thermal Exchange
+Level: 50
+EVs: 18 HP / 25 Atk / 1 Def / 17 SpD / 5 Spe
+Adamant Nature
+- Protect
+- Glaive Rush
+- Ice Shard
+- Swords Dance
+
+Volcarona @ Grassy Seed
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Bold Nature
+- Heat Wave
+- Protect
+- Struggle Bug
+- Bug Buzz
+
+Milotic @ Sitrus Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 17 Def / 8 SpA / 5 SpD / 4 Spe
+Calm Nature
+- Icy Wind
+- Protect
+- Muddy Water
+- Ice Beam
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 26 HP / 11 Def / 29 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-43 ===
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+EVs: 25 HP / 9 Def / 32 SpA
+Quiet Nature
+- Hyper Voice
+- Protect
+- Moonblast
+- Quick Attack
+
+Kingambit @ Black Glasses
+Ability: Defiant
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Iron Head
+
+Salamence @ Salamencite
+Ability: Moxie
+Level: 50
+EVs: 1 HP / 24 SpA / 9 SpD / 32 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Tailwind
+- Draco Meteor
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Rock Slide
+- Outrage
+- Earthquake
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 25 Atk / 5 Def / 3 SpD / 1 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 32 HP / 2 SpA / 32 SpD
+Sassy Nature
+- Trick Room
+- Protect
+- Psychic
+- Thunderbolt
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-44 ===
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Iron Head
+
+Volcarona @ Charti Berry
+Ability: Flame Body
+Level: 50
+EVs: 16 HP / 15 Def / 5 SpA / 30 Spe
+Timid Nature
+- Heat Wave
+- Bug Buzz
+- Protect
+- Giga Drain
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Protect
+- Hyper Voice
+- Draco Meteor
+- Tailwind
+
+Maushold @ Wide Lens
+Ability: Friend Guard
+Level: 50
+EVs: 32 HP / 1 Def / 1 SpD / 32 Spe
+Jolly Nature
+- Follow Me
+- Protect
+- Encore
+- Population Bomb
+
+Farigiraf @ Rocky Helmet
+Ability: Armor Tail
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Trick Room
+- Hyper Voice
+- Psychic
+- Expanding Force
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 28 HP / 11 Def / 5 SpA / 22 Spe
+Modest Nature
+- Protect
+- Moonblast
+- Dazzling Gleam
+- Calm Mind
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-45 ===
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 3 HP / 31 Atk / 3 Def / 29 Spe
+Jolly Nature
+- Close Combat
+- Dire Claw
+- Protect
+- Fake Out
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 4 Def / 30 SpD
+Sassy Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Darkest Lariat
+
+Drampa @ Leftovers
+Ability: Cloud Nine
+Level: 50
+EVs: 26 HP / 32 SpA / 8 Spe
+Modest Nature
+- Flamethrower
+- Earth Power
+- Dragon Pulse
+- Draco Meteor
+
+Armarouge @ Life Orb
+Ability: Weak Armor
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Expanding Force
+- Armor Cannon
+- Wide Guard
+- Aura Sphere
+
+Arcanine-Hisui @ Focus Sash
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Jolly Nature
+- Flare Blitz
+- Protect
+- Head Smash
+- Extreme Speed
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 6 HP / 32 Atk / 28 Spe
+Jolly Nature
+- Psychic Fangs
+- Ice Punch
+- Protect
+- Body Press
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-46 ===
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Dire Claw
+- Rock Slide
+- Coaching
+
+Whimsicott @ Occa Berry
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpA
+Bold Nature
+- Tailwind
+- Moonblast
+- Encore
+- Fake Tears
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Liquidation
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 14 HP / 4 Def / 13 SpA / 3 SpD / 32 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Hyper Voice
+- Draco Meteor
+- Dragon Pulse
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Rock Slide
+- Earthquake
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-47 ===
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 4 Def / 30 SpA / 32 Spe
+Modest Nature
+- Protect
+- Power Gem
+- Earth Power
+- Draco Meteor
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 30 HP / 16 Def / 20 SpD
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+Rillaboom @ Life Orb
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 9 Atk / 1 Def / 23 SpD / 1 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- Protect
+
+Toxapex @ Leftovers
+Ability: Regenerator
+Level: 50
+EVs: 32 HP / 18 Def / 16 SpD
+Bold Nature
+- Toxic
+- Infestation
+- Baneful Bunker
+- Wide Guard
+
+Volcarona @ Charti Berry
+Ability: Flame Body
+Level: 50
+EVs: 13 HP / 30 Def / 23 Spe
+Timid Nature
+- Protect
+- Struggle Bug
+- Overheat
+- Heat Wave
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 27 HP / 22 Def / 15 SpA / 2 Spe
+Modest Nature
+- Protect
+- Dazzling Gleam
+- Calm Mind
+- Moonblast
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-48 ===
+
+Torkoal @ Charcoal
+Ability: Drought
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Eruption
+- Heat Wave
+- Helping Hand
+- Protect
+
+Kingambit @ Focus Sash
+Ability: Defiant
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 28 HP / 1 Def / 15 SpD / 22 Spe
+Adamant Nature
+- Close Combat
+- Sunny Day
+- Dire Claw
+- Protect
+
+Palafin @ Mystic Water
+Ability: Zero to Hero
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Flip Turn
+- Protect
+- Close Combat
+- Wave Crash
+
+Snorlax @ Leftovers
+Ability: Thick Fat
+Level: 50
+EVs: 2 HP / 32 Def / 32 SpD
+Impish Nature
+- Fissure
+- Stockpile
+- Yawn
+- Body Slam
+
+Incineroar @ Chople Berry
+Ability: Intimidate
+Level: 50
+EVs: 30 HP / 13 Def / 21 SpD / 2 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Helping Hand
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-49 ===
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Swords Dance
+- Stomping Tantrum
+- Rock Slide
+
+Sableye @ Light Clay
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Light Screen
+- Foul Play
+- Taunt
+- Will-O-Wisp
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 6 HP / 32 Atk / 28 Spe
+Jolly Nature
+- Psychic Fangs
+- Stomping Tantrum
+- Protect
+- Steel Roller
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Whimsicott @ Rocky Helmet
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Fake Tears
+- Sunny Day
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 30 HP / 23 Def / 13 SpD
+Impish Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Darkest Lariat
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-50 ===
+
+Basculegion @ Focus Sash
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Protect
+
+Tsareena @ Wide Lens
+Ability: Queenly Majesty
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Triple Axel
+- Low Kick
+- Taunt
+- Protect
+
+Archaludon @ Magnet
+Ability: Stamina
+Level: 50
+EVs: 29 HP / 1 Def / 1 SpA / 19 SpD / 16 Spe
+Bold Nature
+- Electro Shot
+- Protect
+- Snarl
+- Dragon Pulse
+
+Maushold @ Chople Berry
+Ability: Friend Guard
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Jolly Nature
+- Follow Me
+- Taunt
+- Protect
+- Super Fang
+
+Whimsicott @ Life Orb
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Tailwind
+- Moonblast
+- Encore
+- Charm
+
+Delphox @ Delphoxite
+Ability: Magician
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Protect
+- Heat Wave
+- Psychic
+- Nasty Plot
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-51 ===
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 11 Def / 23 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Incineroar @ Charcoal
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Darkest Lariat
+
+Volcarona @ Rocky Helmet
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 11 Def / 23 Spe
+Timid Nature
+- Quiver Dance
+- Struggle Bug
+- Fiery Dance
+- Giga Drain
+
+Absol @ Absolite Z
+Ability: Pressure
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Night Slash
+- Shadow Claw
+- Psycho Cut
+- Protect
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Power Gem
+- Earth Power
+- Draco Meteor
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-52 ===
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- U-turn
+- Wood Hammer
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Hyper Voice
+- Draco Meteor
+- Tailwind
+
+Hatterene @ Sitrus Berry
+Ability: Magic Bounce
+Level: 50
+EVs: 32 HP / 2 SpA / 32 SpD
+Sassy Nature
+- Dazzling Gleam
+- Trick Room
+- Mystical Fire
+- Protect
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Leech Life
+- Sucker Punch
+- Iron Head
+- Protect
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Low Kick
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Acrobatics
+- Rock Slide
+- Dire Claw
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-53 ===
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Hyper Voice
+- Tailwind
+- Roost
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 28 HP / 25 Atk / 13 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Sneasler @ Focus Sash
+Ability: Poison Touch
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Gunk Shot
+- Protect
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+Spiritomb @ Roseli Berry
+Ability: Pressure
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Sassy Nature
+- Trick Room
+- Pain Split
+- Foul Play
+- Ally Switch
+
+Glimmora @ Glimmoranite
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Modest Nature
+- Power Gem
+- Sludge Bomb
+- Earth Power
+- Spiky Shield
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-54 ===
+
+Rillaboom @ Life Orb
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 25 Atk / 9 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Houndstone @ Spell Tag
+Ability: Sand Rush
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Last Respects
+- Will-O-Wisp
+- Substitute
+- Ally Switch
+
+Milotic @ Sitrus Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Protect
+- Scald
+- Muddy Water
+- Hypnosis
+
+Excadrill @ Focus Sash
+Ability: Sand Rush
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Protect
+- Iron Head
+- High Horsepower
+- Rock Slide
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 9 Atk / 25 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Tailwind
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 1 SpD / 31 Spe
+Jolly Nature
+- Rock Slide
+- Protect
+- Knock Off
+- Dragon Dance
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-55 ===
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 12 Def / 30 SpA / 22 Spe
+Modest Nature
+- Protect
+- Power Gem
+- Earth Power
+- Dragon Pulse
+
+Sneasler @ White Herb
+Ability: Poison Touch
+Level: 50
+EVs: 32 HP / 2 Atk / 6 Def / 4 SpD / 22 Spe
+Adamant Nature
+- Close Combat
+- Protect
+- Swords Dance
+- Rock Slide
+
+Kingambit @ Focus Sash
+Ability: Defiant
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Protect
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 6 HP / 18 Def / 10 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Gardevoir @ Gardevoirite
+Ability: Telepathy
+Level: 50
+EVs: 8 HP / 1 Def / 25 SpA / 2 SpD / 30 Spe
+Modest Nature
+- Hyper Voice
+- Protect
+- Shadow Ball
+- Trick Room
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 26 HP / 32 Atk / 1 Def / 6 SpD / 1 Spe
+Adamant Nature
+- Leech Life
+- Iron Head
+- Close Combat
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-56 ===
+
+Espathra @ Mental Herb
+Ability: Speed Boost
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Lumina Crash
+- Feather Dance
+- Baton Pass
+
+Kommo-o @ Life Orb
+Ability: Soundproof
+Level: 50
+EVs: 14 HP / 20 SpA / 32 Spe
+Timid Nature
+- Clanging Scales
+- Protect
+- Aura Sphere
+- Flamethrower
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 16 HP / 18 Def / 3 SpA / 29 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Politoed @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 15 Def / 4 SpA / 10 SpD / 5 Spe
+Calm Nature
+- Protect
+- Muddy Water
+- Rain Dance
+- Hypnosis
+
+Volcarona @ Charti Berry
+Ability: Swarm
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Bold Nature
+- Quiver Dance
+- Giga Drain
+- Protect
+- Struggle Bug
+
+Indeedee @ Choice Scarf
+Ability: Psychic Surge
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Expanding Force
+- Hyper Voice
+- Dazzling Gleam
+- Mystical Fire
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-57 ===
+
+Arcanine-Hisui @ Focus Sash
+Ability: Rock Head
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Flare Blitz
+- Protect
+- Extreme Speed
+- Head Smash
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 29 HP / 8 Def / 29 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Encore
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+EVs: 25 HP / 28 Def / 10 SpA / 3 Spe
+Modest Nature
+- Hyper Voice
+- Quick Attack
+- Detect
+- Moonblast
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 2 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Tailwind
+
+Milotic @ Leftovers
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 10 Def / 17 SpA / 5 SpD / 2 Spe
+Calm Nature
+- Hypnosis
+- Ice Beam
+- Coil
+- Scald
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 5 Atk / 29 SpD
+Brave Nature
+- Fake Out
+- Grassy Glide
+- Taunt
+- Wood Hammer
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-58 ===
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Protect
+- Rock Slide
+
+Gardevoir @ Gardevoirite
+Ability: Telepathy
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Hyper Voice
+- Protect
+- Shadow Ball
+- Expanding Force
+
+Pelipper @ Focus Sash
+Ability: Drizzle
+Level: 50
+EVs: 31 HP / 24 SpD / 11 Spe
+Bold Nature
+- Hurricane
+- U-turn
+- Wide Guard
+- Weather Ball
+
+Indeedee-F @ Psychic Seed
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Follow Me
+- Helping Hand
+- Psychic
+- Trick Room
+
+Arcanine-Hisui @ Choice Scarf
+Ability: Rock Head
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Flare Blitz
+- Head Smash
+- Extreme Speed
+- Rock Slide
+
+Hydreigon @ Scope Lens
+Ability: Levitate
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Dark Pulse
+- U-turn
+- Snarl
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-59 ===
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 25 HP / 9 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Blaze Kick
+
+Armarouge @ Focus Sash
+Ability: Weak Armor
+Level: 50
+EVs: 9 HP / 25 SpA / 32 Spe
+Modest Nature
+- Expanding Force
+- Armor Cannon
+- Protect
+- Trick Room
+
+Indeedee-F @ Eject Button
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Bold Nature
+- Follow Me
+- Psychic
+- Helping Hand
+- Trick Room
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Psychic Fangs
+- Iron Head
+- Steel Roller
+- Protect
+
+Gardevoir @ Gardevoirite
+Ability: Telepathy
+Level: 50
+EVs: 26 HP / 28 SpA / 6 SpD / 6 Spe
+Modest Nature
+- Hyper Voice
+- Protect
+- Shadow Ball
+- Expanding Force
+
+Kommo-o @ Life Orb
+Ability: Soundproof
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Clanging Scales
+- Protect
+- Aura Sphere
+- Clangorous Soul
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-60 ===
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Protect
+- Hyper Voice
+- Draco Meteor
+- Tailwind
+
+Sneasler @ White Herb
+Ability: Poison Touch
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Dire Claw
+- Fake Out
+- Protect
+
+Basculegion @ Colbur Berry
+Ability: Adaptability
+Level: 50
+EVs: 32 Atk / 14 Def / 20 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Flip Turn
+
+Whimsicott @ Life Orb
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Encore
+- Energy Ball
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Swords Dance
+
+Charizard @ Charizardite Y
+Ability: Blaze
+Level: 50
+EVs: 28 HP / 24 Def / 1 SpA / 13 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-61 ===
+
+Sneasler @ White Herb
+Ability: Poison Touch
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Fake Out
+- Protect
+- Taunt
+
+Whimsicott @ Occa Berry
+Ability: Prankster
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Psychic
+- Encore
+
+Pyroar @ Pyroarite
+Ability: Rivalry
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Overheat
+- Yawn
+
+Tyranitar @ Choice Scarf
+Ability: Sand Stream
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Knock Off
+- Low Kick
+- Ice Punch
+
+Basculegion @ Life Orb
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Liquidation
+- Wave Crash
+
+Torkoal @ Charcoal
+Ability: Drought
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Eruption
+- Protect
+- Weather Ball
+- Helping Hand
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-62 ===
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 2 SpA / 32 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Sneasler @ Focus Sash
+Ability: Poison Touch
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Fake Out
+- Gunk Shot
+- Protect
+
+Lycanroc-Dusk @ Life Orb
+Ability: Tough Claws
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Accelerock
+- Protect
+- Close Combat
+- Rock Slide
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Flip Turn
+
+Kingambit @ Black Glasses
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+Volcarona @ Rocky Helmet
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Overheat
+- Protect
+- Heat Wave
+- Struggle Bug
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-63 ===
+
+Lycanroc-Dusk @ Focus Sash
+Ability: Tough Claws
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Adamant Nature
+- Accelerock
+- Protect
+- Close Combat
+- Rock Slide
+
+Milotic @ Leftovers
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 13 Def / 9 SpA / 1 SpD / 11 Spe
+Modest Nature
+- Coil
+- Protect
+- Hypnosis
+- Icy Wind
+
+Scovillain @ Scovillainite
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 28 Def / 6 SpD
+Bold Nature
+- Rage Powder
+- Protect
+- Leech Seed
+- Overheat
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Protect
+
+Metagross @ Rocky Helmet
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Psychic Fangs
+- Brick Break
+- Steel Roller
+- Explosion
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-64 ===
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 20 HP / 32 Def / 1 SpA / 13 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Air Slash
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Leech Life
+- Protect
+- Iron Head
+- Swords Dance
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Acrobatics
+- Swords Dance
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Fake Out
+- Volt Tackle
+- Volt Switch
+- Protect
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+Lucario @ Lucarionite
+Ability: Inner Focus
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Bullet Punch
+- Flash Cannon
+- Detect
+- Vacuum Wave
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-65 ===
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 25 Atk / 8 Def / 1 SpD
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Low Kick
+
+Hatterene @ Life Orb
+Ability: Magic Bounce
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Dazzling Gleam
+- Trick Room
+- Expanding Force
+- Protect
+
+Sinistcha @ Occa Berry
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Sassy Nature
+- Matcha Gotcha
+- Rage Powder
+- Trick Room
+- Life Dew
+
+Sneasler @ Focus Sash
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Rock Slide
+- Protect
+- Poison Jab
+
+Blaziken @ Blazikenite
+Ability: Speed Boost
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Flare Blitz
+- Rock Slide
+- Detect
+
+Baxcalibur @ White Herb
+Ability: Thermal Exchange
+Level: 50
+EVs: 19 HP / 15 Atk / 32 Spe
+Adamant Nature
+- Glaive Rush
+- Ice Shard
+- Icicle Crash
+- High Horsepower
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-66 ===
+
+Sneasler @ Grassy Seed
+Ability: Unburden
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Close Combat
+- Swords Dance
+- Dire Claw
+- Protect
+
+Basculegion @ Focus Sash
+Ability: Adaptability
+Level: 50
+EVs: 20 Atk / 14 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Protect
+- Wave Crash
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 10 HP / 18 Def / 15 SpA / 23 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Rain Dance
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Protect
+- Hyper Voice
+- Tailwind
+- Flamethrower
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Kowtow Cleave
+- Sucker Punch
+- Swords Dance
+- Iron Head
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 15 Atk / 19 SpD
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- U-turn
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-67 ===
+
+Sneasler @ Focus Sash
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Rock Tomb
+- Rock Slide
+- Dire Claw
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 9 Atk / 1 Def / 23 SpD / 1 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Liquidation
+- Flip Turn
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 30 HP / 13 Def / 21 SpD / 2 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 10 HP / 25 Def / 16 SpA / 15 Spe
+Modest Nature
+- Protect
+- Moonblast
+- Dazzling Gleam
+- Calm Mind
+
+Scovillain @ Scovillainite
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 15 Def / 19 SpD
+Bold Nature
+- Rage Powder
+- Protect
+- Energy Ball
+- Overheat
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-68 ===
+
+Lycanroc-Dusk @ Focus Sash
+Ability: Tough Claws
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Accelerock
+- Protect
+- Close Combat
+- Rock Slide
+
+Politoed @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 31 HP / 23 Def / 12 SpD
+Calm Nature
+- Protect
+- Weather Ball
+- Muddy Water
+- Rain Dance
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 16 HP / 20 SpA / 30 Spe
+Modest Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+Scovillain @ Scovillainite
+Ability: Moody
+Level: 50
+EVs: 32 HP / 16 Def / 18 SpD
+Bold Nature
+- Rage Powder
+- Protect
+- Leaf Storm
+- Overheat
+
+Empoleon @ Chople Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 19 SpA / 15 Spe
+Modest Nature
+- Flash Cannon
+- Psych Up
+- Surf
+- Ice Beam
+
+Swampert @ Swampertite
+Ability: Torrent
+Level: 50
+EVs: 8 HP / 32 Atk / 26 Spe
+Adamant Nature
+- Protect
+- Wave Crash
+- Ice Punch
+- High Horsepower
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-69 ===
+
+Ninetales @ Choice Scarf
+Ability: Drought
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Solar Beam
+- Overheat
+- Weather Ball
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 2 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Encore
+- Charm
+
+Pyroar @ Pyroarite
+Ability: Rivalry
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Overheat
+- Snarl
+
+Glimmora @ Life Orb
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Modest Nature
+- Power Gem
+- Earth Power
+- Sludge Bomb
+- Spiky Shield
+
+Gardevoir @ Gardevoirite
+Ability: Telepathy
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Hyper Voice
+- Protect
+- Psychic
+- Expanding Force
+
+Indeedee-F @ Rocky Helmet
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Follow Me
+- Helping Hand
+- Trick Room
+- Psychic
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-70 ===
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 26 HP / 11 Def / 29 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 30 HP / 13 Def / 21 SpD / 2 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+Arcanine-Hisui @ Focus Sash
+Ability: Rock Head
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Flare Blitz
+- Protect
+- Extreme Speed
+- Head Smash
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- U-turn
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Level: 50
+EVs: 17 HP / 2 Def / 17 SpA / 16 SpD / 14 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Power Gem
+- Psychic
+
+Primarina @ Leftovers
+Ability: Liquid Voice
+Level: 50
+EVs: 21 HP / 26 Def / 18 SpA / 1 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Moonblast
+- Calm Mind
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-71 ===
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 12 HP / 27 Def / 5 SpA / 22 Spe
+Modest Nature
+- Protect
+- Dazzling Gleam
+- Moonblast
+- Draining Kiss
+
+Lycanroc @ Focus Sash
+Ability: Sand Rush
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Adamant Nature
+- Rock Slide
+- Close Combat
+- Protect
+- Psychic Fangs
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 27 HP / 20 Def / 19 SpD
+Lax Nature
+- Trick Room
+- Protect
+- Psychic Fangs
+- Thunderbolt
+
+Rhyperior @ Life Orb
+Ability: Solid Rock
+Level: 50
+EVs: 9 HP / 32 Atk / 25 Spe
+Adamant Nature
+- Rock Slide
+- Superpower
+- Earthquake
+- Ice Punch
+
+Gardevoir @ Choice Scarf
+Ability: Telepathy
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Moonblast
+- Psychic
+- Expanding Force
+- Aura Sphere
+
+Heliolisk @ Air Balloon
+Ability: Dry Skin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Hyper Voice
+- Electroweb
+- Dark Pulse
+- Thunder
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-72 ===
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 28 HP / 23 Def / 1 SpA / 1 SpD / 13 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 6 Def / 28 Spe
+Jolly Nature
+- Fake Out
+- Volt Tackle
+- Volt Switch
+- Feint
+
+Kingambit @ Occa Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 20 Atk / 11 Def / 2 SpD / 1 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Swords Dance
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Power Gem
+- Earth Power
+- Dragon Pulse
+
+Farigiraf @ Life Orb
+Ability: Armor Tail
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Trick Room
+- Thunderbolt
+- Twin Beam
+- Imprison
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+EVs: 9 HP / 22 Def / 20 SpA / 15 Spe
+Modest Nature
+- Hyper Voice
+- Protect
+- Quick Attack
+- Moonblast
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-73 ===
+
+Staraptor @ Staraptite
+Ability: Reckless
+Level: 50
+EVs: 22 HP / 12 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Tailwind
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Swords Dance
+- Iron Head
+
+Indeedee-F @ Rocky Helmet
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Follow Me
+- Helping Hand
+- Trick Room
+- Psychic
+
+Torkoal @ Charcoal
+Ability: Drought
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Eruption
+- Weather Ball
+- Heat Wave
+- Clear Smog
+
+Dragonite @ Dragon Fang
+Ability: Multiscale
+Level: 50
+EVs: 1 HP / 32 Atk / 4 Def / 1 SpD / 28 Spe
+Adamant Nature
+- Protect
+- Dragon Claw
+- Low Kick
+- Brick Break
+
+Hatterene @ Fairy Feather
+Ability: Magic Bounce
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Dazzling Gleam
+- Trick Room
+- Expanding Force
+- Psychic
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-74 ===
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 1 HP / 1 Def / 31 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Encore
+- Sunny Day
+
+Basculegion @ Life Orb
+Ability: Adaptability
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Protect
+
+Falinks @ Falinksite
+Ability: Battle Armor
+Level: 50
+EVs: 2 HP / 32 Atk / 1 SpD / 31 Spe
+Adamant Nature
+- No Retreat
+- Close Combat
+- Protect
+- Seed Bomb
+
+Glimmora @ Choice Scarf
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Modest Nature
+- Power Gem
+- Earth Power
+- Sludge Bomb
+- Energy Ball
+
+Heliolisk @ Air Balloon
+Ability: Solar Power
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Hyper Voice
+- Electroweb
+- Dark Pulse
+- Shed Tail
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-75 ===
+
+Primarina @ Expert Belt
+Ability: Liquid Voice
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Quiet Nature
+- Protect
+- Hyper Voice
+- Moonblast
+- Calm Mind
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 10 HP / 32 SpA / 24 Spe
+Modest Nature
+- Dragon Pulse
+- Protect
+- Tailwind
+- Heat Wave
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 32 HP / 27 SpD / 7 Spe
+Modest Nature
+- Shadow Ball
+- Protect
+- Perish Song
+- Focus Blast
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Swords Dance
+- Iron Head
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 17 HP / 31 Atk / 10 SpD / 8 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Protect
+- Wood Hammer
+
+Sneasler @ Grassy Seed
+Ability: Unburden
+Level: 50
+EVs: 14 HP / 20 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Gunk Shot
+- Dire Claw
+- Rock Slide
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-76 ===
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 31 HP / 15 Def / 20 SpD
+Sassy Nature
+- Trick Room
+- Protect
+- Psychic Noise
+- Expanding Force
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Hyper Voice
+- Calm Mind
+- Detect
+- Moonblast
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 32 HP / 22 Def / 1 SpA / 11 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Ancient Power
+
+Venusaur @ Life Orb
+Ability: Chlorophyll
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Sludge Bomb
+- Protect
+- Sleep Powder
+- Leaf Storm
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 31 HP / 14 Atk / 4 Def / 3 SpD / 14 Spe
+Adamant Nature
+- Dragon Claw
+- Rock Slide
+- Stomping Tantrum
+- Earthquake
+
+Aerodactyl @ Aerodactylite
+Ability: Unnerve
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Dual Wingbeat
+- Tailwind
+- Ice Fang
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-77 ===
+
+Sinistcha @ Rocky Helmet
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpA
+Relaxed Nature
+- Matcha Gotcha
+- Rage Powder
+- Strength Sap
+- Trick Room
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Shadow Ball
+- Protect
+- Sludge Bomb
+- Perish Song
+
+Charizard @ Charizardite X
+Ability: Solar Power
+Level: 50
+EVs: 27 HP / 10 Atk / 29 Spe
+Adamant Nature
+- Protect
+- Breaking Swipe
+- Belly Drum
+- Dragon Claw
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Protect
+
+Annihilape @ Choice Scarf
+Ability: Defiant
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Rage Fist
+- Shadow Claw
+- Ice Punch
+- Storm Throw
+
+Hawlucha @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Swords Dance
+- Acrobatics
+- Detect
+- Flying Press
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-78 ===
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 18 HP / 22 Def / 17 SpA / 9 Spe
+Modest Nature
+- Protect
+- Draining Kiss
+- Dazzling Gleam
+- Moonblast
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 30 HP / 31 Def / 1 SpA / 4 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Scorching Sands
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 2 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Protect
+- Charm
+
+Indeedee @ Choice Scarf
+Ability: Psychic Surge
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Expanding Force
+- Shadow Ball
+- Dazzling Gleam
+- Mystical Fire
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 31 Atk / 1 SpD / 32 Spe
+Adamant Nature
+- Dragon Claw
+- Stomping Tantrum
+- Earthquake
+- Rock Slide
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-79 ===
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 11 Def / 23 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+EVs: 7 HP / 32 Def / 20 SpA / 7 Spe
+Modest Nature
+- Hyper Voice
+- Quick Attack
+- Detect
+- Moonblast
+
+Rillaboom @ Life Orb
+Ability: Grassy Surge
+Level: 50
+EVs: 28 HP / 25 Atk / 13 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- U-turn
+- Protect
+
+Annihilape @ Wide Lens
+Ability: Defiant
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fire Punch
+- Ice Punch
+- Drain Punch
+- U-turn
+
+Tyranitar @ Shuca Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 24 Atk / 7 Def / 2 SpD / 1 Spe
+Adamant Nature
+- Rock Slide
+- Knock Off
+- Ice Punch
+- Protect
+
+Lycanroc @ Focus Sash
+Ability: Sand Rush
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Adamant Nature
+- Rock Slide
+- Close Combat
+- Protect
+- Psychic Fangs
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-80 ===
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 18 HP / 16 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Protect
+- Knock Off
+- Dragon Dance
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 26 HP / 14 Def / 26 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Fire Blast
+- Draco Meteor
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 20 Atk / 3 Def / 10 SpD / 1 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- U-turn
+- Wood Hammer
+
+Talonflame
+Ability: Gale Wings
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Tailwind
+- Acrobatics
+- Protect
+- Quick Guard
+
+Rotom-Mow @ Focus Sash
+Ability: Levitate
+Level: 50
+EVs: 32 HP / 26 SpA / 8 Spe
+Modest Nature
+- Leaf Storm
+- Thunderbolt
+- Electroweb
+- Volt Switch
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-81 ===
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 16 HP / 18 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Protect
+- Knock Off
+- Low Kick
+
+Pyroar @ Pyroarite
+Ability: Rivalry
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Overheat
+- Yawn
+
+Indeedee-F @ Rocky Helmet
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Follow Me
+- Psychic
+- Trick Room
+- Protect
+
+Gholdengo @ Life Orb
+Ability: Good as Gold
+Level: 50
+EVs: 27 HP / 7 SpA / 20 SpD / 12 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Protect
+- Nasty Plot
+
+Torkoal @ Charcoal
+Ability: Drought
+Level: 50
+EVs: 2 HP / 32 SpA / 32 SpD
+Quiet Nature
+- Eruption
+- Earth Power
+- Heat Wave
+- Weather Ball
+
+Sinistcha @ Colbur Berry
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpA
+Relaxed Nature
+- Matcha Gotcha
+- Rage Powder
+- Strength Sap
+- Trick Room
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-82 ===
+
+Venusaur @ Focus Sash
+Ability: Chlorophyll
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Sludge Bomb
+- Protect
+- Sleep Powder
+- Leaf Storm
+
+Absol @ Absolite Z
+Ability: Pressure
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Night Slash
+- Close Combat
+- Detect
+- Knock Off
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 24 HP / 1 Atk / 10 Def / 3 SpD / 28 Spe
+Jolly Nature
+- Fake Out
+- Volt Tackle
+- Feint
+- Protect
+
+Farigiraf @ Colbur Berry
+Ability: Armor Tail
+Level: 50
+EVs: 31 HP / 15 Def / 20 SpD
+Calm Nature
+- Trick Room
+- Psychic
+- Expanding Force
+- Thunderbolt
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 29 HP / 1 Atk / 2 Def / 2 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Tailwind
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+EVs: 7 HP / 32 Def / 20 SpA / 7 Spe
+Modest Nature
+- Hyper Voice
+- Moonblast
+- Quick Attack
+- Mystical Fire
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-83 ===
+
+Kingambit @ Focus Sash
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 25 Atk / 9 Def
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 30 Atk / 4 Def / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Rock Slide
+- Protect
+- Earthquake
+
+Meganium @ Meganiumite
+Ability: Overgrow
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Solar Beam
+- Weather Ball
+- Protect
+- Dazzling Gleam
+
+Whimsicott @ Occa Berry
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Encore
+- Protect
+
+Glimmora @ Expert Belt
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Power Gem
+- Earth Power
+- Sludge Bomb
+- Spiky Shield
+
+Indeedee @ Choice Scarf
+Ability: Psychic Surge
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Expanding Force
+- Hyper Voice
+- Shadow Ball
+- Mystical Fire
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-84 ===
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Swords Dance
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 14 HP / 20 SpA / 2 SpD / 30 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Tailwind
+- Flamethrower
+
+Basculegion @ Focus Sash
+Ability: Adaptability
+Level: 50
+EVs: 1 HP / 20 Atk / 13 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Protect
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Fake Out
+- Protect
+- Dire Claw
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 28 HP / 14 Def / 3 SpA / 21 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Ancient Power
+
+Whimsicott @ Occa Berry
+Ability: Prankster
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Encore
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-85 ===
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Power Gem
+- Earth Power
+- Flamethrower
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 16 HP / 20 Atk / 30 Spe
+Adamant Nature
+- Close Combat
+- Poison Jab
+- Protect
+- Fake Out
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Leech Life
+- Sucker Punch
+- Protect
+- Iron Head
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Jolly Nature
+- Fake Out
+- Volt Tackle
+- Feint
+- Volt Switch
+
+Basculegion-F @ Focus Sash
+Ability: Swift Swim
+Level: 50
+EVs: 4 HP / 12 Def / 30 SpA / 1 SpD / 19 Spe
+Modest Nature
+- Shadow Ball
+- Muddy Water
+- Ice Beam
+- Protect
+
+Pelipper @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Hurricane
+- Weather Ball
+- Tailwind
+- Helping Hand
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-86 ===
+
+Gardevoir @ Gardevoirite
+Ability: Telepathy
+Level: 50
+EVs: 1 HP / 25 SpA / 30 Spe
+Modest Nature
+- Hyper Voice
+- Protect
+- Imprison
+- Thunderbolt
+
+Indeedee-F @ Rocky Helmet
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Follow Me
+- Protect
+- Trick Room
+- Psychic
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 4 HP / 30 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Gunk Shot
+- Fake Out
+
+Armarouge @ Focus Sash
+Ability: Flash Fire
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Expanding Force
+- Armor Cannon
+- Aura Sphere
+- Protect
+
+Kommo-o @ Life Orb
+Ability: Soundproof
+Level: 50
+EVs: 27 HP / 32 SpA / 7 Spe
+Modest Nature
+- Clanging Scales
+- Protect
+- Aura Sphere
+- Vacuum Wave
+
+Blastoise @ Blastoisinite
+Ability: Torrent
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Water Spout
+- Shell Smash
+- Protect
+- Aura Sphere
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-87 ===
+
+Rillaboom @ Sitrus Berry
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 4 Def / 30 SpD
+Sassy Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Milotic @ Leftovers
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 17 Def / 8 SpA / 5 SpD / 4 Spe
+Calm Nature
+- Protect
+- Ice Beam
+- Recover
+- Scald
+
+Incineroar @ White Herb
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 25 Atk / 5 Def / 4 SpD
+Brave Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Darkest Lariat
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Substitute
+
+Sneasler @ Focus Sash
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Fake Out
+- Protect
+- Throat Chop
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 24 SpA / 9 SpD / 32 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Draco Meteor
+- Tailwind
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-88 ===
+
+Rillaboom @ Life Orb
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 25 Atk / 9 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- U-turn
+
+Politoed @ Choice Scarf
+Ability: Drizzle
+Level: 50
+EVs: 7 HP / 32 SpA / 27 Spe
+Modest Nature
+- Ice Beam
+- Weather Ball
+- Muddy Water
+- Icy Wind
+
+Blastoise @ Blastoisinite
+Ability: Rain Dish
+Level: 50
+EVs: 31 HP / 1 Atk / 32 SpA / 2 SpD
+Quiet Nature
+- Water Spout
+- Protect
+- Fake Out
+- Shell Smash
+
+Sinistcha @ Colbur Berry
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Bold Nature
+- Matcha Gotcha
+- Rage Powder
+- Protect
+- Life Dew
+
+Incineroar @ White Herb
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Sassy Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Protect
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 32 HP / 1 SpA / 26 SpD / 7 Spe
+Modest Nature
+- Shadow Ball
+- Protect
+- Sludge Bomb
+- Perish Song
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-89 ===
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 19 Def / 15 SpD
+Careful Nature
+- Light Screen
+- Reflect
+- Parting Shot
+- Spirit Break
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 30 HP / 31 Def / 1 SpA / 4 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Overheat
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 8 Def / 1 SpA / 25 SpD
+Calm Nature
+- Electro Shot
+- Protect
+- Flash Cannon
+- Dragon Pulse
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 1 Def / 1 SpD / 32 Spe
+Jolly Nature
+- Fake Out
+- Volt Tackle
+- Feint
+- Volt Switch
+
+Basculegion-F @ Focus Sash
+Ability: Swift Swim
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Shadow Ball
+- Muddy Water
+- Ice Beam
+- Protect
+
+Pelipper @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 31 HP / 1 Def / 15 SpA / 9 SpD / 10 Spe
+Modest Nature
+- Hurricane
+- Rain Dance
+- Tailwind
+- Wide Guard
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-90 ===
+
+Salamence @ Salamencite
+Ability: Moxie
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Hyper Voice
+- Draco Meteor
+- Tailwind
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 9 HP / 32 Atk / 2 SpD / 23 Spe
+Adamant Nature
+- Rock Slide
+- Protect
+- Knock Off
+- Dragon Dance
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 15 Atk / 2 Def / 13 SpD / 4 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- U-turn
+- High Horsepower
+
+Volcarona @ Rocky Helmet
+Ability: Flame Body
+Level: 50
+EVs: 21 HP / 15 Def / 5 SpA / 1 SpD / 24 Spe
+Modest Nature
+- Rage Powder
+- Struggle Bug
+- Bug Buzz
+- Giga Drain
+
+Excadrill @ Focus Sash
+Ability: Sand Rush
+Level: 50
+EVs: 32 Atk / 1 Def / 1 SpD / 32 Spe
+Adamant Nature
+- Protect
+- Iron Head
+- High Horsepower
+- Rock Slide
+
+Milotic @ Leftovers
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 10 Def / 17 SpA / 5 SpD / 2 Spe
+Calm Nature
+- Muddy Water
+- Coil
+- Scald
+- Ice Beam
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-91 ===
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 25 Atk / 8 Def / 1 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Iron Head
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Moonblast
+- Draining Kiss
+- Calm Mind
+
+Volcarona @ Rocky Helmet
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 31 Def / 3 Spe
+Timid Nature
+- Rage Powder
+- Heat Wave
+- Protect
+- Bug Buzz
+
+Drampa @ Expert Belt
+Ability: Cloud Nine
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Dragon Pulse
+- Flamethrower
+- Protect
+- Thunderbolt
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Tailwind
+
+Palafin @ Mystic Water
+Ability: Zero to Hero
+Level: 50
+EVs: 5 HP / 32 Atk / 29 Spe
+Adamant Nature
+- Protect
+- Close Combat
+- Jet Punch
+- Wave Crash
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-92 ===
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 11 Def / 23 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Rillaboom @ Sitrus Berry
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 3 Atk / 1 Def / 30 SpD
+Sassy Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Incineroar @ Chople Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 30 SpD / 4 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+Gholdengo @ Life Orb
+Ability: Good as Gold
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Protect
+- Nasty Plot
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Hyper Voice
+- Tailwind
+- Draco Meteor
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 28 HP / 14 Def / 15 SpA / 9 Spe
+Modest Nature
+- Protect
+- Moonblast
+- Light of Ruin
+- Dazzling Gleam
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-93 ===
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 30 HP / 31 Def / 1 SpA / 4 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Hurricane
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 16 Def / 1 SpA / 5 SpD / 12 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Encore
+- Protect
+
+Glimmora @ Life Orb
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Modest Nature
+- Power Gem
+- Earth Power
+- Sludge Bomb
+- Spiky Shield
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Stomping Tantrum
+- Earthquake
+- Rock Slide
+
+Basculegion @ Colbur Berry
+Ability: Adaptability
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Flip Turn
+- Wave Crash
+
+Indeedee @ Sitrus Berry
+Ability: Psychic Surge
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Expanding Force
+- Trick Room
+- Protect
+- Hyper Voice
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-94 ===
+
+Tyranitar @ Life Orb
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 20 Atk / 10 Def / 4 Spe
+Adamant Nature
+- Rock Slide
+- Knock Off
+- Ice Punch
+- Protect
+
+Gardevoir @ Gardevoirite
+Ability: Telepathy
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Hyper Voice
+- Protect
+- Expanding Force
+- Thunderbolt
+
+Pyroar @ Pyroarite
+Ability: Rivalry
+Level: 50
+EVs: 4 HP / 1 Def / 29 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Overheat
+- Solar Beam
+
+Talonflame @ Sharp Beak
+Ability: Gale Wings
+Level: 50
+EVs: 6 HP / 32 Atk / 1 Def / 27 Spe
+Jolly Nature
+- Tailwind
+- Protect
+- Brave Bird
+- Dual Wingbeat
+
+Indeedee-F @ Sitrus Berry
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 2 SpA / 32 SpD
+Sassy Nature
+- Follow Me
+- Psychic
+- Trick Room
+- Helping Hand
+
+Kommo-o @ Leftovers
+Ability: Soundproof
+Level: 50
+EVs: 13 HP / 1 Def / 20 SpA / 1 SpD / 31 Spe
+Modest Nature
+- Clanging Scales
+- Protect
+- Aura Sphere
+- Body Press
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-95 ===
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Pulse
+- Protect
+- Heat Wave
+- Tailwind
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 28 HP / 11 Def / 5 SpA / 22 Spe
+Modest Nature
+- Protect
+- Dazzling Gleam
+- Moonblast
+- Calm Mind
+
+Sneasler @ Focus Sash
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Rock Tomb
+- Dire Claw
+- Fake Out
+
+Delphox @ Delphoxite
+Ability: Blaze
+Level: 50
+EVs: 10 HP / 9 Def / 15 SpA / 32 Spe
+Timid Nature
+- Protect
+- Heat Wave
+- Nasty Plot
+- Psychic
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 30 HP / 13 Def / 21 SpD / 2 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Darkest Lariat
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 1 HP / 20 Atk / 13 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Liquidation
+- Flip Turn
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-96 ===
+
+Rillaboom @ Occa Berry
+Ability: Grassy Surge
+Level: 50
+EVs: 24 HP / 32 Atk / 2 SpD / 8 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Maushold @ Wide Lens
+Ability: Friend Guard
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Follow Me
+- Helping Hand
+- Encore
+- Population Bomb
+
+Scrafty @ Scraftinite
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 10 Atk / 5 Def / 19 SpD
+Careful Nature
+- Knock Off
+- Close Combat
+- Protect
+- Fake Out
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 32 HP / 16 Def / 16 SpA / 2 SpD
+Modest Nature
+- Protect
+- Dazzling Gleam
+- Calm Mind
+- Light of Ruin
+
+Gallade @ Galladite
+Ability: Sharpness
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Psycho Cut
+- Close Combat
+- Wide Guard
+- Rock Slide
+
+Torkoal @ Charcoal
+Ability: Drought
+Level: 50
+EVs: 32 HP / 1 Def / 32 SpA / 1 SpD
+Quiet Nature
+- Eruption
+- Weather Ball
+- Protect
+- Yawn
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-97 ===
+
+Sinistcha @ Colbur Berry
+Ability: Hospitality
+Level: 50
+EVs: 31 HP / 4 Def / 31 SpD
+Sassy Nature
+- Matcha Gotcha
+- Rage Powder
+- Life Dew
+- Trick Room
+
+Raichu @ Focus Sash
+Ability: Lightning Rod
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Fake Out
+- Thunderbolt
+- Encore
+- Charm
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 25 HP / 7 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Dual Wingbeat
+
+Meganium @ Meganiumite
+Ability: Overgrow
+Level: 50
+EVs: 21 HP / 28 SpA / 17 Spe
+Modest Nature
+- Solar Beam
+- Weather Ball
+- Protect
+- Dazzling Gleam
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 17 HP / 17 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Protect
+- Knock Off
+- Dragon Dance
+
+Torkoal @ Charcoal
+Ability: Drought
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Eruption
+- Protect
+- Earth Power
+- Helping Hand
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-98 ===
+
+Aerodactyl @ Aerodactylite
+Ability: Unnerve
+Level: 50
+EVs: 16 HP / 18 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Dual Wingbeat
+- Tailwind
+- Wide Guard
+
+Hawlucha @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Brave Bird
+- Close Combat
+- Protect
+- Cross Chop
+
+Toxicroak @ Leftovers
+Ability: Poison Touch
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Adamant Nature
+- Fake Out
+- Throat Chop
+- Feint
+- Sucker Punch
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+Alakazam @ Alakazite
+Ability: Inner Focus
+Level: 50
+EVs: 12 HP / 22 SpA / 32 Spe
+Timid Nature
+- Expanding Force
+- Protect
+- Dazzling Gleam
+- Focus Blast
+
+Mawile @ Mawilite
+Ability: Hyper Cutter
+Level: 50
+EVs: 16 HP / 32 Atk / 5 Def / 13 SpD
+Brave Nature
+- Play Rough
+- Sucker Punch
+- Rock Slide
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-99 ===
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Encore
+- Protect
+
+Hippowdon @ Sitrus Berry
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 6 Def / 28 SpD
+Careful Nature
+- Protect
+- High Horsepower
+- Stone Edge
+- Yawn
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Flip Turn
+
+Incineroar @ Leftovers
+Ability: Intimidate
+Level: 50
+EVs: 31 HP / 15 Def / 20 SpD
+Sassy Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+Pyroar @ Pyroarite
+Ability: Rivalry
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Overheat
+- Scorching Sands
+
+Klefki @ Chesto Berry
+Ability: Prankster
+Level: 50
+EVs: 29 HP / 32 SpA / 5 SpD
+Modest Nature
+- Rest
+- Light Screen
+- Protect
+- Dazzling Gleam
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-100 ===
+
+Scovillain @ Scovillainite
+Ability: Moody
+Level: 50
+EVs: 32 HP / 15 Def / 19 SpD
+Bold Nature
+- Rage Powder
+- Protect
+- Overheat
+- Giga Drain
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Dragon Claw
+- Stomping Tantrum
+- Rock Slide
+- Dragon Tail
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Dire Claw
+- Fake Out
+
+Basculegion @ Colbur Berry
+Ability: Adaptability
+Level: 50
+EVs: 4 HP / 18 Atk / 17 Def / 6 SpD / 21 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Protect
+- Flip Turn
+
+Kingambit @ Black Glasses
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 25 Atk / 9 Def
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Swords Dance
+- Iron Head
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-101 ===
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 18 Atk / 28 Def / 20 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Flip Turn
+
+Volcarona @ Charti Berry
+Ability: Flame Body
+Level: 50
+EVs: 16 HP / 27 Def / 23 Spe
+Timid Nature
+- Struggle Bug
+- Giga Drain
+- Rage Powder
+- Heat Wave
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Protect
+- Hyper Voice
+- Draco Meteor
+- Flamethrower
+
+Rillaboom @ Life Orb
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 15 Atk / 2 Def / 13 SpD / 4 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- U-turn
+- High Horsepower
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 5 HP / 30 Atk / 12 Def / 19 Spe
+Adamant Nature
+- Close Combat
+- Rock Slide
+- Protect
+- Gunk Shot
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-102 ===
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Protect
+- Hyper Voice
+- Tailwind
+- Draco Meteor
+
+Excadrill @ Focus Sash
+Ability: Sand Rush
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Protect
+- Iron Head
+- High Horsepower
+- Rock Slide
+
+Audino @ Bright Powder
+Ability: Healer
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Trick Room
+- Heal Pulse
+- Simple Beam
+- Hyper Voice
+
+Malamar @ Malamarite
+Ability: Contrary
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Sassy Nature
+- Superpower
+- Psych Up
+- Rest
+- Protect
+
+Zoroark-Hisui @ Choice Scarf
+Ability: Illusion
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Hasty Nature
+- Shadow Ball
+- Icy Wind
+- Bitter Malice
+- Snarl
+
+Overqwil @ Leftovers
+Ability: Swift Swim
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Relaxed Nature
+- Toxic
+- Protect
+- Minimize
+- Throat Chop
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-103 ===
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 31 HP / 20 Def / 15 SpD
+Bold Nature
+- Trick Room
+- Thunderbolt
+- Imprison
+- Helping Hand
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Dire Claw
+- Coaching
+- Protect
+
+Altaria @ Haban Berry
+Ability: Cloud Nine
+Level: 50
+EVs: 32 HP / 20 Def / 14 SpD
+Lax Nature
+- Will-O-Wisp
+- Ice Beam
+- Brave Bird
+- Roost
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 20 Atk / 3 Def / 10 SpD / 1 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- U-turn
+
+Primarina @ Life Orb
+Ability: Liquid Voice
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Protect
+- Hyper Voice
+- Moonblast
+- Ice Beam
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 10 HP / 24 SpA / 32 Spe
+Timid Nature
+- Shadow Ball
+- Protect
+- Disable
+- Sludge Bomb
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-104 ===
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Swords Dance
+- Low Kick
+
+Volcarona @ Leftovers
+Ability: Flame Body
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Protect
+- Fire Blast
+- Struggle Bug
+- Overheat
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 25 HP / 32 Atk / 9 SpD
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 32 HP / 4 Def / 10 SpA / 8 SpD / 12 Spe
+Modest Nature
+- Shadow Ball
+- Protect
+- Perish Song
+- Hex
+
+Baxcalibur @ Baxcalibrite
+Ability: Thermal Exchange
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Protect
+- Glaive Rush
+- Swords Dance
+- Ice Shard
+
+Maushold @ Chople Berry
+Ability: Friend Guard
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Jolly Nature
+- Follow Me
+- Taunt
+- Protect
+- Population Bomb
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-105 ===
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 2 SpA / 32 SpD
+Calm Nature
+- Electro Shot
+- Protect
+- Flash Cannon
+- Dragon Pulse
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dragon Pulse
+- Protect
+- Heat Wave
+- Flamethrower
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Nasty Plot
+
+Swampert @ Swampertite
+Ability: Torrent
+Level: 50
+EVs: 19 HP / 32 Atk / 15 Spe
+Adamant Nature
+- Protect
+- Wave Crash
+- High Horsepower
+- Ice Punch
+
+Vanilluxe @ Never-Melt Ice
+Ability: Snow Warning
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Aurora Veil
+- Freeze-Dry
+- Sheer Cold
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Jolly Nature
+- Close Combat
+- Dire Claw
+- Fake Out
+- Rock Slide
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-106 ===
+
+Milotic @ Leftovers
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 12 Def / 10 SpA / 12 Spe
+Modest Nature
+- Coil
+- Ice Beam
+- Protect
+- Icy Wind
+
+Rillaboom @ Life Orb
+Ability: Grassy Surge
+Level: 50
+EVs: 17 HP / 31 Atk / 10 SpD / 8 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 31 HP / 15 Def / 20 SpD
+Sassy Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Darkest Lariat
+
+Goodra @ Haban Berry
+Ability: Sap Sipper
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Blizzard
+- Thunderbolt
+- Hydro Pump
+- Acid Armor
+
+Skarmory @ Skarmorite
+Ability: Sturdy
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Iron Head
+- Protect
+- Brave Bird
+- Swords Dance
+
+Aegislash @ Focus Sash
+Ability: Stance Change
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Close Combat
+- Shadow Sneak
+- Iron Defense
+- Psycho Cut
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-107 ===
+
+Pelipper @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 10 Def / 17 SpA / 7 SpD
+Bold Nature
+- Hurricane
+- Tailwind
+- Wide Guard
+- Weather Ball
+
+Mawile @ Mawilite
+Ability: Hyper Cutter
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Play Rough
+- Iron Head
+- Protect
+- Sucker Punch
+
+Swampert @ Swampertite
+Ability: Torrent
+Level: 50
+EVs: 14 HP / 30 Atk / 22 Spe
+Adamant Nature
+- Protect
+- Wave Crash
+- High Horsepower
+- Ice Punch
+
+Politoed @ Damp Rock
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Protect
+- Rain Dance
+- Perish Song
+- Blizzard
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 30 HP / 1 Def / 6 SpA / 29 SpD
+Modest Nature
+- Electro Shot
+- Protect
+- Dragon Pulse
+- Snarl
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 50
+EVs: 31 HP / 20 Def / 15 SpD
+Sassy Nature
+- Light Screen
+- Reflect
+- Parting Shot
+- Spirit Break
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-108 ===
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Low Kick
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Moonblast
+- Light of Ruin
+- Dazzling Gleam
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 20 HP / 22 Def / 11 SpA / 13 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Ancient Power
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 31 HP / 15 Def / 20 SpD
+Sassy Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Protect
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Charm
+- Protect
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 21 HP / 20 SpA / 2 SpD / 23 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Tailwind
+- Draco Meteor
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-109 ===
+
+Pelipper @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 1 Def / 5 SpA / 17 SpD / 11 Spe
+Modest Nature
+- Hurricane
+- Weather Ball
+- Rain Dance
+- Wide Guard
+
+Vivillon @ Focus Sash
+Ability: Compound Eyes
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Sleep Powder
+- Protect
+- Hurricane
+- Tailwind
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Electro Shot
+- Protect
+- Aura Sphere
+- Snarl
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 30 HP / 4 Def / 32 Spe
+Naive Nature
+- Fake Out
+- Volt Tackle
+- Volt Switch
+- Reflect
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 31 HP / 30 Atk / 4 SpD / 1 Spe
+Adamant Nature
+- Leech Life
+- Protect
+- Iron Head
+- Aqua Jet
+
+Basculegion-F @ Life Orb
+Ability: Swift Swim
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Shadow Ball
+- Muddy Water
+- Ice Beam
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-110 ===
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 31 HP / 21 Def / 14 SpD
+Bold Nature
+- Trick Room
+- Expanding Force
+- Protect
+- Hyper Voice
+
+Pelipper @ Focus Sash
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Hurricane
+- Wide Guard
+- Weather Ball
+- Helping Hand
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 8 Def / 1 SpA / 25 SpD
+Calm Nature
+- Electro Shot
+- Protect
+- Snarl
+- Flash Cannon
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Leech Life
+- Protect
+- Rock Slide
+- Sucker Punch
+
+Basculegion-F @ Life Orb
+Ability: Swift Swim
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Modest Nature
+- Shadow Ball
+- Muddy Water
+- Ice Beam
+- Protect
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 1 Def / 1 SpD / 32 Spe
+Jolly Nature
+- Fake Out
+- Volt Tackle
+- Feint
+- Light Screen
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-111 ===
+
+Incineroar @ Passho Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Sassy Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 10 HP / 25 Def / 16 SpA / 15 Spe
+Modest Nature
+- Protect
+- Draining Kiss
+- Moonblast
+- Calm Mind
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Swords Dance
+
+Rillaboom @ Occa Berry
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 9 Atk / 1 Def / 23 SpD / 1 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Protect
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 24 SpA / 9 SpD / 32 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Tailwind
+- Flamethrower
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 6 HP / 26 Atk / 4 Def / 15 SpD / 15 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Flip Turn
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-112 ===
+
+Basculegion @ Focus Sash
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Flip Turn
+
+Indeedee @ Choice Scarf
+Ability: Psychic Surge
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Expanding Force
+- Dazzling Gleam
+- Mystical Fire
+- Hyper Voice
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 32 HP / 29 Def / 5 SpA
+Modest Nature
+- Protect
+- Calm Mind
+- Dazzling Gleam
+- Moonblast
+
+Delphox @ Delphoxite
+Ability: Blaze
+Level: 50
+EVs: 4 HP / 30 SpA / 32 Spe
+Timid Nature
+- Protect
+- Heat Wave
+- Nasty Plot
+- Psychic
+
+Garchomp @ Sitrus Berry
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Dragon Claw
+- Rock Slide
+- Stomping Tantrum
+- Earthquake
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-113 ===
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 14 HP / 28 Def / 11 SpA / 13 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Heliolisk @ Choice Scarf
+Ability: Solar Power
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Hyper Voice
+- Electroweb
+- Dark Pulse
+- Volt Switch
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Quick Guard
+- Protect
+
+Gengar @ Focus Sash
+Ability: Cursed Body
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Timid Nature
+- Trick Room
+- Imprison
+- Destiny Bond
+- Shadow Ball
+
+Pelipper @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Hurricane
+- Helping Hand
+- Weather Ball
+- Wide Guard
+
+Indeedee-F @ Colbur Berry
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 1 SpA / 1 SpD
+Relaxed Nature
+- Follow Me
+- Psychic
+- Helping Hand
+- Imprison
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-114 ===
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 19 HP / 32 Atk / 15 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Swords Dance
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Fake Out
+- Poison Jab
+- Throat Chop
+
+Overqwil @ Leftovers
+Ability: Poison Point
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Relaxed Nature
+- Barb Barrage
+- Throat Chop
+- Minimize
+- Swords Dance
+
+Dragapult @ Focus Sash
+Ability: Clear Body
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Disable
+- Will-O-Wisp
+- Curse
+- U-turn
+
+Audino @ Mental Herb
+Ability: Healer
+Level: 50
+EVs: 32 HP / 9 Def / 25 SpD
+Sassy Nature
+- Trick Room
+- Heal Pulse
+- Simple Beam
+- Hyper Voice
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-115 ===
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Protect
+- Knock Off
+- Ice Punch
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 21 HP / 20 SpA / 2 SpD / 23 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Tailwind
+- Flamethrower
+
+Sinistcha @ Colbur Berry
+Ability: Hospitality
+Level: 50
+EVs: 29 HP / 14 Def / 23 SpD
+Bold Nature
+- Matcha Gotcha
+- Rage Powder
+- Protect
+- Trick Room
+
+Milotic @ Sitrus Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 17 Def / 8 SpA / 5 SpD / 4 Spe
+Calm Nature
+- Hypnosis
+- Scald
+- Ice Beam
+- Coil
+
+Excadrill @ Focus Sash
+Ability: Sand Rush
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Protect
+- Iron Head
+- High Horsepower
+- Swords Dance
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Make It Rain
+- Shadow Ball
+- Power Gem
+- Psychic
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-116 ===
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 16 HP / 18 Def / 6 SpA / 26 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Hurricane
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 25 Atk / 7 Def / 1 SpD / 1 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 28 HP / 14 Def / 15 SpA / 9 Spe
+Modest Nature
+- Protect
+- Calm Mind
+- Light of Ruin
+- Moonblast
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 13 HP / 1 SpA / 28 SpD / 24 Spe
+Hasty Nature
+- Protect
+- Hyper Voice
+- Draco Meteor
+- Tailwind
+
+Basculegion @ Life Orb
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Protect
+
+Garchomp @ Sitrus Berry
+Ability: Rough Skin
+Level: 50
+EVs: 10 HP / 20 Atk / 9 Def / 27 Spe
+Adamant Nature
+- Dragon Claw
+- Protect
+- Rock Slide
+- Dragon Tail
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-117 ===
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 15 Def / 19 SpD
+Impish Nature
+- Light Screen
+- Reflect
+- Parting Shot
+- Spirit Break
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 1 SpD / 1 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Swords Dance
+- Iron Head
+
+Sneasler @ White Herb
+Ability: Poison Touch
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Adamant Nature
+- Close Combat
+- Acrobatics
+- Dire Claw
+- Poison Jab
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Ancient Power
+
+Indeedee @ Focus Sash
+Ability: Psychic Surge
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Expanding Force
+- Trick
+- Mystical Fire
+- Trick Room
+
+Tyranitar @ Shuca Berry
+Ability: Sand Stream
+Level: 50
+EVs: 30 HP / 22 Atk / 10 Def / 4 Spe
+Adamant Nature
+- Rock Slide
+- Knock Off
+- Low Kick
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-118 ===
+
+Drampa @ White Herb
+Ability: Cloud Nine
+Level: 50
+EVs: 32 HP / 1 Def / 32 SpA / 1 SpD
+Modest Nature
+- Dragon Pulse
+- Thunderbolt
+- Protect
+- Earth Power
+
+Indeedee-F @ Rocky Helmet
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Follow Me
+- Helping Hand
+- Terrain Pulse
+- Trick Room
+
+Blastoise @ Blastoisinite
+Ability: Torrent
+Level: 50
+EVs: 31 HP / 3 Def / 32 SpA
+Quiet Nature
+- Water Spout
+- Terrain Pulse
+- Aura Sphere
+- Dark Pulse
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 25 Atk / 2 Def / 6 SpD / 1 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Iron Head
+
+Gengar @ Focus Sash
+Ability: Cursed Body
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Trick Room
+- Sludge Bomb
+- Icy Wind
+- Taunt
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 24 Atk / 8 Def / 32 Spe
+Jolly Nature
+- Psychic Fangs
+- Ice Punch
+- Protect
+- Stomping Tantrum
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-119 ===
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 29 HP / 1 Atk / 4 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Dual Wingbeat
+
+Arcanine-Hisui @ Focus Sash
+Ability: Rock Head
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Flare Blitz
+- Protect
+- Head Smash
+- Rock Slide
+
+Primarina @ Leftovers
+Ability: Liquid Voice
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Protect
+- Hyper Voice
+- Moonblast
+- Calm Mind
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 16 HP / 22 Def / 28 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Gholdengo @ Life Orb
+Ability: Good as Gold
+Level: 50
+EVs: 17 HP / 17 SpA / 32 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Protect
+- Nasty Plot
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-120 ===
+
+Milotic @ Leftovers
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 27 Def / 5 SpD / 2 Spe
+Calm Nature
+- Muddy Water
+- Ice Beam
+- Helping Hand
+- Icy Wind
+
+Clefable @ Clefablite
+Ability: Unaware
+Level: 50
+EVs: 32 HP / 14 Def / 9 SpA / 1 SpD / 10 Spe
+Modest Nature
+- Moonblast
+- Helping Hand
+- Follow Me
+- Stored Power
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 25 HP / 11 Def / 30 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Gholdengo @ Life Orb
+Ability: Good as Gold
+Level: 50
+EVs: 17 HP / 17 SpA / 32 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Protect
+- Nasty Plot
+
+Volcarona @ Grassy Seed
+Ability: Flame Body
+Level: 50
+EVs: 16 HP / 15 Def / 5 SpA / 30 Spe
+Timid Nature
+- Struggle Bug
+- Rage Powder
+- Overheat
+- Tailwind
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-121 ===
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Protect
+- Earthquake
+- Stomping Tantrum
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- U-turn
+
+Sneasler @ White Herb
+Ability: Poison Touch
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Rock Slide
+- Fake Out
+- Quick Guard
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Modest Nature
+- Dragon Pulse
+- Protect
+- Heat Wave
+- Thunderbolt
+
+Basculegion @ Colbur Berry
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Protect
+- Flip Turn
+
+Primarina @ Sitrus Berry
+Ability: Liquid Voice
+Level: 50
+EVs: 21 HP / 18 Def / 4 SpA / 23 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Moonblast
+- Calm Mind
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-122 ===
+
+Houndstone @ Life Orb
+Ability: Sand Rush
+Level: 50
+EVs: 32 HP / 5 Atk / 1 SpD / 28 Spe
+Adamant Nature
+- Last Respects
+- Ally Switch
+- Protect
+- Stomping Tantrum
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Power Gem
+- Earth Power
+- Flamethrower
+
+Tsareena @ Choice Scarf
+Ability: Queenly Majesty
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Triple Axel
+- Power Whip
+- Low Kick
+- Zen Headbutt
+
+Kleavor @ Focus Sash
+Ability: Sharpness
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Stone Axe
+- X-Scissor
+- Protect
+- Feint
+
+Whimsicott @ Babiri Berry
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Sunny Day
+- Protect
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 9 HP / 32 Atk / 25 Spe
+Jolly Nature
+- Psychic Fangs
+- Protect
+- Stomping Tantrum
+- Bullet Punch
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-123 ===
+
+Kingambit @ Occa Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 25 Atk / 3 Def / 6 SpD
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Iron Head
+
+Farigiraf @ Colbur Berry
+Ability: Armor Tail
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Trick Room
+- Expanding Force
+- Psychic Noise
+- Protect
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 25 Atk / 5 Def / 3 SpD / 1 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- U-turn
+- Wood Hammer
+
+Incineroar @ Chople Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Snarl
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 11 Def / 23 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Sylveon @ Life Orb
+Ability: Pixilate
+Level: 50
+EVs: 13 HP / 1 Atk / 32 Def / 20 SpA
+Quiet Nature
+- Hyper Voice
+- Quick Attack
+- Detect
+- Moonblast
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-124 ===
+
+Incineroar @ Chople Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 30 SpD / 4 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Darkest Lariat
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 18 HP / 32 Atk / 2 Def / 6 SpD / 8 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+Blastoise @ Blastoisinite
+Ability: Rain Dish
+Level: 50
+EVs: 8 HP / 32 SpA / 26 Spe
+Modest Nature
+- Water Spout
+- Protect
+- Fake Out
+- Aura Sphere
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+EVs: 17 HP / 28 Def / 21 SpA
+Quiet Nature
+- Hyper Voice
+- Quick Attack
+- Protect
+- Moonblast
+
+Rotom-Heat @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Overheat
+- Volt Switch
+- Thunderbolt
+- Electroweb
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 25 Atk / 8 Def / 1 SpD
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Low Kick
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-125 ===
+
+Gholdengo @ Life Orb
+Ability: Good as Gold
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Protect
+- Nasty Plot
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 24 SpA / 9 SpD / 32 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Flamethrower
+- Draco Meteor
+
+Arcanine-Hisui @ Choice Scarf
+Ability: Rock Head
+Level: 50
+EVs: 1 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Flare Blitz
+- Head Smash
+- Extreme Speed
+- Rock Slide
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Houndstone @ Spell Tag
+Ability: Fluffy
+Level: 50
+EVs: 2 HP / 29 Atk / 7 Def / 28 Spe
+Adamant Nature
+- Last Respects
+- Yawn
+- Protect
+- Ally Switch
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 16 HP / 18 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Roost
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-126 ===
+
+Venusaur @ Focus Sash
+Ability: Chlorophyll
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Sludge Bomb
+- Protect
+- Energy Ball
+- Sleep Powder
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 1 Def / 1 SpA / 29 SpD / 3 Spe
+Bold Nature
+- Electro Shot
+- Protect
+- Flash Cannon
+- Dragon Pulse
+
+Torkoal @ Charcoal
+Ability: Drought
+Level: 50
+EVs: 32 HP / 28 SpA / 6 Spe
+Modest Nature
+- Eruption
+- Helping Hand
+- Weather Ball
+- Protect
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Power Gem
+- Earth Power
+- Dragon Pulse
+
+Farigiraf @ Colbur Berry
+Ability: Armor Tail
+Level: 50
+EVs: 31 HP / 15 Def / 20 SpD
+Calm Nature
+- Trick Room
+- Protect
+- Thunderbolt
+- Expanding Force
+
+Sylveon @ Fairy Feather
+Ability: Pixilate
+Level: 50
+EVs: 13 HP / 22 Def / 13 SpA / 3 SpD / 15 Spe
+Modest Nature
+- Hyper Voice
+- Moonblast
+- Protect
+- Calm Mind
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-127 ===
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Rock Slide
+- Gunk Shot
+- Dire Claw
+
+Hippowdon @ Leftovers
+Ability: Sand Stream
+Level: 50
+EVs: 2 HP / 32 Def / 32 SpD
+Careful Nature
+- Protect
+- High Horsepower
+- Fissure
+- Earthquake
+
+Pyroar @ Pyroarite
+Ability: Rivalry
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Overheat
+- Snarl
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Iron Head
+
+Whimsicott @ Occa Berry
+Ability: Prankster
+Level: 50
+EVs: 26 SpA / 21 SpD / 19 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Sunny Day
+- Encore
+
+Rotom-Heat @ Passho Berry
+Ability: Levitate
+Level: 50
+EVs: 32 HP / 3 Def / 21 SpA / 4 SpD / 6 Spe
+Modest Nature
+- Overheat
+- Volt Switch
+- Will-O-Wisp
+- Discharge
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-128 ===
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 30 HP / 1 Atk / 9 Def / 20 SpD / 6 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Fake Out
+- Protect
+
+Archaludon @ Choice Scarf
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 1 Def / 1 SpA / 21 SpD / 11 Spe
+Calm Nature
+- Electro Shot
+- Snarl
+- Dragon Pulse
+- Draco Meteor
+
+Camerupt @ Cameruptite
+Ability: Magma Armor
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Earth Power
+- Protect
+- Heat Wave
+- Ancient Power
+
+Rillaboom @ Life Orb
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 15 Atk / 19 SpD
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 22 HP / 14 Def / 7 SpD / 23 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Encore
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-129 ===
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 32 HP / 26 SpD / 8 Spe
+Modest Nature
+- Shadow Ball
+- Protect
+- Sludge Bomb
+- Icy Wind
+
+Dragapult @ Focus Sash
+Ability: Infiltrator
+Level: 50
+EVs: 30 HP / 9 Def / 1 SpD / 26 Spe
+Naive Nature
+- Protect
+- Light Screen
+- Draco Meteor
+- Phantom Force
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 9 Atk / 1 Def / 23 SpD / 1 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- U-turn
+- Protect
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Protect
+
+Annihilape @ Choice Scarf
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Close Combat
+- Gunk Shot
+- Rock Slide
+- Stone Edge
+
+Politoed @ Life Orb
+Ability: Drizzle
+Level: 50
+EVs: 31 HP / 25 Def / 10 SpD
+Relaxed Nature
+- Protect
+- Weather Ball
+- Perish Song
+- Muddy Water
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-130 ===
+
+Pelipper @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 31 HP / 1 Def / 15 SpA / 9 SpD / 10 Spe
+Modest Nature
+- Hurricane
+- Tailwind
+- Wide Guard
+- Weather Ball
+
+Gholdengo @ Life Orb
+Ability: Good as Gold
+Level: 50
+EVs: 7 HP / 5 Def / 1 SpA / 21 SpD / 32 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Protect
+- Nasty Plot
+
+Indeedee-F @ Colbur Berry
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Follow Me
+- Helping Hand
+- Protect
+- Psychic
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 1 Def / 30 SpA / 3 SpD / 32 Spe
+Modest Nature
+- Protect
+- Power Gem
+- Earth Power
+- Flamethrower
+
+Swampert @ Swampertite
+Ability: Torrent
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Protect
+- Wave Crash
+- High Horsepower
+- Ice Punch
+
+Hydrapple @ Yache Berry
+Ability: Supersweet Syrup
+Level: 50
+EVs: 31 HP / 3 Def / 32 SpD
+Bold Nature
+- Fickle Beam
+- Giga Drain
+- Nasty Plot
+- Earth Power
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-131 ===
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 20 HP / 32 Def / 1 SpA / 13 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 30 Def / 4 SpD
+Impish Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Snarl
+
+Glimmora @ Life Orb
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Modest Nature
+- Power Gem
+- Earth Power
+- Sludge Bomb
+- Spiky Shield
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Rock Slide
+- Stomping Tantrum
+- Earthquake
+
+Indeedee @ Focus Sash
+Ability: Psychic Surge
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Expanding Force
+- Hyper Voice
+- Trick Room
+- Trick
+
+Whimsicott @ Babiri Berry
+Ability: Prankster
+Level: 50
+EVs: 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Energy Ball
+- Encore
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-132 ===
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 6 HP / 28 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Earthquake
+- Rock Slide
+- Stomping Tantrum
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Low Kick
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 15 HP / 23 Atk / 28 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Roost
+
+Basculegion @ Colbur Berry
+Ability: Adaptability
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Soak
+
+Swampert @ Sitrus Berry
+Ability: Torrent
+Level: 50
+EVs: 32 HP / 20 Atk / 7 Def / 7 SpD
+Adamant Nature
+- Liquidation
+- Wave Crash
+- Protect
+- Wide Guard
+
+Typhlosion-Hisui @ Life Orb
+Ability: Frisk
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Modest Nature
+- Eruption
+- Shadow Ball
+- Heat Wave
+- Overheat
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-133 ===
+
+Gholdengo @ Life Orb
+Ability: Good as Gold
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Protect
+- Nasty Plot
+
+Blaziken @ Blazikenite
+Ability: Speed Boost
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Flare Blitz
+- Protect
+- Rock Slide
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Primarina @ Leftovers
+Ability: Liquid Voice
+Level: 50
+EVs: 21 HP / 24 Def / 14 SpA / 7 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Moonblast
+- Calm Mind
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Sassy Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Will-O-Wisp
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Encore
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-134 ===
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Protect
+- Encore
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Flip Turn
+- Wave Crash
+
+Kingambit @ Black Glasses
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Iron Head
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Hasty Nature
+- Protect
+- Hyper Voice
+- Draco Meteor
+- Tailwind
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 16 HP / 18 Def / 3 SpA / 29 Spe
+Timid Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Hurricane
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-135 ===
+
+Milotic @ Sitrus Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 17 Def / 8 SpA / 5 SpD / 4 Spe
+Calm Nature
+- Protect
+- Hypnosis
+- Recover
+- Ice Beam
+
+Politoed @ Mystic Water
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Protect
+- Rain Dance
+- Weather Ball
+- Muddy Water
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 26 HP / 14 Def / 26 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Farigiraf @ Colbur Berry
+Ability: Armor Tail
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Trick Room
+- Psychic
+- Helping Hand
+- Hyper Voice
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Fake Out
+- Grassy Glide
+- U-turn
+- High Horsepower
+
+Dragapult @ Choice Scarf
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Shadow Ball
+- Thunderbolt
+- Draco Meteor
+- Flamethrower
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-136 ===
+
+Drampa @ Expert Belt
+Ability: Cloud Nine
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Thunderbolt
+- Protect
+- Heat Wave
+- Earth Power
+
+Indeedee-F @ Colbur Berry
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Follow Me
+- Trick Room
+- Helping Hand
+- Psychic
+
+Armarouge @ Life Orb
+Ability: Flash Fire
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Modest Nature
+- Expanding Force
+- Armor Cannon
+- Wide Guard
+- Trick Room
+
+Gardevoir @ Gardevoirite
+Ability: Telepathy
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Hyper Voice
+- Protect
+- Psychic
+- Expanding Force
+
+Azumarill @ Sitrus Berry
+Ability: Huge Power
+Level: 50
+EVs: 29 HP / 32 Atk / 3 Def / 2 SpD
+Brave Nature
+- Protect
+- Perish Song
+- Play Rough
+- Belly Drum
+
+Absol @ Absolite Z
+Ability: Pressure
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Night Slash
+- Close Combat
+- Detect
+- Psycho Cut
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-137 ===
+
+Pelipper @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Hurricane
+- Weather Ball
+- Tailwind
+- Protect
+
+Scovillain @ Scovillainite
+Ability: Chlorophyll
+Level: 50
+EVs: 32 HP / 25 Def / 9 SpD
+Bold Nature
+- Rage Powder
+- Protect
+- Leech Seed
+- Giga Drain
+
+Archaludon @ Air Balloon
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 1 Def / 1 SpA / 21 SpD / 11 Spe
+Calm Nature
+- Electro Shot
+- Protect
+- Snarl
+- Flash Cannon
+
+Gengar @ Focus Sash
+Ability: Cursed Body
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Trick Room
+- Destiny Bond
+- Imprison
+- Shadow Ball
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Dragon Claw
+- Poison Jab
+- Rock Slide
+- Earthquake
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 6 Atk / 28 Spe
+Jolly Nature
+- Fake Out
+- Volt Tackle
+- Feint
+- Volt Switch
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-138 ===
+
+Pelipper @ Focus Sash
+Ability: Drizzle
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Hurricane
+- Wide Guard
+- Weather Ball
+- Surf
+
+Basculegion-F @ Spell Tag
+Ability: Swift Swim
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Modest Nature
+- Shadow Ball
+- Muddy Water
+- Ice Beam
+- Protect
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Leech Life
+- Iron Head
+- Aqua Jet
+- Rock Slide
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 1 Atk / 5 SpD / 28 Spe
+Jolly Nature
+- Fake Out
+- Volt Tackle
+- Light Screen
+- Drain Punch
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 18 HP / 5 SpA / 32 SpD / 11 Spe
+Calm Nature
+- Electro Shot
+- Protect
+- Dragon Pulse
+- Flash Cannon
+
+Farigiraf @ Colbur Berry
+Ability: Armor Tail
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpA
+Bold Nature
+- Trick Room
+- Expanding Force
+- Helping Hand
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-139 ===
+
+Basculegion-F @ Focus Sash
+Ability: Swift Swim
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Shadow Ball
+- Muddy Water
+- Ice Beam
+- Protect
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 5 Atk / 29 SpD
+Brave Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Protect
+
+Ninetales-Alola @ Never-Melt Ice
+Ability: Snow Warning
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Icy Wind
+- Aurora Veil
+- Moonblast
+- Blizzard
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 2 Def / 3 SpD / 29 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Glimmora @ Glimmoranite
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Power Gem
+- Sludge Bomb
+- Earth Power
+- Spiky Shield
+
+Volcarona @ Sitrus Berry
+Ability: Flame Body
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Giga Drain
+- Heat Wave
+- Overheat
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-140 ===
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 15 HP / 18 Def / 1 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Hurricane
+
+Basculegion @ Life Orb
+Ability: Adaptability
+Level: 50
+EVs: 28 Atk / 11 Def / 27 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Protect
+- Wave Crash
+
+Kingambit @ Black Glasses
+Ability: Defiant
+Level: 50
+EVs: 30 HP / 32 Atk / 1 SpD / 3 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Iron Head
+
+Whimsicott @ Occa Berry
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Encore
+- Sunny Day
+
+Aegislash @ Kasib Berry
+Ability: Stance Change
+Level: 50
+EVs: 27 HP / 32 Atk / 7 Spe
+Adamant Nature
+- Shadow Sneak
+- Wide Guard
+- Sacred Sword
+- King's Shield
+
+Glimmora @ Glimmoranite
+Ability: Toxic Debris
+Level: 50
+EVs: 32 HP / 10 SpA / 6 SpD / 18 Spe
+Modest Nature
+- Power Gem
+- Sludge Bomb
+- Earth Power
+- Spiky Shield
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-141 ===
+
+Sinistcha @ Sitrus Berry
+Ability: Hospitality
+Level: 50
+EVs: 29 HP / 14 Def / 23 SpD
+Bold Nature
+- Matcha Gotcha
+- Rage Powder
+- Trick Room
+- Protect
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 12 HP / 27 Def / 5 SpA / 22 Spe
+Modest Nature
+- Protect
+- Calm Mind
+- Dazzling Gleam
+- Moonblast
+
+Sneasler @ White Herb
+Ability: Poison Touch
+Level: 50
+EVs: 28 HP / 1 Def / 15 SpD / 22 Spe
+Adamant Nature
+- Close Combat
+- Rock Tomb
+- Protect
+- Fake Out
+
+Whimsicott @ Occa Berry
+Ability: Prankster
+Level: 50
+EVs: 8 HP / 26 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Protect
+- Charm
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 21 HP / 20 SpA / 2 SpD / 23 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Draco Meteor
+- Tailwind
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Kowtow Cleave
+- Sucker Punch
+- Swords Dance
+- Iron Head
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-142 ===
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Dragon Claw
+- Earthquake
+- Stomping Tantrum
+- Rock Slide
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 27 Atk / 2 Def / 5 SpD
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Swords Dance
+- Low Kick
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 28 HP / 24 Def / 1 SpA / 13 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Overheat
+
+Feraligatr @ Feraligite
+Ability: Sheer Force
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Jolly Nature
+- Protect
+- Double-Edge
+- Aqua Jet
+- Liquidation
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Trick Room
+- Protect
+- Psychic
+- Helping Hand
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 10 Def / 17 SpD / 7 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Protect
+- Encore
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-143 ===
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 25 Atk / 9 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+Charizard @ Charizardite Y
+Ability: Blaze
+Level: 50
+EVs: 30 HP / 30 Def / 1 SpA / 1 SpD / 4 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Substitute
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Fake Out
+- Volt Tackle
+- Volt Switch
+- Reflect
+
+Slowking-Galar @ Sitrus Berry
+Ability: Regenerator
+Level: 50
+EVs: 32 HP / 3 Def / 13 SpA / 18 SpD
+Sassy Nature
+- Trick Room
+- Protect
+- Sludge Bomb
+- Psychic
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Leech Life
+- Sucker Punch
+- Iron Head
+- Rock Slide
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 29 HP / 1 Def / 1 SpA / 19 SpD / 16 Spe
+Bold Nature
+- Electro Shot
+- Protect
+- Dragon Pulse
+- Flash Cannon
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-144 ===
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 8 HP / 4 Def / 32 SpA / 1 SpD / 21 Spe
+Timid Nature
+- Protect
+- Power Gem
+- Earth Power
+- Dragon Pulse
+
+Annihilape @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Rage Fist
+- Shadow Claw
+- Protect
+- Drain Punch
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Make It Rain
+- Shadow Ball
+- Flash Cannon
+- Power Gem
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 12 HP / 5 Def / 25 SpA / 1 SpD / 23 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+Indeedee-F @ Rocky Helmet
+Ability: Own Tempo
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Follow Me
+- Helping Hand
+- Protect
+- Psychic
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-145 ===
+
+Milotic @ Sitrus Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 2 SpA / 32 SpD
+Calm Nature
+- Recover
+- Ice Beam
+- Hypnosis
+- Scald
+
+Glimmora @ Life Orb
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Power Gem
+- Earth Power
+- Sludge Bomb
+- Spiky Shield
+
+Armarouge @ Focus Sash
+Ability: Weak Armor
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Expanding Force
+- Armor Cannon
+- Trick Room
+- Wide Guard
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Power Gem
+- Earth Power
+- Dragon Pulse
+
+Drampa @ Expert Belt
+Ability: Cloud Nine
+Level: 50
+EVs: 24 HP / 17 Def / 25 SpA
+Modest Nature
+- Dragon Pulse
+- Thunderbolt
+- Draco Meteor
+- Flamethrower
+
+Indeedee-F @ Colbur Berry
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Follow Me
+- Protect
+- Psychic
+- Helping Hand
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-146 ===
+
+Indeedee-F @ Rocky Helmet
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Follow Me
+- Protect
+- Trick Room
+- Psychic
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 29 HP / 1 Def / 1 SpA / 19 SpD / 16 Spe
+Bold Nature
+- Electro Shot
+- Protect
+- Draco Meteor
+- Flash Cannon
+
+Camerupt @ Cameruptite
+Ability: Magma Armor
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Earth Power
+- Protect
+- Heat Wave
+- Ancient Power
+
+Hatterene @ Life Orb
+Ability: Magic Bounce
+Level: 50
+EVs: 13 HP / 21 Def / 32 SpA
+Sassy Nature
+- Dazzling Gleam
+- Trick Room
+- Expanding Force
+- Magic Powder
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 31 HP / 15 Def / 20 SpD
+Sassy Nature
+- Trick Room
+- Psychic
+- Protect
+- Helping Hand
+
+Blastoise @ Blastoisinite
+Ability: Torrent
+Level: 50
+EVs: 30 HP / 32 SpA / 4 Spe
+Modest Nature
+- Water Spout
+- Dark Pulse
+- Aura Sphere
+- Terrain Pulse
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-147 ===
+
+Lopunny @ Lopunnite
+Ability: Cute Charm
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Fake Out
+- Close Combat
+- Facade
+- Mach Punch
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 31 HP / 21 Def / 14 SpD
+Bold Nature
+- Trick Room
+- Helping Hand
+- Psychic
+- Protect
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 17 HP / 17 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Protect
+- Knock Off
+- Low Kick
+
+Torkoal @ Charcoal
+Ability: Drought
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Eruption
+- Protect
+- Weather Ball
+- Heat Wave
+
+Incineroar @ Life Orb
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Protect
+
+Dragalge @ Leftovers
+Ability: Adaptability
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Modest Nature
+- Protect
+- Draco Meteor
+- Scald
+- Sludge Wave
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-148 ===
+
+Politoed @ Life Orb
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Protect
+- Perish Song
+- Weather Ball
+- Muddy Water
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 31 HP / 15 Def / 20 SpD
+Sassy Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Taunt
+
+Farigiraf @ Colbur Berry
+Ability: Armor Tail
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Trick Room
+- Helping Hand
+- Imprison
+- Psychic
+
+Espathra @ Grassy Seed
+Ability: Speed Boost
+Level: 50
+EVs: 32 HP / 14 Def / 2 SpD / 18 Spe
+Timid Nature
+- Protect
+- Lumina Crash
+- Calm Mind
+- Baton Pass
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 25 HP / 32 Atk / 9 SpD
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Protect
+- U-turn
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 30 HP / 8 Def / 25 SpD / 3 Spe
+Calm Nature
+- Electro Shot
+- Protect
+- Draco Meteor
+- Aura Sphere
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-149 ===
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Encore
+- Protect
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 15 HP / 18 Def / 1 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Lucario @ Lucarionite
+Ability: Inner Focus
+Level: 50
+EVs: 29 HP / 32 Atk / 5 Spe
+Mild Nature
+- Bullet Punch
+- Meteor Mash
+- Aura Sphere
+- Protect
+
+Aggron @ Aggronite
+Ability: Sturdy
+Level: 50
+EVs: 32 HP / 2 Atk / 32 SpD
+Careful Nature
+- Body Press
+- Heavy Slam
+- Rock Slide
+- Endeavor
+
+Perrserker @ Occa Berry
+Ability: Tough Claws
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Fake Out
+- Close Combat
+- Iron Head
+- Protect
+
+Aerodactyl @ Hard Stone
+Ability: Unnerve
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Tailwind
+- Dual Wingbeat
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-150 ===
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 2 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Roost
+
+Armarouge @ Focus Sash
+Ability: Weak Armor
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Expanding Force
+- Armor Cannon
+- Wide Guard
+- Endure
+
+Gyarados @ Sitrus Berry
+Ability: Moxie
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Waterfall
+- Power Whip
+- Taunt
+- Helping Hand
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- U-turn
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Power Gem
+- Earth Power
+- Dragon Pulse
+
+Sneasler @ Grassy Seed
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Protect
+- Dire Claw
+- Gunk Shot
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-151 ===
+
+Rillaboom @ Life Orb
+Ability: Grassy Surge
+Level: 50
+EVs: 25 HP / 32 Atk / 9 SpD
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- U-turn
+
+Torkoal @ Charcoal
+Ability: Drought
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Eruption
+- Heat Wave
+- Weather Ball
+- Protect
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Throat Chop
+- Rock Slide
+- Fake Out
+
+Milotic @ Sitrus Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 17 Def / 8 SpA / 5 SpD / 4 Spe
+Calm Nature
+- Muddy Water
+- Icy Wind
+- Ice Beam
+- Protect
+
+Chesnaught @ Chesnaughtite
+Ability: Bulletproof
+Level: 50
+Adamant Nature
+- Wood Hammer
+- Spiky Shield
+- Leech Seed
+- Belly Drum
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Low Kick
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-152 ===
+
+Farigiraf @ Colbur Berry
+Ability: Armor Tail
+Level: 50
+EVs: 27 HP / 20 Def / 19 SpD
+Relaxed Nature
+- Trick Room
+- Helping Hand
+- Psychic
+- Protect
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Politoed @ Life Orb
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 2 SpA / 32 SpD
+Calm Nature
+- Protect
+- Ice Beam
+- Muddy Water
+- Rain Dance
+
+Sneasler @ Focus Sash
+Ability: Unburden
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Close Combat
+- Fake Out
+- Quick Guard
+- Protect
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+Basculegion @ Mystic Water
+Ability: Adaptability
+Level: 50
+EVs: 18 Atk / 28 Def / 20 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Flip Turn
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-153 ===
+
+Sinistcha @ Colbur Berry
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Bold Nature
+- Matcha Gotcha
+- Rage Powder
+- Strength Sap
+- Shadow Ball
+
+Excadrill @ Focus Sash
+Ability: Sand Rush
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Protect
+- Iron Head
+- High Horsepower
+- Rock Slide
+
+Gholdengo @ Life Orb
+Ability: Good as Gold
+Level: 50
+EVs: 27 HP / 12 Def / 17 SpD / 10 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Protect
+- Nasty Plot
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Rock Slide
+- Protect
+- Knock Off
+- Low Kick
+
+Milotic @ Leftovers
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 12 Def / 10 SpA / 12 Spe
+Modest Nature
+- Protect
+- Coil
+- Muddy Water
+- Ice Beam
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Roost
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-154 ===
+
+Volcarona @ Rocky Helmet
+Ability: Flame Body
+Level: 50
+EVs: 13 HP / 30 Def / 23 Spe
+Timid Nature
+- Protect
+- Heat Wave
+- Rage Powder
+- Overheat
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 30 HP / 13 Def / 21 SpD / 2 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+Palafin @ Mystic Water
+Ability: Zero to Hero
+Level: 50
+EVs: 8 HP / 32 Atk / 26 Spe
+Adamant Nature
+- Drain Punch
+- Jet Punch
+- Bulk Up
+- Protect
+
+Drampa @ Life Orb
+Ability: Cloud Nine
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Quiet Nature
+- Flamethrower
+- Draco Meteor
+- Protect
+- Thunderbolt
+
+Vanilluxe @ Occa Berry
+Ability: Snow Warning
+Level: 50
+EVs: 25 HP / 9 Def / 32 SpA
+Quiet Nature
+- Blizzard
+- Protect
+- Aurora Veil
+- Ice Shard
+
+Dragapult @ Focus Sash
+Ability: Clear Body
+Level: 50
+EVs: 30 HP / 9 Def / 1 SpD / 26 Spe
+Timid Nature
+- Will-O-Wisp
+- Protect
+- Shadow Ball
+- Reflect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-155 ===
+
+Staraptor @ Staraptite
+Ability: Reckless
+Level: 50
+EVs: 29 HP / 1 Atk / 4 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Roost
+
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Level: 50
+EVs: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Power Gem
+- Earth Power
+- Sludge Bomb
+- Spiky Shield
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+Level: 50
+EVs: 6 HP / 28 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Stomping Tantrum
+- Rock Slide
+- Earthquake
+
+Incineroar @ White Herb
+Ability: Intimidate
+Level: 50
+EVs: 30 HP / 23 Def / 13 SpD
+Impish Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Throat Chop
+
+Whimsicott @ Babiri Berry
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Protect
+- Charm
+
+Araquanid @ Mystic Water
+Ability: Water Bubble
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Wide Guard
+- Liquidation
+- Protect
+- Leech Life
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-156 ===
+
+Sylveon @ Leftovers
+Ability: Pixilate
+Level: 50
+EVs: 23 HP / 17 Def / 20 SpA / 6 Spe
+Modest Nature
+- Hyper Voice
+- Yawn
+- Protect
+- Quick Attack
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 1 Def / 1 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Protect
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 32 HP / 2 SpA / 32 SpD
+Sassy Nature
+- Trick Room
+- Thunderbolt
+- Helping Hand
+- Psychic
+
+Rhyperior @ White Herb
+Ability: Solid Rock
+Level: 50
+EVs: 9 HP / 32 Atk / 25 SpD
+Brave Nature
+- Rock Slide
+- Protect
+- Hammer Arm
+- Supercell Slam
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 32 HP / 14 SpD / 20 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Air Slash
+
+Venusaur @ Focus Sash
+Ability: Chlorophyll
+Level: 50
+EVs: 2 Def / 32 SpA / 32 Spe
+Modest Nature
+- Sludge Bomb
+- Protect
+- Sleep Powder
+- Leaf Storm
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-157 ===
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 30 HP / 32 Atk / 4 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Swords Dance
+
+Basculegion @ Mystic Water
+Ability: Adaptability
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Flip Turn
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 2 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Tailwind
+
+Vaporeon @ Leftovers
+Ability: Water Absorb
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Surf
+- Yawn
+- Scald
+- Baton Pass
+
+Alakazam @ Alakazite
+Ability: Magic Guard
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Expanding Force
+- Protect
+- Shadow Ball
+- Nasty Plot
+
+Meowstic-F @ Meowsticite
+Ability: Keen Eye
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Expanding Force
+- Thunderbolt
+- Fake Out
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-158 ===
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 32 HP / 11 SpA / 3 SpD / 20 Spe
+Modest Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+Basculegion @ Life Orb
+Ability: Adaptability
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Wave Crash
+- Flip Turn
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 50
+EVs: 30 HP / 31 Def / 1 SpA / 4 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 20 Atk / 11 Def / 2 SpD / 1 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Low Kick
+- Swords Dance
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Swords Dance
+- Dire Claw
+- U-turn
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Protect
+- Charm
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-159 ===
+
+Charizard @ Charizardite Y
+Ability: Blaze
+Level: 50
+EVs: 30 HP / 31 Def / 1 SpA / 4 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Weather Ball
+- Solar Beam
+
+Rotom-Wash @ Sitrus Berry
+Ability: Levitate
+Level: 50
+EVs: 32 HP / 6 SpA / 28 Spe
+Modest Nature
+- Hydro Pump
+- Thunderbolt
+- Electroweb
+- Protect
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 30 Atk / 4 Def / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Earthquake
+- Stomping Tantrum
+- Rock Slide
+
+Sneasler @ Focus Sash
+Ability: Poison Touch
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Poison Jab
+- Gunk Shot
+- Dire Claw
+
+Indeedee @ Choice Scarf
+Ability: Psychic Surge
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Expanding Force
+- Mystical Fire
+- Dazzling Gleam
+- Hyper Voice
+
+Whimsicott @ Occa Berry
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Helping Hand
+- Encore
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-160 ===
+
+Pelipper @ Mystic Water
+Ability: Drizzle
+Level: 50
+EVs: 31 HP / 16 SpD / 19 Spe
+Bold Nature
+- Hurricane
+- Tailwind
+- Weather Ball
+- Wide Guard
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Low Kick
+
+Basculegion-F @ Focus Sash
+Ability: Swift Swim
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Modest Nature
+- Shadow Ball
+- Muddy Water
+- Ice Beam
+- Protect
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Leech Life
+- Iron Head
+- Sucker Punch
+- First Impression
+
+Raichu @ Raichunite X
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Jolly Nature
+- Fake Out
+- Volt Tackle
+- Volt Switch
+- Feint
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 30 HP / 8 Def / 25 SpD / 3 Spe
+Calm Nature
+- Electro Shot
+- Protect
+- Thunderbolt
+- Snarl
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-161 ===
+
+Milotic @ Leftovers
+Ability: Marvel Scale
+Level: 50
+EVs: 32 HP / 17 Def / 8 SpA / 5 SpD / 4 Spe
+Calm Nature
+- Hypnosis
+- Icy Wind
+- Protect
+- Ice Beam
+
+Excadrill @ Focus Sash
+Ability: Sand Rush
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Protect
+- Iron Head
+- High Horsepower
+- Rock Slide
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Level: 50
+EVs: 27 HP / 12 Def / 17 SpD / 10 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Flash Cannon
+- Power Gem
+
+Staraptor @ Staraptite
+Ability: Reckless
+Level: 50
+EVs: 32 HP / 2 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Roost
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 18 HP / 16 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Protect
+- Knock Off
+- Dragon Dance
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 24 HP / 32 Atk / 1 Def / 1 SpD / 8 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Protect
+- Wood Hammer
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-162 ===
+
+Blaziken @ Focus Sash
+Ability: Speed Boost
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Close Combat
+- Detect
+- Aura Sphere
+- Coaching
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 4 Def / 30 SpA / 32 Spe
+Hasty Nature
+- Protect
+- Hyper Voice
+- Draco Meteor
+- Flamethrower
+
+Ceruledge @ Colbur Berry
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Bitter Blade
+- Shadow Sneak
+- Swords Dance
+- Protect
+
+Gholdengo @ Spell Tag
+Ability: Good as Gold
+Level: 50
+EVs: 27 HP / 12 Def / 17 SpD / 10 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Protect
+- Nasty Plot
+
+Infernape @ Life Orb
+Ability: Blaze
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fire Punch
+- Fake Out
+- Close Combat
+- Protect
+
+Baxcalibur @ Baxcalibrite
+Ability: Thermal Exchange
+Level: 50
+EVs: 18 HP / 25 Atk / 1 Def / 17 SpD / 5 Spe
+Adamant Nature
+- Protect
+- Glaive Rush
+- Ice Shard
+- Swords Dance
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-163 ===
+
+Delphox @ Delphoxite
+Ability: Blaze
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Protect
+- Heat Wave
+- Psychic
+- Nasty Plot
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 27 HP / 26 Def / 13 SpD
+Bold Nature
+- Trick Room
+- Protect
+- Helping Hand
+- Twin Beam
+
+Sylveon @ Leftovers
+Ability: Pixilate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Hyper Voice
+- Quick Attack
+- Calm Mind
+- Detect
+
+Pawmot @ Focus Sash
+Ability: Volt Absorb
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Double Shock
+- Fake Out
+- Coaching
+
+Incineroar @ White Herb
+Ability: Intimidate
+Level: 50
+EVs: 30 HP / 13 Def / 21 SpD / 2 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Protect
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 1 Def / 1 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Low Kick
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-164 ===
+
+Maushold @ Chople Berry
+Ability: Friend Guard
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Follow Me
+- Encore
+- Population Bomb
+- Helping Hand
+
+Drampa @ Life Orb
+Ability: Cloud Nine
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Earth Power
+- Flamethrower
+- Protect
+- Dragon Pulse
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 50
+EVs: 32 HP / 25 Def / 9 SpD
+Careful Nature
+- Light Screen
+- Reflect
+- Parting Shot
+- Spirit Break
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 19 HP / 15 Atk / 5 Def / 27 Spe
+Adamant Nature
+- Psychic Fangs
+- Protect
+- Meteor Mash
+- Iron Head
+
+Armarouge @ Focus Sash
+Ability: Flash Fire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Expanding Force
+- Armor Cannon
+- Wide Guard
+- Aura Sphere
+
+Gardevoir @ Choice Scarf
+Ability: Telepathy
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Moonblast
+- Expanding Force
+- Dazzling Gleam
+- Icy Wind
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-165 ===
+
+Indeedee-F @ Rocky Helmet
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 25 Def / 9 SpD
+Relaxed Nature
+- Follow Me
+- Protect
+- Terrain Pulse
+- Psychic
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 28 HP / 2 Def / 10 SpD / 26 Spe
+Careful Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Darkest Lariat
+
+Kingambit @ Occa Berry
+Ability: Defiant
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Swords Dance
+
+Espathra @ Grassy Seed
+Ability: Speed Boost
+Level: 50
+EVs: 18 HP / 24 Def / 5 SpD / 19 Spe
+Timid Nature
+- Protect
+- Lumina Crash
+- Calm Mind
+- Baton Pass
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Draco Meteor
+- Tailwind
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 25 HP / 32 Atk / 9 SpD
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-166 ===
+
+Pelipper @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 10 Def / 17 SpA / 7 SpD
+Bold Nature
+- Hurricane
+- Tailwind
+- U-turn
+- Muddy Water
+
+Hippowdon @ Leftovers
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 2 Atk / 32 SpD
+Careful Nature
+- Protect
+- High Horsepower
+- Fissure
+- Yawn
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 50
+EVs: 32 HP / 26 SpD / 8 Spe
+Modest Nature
+- Shadow Ball
+- Protect
+- Sludge Bomb
+- Perish Song
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+Incineroar @ Chople Berry
+Ability: Intimidate
+Level: 50
+EVs: 30 HP / 20 Def / 14 SpD / 2 Spe
+Impish Nature
+- Fake Out
+- Parting Shot
+- Flare Blitz
+- Snarl
+
+Zoroark-Hisui @ King's Rock
+Ability: Illusion
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- Hyper Voice
+- Icy Wind
+- Taunt
+- Will-O-Wisp
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-167 ===
+
+Espathra @ Grassy Seed
+Ability: Speed Boost
+Level: 50
+EVs: 31 HP / 8 Def / 14 SpD / 13 Spe
+Timid Nature
+- Protect
+- Lumina Crash
+- Baton Pass
+- Stored Power
+
+Rillaboom @ Life Orb
+Ability: Grassy Surge
+Level: 50
+EVs: 28 HP / 25 Atk / 13 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- Protect
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 9 Atk / 25 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Tailwind
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Level: 50
+EVs: 27 HP / 12 Def / 17 SpD / 10 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Power Gem
+- Focus Blast
+
+Milotic @ Leftovers
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 17 Def / 8 SpA / 5 SpD / 4 Spe
+Calm Nature
+- Hypnosis
+- Scald
+- Protect
+- Coil
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-168 ===
+
+Pelipper @ Choice Scarf
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 25 SpD / 9 Spe
+Bold Nature
+- Hurricane
+- Weather Ball
+- Icy Wind
+- Muddy Water
+
+Swampert @ Swampertite
+Ability: Torrent
+Level: 50
+EVs: 18 HP / 30 Atk / 18 Spe
+Adamant Nature
+- Protect
+- Wave Crash
+- Earthquake
+- High Horsepower
+
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Electro Shot
+- Protect
+- Snarl
+- Aura Sphere
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 50
+EVs: 30 HP / 15 Def / 20 SpD / 1 Spe
+Impish Nature
+- Light Screen
+- Reflect
+- Parting Shot
+- Spirit Break
+
+Venusaur @ Life Orb
+Ability: Chlorophyll
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Sludge Bomb
+- Protect
+- Leaf Storm
+- Sleep Powder
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 31 HP / 32 Atk / 2 SpD / 1 Spe
+Adamant Nature
+- Leech Life
+- Iron Head
+- Protect
+- Swords Dance
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-169 ===
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Gunk Shot
+- Rock Slide
+- Dire Claw
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Protect
+- Encore
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 32 HP / 32 Atk / 1 Def / 1 SpD
+Brave Nature
+- Rock Slide
+- Protect
+- Knock Off
+- Low Kick
+
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 31 HP / 32 Atk / 3 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+Maushold @ Wide Lens
+Ability: Friend Guard
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Follow Me
+- Taunt
+- Protect
+- Mud-Slap
+
+Samurott-Hisui @ Choice Scarf
+Ability: Sharpness
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Night Slash
+- Sucker Punch
+- Aqua Cutter
+- Ceaseless Edge
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-170 ===
+
+Lycanroc-Dusk @ Focus Sash
+Ability: Tough Claws
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Accelerock
+- Protect
+- Close Combat
+- Rock Slide
+
+Scovillain @ Scovillainite
+Ability: Chlorophyll
+Level: 50
+EVs: 31 HP / 15 Def / 15 SpD / 5 Spe
+Bold Nature
+- Rage Powder
+- Protect
+- Giga Drain
+- Leech Seed
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 14 HP / 3 Def / 15 SpA / 2 SpD / 32 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 25 Atk / 2 Def / 6 SpD / 1 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Iron Head
+
+Basculegion @ Colbur Berry
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Liquidation
+- Wave Crash
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Rock Slide
+- Fake Out
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-171 ===
+
+Talonflame @ White Herb
+Ability: Gale Wings
+Level: 50
+EVs: 7 HP / 32 Atk / 27 Spe
+Jolly Nature
+- Tailwind
+- Flare Blitz
+- Protect
+- Acrobatics
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Leech Life
+- Protect
+- Iron Head
+- Sucker Punch
+
+Rotom-Wash @ Choice Scarf
+Ability: Levitate
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Hydro Pump
+- Volt Switch
+- Electroweb
+- Thunderbolt
+
+Indeedee-F @ Colbur Berry
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Follow Me
+- Trick Room
+- Psychic
+- Imprison
+
+Garchomp @ Haban Berry
+Ability: Rough Skin
+Level: 50
+EVs: 10 HP / 20 Atk / 9 Def / 27 Spe
+Adamant Nature
+- Dragon Claw
+- Stomping Tantrum
+- Protect
+- Earthquake
+
+Glimmora @ Life Orb
+Ability: Toxic Debris
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Power Gem
+- Earth Power
+- Sludge Bomb
+- Spiky Shield
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-172 ===
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 11 Def / 23 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 6 HP / 27 Atk / 1 Def / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Earthquake
+- Poison Jab
+- Protect
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Level: 50
+EVs: 27 HP / 25 SpD / 14 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Power Gem
+- Psychic
+
+Baxcalibur @ Baxcalibrite
+Ability: Thermal Exchange
+Level: 50
+EVs: 18 HP / 25 Atk / 1 Def / 17 SpD / 5 Spe
+Adamant Nature
+- Protect
+- Glaive Rush
+- Ice Shard
+- Icicle Crash
+
+Altaria @ Altarianite
+Ability: Cloud Nine
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Hyper Voice
+- Protect
+- Draco Meteor
+- Tailwind
+
+Ninetales-Alola @ Light Clay
+Ability: Snow Warning
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Aurora Veil
+- Fake Tears
+- Helping Hand
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-173 ===
+
+Milotic @ Rindo Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpA
+Bold Nature
+- Icy Wind
+- Muddy Water
+- Coil
+- Protect
+
+Volcarona @ Grassy Seed
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 11 Def / 23 Spe
+Timid Nature
+- Protect
+- Rage Powder
+- Heat Wave
+- Giga Drain
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 4 Def / 30 SpD
+Sassy Nature
+- Fake Out
+- Grassy Glide
+- U-turn
+- Drum Beating
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Gholdengo @ Life Orb
+Ability: Good as Gold
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Protect
+- Nasty Plot
+
+Dragapult @ Focus Sash
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Will-O-Wisp
+- Protect
+- Dragon Dance
+- Draco Meteor
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-174 ===
+
+Basculegion @ Mystic Water
+Ability: Adaptability
+Level: 50
+EVs: 21 Atk / 13 Def / 32 Spe
+Jolly Nature
+- Last Respects
+- Aqua Jet
+- Flip Turn
+- Soak
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Power Gem
+- Earth Power
+- Flamethrower
+
+Volcarona @ Sitrus Berry
+Ability: Flame Body
+Level: 50
+EVs: 16 HP / 15 Def / 5 SpA / 30 Spe
+Modest Nature
+- Heat Wave
+- Protect
+- Struggle Bug
+- Overheat
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 23 HP / 20 Atk / 5 SpD / 18 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Feint
+- Fake Out
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 15 Atk / 19 SpD
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Protect
+- Iron Head
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 32 HP / 2 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-175 ===
+
+Rillaboom @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- High Horsepower
+- Wood Hammer
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Pulse
+- Protect
+- Tailwind
+- Heat Wave
+
+Kingambit @ Black Glasses
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 20 Atk / 11 Def / 2 SpD / 1 Spe
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Low Kick
+
+Arcanine-Hisui @ Focus Sash
+Ability: Rock Head
+Level: 50
+EVs: 1 HP / 32 Atk / 1 Def / 32 Spe
+Adamant Nature
+- Flare Blitz
+- Protect
+- Rock Slide
+- Extreme Speed
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Earthquake
+- Rock Slide
+- Stomping Tantrum
+
+Froslass @ Froslassite
+Ability: Snow Cloak
+Level: 50
+EVs: 10 HP / 18 Def / 15 SpA / 23 Spe
+Timid Nature
+- Blizzard
+- Protect
+- Shadow Ball
+- Aurora Veil
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-176 ===
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 13 HP / 15 SpA / 20 SpD / 18 Spe
+Modest Nature
+- Protect
+- Hyper Voice
+- Double-Edge
+- Tailwind
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 32 HP / 11 Def / 23 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Protect
+- Fake Out
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 3 HP / 31 Atk / 3 Def / 29 Spe
+Jolly Nature
+- Close Combat
+- Dire Claw
+- Rock Tomb
+- Protect
+
+Kommo-o @ Life Orb
+Ability: Soundproof
+Level: 50
+EVs: 27 HP / 32 SpA / 7 Spe
+Modest Nature
+- Clanging Scales
+- Protect
+- Aura Sphere
+- Clangorous Soul
+
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 10 HP / 25 Def / 16 SpA / 15 Spe
+Modest Nature
+- Protect
+- Moonblast
+- Light of Ruin
+- Dazzling Gleam
+
+Azumarill @ Sitrus Berry
+Ability: Huge Power
+Level: 50
+EVs: 17 HP / 31 Atk / 9 Def / 9 SpD
+Adamant Nature
+- Protect
+- Belly Drum
+- Liquidation
+- Aqua Jet
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-177 ===
+
+Tsareena @ Sitrus Berry
+Ability: Queenly Majesty
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Low Kick
+- Power Whip
+- High Jump Kick
+- Trop Kick
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 18 HP / 16 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Protect
+- Knock Off
+- Dragon Dance
+
+Greninja @ Greninjite
+Ability: Torrent
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dark Pulse
+- Ice Beam
+- Hydro Pump
+- Protect
+
+Pelipper @ Life Orb
+Ability: Drizzle
+Level: 50
+EVs: 32 SpA / 2 SpD / 32 Spe
+Modest Nature
+- Hurricane
+- Wide Guard
+- Weather Ball
+- Tailwind
+
+Talonflame @ Sharp Beak
+Ability: Gale Wings
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Tailwind
+- Dual Wingbeat
+- Flare Blitz
+- Brave Bird
+
+Archaludon @ Choice Scarf
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 32 SpD / 2 Spe
+Calm Nature
+- Electro Shot
+- Dragon Pulse
+- Flash Cannon
+- Aura Sphere
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-178 ===
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 30 HP / 10 Atk / 2 Def / 2 SpD / 22 Spe
+Adamant Nature
+- Close Combat
+- Poison Jab
+- Coaching
+- Protect
+
+Scizor @ Scizorite
+Ability: Technician
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Bullet Punch
+- Bug Bite
+- Swords Dance
+- Close Combat
+
+Basculegion @ Colbur Berry
+Ability: Adaptability
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Adamant Nature
+- Last Respects
+- Aqua Jet
+- Protect
+- Wave Crash
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 11 HP / 30 SpA / 25 Spe
+Modest Nature
+- Dragon Pulse
+- Protect
+- Flamethrower
+- Heat Wave
+
+Delphox @ Delphoxite
+Ability: Magician
+Level: 50
+EVs: 10 HP / 9 Def / 15 SpA / 32 Spe
+Timid Nature
+- Protect
+- Heat Wave
+- Psychic
+- Encore
+
+Empoleon @ Leftovers
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 18 Def / 7 SpA / 1 SpD / 8 Spe
+Calm Nature
+- Hydro Pump
+- Yawn
+- Ice Beam
+- Protect
+
+
+=== [gen9championsvgc2026regmd] Preregistered/opp20261213-179 ===
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 29 HP / 1 Atk / 4 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Protect
+- Brave Bird
+- Roost
+
+Sinistcha @ Coba Berry
+Ability: Hospitality
+Level: 50
+EVs: 32 HP / 14 Def / 20 SpD
+Bold Nature
+- Matcha Gotcha
+- Rage Powder
+- Protect
+- Trick Room
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 50
+EVs: 16 HP / 18 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Protect
+- Knock Off
+- Power Gem
+
+Excadrill @ Focus Sash
+Ability: Sand Rush
+Level: 50
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Protect
+- Iron Head
+- High Horsepower
+- Swords Dance
+
+Milotic @ Sitrus Berry
+Ability: Competitive
+Level: 50
+EVs: 32 HP / 17 Def / 8 SpA / 5 SpD / 4 Spe
+Calm Nature
+- Icy Wind
+- Hypnosis
+- Ice Beam
+- Protect
+
+Gholdengo @ Life Orb
+Ability: Good as Gold
+Level: 50
+EVs: 27 HP / 1 Def / 29 SpD / 9 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Protect
+- Nasty Plot
+
