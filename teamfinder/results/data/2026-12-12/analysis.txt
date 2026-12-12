@@ -1,0 +1,75 @@
+36 matchups complete
+
+no-prior (12 matchups): mean win rate over random options 54.6; scorer's bring 70.2; best bring (all games) 80.2
+  bring regret (split-half): +6.1 +- 4.3   naive +10.0   random-bring null +21.5   mean rank of pick 4.0/15
+  lead regret within the picked bring (split-half): +11.7 +- 7.4
+
+Sand (12 matchups): mean win rate over random options 68.5; scorer's bring 72.7; best bring (all games) 88.8
+  bring regret (split-half): +15.3 +- 3.8   naive +16.0   random-bring null +19.3   mean rank of pick 6.8/15
+  lead regret within the picked bring (split-half): +8.3 +- 9.4
+
+Pest Control (12 matchups): mean win rate over random options 38.6; scorer's bring 47.7; best bring (all games) 65.4
+  bring regret (split-half): +16.9 +- 4.5   naive +17.7   random-bring null +25.7   mean rank of pick 5.6/15
+  lead regret within the picked bring (split-half): +10.0 +- 9.8
+
+ALL (36 matchups): mean win rate over random options 53.9; scorer's bring 63.5; best bring (all games) 78.1
+  bring regret (split-half): +12.8 +- 2.4   naive +14.6   random-bring null +22.2   mean rank of pick 5.4/15
+  lead regret within the picked bring (split-half): +10.0 +- 5.2
+
+per matchup (team, opponent): scorer-bring WR / best-bring WR / rank / split-half regret
+  no-prior     Charizard Tailwind      70.8  79.2  # 3   -5.0 +- 16.9   random pick avg 56.4
+  no-prior     Raichu Salamence        71.7  75.0  # 2   +5.0 +- 15.6   random pick avg 43.3
+  no-prior     Archaludon Rain         87.5  93.3  # 2   +5.0 +- 10.3   random pick avg 63.7
+  no-prior     Staraptor Raichu        68.3  73.3  # 3   +1.7 +- 16.5   random pick avg 50.6
+  no-prior     Volcarona Glimmora      78.3  83.3  # 2   +1.7 +- 14.1   random pick avg 62.8
+  no-prior     Sand                    30.8  48.3  # 6  +20.0 +- 16.5   random pick avg 22.5
+  no-prior     Gengar Perish           70.8  86.7  # 8  +20.0 +- 15.4   random pick avg 61.9
+  no-prior     Blastoise Salamence     40.8  88.3  #12  +31.7 +- 16.4   random pick avg 55.7
+  no-prior     Golisopod Raichu        83.3  85.0  # 2   -3.3 +- 11.5   random pick avg 59.2
+  no-prior     Sun TR                  86.7  88.3  # 2   -6.7 +- 13.3   random pick avg 69.3
+  no-prior     Tailroom                86.7  86.7  # 1   +0.0 +- 13.3   random pick avg 58.1
+  no-prior     Snow                    66.7  75.0  # 5   +3.3 +- 16.4   random pick avg 51.3
+  Sand         Charizard Tailwind      36.7  70.0  #11  +30.0 +- 17.1   random pick avg 43.4
+  Sand         Raichu Salamence        82.5  89.2  # 4  +10.0 +- 12.7   random pick avg 76.4
+  Sand         Archaludon Rain         75.8  90.0  # 5  +11.7 +- 13.4   random pick avg 71.6
+  Sand         Staraptor Raichu        75.8  89.2  # 8  +13.3 +- 13.1   random pick avg 74.6
+  Sand         Volcarona Glimmora      53.3  78.3  #11  +28.3 +- 16.6   random pick avg 57.8
+  Sand         Sand                    73.3  88.3  # 6  +18.3 +- 14.2   random pick avg 66.4
+  Sand         Gengar Perish           87.5  95.0  # 4   +8.3 +- 11.0   random pick avg 82.8
+  Sand         Blastoise Salamence     85.8  95.0  # 5   +3.3 +- 8.9   random pick avg 77.4
+  Sand         Golisopod Raichu        93.3  95.0  # 2   +0.0 +- 7.8   random pick avg 75.8
+  Sand         Sun TR                  71.7  95.0  #12  +21.7 +- 13.5   random pick avg 75.3
+  Sand         Tailroom                64.2  96.7  #10  +30.0 +- 12.8   random pick avg 71.0
+  Sand         Snow                    72.5  83.3  # 3   +8.3 +- 14.9   random pick avg 49.5
+  Pest Control Charizard Tailwind      23.3  30.0  # 5   +3.3 +- 15.1   random pick avg 17.5
+  Pest Control Raichu Salamence        42.5  60.0  # 6   +8.3 +- 17.8   random pick avg 37.3
+  Pest Control Archaludon Rain         54.2  91.7  # 9  +43.3 +- 14.4   random pick avg 58.0
+  Pest Control Staraptor Raichu        67.5  74.2  # 2   +8.3 +- 15.9   random pick avg 41.1
+  Pest Control Volcarona Glimmora      74.2  84.2  # 3   -5.0 +- 14.5   random pick avg 50.9
+  Pest Control Sand                    62.5  64.2  # 2   +3.3 +- 17.6   random pick avg 29.3
+  Pest Control Gengar Perish           44.2  85.0  #10  +46.7 +- 15.3   random pick avg 50.3
+  Pest Control Blastoise Salamence     48.3  70.8  # 7  +25.0 +- 16.9   random pick avg 43.9
+  Pest Control Golisopod Raichu        71.7  84.2  # 7  +13.3 +- 14.9   random pick avg 59.8
+  Pest Control Sun TR                  55.8  55.8  # 1   -6.7 +- 17.8   random pick avg 36.2
+  Pest Control Tailroom                 5.8  60.0  #12  +61.7 +- 13.4   random pick avg 24.1
+  Pest Control Snow                    22.5  25.0  # 3   +1.7 +- 14.5   random pick avg 15.1
+
+member effect = WR(brought) - WR(not brought), points, mean over matchups with 95% CI; 'scorer' = matchups where the scorer brings / leads it
+  Pest Control Beedrill         bring effect -13.9 +-  1.3  scorer brings 2/12   lead-vs-back effect  -4.0 +-  1.5  scorer leads 1/12
+  Pest Control Clefable         bring effect  -2.0 +-  1.3  scorer brings 12/12   lead-vs-back effect  -0.3 +-  1.5  scorer leads 0/12
+  Pest Control Dragonite        bring effect +16.7 +-  1.3  scorer brings 12/12   lead-vs-back effect +16.9 +-  1.5  scorer leads 12/12
+  Pest Control Empoleon         bring effect +16.7 +-  1.2  scorer brings 5/12   lead-vs-back effect  +3.0 +-  1.5  scorer leads 5/12
+  Pest Control Pinsir           bring effect -15.0 +-  1.3  scorer brings 6/12   lead-vs-back effect  -8.2 +-  1.5  scorer leads 1/12
+  Pest Control Tsareena         bring effect  -2.5 +-  1.3  scorer brings 11/12   lead-vs-back effect  -7.4 +-  1.5  scorer leads 5/12
+  Sand         Excadrill        bring effect  +4.9 +-  1.3  scorer brings 9/12   lead-vs-back effect  +3.1 +-  1.5  scorer leads 0/12
+  Sand         Gholdengo        bring effect  -6.2 +-  1.2  scorer brings 1/12   lead-vs-back effect  -1.2 +-  1.5  scorer leads 0/12
+  Sand         Milotic          bring effect  +3.8 +-  1.3  scorer brings 3/12   lead-vs-back effect  +9.1 +-  1.4  scorer leads 3/12
+  Sand         Sinistcha        bring effect  -2.9 +-  1.3  scorer brings 12/12   lead-vs-back effect  -5.4 +-  1.4  scorer leads 9/12
+  Sand         Staraptor        bring effect  -4.3 +-  1.2  scorer brings 12/12   lead-vs-back effect  -2.9 +-  1.5  scorer leads 12/12
+  Sand         Tyranitar        bring effect  +4.7 +-  1.3  scorer brings 11/12   lead-vs-back effect  -2.8 +-  1.4  scorer leads 0/12
+  no-prior     Charizard        bring effect +10.6 +-  1.4  scorer brings 12/12   lead-vs-back effect  +1.0 +-  1.5  scorer leads 9/12
+  no-prior     Empoleon         bring effect  -4.5 +-  1.4  scorer brings 10/12   lead-vs-back effect  +0.2 +-  1.6  scorer leads 4/12
+  no-prior     Mamoswine        bring effect  -8.1 +-  1.3  scorer brings 0/12   lead-vs-back effect  -1.6 +-  1.6  scorer leads 0/12
+  no-prior     Mimikyu          bring effect +12.4 +-  1.3  scorer brings 12/12   lead-vs-back effect +10.7 +-  1.5  scorer leads 11/12
+  no-prior     Tyranitar        bring effect  -1.6 +-  1.4  scorer brings 12/12   lead-vs-back effect  -7.0 +-  1.5  scorer leads 0/12
+  no-prior     Zoroark-Hisui    bring effect  -8.6 +-  1.3  scorer brings 2/12   lead-vs-back effect  -3.3 +-  1.6  scorer leads 0/12

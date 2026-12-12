@@ -1,0 +1,21 @@
+
+no-prior: lead pairs the scorer uses, and the best/worst unused (effect vs the same four's other leads, points, 95% CI)
+  used x 8  Charizard+Mimikyu            +12.9 +- 1.7
+  used x 3  Empoleon+Mimikyu              +5.2 +- 2.1
+  used x 1  Charizard+Empoleon            +0.5 +- 2.1
+  best unused: Mimikyu+Tyranitar +7.5+-2.1; Mamoswine+Mimikyu +2.3+-2.2; Empoleon+Mamoswine +2.3+-2.2
+  worst unused: Mamoswine+Tyranitar -6.3+-2.1; Charizard+Tyranitar -7.6+-2.0
+
+Sand: lead pairs the scorer uses, and the best/worst unused (effect vs the same four's other leads, points, 95% CI)
+  used x 9  Sinistcha+Staraptor           -4.7 +- 2.1
+  used x 3  Milotic+Staraptor             +4.2 +- 2.1
+  best unused: Excadrill+Milotic +10.2+-1.8; Milotic+Tyranitar +6.2+-1.9; Gholdengo+Staraptor +2.9+-2.1
+  worst unused: Excadrill+Staraptor -5.3+-2.1; Sinistcha+Tyranitar -6.4+-2.1
+
+Pest Control: lead pairs the scorer uses, and the best/worst unused (effect vs the same four's other leads, points, 95% CI)
+  used x 5  Dragonite+Tsareena           +15.3 +- 2.1
+  used x 5  Dragonite+Empoleon            +9.8 +- 2.0
+  used x 1  Beedrill+Dragonite            +4.5 +- 2.1
+  used x 1  Dragonite+Pinsir              +9.2 +- 2.0
+  best unused: Clefable+Empoleon +11.3+-2.2; Clefable+Dragonite +3.5+-2.1; Beedrill+Clefable +0.5+-1.9
+  worst unused: Clefable+Tsareena -8.5+-1.9; Pinsir+Tsareena -10.2+-1.9
