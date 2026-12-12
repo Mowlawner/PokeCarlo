@@ -1,0 +1,57 @@
+{
+ "bring_feats": [
+  "cover",
+  "avg",
+  "mega",
+  "support",
+  "synergy",
+  "extra",
+  "frag",
+  "minmem",
+  "sumoff"
+ ],
+ "bring_w": [
+  -0.039340199093336074,
+  1.335716875820374,
+  0.02047489058911144,
+  -0.0073991261306959235,
+  0.6570523779170191,
+  0.1734706849516489,
+  -0.24828397951941816,
+  0.18419527122342583,
+  -0.1452391338026049
+ ],
+ "lead_feats": [
+  "lead_value",
+  "pair_avg",
+  "pair_frag",
+  "pair_cover"
+ ],
+ "lead_w": [
+  0.015004559637044793,
+  0.4001665767484779,
+  -0.150051573949404,
+  -0.23944635019940771
+ ],
+ "bring_model": [
+  "fit9",
+  1.0
+ ],
+ "lead_lambda": 10.0,
+ "train_opps": [
+  "Archaludon Rain",
+  "Charizard Tailwind",
+  "Gengar Perish",
+  "Golisopod Raichu",
+  "Tailroom",
+  "Volcarona Glimmora"
+ ],
+ "test_opps": [
+  "Blastoise Salamence",
+  "Raichu Salamence",
+  "Sand",
+  "Snow",
+  "Staraptor Raichu",
+  "Sun TR"
+ ]
+}
