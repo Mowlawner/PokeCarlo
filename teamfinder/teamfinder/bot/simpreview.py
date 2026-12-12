@@ -27,6 +27,7 @@ from .search import Side, SimState
 
 
 class SimPreview(ForcedSearch):
+    TOTAL = [0.0, 0]        # class-wide [seconds, previews] spent in the sim stage (cost reporting across policy instances)
     _rollout = MCTSPolicy._rollout
     _greedy_action = MCTSPolicy._greedy_action
     _d1_action = MCTSPolicy._d1_action
@@ -54,6 +55,8 @@ class SimPreview(ForcedSearch):
             return order
         finally:
             self.sim_seconds += time.perf_counter() - t0
+            SimPreview.TOTAL[0] += time.perf_counter() - t0
+            SimPreview.TOTAL[1] += 1
             self.sim_previews += 1
         if names is None:
             return order
