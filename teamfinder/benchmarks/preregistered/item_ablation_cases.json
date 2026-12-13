@@ -1,0 +1,146 @@
+[
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 1 (g8-18) (41.0%)",
+  "species": "Rillaboom",
+  "item": "Miracle Seed",
+  "alt": "Life Orb",
+  "why": "most-used legal item of Rillaboom in the usage prior (0.0698)",
+  "matter_rate": 0.0186
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 1 (g8-18) (41.0%)",
+  "species": "Meowscarada",
+  "item": "Expert Belt",
+  "alt": "Focus Sash",
+  "why": "most-used legal item of Meowscarada in the usage prior (0.00199)",
+  "matter_rate": 0.0094
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 2 (g8-32) (36.0%)",
+  "species": "Whimsicott",
+  "item": "Fairy Feather",
+  "alt": "Occa Berry",
+  "why": "most-used legal item of Whimsicott in the usage prior (0.0127)",
+  "matter_rate": 0.0672
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 2 (g8-32) (36.0%)",
+  "species": "Rillaboom",
+  "item": "Miracle Seed",
+  "alt": "Life Orb",
+  "why": "most-used legal item of Rillaboom in the usage prior (0.0698)",
+  "matter_rate": 0.0326
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 3 (g8-92) (32.0%)",
+  "species": "Sinistcha-Masterpiece",
+  "item": "Choice Scarf",
+  "alt": "Leftovers",
+  "why": "no usage data: neutral item",
+  "matter_rate": 0.0769
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 3 (g8-92) (32.0%)",
+  "species": "Whimsicott",
+  "item": "Fairy Feather",
+  "alt": "Occa Berry",
+  "why": "most-used legal item of Whimsicott in the usage prior (0.0127)",
+  "matter_rate": 0.0825
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 3 (g8-92) (32.0%)",
+  "species": "Rillaboom",
+  "item": "Miracle Seed",
+  "alt": "Life Orb",
+  "why": "most-used legal item of Rillaboom in the usage prior (0.0698)",
+  "matter_rate": 0.0595
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 4 (g8-58) (38.0%)",
+  "species": "Rillaboom",
+  "item": "Miracle Seed",
+  "alt": "Occa Berry",
+  "why": "most-used legal item of Rillaboom in the usage prior (0.0249)",
+  "matter_rate": 0.0919
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 4 (g8-58) (38.0%)",
+  "species": "Virizion",
+  "item": "Expert Belt",
+  "alt": "Sitrus Berry",
+  "why": "no usage data: neutral item",
+  "matter_rate": 0.0394
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 5 (g5-80) (36.7%)",
+  "species": "Sinistcha-Masterpiece",
+  "item": "Choice Scarf",
+  "alt": "Sitrus Berry",
+  "why": "no usage data: neutral item",
+  "matter_rate": 0.084
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 5 (g5-80) (36.7%)",
+  "species": "Meowscarada",
+  "item": "Expert Belt",
+  "alt": "Miracle Seed",
+  "why": "most-used legal item of Meowscarada in the usage prior (4.36e-05)",
+  "matter_rate": 0.0397
+ },
+ {
+  "format": "singles-md",
+  "team": "Search Singles/Island 2 Top 1 (g6-36) (19-opp held-out 79%)",
+  "species": "Kangaskhan",
+  "item": "Silk Scarf",
+  "alt": "Focus Sash",
+  "why": "most-used legal item of Kangaskhan in the usage prior (6.69e-05)",
+  "matter_rate": 0.0892
+ },
+ {
+  "format": "singles-md",
+  "team": "Search Singles/Island 2 Top 2 (g4-22) (19-opp held-out 68%)",
+  "species": "Volcarona",
+  "item": "Lum Berry",
+  "alt": "Choice Scarf",
+  "why": "most-used legal item of Volcarona in the usage prior (0.0151)",
+  "matter_rate": 0.0049
+ },
+ {
+  "format": "singles-md",
+  "team": "Search Singles/Island 2 Top 2 (g4-22) (19-opp held-out 68%)",
+  "species": "Sneasler",
+  "item": "Mirror Herb",
+  "alt": "Air Balloon",
+  "why": "most-used legal item of Sneasler in the usage prior (0.045)",
+  "matter_rate": 0.087
+ },
+ {
+  "format": "singles-md",
+  "team": "Search Singles/Island 2 Top 5 (g6-68) (19-opp held-out 84%)",
+  "species": "Sneasler",
+  "item": "Normal Gem",
+  "alt": "Air Balloon",
+  "why": "most-used legal item of Sneasler in the usage prior (0.045)",
+  "matter_rate": 0.0
+ },
+ {
+  "format": "singles-md",
+  "team": "Search Singles/Island 2 Top 5 (g6-68) (19-opp held-out 84%)",
+  "species": "Sylveon",
+  "item": "Fairy Feather",
+  "alt": "Sitrus Berry",
+  "why": "most-used legal item of Sylveon in the usage prior (0.00855)",
+  "matter_rate": 0.0682
+ }
+]
