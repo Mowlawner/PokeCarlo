@@ -192,6 +192,8 @@ class _Tracking:
     switched_in: dict[str, dict[str, list[str]]] = field(default_factory=dict)  # tag -> side -> species
     log: dict[str, list[list[str]]] | None = None   # raw protocol per battle, when enabled
     items: dict = field(default_factory=dict)       # battle tag -> ItemObserver (itemuse.py)
+    matter_teams: tuple | None = None               # (our team, their team) when the item-matter diagnostic is on (itemmatter.py)
+    matter: dict = field(default_factory=dict)      # battle tag -> MatterTracker
     seeded: set[str] = field(default_factory=set)
     announced: set[str] = field(default_factory=set)
 
@@ -289,6 +291,13 @@ class PolicyPlayer(Player):
             if obs is not None:
                 for msg in split_messages[1:]:
                     obs.feed(msg)
+            if self.tracking.matter_teams is not None and self.dex is not None:
+                mt = self.tracking.matter.get(tag)
+                if mt is None:
+                    from .itemmatter import MatterTracker
+                    mt = self.tracking.matter[tag] = MatterTracker(self.dex, *self.tracking.matter_teams, self.username)
+                for msg in split_messages[1:]:
+                    mt.feed(msg)
         for msg in split_messages:
             if len(msg) > 2 and msg[1] == "-mega":
                 self.tracking.megas.setdefault(tag, []).append(msg[2])
@@ -318,6 +327,7 @@ class GameResult:
     errors: tuple[str, ...] = ()
     fired_a: tuple[str, ...] = ()           # species ids of our members whose item did something this game (itemuse.py)
     items_a: tuple[tuple[str, bool | None], ...] = ()   # species id -> fired / None (unobservable item), for every member
+    matter_a: tuple = ()                    # (species id, P(item mattered), rule) per member, when the item-matter diagnostic is on (itemmatter.py)
 
 
 @dataclass
@@ -419,6 +429,8 @@ class MatchRunner:
             player.update_team(team.to_showdown())
             if hasattr(player.policy, "on_team"):
                 player.policy.on_team(team)   # the bot knows its own spreads
+        if self.player_a.tracking.matter_teams is not None:      # the item-matter diagnostic is on: it needs both real teams
+            self.player_a.tracking.matter_teams = (team_a, team_b)
         if crn is None:
             for player in (self.player_a, self.player_b):
                 player.crn = None
@@ -451,13 +463,15 @@ class MatchRunner:
         errors = tuple(self.player_a.tracking.errors.get(tag, []) + self.player_b.tracking.errors.get(tag, []))
         observer = self.player_a.tracking.items.pop(tag, None)
         items = tuple(observer.fired(role_a, team_a).items()) if observer is not None and team_a is not None else ()
+        tracker = self.player_a.tracking.matter.pop(tag, None)
+        matter = tuple((k, v[0], v[1]) for k, v in tracker.matter().items()) if tracker is not None else ()
         return GameResult(
             battle_tag=tag, winner="a" if b.won else ("b" if b.lost else None), turns=b.turn,
             brought_a=self.player_a.tracking.brought.get(tag, ()),
             brought_b=tuple(self.player_a.tracking.switched_in.get(tag, {}).get(
                 "p2" if role_a == "p1" else "p1", [])),
             mega_a=mega_a, mega_b=mega_b, errors=errors,
-            fired_a=tuple(k for k, v in items if v), items_a=items,
+            fired_a=tuple(k for k, v in items if v), items_a=items, matter_a=matter,
         )
 
 
