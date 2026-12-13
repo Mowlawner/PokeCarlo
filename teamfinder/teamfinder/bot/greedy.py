@@ -49,6 +49,7 @@ MEGA_TEMPO = 0.10         # timed Mega: small pull toward evolving now (ties go 
 MEGA_HORIZON = 4.0        # timed Mega: turns of advantage the evolution is worth if the holder is still around
 MEGA_ADV_FLOOR = 0.03     # ... and the least per-turn advantage assumed (stat gains are never zero)
 FLINCH_COST = 0.4         # timed Mega: value of the turn a Fake Out flinch would waste
+MEGA_COMPARE_MARGIN = 0.03  # mega_compare: the plain line must beat the best Mega line by this much (reward units: HP fractions) to wait
 HOLD_PENALTY = 1.0        # a non-designated Mega holds its stone while the designated one can still use it
 SWITCH_COST = 0.25
 PROTECT_COST = 0.05
@@ -144,7 +145,11 @@ class GreedyPolicy:
                  protect_factor: float = PROTECT_FACTOR, belief: str = "sample",
                  lead_aware: bool = True, preview_mode: str = "best", ally_status: bool = True,
                  ally_cost: bool = False, ally_stay: bool = False, mega_timing: str = "always", bring_weights: str = "old",
-                 disguise_preview: float = 0.0, lead_fragility: float = 0.0, bring_punish: float | None = None, lead_weak: float = 0.0):
+                 disguise_preview: float = 0.0, lead_fragility: float = 0.0, bring_punish: float | None = None, lead_weak: float = 0.0,
+                 mega_compare: bool = False, mega_margin: float = MEGA_COMPARE_MARGIN):
+        self.mega_compare = mega_compare        # search policies, doubles: no Mega bonus; the search compares the best Mega line with the best plain line (see SearchPolicy._search)
+        self.mega_margin = mega_margin          # ... and waits only when the plain line is better by more than this
+        self._cmp_ok = False                    # set while scoring: the designated Mega can evolve this turn
         self.lead_weak = lead_weak              # lead pair: per foe, (1-w) x the better member's matchup + w x the weaker member's (0: best member only)
         self.lead_fragility = lead_fragility    # lead pair penalty: lead-weighted damage above FRAG_FLOOR each lead member is expected to take (0: off)
         self.bring_punish = lead_mod.W_BRING_PUNISH if bring_punish is None else bring_punish
@@ -227,7 +232,7 @@ class GreedyPolicy:
             adv, lost, flinch, bonus = self._mega_seen.get(i, (None, None, None, None))
             self.mega_events.append({"battle": battle.battle_tag, "turn": battle.turn, "mon": m.set.species,
                                      "now": bool(getattr(single, "mega", False)), "advantage": adv, "p_lost": lost,
-                                     "flinch": flinch, "bonus": bonus})
+                                     "flinch": flinch, "bonus": bonus, "compare": getattr(self, "last_mega", None)})
 
     # ==================================================================== team preview
     def _preview_choice(self, battle: AbstractBattle, bring: int) -> list[int]:
@@ -1012,6 +1017,9 @@ class GreedyPolicy:
             if best != mine:
                 return -HOLD_PENALTY
             fixed = MEGA_BASE
+        if self.mega_compare:
+            self._cmp_ok = True                 # the designated Mega is a real candidate: priced by the search, not by a bonus
+            return 0.0
         if self.mega_timing != "timed" or threats is None:
             return fixed
         adv = self._mega_advantage(view, i)

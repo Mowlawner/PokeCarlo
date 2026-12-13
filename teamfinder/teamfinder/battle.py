@@ -148,6 +148,7 @@ POLICIES = {
     "search-d1-allycost": _search_variant(depth=1, ally_cost=True),
     "search-d1-allystay": _search_variant(depth=1, ally_cost=True, ally_stay=True),
     "search-d1-mt": _search_variant(depth=1, ally_cost=True, ally_stay=True, mega_timing="timed"),
+    "search-d1-megacmp": _search_variant(depth=1, ally_cost=True, ally_stay=True, mega_compare=True),   # Mega vs plain line compared by the search
     "search-d1-weak": _search_variant(depth=1, ally_cost=True, ally_stay=True, lead_weak=0.5),     # lead pair also scored by its weaker member
     "search-d1-simprev": _simprev_variant(sims=4, sim_depth=8),     # preview by playouts of the scorer's top candidates (bot/simpreview.py)
     "search-d1-bw": _search_variant(depth=1, ally_cost=True, ally_stay=True, bring_weights="fit"),

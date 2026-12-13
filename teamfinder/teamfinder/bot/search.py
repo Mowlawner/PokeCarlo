@@ -210,11 +210,13 @@ class SearchPolicy(GreedyPolicy):
         self._calc_memo: dict = {}
         self.history: list | None = None         # set to [] to keep every search (debugging)
         self.last: dict | None = None            # details of the latest search, for tests and logs
+        self.last_mega: dict | None = None       # mega_compare: best Mega line vs best plain line of the latest search
 
     # ------------------------------------------------------------------ policy
     def _choose_doubles(self, battle, view):
         t0 = time.perf_counter()
         self.stats.decisions += 1
+        self.last_mega = None
         try:
             if any(battle.force_switch) or sum(1 for m in view.me if m) == 0:
                 raise _Skip
@@ -237,11 +239,18 @@ class SearchPolicy(GreedyPolicy):
         """The pruned joint actions of both sides at the root, shared by the search and MCTS policies."""
         self._calc_memo = {}                       # per decision: stats dicts are rebuilt every turn
         view.shared_cache = self._calc_memo
+        self._cmp_ok = False
         scored, per_slot, weights, threats, probs = self._joint_scored(battle, view)
         if len(scored) < 2:
             raise _Skip
         ranked = sorted(scored, key=lambda x: -x[0])
         top_a = ranked[:self.top_ours]
+        if self.mega_compare and self._cmp_ok:          # the best line with the Mega and the best without it are both searched
+            for want in (True, False):
+                if not any((a.mega or b.mega) == want for _, (a, b) in top_a):
+                    extra = next((x for x in ranked if (x[1][0].mega or x[1][1].mega) == want), None)
+                    if extra is not None:
+                        top_a.append(extra)
         for slot in (0, 1):                        # keep the best line that switches each slot, so a switch the scorer
             if not any(ab[slot].kind == "switch" for _, ab in top_a):   # undervalues (a predicted-hit pivot) still gets searched
                 extra = next((x for x in ranked if x[1][slot].kind == "switch"), None)
@@ -287,9 +296,19 @@ class SearchPolicy(GreedyPolicy):
             else:
                 values.append(sum(x * o for x, o in zip(w, outcomes)))
         order_idx = sorted(range(len(top_a)), key=lambda i: -values[i])
+        full_idx = list(order_idx)
+        self.last_mega = None
+        if self.mega_compare and self._cmp_ok:
+            mega_i = [i for i in order_idx if top_a[i][1][0].mega or top_a[i][1][1].mega]
+            wait_i = [i for i in order_idx if i not in mega_i]
+            if mega_i and wait_i:       # Mega only when its best line scores better (ties and near-ties go to the Mega)
+                vm, vw = values[mega_i[0]], values[wait_i[0]]
+                wait = vw > vm + self.mega_margin
+                order_idx = wait_i if wait else mega_i
+                self.last_mega = {"mega": vm, "wait": vw, "waited": wait}
         pick = self._pick([(values[i], top_a[i][1]) for i in order_idx])
         best_v, (a, b) = pick
-        self.last = {"ours": [(values[i], top_a[i][0], top_a[i][1]) for i in order_idx],
+        self.last = {"ours": [(values[i], top_a[i][0], top_a[i][1]) for i in (full_idx if self.mega_compare else order_idx)],
                      "replies": [(x, v, ab) for x, (v, ab) in zip(w, top_b)], "rows": rows, "st0": st0}
         if self.history is not None:
             self.history.append(self.last)
