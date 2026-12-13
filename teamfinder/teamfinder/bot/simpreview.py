@@ -15,6 +15,7 @@ Cost is reported in `self.sim_seconds` / `self.sim_previews`. Off by default: us
 from __future__ import annotations
 
 import itertools
+import math
 import random
 import time
 from dataclasses import replace
@@ -32,8 +33,10 @@ class SimPreview(ForcedSearch):
     _greedy_action = MCTSPolicy._greedy_action
     _d1_action = MCTSPolicy._d1_action
 
-    def __init__(self, dex, prior, *, sims: int = 6, sim_depth: int = 5, top_brings: int = 5, top_leads: int = 3, win_scale: float = 0.9, **kw):
+    def __init__(self, dex, prior, *, sims: int = 6, sim_depth: int = 5, top_brings: int = 5, top_leads: int = 3, win_scale: float = 0.9,
+                 full_games: bool = False, **kw):
         super().__init__(dex, prior, **kw)
+        self.full_games = full_games
         self.sims, self.sim_depth, self.top_brings, self.top_leads = sims, sim_depth, top_brings, top_leads
         self.rollout_depth, self.win_scale, self.rollout = sim_depth, win_scale, "greedy"
         self.sim_seconds = 0.0
@@ -62,6 +65,19 @@ class SimPreview(ForcedSearch):
             return order
         self.force = names
         return ForcedSearch._preview_choice(self, battle, bring)
+
+    def _full_rollout(self, s: SimState, rng) -> float:
+        """Play to the end of the game (turn cap `sim_depth`, then the static evaluation): our side plays the real search-d1 policy of this
+        instance (`_d1_action`: ally_stay/ally_cost as configured), the foe plays greedy. 1 / 0.5 / 0 at the end."""
+        for _ in range(self.sim_depth):
+            term = self._terminal(s)
+            if term is not None:
+                return 1.0 if term > 0 else 0.5 if term == 0 else 0.0
+            s, _ = self._step(s, self._d1_action(s, "a"), self._greedy_action(s, "b"), rng)
+        term = self._terminal(s)
+        if term is not None:
+            return 1.0 if term > 0 else 0.5 if term == 0 else 0.0
+        return 1.0 / (1.0 + math.exp(-self.win_scale * self._position(s)))
 
     @staticmethod
     def _full_hp(m):
@@ -101,7 +117,7 @@ class SimPreview(ForcedSearch):
                 self._calc_memo = {}
                 if getattr(self, 'debug', False) and k == 0 and ci == 0:
                     debug_rollout(self, st.clone(), random.Random(k), self.sim_depth)
-                v = self._rollout(st, rng)
+                v = self._full_rollout(st, rng) if self.full_games else self._rollout(st, rng)
                 tot += v
                 vals.append(v)
             score[ci] = tot / self.sims
