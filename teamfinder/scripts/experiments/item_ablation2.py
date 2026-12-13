@@ -67,7 +67,7 @@ def tci(xs):
     return m, m - t * sd / n ** 0.5, m + t * sd / n ** 0.5
 
 
-async def run():
+def run():
     cases = json.loads(CASES.read_text())
     tf = TeamFile.load("my_teams.txt")
     res = json.loads(OUT.read_text()) if OUT.exists() else {}
@@ -123,4 +123,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "resolve":
         resolve()
     else:
-        asyncio.run(run())
+        run()
