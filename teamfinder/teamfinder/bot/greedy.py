@@ -220,6 +220,8 @@ class GreedyPolicy:
             from poke_env.player import Player
             return Player.choose_random_move(battle)
 
+    MEGA_LOG: list | None = None
+
     def _log_mega(self, battle, view: BattleView, order) -> None:
         """One row per turn the designated Mega could evolve: whether it did (for the delay counts and example turns)."""
         info = self.preview.get(battle.battle_tag)
@@ -230,9 +232,12 @@ class GreedyPolicy:
             if m is None or not m.mega_calc or not battle.can_mega_evolve[i] or to_id(m.set.species) != info.designated:
                 continue
             adv, lost, flinch, bonus = self._mega_seen.get(i, (None, None, None, None))
-            self.mega_events.append({"battle": battle.battle_tag, "turn": battle.turn, "mon": m.set.species,
-                                     "now": bool(getattr(single, "mega", False)), "advantage": adv, "p_lost": lost,
-                                     "flinch": flinch, "bonus": bonus, "compare": getattr(self, "last_mega", None)})
+            row = {"battle": battle.battle_tag, "turn": battle.turn, "mon": m.set.species,
+                   "now": bool(getattr(single, "mega", False)), "advantage": adv, "p_lost": lost,
+                   "flinch": flinch, "bonus": bonus, "compare": getattr(self, "last_mega", None)}
+            self.mega_events.append(row)
+            if GreedyPolicy.MEGA_LOG is not None:       # experiments: one shared list across policy instances
+                GreedyPolicy.MEGA_LOG.append({**row, "policy": self.name})
 
     # ==================================================================== team preview
     def _preview_choice(self, battle: AbstractBattle, bring: int) -> list[int]:

@@ -195,6 +195,7 @@ class SearchStats:
 
 class SearchPolicy(GreedyPolicy):
     name = "search"
+    TOTAL = [0.0, 0]        # class-wide [seconds, decisions] spent choosing moves (cost reporting across instances)
 
     def __init__(self, dex, prior, *, seed=None, top_ours: int = 5, top_theirs: int = 5, depth: int = 2,
                  gamma: float = 0.6, mode: str = "expected", reply_temp: float = 0.25, budget: float = 2.0,
@@ -232,6 +233,8 @@ class SearchPolicy(GreedyPolicy):
             self.failures += 1
             order = super()._choose_doubles(battle, view)
         self.stats.seconds += time.perf_counter() - t0
+        SearchPolicy.TOTAL[0] += time.perf_counter() - t0
+        SearchPolicy.TOTAL[1] += 1
         return order
 
     # ------------------------------------------------------------------ search
