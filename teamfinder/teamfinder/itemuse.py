@@ -16,8 +16,10 @@ This is a diagnostic. It is not part of any team score.
 
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter
+from pathlib import Path
 from dataclasses import dataclass, field
 
 from .deadweight import CONSUMABLE_HINT, TYPE_BOOST
@@ -148,3 +150,37 @@ def rare_items(team, fired: dict[str, int], brought: dict[str, int], dex, thresh
         if fired.get(to_id(s.species), 0) / n < threshold:
             out.append(i)
     return out
+
+
+# ---- item-matter rates (itemmatter.py diagnostic, pooled per item) -> an opt-in bias for item mutations -------------------------
+
+RATES_JSON = Path(__file__).resolve().parent.parent / "benchmarks" / "item_matter_rates.json"
+_RATES: dict | None = None
+
+
+def matter_rates(path: Path = RATES_JSON) -> dict[str, tuple[float, int]]:
+    """item id -> (share of games the item mattered, games brought), pooled over the diagnostic's teams."""
+    global _RATES
+    if _RATES is None or path != RATES_JSON:
+        raw = json.loads(path.read_text()) if path.exists() else {}
+        out = {k: (v["rate"], v["n"]) for k, v in raw.items()}
+        if path != RATES_JSON:
+            return out
+        _RATES = out
+    return _RATES
+
+
+def matter_factor(item: str | None, bias: float, rates: dict | None = None, k: float = 100.0) -> float:
+    """Weight of an item in a mutation draw: (its rate, shrunk toward the mean with k pseudo-games, over the mean rate) ** bias.
+    Items without data (and bias 0) weigh 1. A rarely mattering item weighs well under 1, one that often matters over 1."""
+    if bias <= 0 or not item:
+        return 1.0
+    rates = matter_rates() if rates is None else rates
+    hit = rates.get(to_id(item))
+    if hit is None or not rates:
+        return 1.0
+    total = sum(n for _, n in rates.values())
+    mean = sum(r * n for r, n in rates.values()) / total
+    r, n = hit
+    shrunk = (r * n + mean * k) / (n + k)
+    return (max(shrunk, 0.01) / max(mean, 0.01)) ** bias

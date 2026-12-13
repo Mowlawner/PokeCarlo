@@ -23,6 +23,7 @@ from dataclasses import dataclass, field, replace
 from . import showdown
 from .constraints import Constraints, MemberInfo
 from .dex import Dex, to_id
+from .itemuse import matter_factor
 from .pool import PROTECT_LIKE, Candidate, CandidatePool, dex_candidate
 from .teams import PokemonSet, Team
 
@@ -162,6 +163,7 @@ class TeamSampler:
     tech_rate: float = 0.0                   # share of mutations that draw a rare move/ability from the full legal learnset
     species_prior: str = "usage"             # "even": every legal species equally likely (then a forme of it, equally)
     sane_sets: bool = False                  # prior-free draws change the species only; sets keep their sensible priors
+    item_matter_bias: float = 0.0            # item mutations: slots holding rarely-mattering items are picked more, rarely-mattering replacements less (0 = off; itemuse.matter_factor)
     _legal: dict = field(default_factory=dict, repr=False)
 
     def __post_init__(self):
@@ -435,7 +437,11 @@ class TeamSampler:
         mutable = [i for i, s in enumerate(team.sets) if s.key() not in build]
         if not mutable:
             raise GenerationError("every member is a fixed build-around set")
-        i = rng.choice([j for j in mutable if j in free] or mutable)
+        cands = [j for j in mutable if j in free] or mutable
+        if kind == "item" and self.item_matter_bias > 0:
+            i = rng.choices(cands, weights=[1.0 / matter_factor(team.sets[j].item, self.item_matter_bias) for j in cands], k=1)[0]
+        else:
+            i = rng.choice(cands)
         s = team.sets[i]
         c = self._candidate(self._forme_of_set(s))
         dex, cons = self.dex, self.constraints
@@ -448,6 +454,8 @@ class TeamSampler:
                 item = rng.choice(options)
             else:
                 dist = {x: p for x, p in c.items.items() if x and to_id(x) not in used and to_id(x) != to_id(s.item)}
+                if dist and self.item_matter_bias > 0:
+                    dist = {x: p * matter_factor(x, self.item_matter_bias) for x, p in dist.items()}
                 item = _weighted(rng, dist) if dist else rng.choice(legal_items(dex, cons))
             new = replace(s, item=item, moves=tuple(coherent_moves(list(s.moves), dex, item, c.moves or {})))
             desc = f"item: {s.species} {s.item} -> {item}{tag}"

@@ -44,3 +44,8 @@ Illusion sets (the protocol shows the disguise's name) are not followed and are 
 - **Step 3 (ablations):** only flagged items. Each is swapped for the best plausible alternative (the most common item of that species in the usage
   prior, else a neutral item such as Sitrus Berry / Leftovers where the slot allows) and compared paired against the same opponents. The test
   and pass rule are pre-registered in a protocol file before any ablation game is played.
+
+## Results and the opt-in use (added after the runs)
+- Step 2 table and flags: `teamfinder/results/2026-12-12-item-matter.md`. Step 3 ablation of the 16 flagged items: `teamfinder/results/2026-12-12-item-ablation.md`
+  (pooled +0.58 [-0.44, +1.60], no case worse: flagged items are replaceable).
+- Step 4: the opt-in `--item-matter-bias` makes item mutations lean away from rarely-mattering items (proposal distribution only, never a score); proposal in `teamfinder/results/2026-12-12-item-matter-bias-proposal.md`.

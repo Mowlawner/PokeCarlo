@@ -167,7 +167,7 @@ def _search_config(a):
                         seed=a.seed if a.seed is not None else 0, workers=a.workers,
                         diversity_penalty=a.diversity_penalty, diversity_overlap=a.diversity_overlap,
                         distinct_finalists=a.distinct_finalists, archetype_share=a.archetype_share,
-                        dead_slot_threshold=a.dead_slot_threshold, item_threshold=a.item_threshold, item_focus=a.item_focus,
+                        dead_slot_threshold=a.dead_slot_threshold, item_threshold=a.item_threshold, item_focus=a.item_focus, item_matter_bias=a.item_matter_bias,
                         tech_rate=a.tech_rate,
                         opponent_pool=a.opponent_pool)
 
@@ -1289,6 +1289,9 @@ def main(argv: list[str] | None = None) -> int:
                         "learnset (default 0.05; 0 = off)")
     p.add_argument("--item-threshold", type=float, default=0.0,
                    help="mutate first the items that did something in fewer than this share of the games their holder was brought (0 = off)")
+    p.add_argument("--item-matter-bias", type=float, default=0.0,
+                   help="item mutations pick slots holding rarely-mattering items more often and draw such replacement items less often "
+                        "(exponent on the pooled item-matter rates in benchmarks/item_matter_rates.json; 0 = off)")
     p.add_argument("--item-focus", type=float, default=0.5, help="chance an offspring of a parent with such items mutates one of them")
     p.add_argument("--dead-slot-threshold", type=float, default=0.0,
                    help="mutate members brought in fewer than this share of their games first (default 0 = off; 0.10 "

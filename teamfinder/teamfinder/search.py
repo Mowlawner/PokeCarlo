@@ -60,6 +60,7 @@ class SearchConfig:
     policy: str = "greedy-mt"
     dead_slot_threshold: float = 0.0  # members brought in fewer games than this share are mutated first (0 = off)
     item_threshold: float = 0.0       # observable items that did something in fewer than this share of the games their holder was brought are mutated first (0 = off)
+    item_matter_bias: float = 0.0     # item mutations lean away from items the item-matter diagnostic found rarely matter (exponent on a per-item weight; 0 = off; never enters the score)
     item_focus: float = 0.5           # chance an offspring of a parent with such items mutates one of them (diagnostic-guided; never enters the score)
     dead_slot_focus: float = 0.8      # chance an offspring of a parent with dead slots mutates one of them
     diversity_penalty: float = 0.0    # score points per better kept team sharing a core (0 = plain truncation)
@@ -243,7 +244,7 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
     pool = CandidatePool.build(load_usage(spec), dex, cfg.constraints, include_unused=cfg.include_unused,
                                rank_stats=load_rank_stats(spec, cfg.constraints), rb_sets=cfg.rb_sets)
     sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate, tech_rate=sc.tech_rate,
-                          species_prior=cfg.species_prior, sane_sets=cfg.sane_sets)
+                          species_prior=cfg.species_prior, sane_sets=cfg.sane_sets, item_matter_bias=sc.item_matter_bias)
     rng = random.Random(sc.seed)
     heldout = heldout_for(ctx, sc, spec)
     stream = stream_for(ctx, sc, sc.seed * 7919 + 17, {t.key() for t in heldout.teams}, sc.archetype_share)
