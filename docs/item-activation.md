@@ -49,3 +49,6 @@ Illusion sets (the protocol shows the disguise's name) are not followed and are 
 - Step 2 table and flags: `teamfinder/results/2026-12-12-item-matter.md`. Step 3 ablation of the 16 flagged items: `teamfinder/results/2026-12-12-item-ablation.md`
   (pooled +0.58 [-0.44, +1.60], no case worse: flagged items are replaceable).
 - Step 4: the opt-in `--item-matter-bias` makes item mutations lean away from rarely-mattering items (proposal distribution only, never a score); proposal in `teamfinder/results/2026-12-12-item-matter-bias-proposal.md`.
+
+## Status (2026-12-14): `item_matter_bias` is parked
+The validation (`teamfinder/results/2026-12-13-item-matter-bias-validation.md`) did not pass (pooled +0.25 [-3.68, +4.19]; no collapse). The option and the rates table stay in the code, off by default, and are not used by any config.

@@ -234,7 +234,8 @@ class GreedyPolicy:
             adv, lost, flinch, bonus = self._mega_seen.get(i, (None, None, None, None))
             row = {"battle": battle.battle_tag, "turn": battle.turn, "mon": m.set.species,
                    "now": bool(getattr(single, "mega", False)), "advantage": adv, "p_lost": lost,
-                   "flinch": flinch, "bonus": bonus, "compare": getattr(self, "last_mega", None)}
+                   "flinch": flinch, "bonus": bonus, "compare": getattr(self, "last_mega", None),
+                   "foes": sorted(p.species for p in battle.opponent_active_pokemon if p is not None)}
             self.mega_events.append(row)
             if GreedyPolicy.MEGA_LOG is not None:       # experiments: one shared list across policy instances
                 GreedyPolicy.MEGA_LOG.append({**row, "policy": self.name})
