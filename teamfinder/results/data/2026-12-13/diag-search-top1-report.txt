@@ -1,0 +1,60 @@
+
+=== Gengar Perish|strong: 57/60 = 95.0%
+  our leads: Farigiraf+Staraptor x49; Maushold+Staraptor x4; Pyroar+Staraptor x4
+  our bring (seen): Farigiraf+Maushold+Pyroar+Staraptor x32; Farigiraf+Maushold+Staraptor x23; Farigiraf+Maushold+Pyroar+Pyroar-Mega+Staraptor x3
+  foe leads: Gengar+Incineroar x53; Gengar+Vivillon x7
+  foe bring (seen): Gengar+Incineroar+Politoed+Vivillon x34; Gengar+Gengar-Mega+Incineroar+Politoed+Vivillon x26
+  our brought, per mon: Farigiraf 60/60, Staraptor 60/60, Maushold 58/60, Pyroar 37/60, Pyroar-Mega 3/60, Staraptor-Mega 2/60
+  foe brought, per mon: Gengar 60/60, Incineroar 60/60, Politoed 60/60, Vivillon 60/60, Gengar-Mega 26/60
+  our Mega: (1, 'Staraptor') x53; (1, 'Pyroar') x7
+  foe Mega: (1, 'Gengar') x60
+  win by our lead pair: Farigiraf+Pyroar 1/3; Farigiraf+Staraptor 48/49; Maushold+Staraptor 4/4; Pyroar+Staraptor 4/4
+  first three turns (first 3 games; we=ours):
+    LOSS T1: we:Staraptor:Close Combat, they:Gengar:Perish Song, we:Farigiraf:Psychic, they:Incineroar:Darkest Lariat | T2: we:Staraptor:Brave Bird, we:Farigiraf:Thunderbolt | T3: they:Gengar:Protect, we:Staraptor:Brave Bird, they:Politoed:Weather Ball, we:Farigiraf:Psychic
+    WIN  T1: we:Staraptor:Close Combat, they:Gengar:Perish Song, we:Farigiraf:Psychic, they:Incineroar:Darkest Lariat | T2: they:Incineroar:Protect, we:Staraptor:Close Combat, they:Gengar:Sludge Bomb | T3: they:Incineroar:Protect, we:Maushold:Population Bomb, we:Staraptor:Brave Bird
+    WIN  T1: we:Staraptor:Close Combat, they:Gengar:Perish Song, we:Farigiraf:Psychic, they:Incineroar:Darkest Lariat | T2: we:Staraptor:Close Combat, we:Farigiraf:Psychic | T3: they:Gengar:Protect, we:Staraptor:Brave Bird, they:Politoed:Weather Ball, we:Farigiraf:Psychic
+
+=== Gengar Perish|greedy: 57/60 = 95.0%
+  our leads: Farigiraf+Staraptor x49; Maushold+Staraptor x4; Pyroar+Staraptor x4
+  our bring (seen): Farigiraf+Maushold+Pyroar+Staraptor x42; Farigiraf+Maushold+Staraptor x12; Farigiraf+Maushold+Pyroar+Pyroar-Mega+Staraptor x3
+  foe leads: Gengar+Incineroar x53; Gengar+Vivillon x7
+  foe bring (seen): Gengar+Incineroar+Politoed+Vivillon x54; Gengar+Gengar-Mega+Incineroar+Politoed+Vivillon x6
+  our brought, per mon: Farigiraf 60/60, Staraptor 60/60, Maushold 59/60, Pyroar 47/60, Pyroar-Mega 3/60, Staraptor-Mega 2/60
+  foe brought, per mon: Gengar 60/60, Incineroar 60/60, Politoed 60/60, Vivillon 60/60, Gengar-Mega 6/60
+  our Mega: (1, 'Staraptor') x53; (1, 'Pyroar') x7
+  foe Mega: (1, 'Gengar') x60
+  win by our lead pair: Farigiraf+Pyroar 3/3; Farigiraf+Staraptor 46/49; Maushold+Staraptor 4/4; Pyroar+Staraptor 4/4
+  first three turns (first 3 games; we=ours):
+    WIN  T1: we:Staraptor:Close Combat, they:Gengar:Sludge Bomb, we:Farigiraf:Psychic, they:Incineroar:Darkest Lariat | T2: they:Incineroar:Protect, we:Staraptor:Close Combat, they:Gengar:Sludge Bomb | T3: they:Incineroar:Protect, we:Maushold:Population Bomb, we:Staraptor:Brave Bird
+    WIN  T1: we:Staraptor:Close Combat, they:Gengar:Sludge Bomb, we:Farigiraf:Psychic, they:Incineroar:Darkest Lariat | T2: we:Staraptor:Close Combat, they:Gengar:Sludge Bomb | T3: we:Pyroar:Protect, they:Gengar:Protect, we:Staraptor:Brave Bird, they:Politoed:Weather Ball
+    WIN  T1: we:Staraptor:Close Combat, they:Gengar:Sludge Bomb, we:Farigiraf:Psychic, they:Incineroar:Darkest Lariat | T2: they:Gengar:Protect, we:Staraptor:Close Combat, we:Farigiraf:Psychic | T3: we:Staraptor:Brave Bird, they:Vivillon:Sleep Powder, we:Farigiraf:Thunderbolt
+
+=== Blastoise Salamence|strong: 29/60 = 48.3%
+  our leads: Maushold+Staraptor x43; Farigiraf+Staraptor x16; Farigiraf+Pyroar x1
+  our bring (seen): Farigiraf+Maushold+Pyroar+Staraptor x41; Farigiraf+Maushold+Staraptor x12; Farigiraf+Maushold+Pyroar+Staraptor+Staraptor-Mega x5
+  foe leads: Blastoise+Indeedee-F x29; Blastoise+Kingambit x14; Kingambit+Salamence x7
+  foe bring (seen): Basculegion+Blastoise+Indeedee-F+Salamence x21; Blastoise+Indeedee-F+Kingambit+Salamence x18; Basculegion+Blastoise+Blastoise-Mega+Indeedee-F+Salamence x6
+  our brought, per mon: Farigiraf 60/60, Staraptor 60/60, Maushold 58/60, Pyroar 47/60, Staraptor-Mega 5/60
+  foe brought, per mon: Salamence 60/60, Indeedee-F 57/60, Blastoise 55/60, Basculegion 33/60, Kingambit 27/60, Blastoise-Mega 12/60, Salamence-Mega 2/60
+  our Mega: (1, 'Staraptor') x59; (1, 'Pyroar') x1
+  foe Mega: (1, 'Blastoise') x43; (1, 'Salamence') x15; (2, 'Blastoise') x1
+  win by our lead pair: Farigiraf+Pyroar 0/1; Farigiraf+Staraptor 10/16; Maushold+Staraptor 19/43
+  first three turns (first 3 games; we=ours):
+    LOSS T1: they:Salamence:Hyper Voice, we:Staraptor:Close Combat, we:Farigiraf:Psychic | T2: they:Salamence:Hyper Voice, we:Maushold:Population Bomb, they:Indeedee:Psychic, we:Farigiraf:Thunderbolt | T3: we:Pyroar:Heat Wave, we:Farigiraf:Thunderbolt
+    WIN  T1: they:Indeedee:Follow Me, we:Maushold:Population Bomb, we:Staraptor:Brave Bird, they:Blastoise:Water Spout | T2: we:Farigiraf:Helping Hand, they:Blastoise:Protect, we:Staraptor:Brave Bird | T3: we:Staraptor:Brave Bird, they:Blastoise:Water Spout, we:Farigiraf:Psychic
+    LOSS T1: we:Staraptor:Close Combat, they:Blastoise:Water Spout | T2: we:Staraptor:Brave Bird, they:Salamence:Hyper Voice, they:Blastoise:Water Spout | T3: we:Maushold:Population Bomb, we:Pyroar:Heat Wave, they:Salamence:Tailwind
+
+=== Blastoise Salamence|greedy: 38/60 = 63.3%
+  our leads: Maushold+Staraptor x43; Farigiraf+Staraptor x16; Farigiraf+Pyroar x1
+  our bring (seen): Farigiraf+Maushold+Pyroar+Staraptor x52; Farigiraf+Maushold+Staraptor x4; Maushold+Pyroar+Staraptor x2
+  foe leads: Blastoise+Indeedee-F x29; Blastoise+Kingambit x14; Kingambit+Salamence x7
+  foe bring (seen): Basculegion+Blastoise+Indeedee-F+Salamence x31; Blastoise+Indeedee-F+Kingambit+Salamence x20; Blastoise+Kingambit+Salamence x4
+  our brought, per mon: Maushold 60/60, Staraptor 60/60, Farigiraf 58/60, Pyroar 56/60, Staraptor-Mega 2/60
+  foe brought, per mon: Salamence 60/60, Blastoise 57/60, Indeedee-F 56/60, Basculegion 33/60, Kingambit 27/60, Blastoise-Mega 1/60, Salamence-Mega 1/60
+  our Mega: (1, 'Staraptor') x59; (1, 'Pyroar') x1
+  foe Mega: (1, 'Blastoise') x43; (1, 'Salamence') x15; (3, 'Blastoise') x1
+  win by our lead pair: Farigiraf+Pyroar 0/1; Farigiraf+Staraptor 11/16; Maushold+Staraptor 27/43
+  first three turns (first 3 games; we=ours):
+    LOSS T1: they:Salamence:Hyper Voice, we:Staraptor:Close Combat, we:Farigiraf:Psychic, they:Kingambit:Kowtow Cleave | T2: we:Staraptor:Protect, we:Maushold:Feint, they:Salamence:Hyper Voice | T3: we:Staraptor:Protect, they:Blastoise:Protect, we:Maushold:Feint, they:Salamence:Hyper Voice
+    WIN  T1: we:Maushold:Population Bomb, we:Staraptor:Close Combat, they:Indeedee:Psychic | T2: they:Indeedee:Helping Hand, we:Staraptor:Brave Bird, they:Basculegion:Wave Crash | T3: they:Indeedee:Helping Hand, we:Maushold:Encore, they:Basculegion:Wave Crash
+    WIN  T1: we:Staraptor:Close Combat, they:Blastoise:Water Spout, they:Kingambit:Iron Head | T2: we:Farigiraf:Helping Hand, we:Staraptor:Close Combat, they:Blastoise:Water Spout | T3: they:Salamence:Protect, we:Maushold:Population Bomb, we:Staraptor:Brave Bird, they:Blastoise:Water Spout
