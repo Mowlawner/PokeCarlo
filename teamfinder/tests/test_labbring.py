@@ -77,8 +77,9 @@ def test_lab_bring_games_record_our_own_bring(sand, pest):
 
 def test_search_config_lab_share_and_dead_member_penalty(sand):
     from teamfinder.search import Record, SearchConfig, dead_member_penalty
-    assert SearchConfig().our_policy == SearchConfig().policy                 # off by default
-    assert SearchConfig(policy="search-d1-allystay", lab_bring_share=0.5).our_policy == "search-d1-allystay+lab50"
+    assert SearchConfig().lab_bring_share == 0.5                              # default since the six-team validation
+    assert SearchConfig(policy="search-d1-allystay").our_policy == "search-d1-allystay+lab50"
+    assert SearchConfig(lab_bring_share=0).our_policy == SearchConfig().policy
     rec = Record(sand, wins=30, games=40)
     names = [s.species for s in sand.sets]
     rec.brought = {n.lower().replace("-", ""): 38 for n in names[:4]}

@@ -69,7 +69,8 @@ class SearchConfig:
     archetype_share: float = 0.0      # share of fresh opponents built around a Snow or Trick Room setter
     tech_rate: float = 0.05           # share of mutations drawing a rare move/ability from the full legal M-D learnset
     opponent_pool: str = ""           # "singles": fresh opponents come from the singles pool's select teams, held-out from its held-out third
-    lab_bring_share: float = 0.0      # share of our games played with the lab-like team preview (bot/labbring.py; opponents keep `policy`)
+    lab_bring_share: float = 0.5      # share of our games played with the lab-like team preview (bot/labbring.py; opponents keep `policy`).
+                                      # 0.5 since 2026-12-14: predicted the real lab better on six teams (results/2026-12-14-bring-robust.md)
     dead_member_rate: float = 0.10    # members our scorer brings in fewer than this share of games are flagged (notes, finalists)
     dead_member_penalty: float = 0.0  # score points (0-100 scale) subtracted per flagged member once a team has dead_member_min_games
     dead_member_min_games: int = 32

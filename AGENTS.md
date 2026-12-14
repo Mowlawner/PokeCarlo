@@ -130,6 +130,12 @@ The user cares about statistical honesty more than headline numbers:
   59.5% [55.5, 63.4] held-out. That beats Pest Control (45.0%) and matches but doesn't
   significantly beat Sand (56.3%). The population converged to 8 species, so a future
   run could raise `prior_free_rate` or the number of immigrants.
+- 2026-12-14 (`teamfinder/results/2026-12-14-bring-robust.md`): our sim overrates teams against the real Battle Lab,
+  largely because our bot's team-preview bring differs from the lab's. Searches now play a lab-like preview
+  (`bot/labbring.py`, fitted on the real reports) in half of our games (`--lab-bring-share 0.5`, the default). This was
+  adopted because it passed a pre-registered six-team check. Finalists list members our scorer brings in under 10%.
+  Rage Fist, Glaive Rush, two-turn semi-invulnerable moves and Contrary self-drops are now modeled; they did not
+  change the lab gap.
 - Known bot blind spots worth fixing: contact recoil (Rocky Helmet, Rough Skin) isn't
   modeled, so Population Bomb can self-KO; Overheat is spammed despite SpA drops; a
   second consecutive Protect is sometimes chosen when it's likely to fail.

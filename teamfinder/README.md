@@ -167,9 +167,23 @@ Teams live in one file, `my_teams.txt`, under `=== [format] Folder/Name ===` hea
 unchanged). `calc-check` samples usage-weighted attacker/defender sets and random state
 (Megas, weather, terrain, boosts, status, HP, spread, crits, screens, Helping Hand) and
 compares all 16 rolls with the simulator: 100% exact on ~25k scenarios across doubles
-and singles. A few history-dependent moves/abilities (Stomping Tantrum, Rage Fist, Beat
+and singles. A few history-dependent moves/abilities (Stomping Tantrum, Beat
 Up, Rivalry, ...) are flagged `unmodeled` instead of guessed. Showdown is treated as
 matching the real game, so no separate real-game roll check is planned.
+
+Battle-state mechanics (2026-12-14, `tests/test_mechanics_twoturn.py`):
+- **Rage Fist:** base power 50 + 50 per hit taken, max 350. `CalcMon.times_hit` comes from
+  `state.HitCounter`, which reads the battle messages. One hit is counted per damaging hit of another Pokémon's move,
+  and the Champions mod resets the count when the Pokémon leaves the field.
+- **Glaive Rush:** the user takes double damage until it next moves (`CalcMon.glaive_rush`, from poke-env's effect).
+  Moves into it always hit.
+- **Two-turn semi-invulnerable moves** (Phantom Force, Fly/Bounce, Dig, Dive): `CalcMon.invuln` is set while the
+  user is charging (poke-env's `-prepare`). Only the exceptions connect: Earthquake into Dig and Surf into Dive
+  (both for double damage), Thunder or Hurricane into Fly, or No Guard on either side. A charging foe is locked into
+  its prepared move at its chosen target and can't Protect. Our own charge turn discounts the damage (it lands next
+  turn) and values the dodge.
+- **Contrary:** a self-lowering attack such as Leaf Storm is a gain, not a cost. The search applies a Contrary
+  user's stat changes; for everyone else, self-drops keep the flat scorer cost.
 
 ## Greedy bot
 
@@ -449,6 +463,17 @@ get a dex-derived candidate automatically.
    protects more, protects rarely) plus behaviour counts and readable logs in
    `data/runs/<run>/logs/`.
 
+Bring robustness (`results/2026-12-14-bring-robust.md`):
+- `--lab-bring-share S` plays the lab-like team preview (`bot/labbring.py`, a softmax over our scorer's own bring and
+  lead values, fitted on the real lab reports) in a share S of our games. Opponents keep the plain policy.
+- Any policy accepts the `+lab<pct>` suffix, e.g. `search-d1-allystay+lab50`.
+- Finalists list their **dead members**: members our own scorer brings in under `--dead-member-rate` (10%) of games.
+  `--dead-member-penalty P` subtracts P points per dead member during the search.
+- The lab-bring share defaults to 0.5 since 2026-12-14: in the pre-registered six-team check it cut the MAE against
+  the real lab from 16.8 to 12.1 (lab copy) and from 15.9 to 10.8 (pkmn M-C). The penalty defaults to 0, so dead
+  members are only flagged. Searches started before this change resume only with `--lab-bring-share 0`, because the
+  checkpoint key includes the config.
+
 `--estimate` prints the cost from the last measured throughput. Battles run in 8 worker
 processes (`battlepool.py`): ~80 battles/s vs ~22 in one process. This needs the
 Showdown server's `simulator` subprocess count raised in `config/config.js` (8 here).
@@ -553,6 +578,9 @@ Fixed 2026-12-14 (branch `noprior-long-mac`, see results/2026-12-14-noprior-long
   Tests: `test_illusion_brought_prior`, `test_no_illusion_suspicion_once_the_whole_bring_is_seen` (tests/test_bot_rules.py).
 
 Still open:
+
+- `calc-check` (2026-12-14): one of 1978 scenarios mismatches, Whimsicott's Moonblast into Mega Meowstic in sand
+  (calc 69-82, sim 58-69). It is already present before the 2026-12-14 mechanics changes. Not yet investigated.
 
 - `IndexError: list index out of range` in poke-env's `showteam` handler (`preview_mon.identifies_as(m.nickname)` finds
   no sheet entry for a preview Pokémon). Six occurrences in 1.2M games. It is *not* the regional-forme naming issue

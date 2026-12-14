@@ -1334,9 +1334,9 @@ def main(argv: list[str] | None = None) -> int:
                         "is a reasonable start)")
     p.add_argument("--archetype-share", type=float, default=0.0,
                    help="share of fresh opponents built around a Snow or Trick Room setter (default 0 = off)")
-    p.add_argument("--lab-bring-share", type=float, default=0.0,
+    p.add_argument("--lab-bring-share", type=float, default=0.5,
                    help="share of our games played with the lab-like team preview fitted on real Battle Lab reports "
-                        "(bot/labbring.py; default 0 = our own bring only)")
+                        "(bot/labbring.py; default 0.5, which predicted the real lab better; 0 = our own bring only)")
     p.add_argument("--dead-member-rate", type=float, default=0.10,
                    help="members our scorer brings in fewer than this share of games are flagged (default 0.10)")
     p.add_argument("--dead-member-penalty", type=float, default=0.0,
