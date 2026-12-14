@@ -55,11 +55,15 @@ def analyse(res=None):
     for i, (n, a, d, ill, is_new) in enumerate(rows, 1):
         flag = ("M-C ILLEGAL (played in M-D rules); " if ill else "") + ("new" if is_new else "baseline")
         print(f"{i:4d} {n[:62]:62} {a[0]:5.1f} [{a[1]:.1f},{a[2]:.1f}]   {d[0]:5.1f} [{d[1]:.1f},{d[2]:.1f}]   {flag}")
+    real = dict(P.REAL_LAB); real[[n for n in new_teams() if "with Serperior" in n][0]] = 44.3
+    d = {n: a[0] for n, a, _, _, _ in rows}; diffs = [d[t] - r for t, r in real.items()]
+    off = sum(diffs) / len(diffs); mae = sum(abs(x) for x in diffs) / len(diffs)
+    print(f"\ncalibration, {len(real)} teams with a real lab result (M-C pool strong minus real): " + "; ".join(f"{t.split('/')[-1][:24]} {d[t]:.1f} vs {r}" for t, r in real.items()) + f"; mean bias {off:+.1f}, MAE {mae:.1f}")
     anchor = next(a[0] for n, a, d, ill, new in rows if n == P.NP[0])
     print(f"\nanchor (Dec 11 no-prior Top 1, M-C pool strong): {anchor:.1f}; eligibility threshold {anchor - 3:.1f}")
     for n, a, d, ill, new in rows:
-        if not ill and n != P.NP[0] and n not in ("Search/Top 1", "Lead/Anti25 Top 2 Repaired", "Lead/Top 7 Glimmora") and a[0] >= anchor - 3:
-            print(f"  eligible: {n[:60]}  M-C {a[0]:.1f} (predicted real about {a[0] - 10:.0f} +-12)  M-D {d[0]:.1f}  drop {a[0] - d[0]:+.1f}")
+        if not ill and n != P.NP[0] and n not in real and n not in ("Search/Top 1", "Lead/Anti25 Top 2 Repaired", "Lead/Top 7 Glimmora") and a[0] >= anchor - 3:
+            print(f"  eligible: {n[:60]}  M-C {a[0]:.1f} (predicted real about {a[0] - off:.0f} +-{mae:.0f})  M-D {d[0]:.1f}  drop {a[0] - d[0]:+.1f}")
 
 
 if __name__ == "__main__":
