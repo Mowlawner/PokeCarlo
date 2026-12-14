@@ -158,6 +158,10 @@ POLICIES = {
     # replay the real Battle Lab's fixed lineups (benchmarks/lab_lineups.json): -labopp for the lab's opponents, -lab for both sides
     "search-d1-labopp": _lab_variant("SearchLabOpp", ("opp",), depth=1),
     "search-d1-lab": _lab_variant("SearchLab", ("opp", "ours"), depth=1),
+    # lab-gap study: the same lineup replay on other pilots (greedy: lineups without a stronger pilot; allystay: our usual pilot)
+    "greedy-labopp": _lab_variant("GreedyLabOpp", ("opp",), base="greedy"),
+    "search-d1-allystay-labopp": _lab_variant("SearchAllyLabOpp", ("opp",), depth=1, ally_cost=True, ally_stay=True),
+    "search-d1-allystay-labours": _lab_variant("SearchAllyLabOurs", ("ours",), depth=1, ally_cost=True, ally_stay=True),
     "search-d1-mode": _search_variant(depth=1, belief="mode"),
     "search-pos": _search_variant(depth=1, leaf="position"),
     "search-minimax": _search_variant(mode="minimax"),

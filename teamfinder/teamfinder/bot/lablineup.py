@@ -91,9 +91,13 @@ class LabLineupMixin:
         return base
 
 
-def _make(cls_name, roles, **kw):
-    from .search import SearchPolicy
-    cls = type(cls_name, (LabLineupMixin, SearchPolicy), {"lab_roles": roles})
+def _make(cls_name, roles, base="search", **kw):
+    """`base="greedy"` replays the lineups on the plain greedy bot (to isolate lineups from pilot strength)."""
+    if base == "greedy":
+        from .greedy import GreedyPolicy as Base
+    else:
+        from .search import SearchPolicy as Base
+    cls = type(cls_name, (LabLineupMixin, Base), {"lab_roles": roles})
 
     def make(ctx, seed=None):
         return cls(ctx.dex, ctx.prior, seed=seed, **kw)
