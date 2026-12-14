@@ -19,7 +19,11 @@ POOL_FILE = Path("benchmarks/preregistered/mega_compare2_pool_20261216.txt")
 TEAMS = ["Search No Species Prior/Top 1 (g7-17) (91.0%)", "Search No Species Prior/Top 2 (g8-79) (84.7%)", "Search No Species Prior/Top 3 (g8-4) (85.7%)",
          "Search No Species Prior/Top 4 (g6-8) (78.7%)", "Search No Species Prior/Top 5 (g7-2) (79.3%)", "Search Mono Grass/3 Top 4 (g5-9) (36.0%)"]
 ARMS = {"off": "search-d1-allystay", "on": "search-d1-megacmp"}
-OUT = Path("data/runs/mega_validation2.json")
+# Opponent pilot: default = strong (same as the off-arm pilot); "--opponent-policy greedy" reproduces the committed greedy-opponent run (data/runs/mega_validation2.json).
+OPP = "search-d1-allystay"
+if "--opponent-policy" in sys.argv:
+    i = sys.argv.index("--opponent-policy"); OPP = sys.argv[i + 1]; del sys.argv[i:i + 2]
+OUT = Path("data/runs/mega_validation2.json" if OPP == "greedy" else f"data/runs/mega_validation2_{OPP}.json")
 T = {5: 2.571, 11: 2.201}
 
 
@@ -68,7 +72,7 @@ def main():
                 key = f"{tn}|{v}|{crn}"
                 if key in res: continue
                 GreedyPolicy.MEGA_LOG.clear(); s0, d0 = SearchPolicy.TOTAL; t0 = time.perf_counter()
-                ev = Evaluator(spec, ctx, OpponentPool(opps, seed=0), policy=pol, opponent_policy="greedy", games_per_opponent=GAMES, concurrency=2, cache=cache, crn=crn)
+                ev = Evaluator(spec, ctx, OpponentPool(opps, seed=0), policy=pol, opponent_policy=OPP, games_per_opponent=GAMES, concurrency=2, cache=cache, crn=crn)
                 ms = ev.evaluate_sync([tf.get(tn)])[0].matchups
                 games = sum(m.games for m in ms)
                 res[key] = {"opp": {m.opponent.name: [m.wins, m.games] for m in ms}, "delays": delays(GreedyPolicy.MEGA_LOG), "games": games,
