@@ -533,3 +533,37 @@ bring+lead per Battle Lab opponent (90 options, staged with common random number
 `results/2026-12-10-lead-regret.md`). `regret report TEAMS --json FILE` writes the numbers; `shard merge ... --regret FILE` shows
 lead regret and forgiveness beside the robust score as information and a tiebreak. `regret.guide` gives the best bring+lead per
 opponent as a team-preview guide (`results/2026-12-10-preview-guide.json`).
+
+## Known issues
+
+- **Regional formes confuse poke-env's battle parser (Arcanine-Hisui, Slowbro-Galar, ...)** — seen 2026-12-14 in the
+  long no-prior run; not patched yet. Showdown names an un-nicknamed Pokémon after its *base* species, so Arcanine-Hisui
+  appears in battle messages as `p2a: Arcanine`, while poke-env keys the team member from the open team sheet / team
+  preview as `p2: Arcanine-Hisui`. Paths that look a Pokémon up by identifier alone (no details string) then miss it and
+  try to add a seventh member: `_pressure_on` -> `_get_target_mon` -> `get_pokemon("p2a: Arcanine")` raises
+  `ValueError: p2's team already has 4 pokemons: cannot add p2: Arcanine` (one log even shows both `Slowbro` and
+  `Slowbro-Galar` keys on one team), and the `showteam` handler's `preview_mon.identifies_as(m.nickname)` match comes
+  back empty (`IndexError: list index out of range`). The battle stalls, `BattlePool` times it out after 300 s and
+  replays it with a fresh player pair. Cost in the run: 25 battle timeouts in 1.2M search games (not all from this bug; island 1 had timeouts and no
+  tracebacks), every one replayed successfully, 0 lost jobs, a few minutes each, and
+  stalled games are replayed rather than scored (a negligible bias). Two unrelated rare poke-env errors appeared in the
+  same logs: `KeyError: SideCondition.TAILWIND` in `side_end` (Tailwind ending twice) is handled the same way.
+  **Suggested fix:** give every set an explicit nickname equal to its full species name when building the team text for
+  Showdown (`PolicyPlayer.update_team` in `battle.py`; Showdown allows 18 characters, the longest Champions forme names
+  fit), so battle identifiers, team preview and `showteam` all use the same name. A fallback that doesn't change the
+  team text: override `get_pokemon` in our battle class to resolve a bare `pX: Name` to the existing member whose base
+  species is `Name` before adding a new one. Either way add a regression test: an open-sheet doubles battle with a
+  regional forme that is targeted by a move (the `_pressure_on` path), plus a team holding both Slowbro and Slowbro-Galar.
+  For `side_end`, use `conditions.pop(condition, None)` in the same subclass.
+- **The opposing bot's Illusion model rewards an unbrought Zoroark** — found 2026-12-14; not patched yet.
+  `BattleView._find_illusion` (bot/state.py) treats every active foe as a hidden Zoroark with weight
+  `illusion_weight(...)` = 1/3 whenever an unrevealed Zoroark/Zorua is on the open sheet, and never lowers it: not
+  as the opponent's brought Pokémon are revealed, and not even once all four have been seen without Zoroark. A team can
+  therefore carry a Zoroark it never brings and degrade the opposing bot's damage estimates all game. Measured on
+  island 1's best no-prior team (Zoroark brought in 0.4% of games): with the model on, Zoroark vs the best non-Zoroark
+  filler is 77.7% vs 64.0% held-out; with the model switched off for both bots, both score 69.0%
+  (`benchmarks/illusion_gap.py`, results/2026-12-14-noprior-long.md). The search found and kept this: every island 1
+  finalist carries the dead Zoroark. **Suggested fix:** pass the real number of unrevealed brought Pokémon as
+  `n_brought_left` (bring size minus distinct revealed members), set the weight to 0 once the bring is fully revealed
+  without an Illusion user, and scale the prior by the chance the Zoroark was brought at all (e.g. 4/6 under open
+  sheets, or from preview). Add a test: a team whose four revealed members exclude Zoroark gets `illusion_q == 0`.
