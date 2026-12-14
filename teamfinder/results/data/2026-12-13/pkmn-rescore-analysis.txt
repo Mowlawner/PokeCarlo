@@ -1,0 +1,23 @@
+team                                   pkmn M-C pool [by source reg]                 generated pool   our lab copy   real lab
+Search No Species Prior/Top 1 (g7-17  77.1 [73.9,80.0] (MA 73.2  MB 81.1  MC 78.1)  gen  79.6 [76.5,82.4]  lab-copy  76.1  real 66.9
+Search No Species Prior/Top 2 (g8-79  76.0 [72.7,78.9] (MA 70.8  MB 80.2  MC 78.6)  gen  78.5 [75.3,81.3]  lab-copy  72.5  real -
+Search No Species Prior/Top 3 (g8-4)  76.9 [73.7,79.9] (MA 73.2  MB 81.6  MC 77.2)  gen  81.4 [78.4,84.1]  lab-copy  77.6  real -
+Search No Species Prior/Top 4 (g6-8)  60.0 [56.4,63.5] (MA 54.6  MB 67.5  MC 59.8)  gen  65.3 [61.7,68.7]  lab-copy  53.5  real -
+Fixtures/Sand                         70.6 [67.1,73.8] (MA 66.9  MB 74.1  MC 71.9)  gen  77.4 [74.2,80.3]  lab-copy  71.5  real -
+Fixtures/Pest Control                 56.4 [52.7,60.0] (MA 53.9  MB 57.1  MC 58.9)  gen  65.1 [61.6,68.5]  lab-copy  65.4  real -
+Search/Top 1                          63.9 [60.3,67.3] (MA 66.2  MB 64.2  MC 60.7)  gen  65.6 [62.0,68.9]  lab-copy  61.4  real 30.9
+Lead/Anti25 Top 2 Repaired            73.1 [69.7,76.2] (MA 71.8  MB 79.7  MC 68.3)  gen  76.1 [72.9,79.1]  lab-copy  80.3  real 45.3
+Lead/Top 7 Glimmora                   81.2 [78.2,83.9] (MA 82.0  MB 80.7  MC 80.8)  gen  82.9 [80.0,85.5]  lab-copy  83.1  real 61.0
+Search No Species Prior/Top 5 (g7-2)  66.5 [63.0,69.9] (MA 71.5  MB 70.3  MC 56.7)  gen  76.1 [72.9,79.1]  lab-copy  61.0  real - [M-C ILLEGAL: played in doubles-md]
+Search Mono Grass/3 Top 4 (g5-9) (36  41.7 [38.1,45.3] (MA 41.5  MB 47.6  MC 36.2)  gen  40.6 [37.0,44.2]  lab-copy  27.1  real - [M-C ILLEGAL: played in doubles-md]
+
+tracking the real lab (4 teams with a full real run): mean absolute error / signed bias (source minus real), Spearman
+  pkmn M-C pool    MAE  22.8  bias +22.8  spearman +0.80  values [77.1, 63.9, 73.1, 81.2] real [66.9, 30.9, 45.3, 61.0]
+  generated pool   MAE  25.0  bias +25.0  spearman +0.80  values [79.6, 65.6, 76.1, 82.9] real [66.9, 30.9, 45.3, 61.0]
+  our lab copy     MAE  24.2  bias +24.2  spearman +0.40  values [76.1, 61.4, 80.3, 83.1] real [66.9, 30.9, 45.3, 61.0]
+
+rank agreement with our lab copy over all legal-in-M-C teams (9):
+  pkmn M-C pool    spearman +0.83   mean abs diff 3.7
+  generated pool   spearman +0.78   mean abs diff 4.4
+
+singles Takeout (Island 2 Top 4) on the 34-team singles M-D pool: 75.4% [74.0,76.9] n=3400; by source reg: MA 72.5 (n=1100)  MB 72.1 (n=1100)  MC 81.2 (n=1200)
