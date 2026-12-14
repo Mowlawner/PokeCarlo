@@ -221,3 +221,23 @@ def stat_drop_reaction(ability: str, drops: dict[str, int]) -> dict[str, int]:
     if ability == "competitive":
         return {"spa": 2 * n}
     return {}
+
+
+def contrary_boosts(boosts: dict, ability: str) -> dict:
+    """Stat changes a Pokemon gives itself, as they land: reversed by Contrary, doubled by Simple."""
+    k = -1 if ability == "contrary" else 2 if ability == "simple" else 1
+    return {s: n * k for s, n in boosts.items()}
+
+
+def self_move_boosts(data: dict, ability: str = "") -> dict:
+    """The user's own stat changes from a damaging move that hits: `self.boosts` (Leaf Storm, Close Combat, Draco Meteor),
+    a sure `secondary.self.boosts` (Flame Charge, Trailblaze) or `selfBoost` (Scale Shot); Contrary reverses them."""
+    out: dict = {}
+    for src in ((data.get("self") or {}).get("boosts"), (data.get("selfBoost") or {}).get("boosts")):
+        for s, n in (src or {}).items():
+            out[s] = out.get(s, 0) + n
+    sec = data.get("secondary") or {}
+    if sec.get("chance") == 100:
+        for s, n in ((sec.get("self") or {}).get("boosts") or {}).items():
+            out[s] = out.get(s, 0) + n
+    return contrary_boosts(out, ability) if out else {}

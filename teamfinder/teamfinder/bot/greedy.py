@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from poke_env.battle import AbstractBattle, DoubleBattle
 from poke_env.player import BattleOrder, DefaultBattleOrder, DoubleBattleOrder, PassBattleOrder, SingleBattleOrder
 
-from ..calc import DamageResult, priority_blocked
+from ..calc import SEMI_INVULNERABLE, DamageResult, priority_blocked
 from ..dex import Dex, to_id
 from ..pool import CandidatePool
 from ..teams import PokemonSet, Team
@@ -35,6 +35,10 @@ from . import rules
 from .state import BattleView, MonView, SetGuesser, is_trapped, perish_counter
 
 KO_BONUS = 0.6
+TWO_TURN_DELAY = 0.75     # a charge-turn move's damage lands next turn: foes can switch, Protect (Fly / Dig / Dive) or KO the user first
+TWO_TURN_DODGE = 0.8      # share of the attacks from foes that move after the charging user which it dodges (they mostly miss)
+GLAIVE_NEXT = 0.5         # Glaive Rush: share of next turn's expected incoming damage that lands before the user's next move
+CONTRARY_STAGE = 0.12     # value of each stage a Contrary user gains from a self-lowering attack (Leaf Storm: +2 SpA)
 FRAG_FLOOR = 0.5          # lead fragility counts only damage above this share of max HP
 DISGUISE_CHIP = 1 / 8     # a hit that pops Disguise still costs the user this share of max HP
 DISGUISE_POP = 0.12       # extra value of removing the shield (the next hit on it will land in full)
@@ -123,6 +127,7 @@ class Option:
     setup_raw: float = 0.0                  # setup move's value if the user were safe
     setup_got: float = 0.0                  # ... and what was counted after the danger discount
     beatup_ally: bool = False               # Beat Up aimed at a Justified partner: worthless if the partner protects
+    sim_dup: float = 0.0                    # part of `misc` the search simulates itself (charge-turn dodge, Glaive Rush this turn, self boosts)
     ally_drop: tuple | None = None          # Parting Shot at the partner: (persistent cost, lost share per attack category, user moves first[, stay model])
 
 
@@ -433,9 +438,14 @@ class GreedyPolicy:
 
     # ==================================================================== threat model
     def _best_threat(self, view: BattleView, foe: MonView, me: MonView, my_abilities, foe_mega: bool) -> tuple:
-        """(E[frac], P(KO), priority, is_spread) of `foe`'s best move into `me`."""
+        """(E[frac], P(KO), priority, is_spread) of `foe`'s best move into `me`.
+
+        A foe in the middle of a two-turn move (Phantom Force, Fly, Dig, Dive) is locked into it this turn."""
         best = (0.0, 0.0, 0, False)
-        for mv in foe.moves:
+        moves = foe.moves
+        if foe.calc.invuln and getattr(foe.poke, "preparing_move", None) is not None:
+            moves = (foe.poke.preparing_move.id,)
+        for mv in moves:
             data = self.dex.moves.get(mv)
             if not data or data["category"] == "Status":
                 continue
@@ -486,6 +496,11 @@ class GreedyPolicy:
                 probs[(j, mine[0])] = 1.0
                 continue
             vals = {i: threats.get((j, i), (0, 0, 0, False)) for i in mine}
+            locked = self._charge_target(view, foe)
+            if locked is not None and locked in mine:       # its two-turn move already picked a target
+                for i in mine:
+                    probs[(j, i)] = 1.0 if i == locked else 0.0
+                continue
             if any(v[3] and v[0] > 0 for v in vals.values()):
                 for i in mine:
                     probs[(j, i)] = 1.0     # spread move: hits everyone
@@ -494,6 +509,17 @@ class GreedyPolicy:
             for i in mine:
                 probs[(j, i)] = max(0.2, (vals[i][0] + vals[i][1]) / tot)
         return probs
+
+    @staticmethod
+    def _charge_target(view: BattleView, foe: MonView) -> int | None:
+        """Our slot a charging foe's two-turn move is aimed at, if poke-env knows it."""
+        if not foe.calc.invuln:
+            return None
+        tgt = getattr(foe.poke, "preparing_target", None)
+        for i, m in enumerate(view.me):
+            if m is not None and tgt is m.poke:
+                return i
+        return None
 
     def _danger(self, view: BattleView, threats, probs, i: int, my_prio: int, mega: bool) -> float:
         """P(my slot i is KO'd before it acts)."""
@@ -592,7 +618,7 @@ class GreedyPolicy:
         prio = data.get("priority", 0)
         danger = self._danger(view, threats, probs, i, prio, mega)
         act = 1 - danger
-        acc = _accuracy(data, mc, view)
+        acc = acc_base = _accuracy(data, mc, view)
         doubles = view.dex.format.doubles
 
         # ---- damage
@@ -624,7 +650,9 @@ class GreedyPolicy:
                 if not res.rolls:
                     return None
                 hp = max(foe.as_calc(bool(foe.mega_calc)).cur_hp, 1)
-                p_prot = FOE_PROTECT_P if (_has_protect(foe) and foe.poke.protect_counter == 0) else 0.0
+                p_prot = FOE_PROTECT_P if (_has_protect(foe) and foe.poke.protect_counter == 0
+                                           and not foe.calc.invuln) else 0.0     # mid two-turn move: it can't Protect
+                acc = 1.0 if foe.calc.glaive_rush else acc_base                 # Glaive Rush: moves always hit its user
                 if move == "feint":
                     o.misc += FEINT_BREAK * p_prot * weights.get(j, 0.5)   # goes through and lifts Protect
                     p_prot = 0.0
@@ -689,8 +717,16 @@ class GreedyPolicy:
                 res = view.dmg(me, ally, move, atk_mega=mega, spread=spread)
                 if res.rolls and not res.disguised:
                     o.ally_dmg = min(1.0, res.mean / max(ally.calc.cur_hp, 1)) * 1.2 + KO_BONUS * res.ko_chance(ally.calc.cur_hp)
+            if move in SEMI_INVULNERABLE and not mc.invuln and mc.item != "powerherb":
+                self._charge_turn(view, o, i, mega, threats, probs, act)
+            if move == "glaiverush":
+                now, later = self._glaive_cost(view, i, mega, threats, probs, act)
+                o.misc -= now + later
+                o.sim_dup -= now
             o.misc += self._damaging_extras(view, i, data, [j for j in foe_slots if j in o.dmg], mega, act,
                                             weights, battle)
+            if mc.ability == "contrary":
+                o.sim_dup += self_drop_value(me, data, act)   # the search applies a Contrary user's stat change itself
             if move == "beatup" and ally_targeted and ally is not None:
                 o.misc += self._beatup_ally_value(view, i, ally, weights, act)
                 o.beatup_ally = ally.calc.ability == "justified"
@@ -755,6 +791,38 @@ class GreedyPolicy:
         this_turn, later = p_first * gain, BEATUP_PERSIST * gain
         return act * (this_turn + later) - BEATUP_HIT_COST * hits
 
+    def _after_me(self, view: BattleView, i: int, mega: bool, threats, probs) -> tuple[float, float]:
+        """(expected damage share of HP from foes that act after slot i this turn, all incoming), from the threat table."""
+        me = view.me[i]
+        after = total = 0.0
+        for j, foe in enumerate(view.opp):
+            if not foe:
+                continue
+            frac, _, prio, _ = threats.get((j, i), (0, 0, 0, False))
+            x = probs.get((j, i), 0) * frac
+            total += x
+            after += x * (1 - view.moves_first(foe, me, prio, 0, a_mega=bool(foe.mega_calc), b_mega=mega))
+        return after, total
+
+    def _charge_turn(self, view: BattleView, o: Option, i: int, mega: bool, threats, probs, act: float) -> None:
+        """Phantom Force / Fly / Dig / Dive on their charge turn: the damage lands next turn (discounted), and the user is
+        out of reach of the foes that move after it this turn."""
+        o.dmg = {j: (e * TWO_TURN_DELAY, k * TWO_TURN_DELAY) for j, (e, k) in o.dmg.items()}
+        o.hh_dmg = {j: (e * TWO_TURN_DELAY, k * TWO_TURN_DELAY) for j, (e, k) in o.hh_dmg.items()}
+        after, _ = self._after_me(view, i, mega, threats, probs)
+        dodge = TWO_TURN_DODGE * min(after, view.me[i].hp_frac) * act
+        o.misc += dodge
+        o.sim_dup += dodge
+
+    def _glaive_cost(self, view: BattleView, i: int, mega: bool, threats, probs, act: float) -> tuple[float, float]:
+        """Glaive Rush doubles the damage its user takes until it next moves: the foes acting after it this turn, then
+        (GLAIVE_NEXT of) next turn's incoming. Returns (this turn's part, next turn's part) in HP fractions."""
+        after, total = self._after_me(view, i, mega, threats, probs)
+        hp = view.me[i].hp_frac
+        now = min(after, hp) * act
+        later = GLAIVE_NEXT * min(total, max(0.0, hp - after)) * act
+        return now, later
+
     def _ally(self, view: BattleView, i: int) -> MonView | None:
         if len(view.me) < 2:
             return None
@@ -784,9 +852,7 @@ class GreedyPolicy:
             v += 0.06 * len(foe_slots) * act
         if data.get("recoil"):
             v -= 0.08
-        self_boosts = (data.get("self") or {}).get("boosts") or {}
-        if any(x < 0 for x in self_boosts.values()):
-            v -= 0.05
+        v += self_drop_value(me, data, act)
         if data.get("selfSwitch"):
             v += 0.05
         if me.calc.item == "lifeorb":
@@ -1329,6 +1395,19 @@ def _accuracy(data: dict, mc, view: BattleView) -> float:
 
 
 PROTECT_MOVES = {"protect", "detect", "spikyshield", "kingsshield", "banefulbunker", "silktrap", "burningbulwark"}
+
+
+def self_drop_value(me: MonView, data: dict, act: float) -> float:
+    """A damaging move that lowers its user's stats (Leaf Storm, Draco Meteor, Close Combat): a small cost, or for a
+    Contrary user a gain per stage it rises (half a stage's worth past +2, none at +6)."""
+    self_boosts = (data.get("self") or {}).get("boosts") or {}
+    if not any(x < 0 for x in self_boosts.values()):
+        return 0.0
+    if me.calc.ability != "contrary":
+        return -0.05
+    gain = sum(-x * (0.5 if me.calc.boosts.get(k, 0) >= 2 else 1.0)
+               for k, x in self_boosts.items() if x < 0 and me.calc.boosts.get(k, 0) < 6)
+    return CONTRARY_STAGE * gain * act
 
 
 def _has_protect(m: MonView) -> bool:

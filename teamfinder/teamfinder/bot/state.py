@@ -11,10 +11,10 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass, field, replace
 
-from poke_env.battle import AbstractBattle, Field, SideCondition, Status, Weather
+from poke_env.battle import AbstractBattle, Effect, Field, SideCondition, Status, Weather
 from poke_env.battle.pokemon import Pokemon
 
-from ..calc import CalcField, CalcMon, DamageResult, boosted, mon_from_set, total_damage
+from ..calc import SEMI_INVULNERABLE, CalcField, CalcMon, DamageResult, boosted, mon_from_set, total_damage
 from ..dex import Dex, to_id
 from ..pool import CandidatePool
 from ..teams import PokemonSet
@@ -45,6 +45,56 @@ def _megas_by_base(dex: Dex) -> dict[str, list[dict]]:
                 idx.setdefault(sp["baseSpecies"], []).append(sp)
         _MEGA_INDEX[id(dex)] = idx
     return idx
+
+
+def _ident(raw: str) -> str:
+    """'p1a: Annihilape' -> 'p1: Annihilape' (the key poke-env uses for battle.team / battle.opponent_team)."""
+    side, _, name = raw.partition(": ")
+    return f"{side[:2]}: {name}"
+
+
+class HitCounter:
+    """Times each Pokemon has been hit by a move since it came in, for Rage Fist (base power 50 + 50 per hit, max 350).
+
+    Showdown adds one per damaging hit of another Pokemon's move (each hit of a multi-hit move), and the Champions mod
+    clears the count with the other volatiles when the Pokemon leaves the field. Fed the battle's split messages in order:
+    a `-damage` with no `[from]` after a `move` line is a hit from that move."""
+
+    def __init__(self):
+        self.hits: dict[str, int] = {}
+        self._src: str | None = None
+
+    def feed(self, msg: list[str]) -> None:
+        if len(msg) < 3:
+            return
+        kind = msg[1]
+        if kind == "move":
+            self._src = _ident(msg[2])
+        elif kind == "turn" or kind == "upkeep":
+            self._src = None
+        elif kind in ("switch", "drag", "replace"):
+            self.hits.pop(_ident(msg[2]), None)
+        elif kind == "faint":
+            self.hits.pop(_ident(msg[2]), None)
+        elif kind == "-damage" and self._src and not any(x.startswith("[from]") for x in msg[4:]):
+            tgt = _ident(msg[2])
+            if tgt != self._src:
+                self.hits[tgt] = self.hits.get(tgt, 0) + 1
+
+    def of(self, battle, p) -> int:
+        for team in (battle.team, battle.opponent_team):
+            for k, v in team.items():
+                if v is p:
+                    return self.hits.get(k, 0)
+        return 0
+
+
+def charging(p) -> str:
+    """The semi-invulnerable condition of a Pokemon in the middle of a two-turn move (it strikes this turn), else ''."""
+    mv = getattr(p, "preparing_move", None)
+    if mv is None or not getattr(p, "preparing", False):
+        return ""
+    return SEMI_INVULNERABLE.get(getattr(mv, "id", ""), "")
 
 
 class SetGuesser:
@@ -290,6 +340,12 @@ class BattleView:
             c.item = ""
         if p.ability and not c.species.endswith(("-Mega", "-Mega-X", "-Mega-Y", "-Mega-Z")):
             c.ability = to_id(p.ability)
+        counter = getattr(self.battle, "_tf_hits", None)
+        if counter is not None and getattr(p, "active", False):
+            c.times_hit = counter.of(self.battle, p)
+        effects = getattr(p, "effects", {}) or {}
+        c.glaive_rush = Effect.GLAIVE_RUSH in effects
+        c.invuln = charging(p)
         return c
 
     def _own(self, p: Pokemon, slot: int | None, can_mega: bool) -> MonView:
@@ -448,7 +504,7 @@ class BattleView:
 
 def _calc_key(c: CalcMon) -> tuple:
     return (id(c.stats), c.species, c.hp, tuple(sorted(c.boosts.items())), c.status, c.item, c.ability,
-            c.helping_hand, c.fainted_allies, c.flash_fire, c.can_mega)
+            c.helping_hand, c.fainted_allies, c.flash_fire, c.can_mega, c.times_hit, c.glaive_rush, c.invuln)
 
 
 def perish_counter(p: Pokemon) -> int | None:

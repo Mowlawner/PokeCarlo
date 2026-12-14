@@ -109,12 +109,18 @@ WEATHER_TYPES = {"sunnyday": "Fire", "desolateland": "Fire", "raindance": "Water
                  "sandstorm": "Rock", "snowscape": "Ice", "hail": "Ice"}
 SUPREME_OVERLORD = (4096, 4506, 4915, 5325, 5734, 6144)
 SCREEN_BREAKERS = {"brickbreak", "psychicfangs", "ragingbull"}   # remove screens before dealing damage
+# semi-invulnerable charge turns (the volatile Showdown sets on the user): moves that still connect, and those that hit for double
+SEMI_INVULNERABLE = {"fly": "fly", "bounce": "fly", "skydrop": "fly", "dig": "dig", "dive": "dive",
+                     "phantomforce": "phantomforce", "shadowforce": "phantomforce"}
+INVULN_HITS = {"fly": {"gust", "twister", "skyuppercut", "thunder", "hurricane", "smackdown", "thousandarrows"},
+               "dig": {"earthquake", "magnitude"}, "dive": {"surf", "whirlpool"}, "phantomforce": set()}
+INVULN_DOUBLE = {"dig": {"earthquake", "magnitude"}, "dive": {"surf", "whirlpool"}}
 FIXED_DAMAGE = {"seismictoss", "nightshade", "superfang", "naturesmadness", "ruination", "finalgambit",
                 "endeavor", "counter", "mirrorcoat", "metalburst", "comeuppance"}
 # moves whose power depends on battle history the calc can't see; base power is used
 UNMODELED_ABILITIES = {"rivalry", "analytic", "stakeout", "protosynthesis", "quarkdrive", "supersweetsyrup",
                        "commander", "battery", "powerspot", "steelyspirit", "flowergift", "mindseye"}
-UNMODELED_MOVES = {"assurance", "avalanche", "payback", "ragefist", "stompingtantrum", "temperflare",
+UNMODELED_MOVES = {"assurance", "avalanche", "payback", "stompingtantrum", "temperflare",
                    "lashout", "round", "spitup", "beatup", "ficklebeam", "gravapple", "shellsidearm",
                    "ragingbull", "aurawheel", "infernalparade", "comeuppance", "counter", "mirrorcoat",
                    "metalburst"}
@@ -139,6 +145,9 @@ class CalcMon:
     helping_hand: bool = False
     flash_fire: bool = False
     attack_stats: dict[str, int] | None = None   # stats when attacking, if a forme change applies (Stance Change)
+    times_hit: int = 0              # hits taken from moves since it came in (Rage Fist; Champions resets it on switch-out)
+    glaive_rush: bool = False       # used Glaive Rush and hasn't moved since: takes double damage
+    invuln: str = ""                # mid charge turn of a semi-invulnerable move (fly / dig / dive / phantomforce)
 
     @property
     def max_hp(self) -> int:
@@ -302,6 +311,9 @@ def damage(dex: "Dex", attacker: CalcMon, defender: CalcMon, move_id: str, f: Ca
     def none() -> DamageResult:
         return DamageResult([], move_type, unmodeled=tuple(unmodeled))
 
+    if defender.invuln and not can_hit_invulnerable(move_id, defender.invuln, attacker.ability, defender.ability):
+        return none()
+
     if move_type == "Ground" and not grounded(defender, f, mold) and move_id != "thousandarrows":
         return none()
     tm = type_mod(dex, move_type, defender.types, move_id, a_ab)
@@ -374,6 +386,8 @@ def damage(dex: "Dex", attacker: CalcMon, defender: CalcMon, move_id: str, f: Ca
         bp *= 2
     elif move_id == "lastrespects":
         bp = 50 + 50 * min(attacker.fainted_allies, 100)
+    elif move_id == "ragefist":
+        bp = min(350, 50 + 50 * attacker.times_hit)
     elif move_id in ("storedpower", "powertrip"):
         bp = 20 + 20 * sum(v for v in attacker.boosts.values() if v > 0)
     elif move_id == "risingvoltage" and f.terrain == "electricterrain" and grounded(defender, f):
@@ -582,6 +596,10 @@ def damage(dex: "Dex", attacker: CalcMon, defender: CalcMon, move_id: str, f: Ca
         final_mods.append(0.75)
     if f.friend_guard:
         final_mods.append(0.75)
+    if defender.glaive_rush:
+        final_mods.append(2)
+    if defender.invuln and move_id in INVULN_DOUBLE.get(defender.invuln, ()):
+        final_mods.append(2)
     if d_ab_eff == "fluffy":
         if flags.get("contact") and move_type != "Fire":
             final_mods.append(0.5)
@@ -628,6 +646,13 @@ def damage(dex: "Dex", attacker: CalcMon, defender: CalcMon, move_id: str, f: Ca
         d = apply_mod(d, final4096)
         rolls.append(d or 1)
     return DamageResult(rolls, move_type, hits, expected_hits, tuple(unmodeled), disguised)
+
+
+def can_hit_invulnerable(move_id: str, cond: str, attacker_ability: str = "", defender_ability: str = "") -> bool:
+    """Whether a move connects with a target in the semi-invulnerable turn `cond` (No Guard on either side always does)."""
+    if not cond or "noguard" in (attacker_ability, defender_ability):
+        return True
+    return move_id in INVULN_HITS.get(cond, ())
 
 
 def total_damage(dex: "Dex", attacker: CalcMon, defender: CalcMon, move_id: str, f: CalcField,

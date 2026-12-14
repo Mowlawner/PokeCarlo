@@ -247,6 +247,9 @@ class PolicyPlayer(Player):
         if not getattr(battle, "_bare_name_fallback", False):
             install_bare_name_fallback(battle)
             battle._bare_name_fallback = True
+        if getattr(battle, "_tf_hits", None) is None:
+            from .bot.state import HitCounter
+            battle._tf_hits = HitCounter()      # Rage Fist hit counts (bot/state.py)
         return battle
 
     async def _handle_ps_message(self, message: str):
@@ -319,6 +322,10 @@ class PolicyPlayer(Player):
                 await self.ps_client.send_message(f"/editbattle reseed sodium,{digest}", tag)
         if self.tracking.log is not None:
             self.tracking.log.setdefault(tag, []).extend(m for m in split_messages[1:] if len(m) > 1)
+        counter = getattr(self.battles.get(tag), "_tf_hits", None) if tag else None
+        if counter is not None:
+            for msg in split_messages[1:]:
+                counter.feed(msg)
         if tag:
             obs = self.tracking.items.get(tag)
             if obs is None and self.dex is not None:

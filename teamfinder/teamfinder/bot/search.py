@@ -31,10 +31,11 @@ from poke_env.battle import Field, SideCondition, Weather
 from poke_env.battle import DoubleBattle
 from poke_env.player import DoubleBattleOrder
 
-from ..calc import effective_priority, priority_blocked
+from ..calc import SEMI_INVULNERABLE, effective_priority, priority_blocked
 from ..dex import to_id
 from . import rules
-from .greedy import (HEAL_FRAC, KO_BONUS, PROTECT_MOVES, REDIRECT, SPREAD_ALL, SPREAD_FOES, SINGLE_TARGET,
+from .rules import self_move_boosts
+from .greedy import (TWO_TURN_DELAY, HEAL_FRAC, KO_BONUS, PROTECT_MOVES, REDIRECT, SPREAD_ALL, SPREAD_FOES, SINGLE_TARGET,
                      UNREDIRECTABLE_ABILITIES, UNREDIRECTABLE_MOVES, WEATHER_SETTERS, GreedyPolicy, Option,
                      _accuracy)
 from .state import BattleView, MonView
@@ -549,6 +550,10 @@ class SearchPolicy(GreedyPolicy):
             cat = data["category"]
             target = o.order.move_target if hasattr(o.order, "move_target") else 0
             mc = m.calc
+            striking = bool(mc.invuln)          # the second turn of a two-turn move: it attacks now
+            if mc.invuln or mc.glaive_rush:     # both end when the Pokemon moves
+                cur[key] = m = replace(m, calc=replace(mc, invuln="", glaive_rush=False))
+                mc = m.calc
             if mid in PROTECT_MOVES or data.get("stallingMove"):
                 p_ok = pa * (1 / 3) ** getattr(m.poke, "protect_counter", 0)
                 prot[key] = p_ok if rng is None else float(rng.random() < p_ok)
@@ -594,7 +599,11 @@ class SearchPolicy(GreedyPolicy):
                     weighted = [(t, 1 - rd[1]), ((side_y, rd[0]), rd[1])]
                     if rng is not None:
                         weighted = [(rng.choices([w[0] for w in weighted], weights=[w[1] for w in weighted])[0], 1.0)]
+            charge = mid in SEMI_INVULNERABLE and not striking and mc.item != "powerherb"
+            if charge:      # charge turn: the hit lands next turn (expected, discounted); the user is out of reach meanwhile
+                weighted = [(t, wt * TWO_TURN_DELAY) for t, wt in weighted]
             acc = _accuracy(data, mc, V)
+            landed = 0.0
             for t, wt in weighted:
                 tm = cur[t]
                 if tm is None or alive[t] < 0.03 or wt <= 0:
@@ -627,13 +636,25 @@ class SearchPolicy(GreedyPolicy):
                     dmg = min(before, rng.choice(res.rolls) * res.expected_hits) * eff
                     pko = 1.0 if (eff and dmg >= before - 1e-9) else 0.0
                 hp[t] -= dmg
+                landed = max(landed, eff)
                 if (mid == "fakeout" and tm.calc.ability not in ("innerfocus", "shielddust", "steadfast")
                         and tm.calc.item != "covertcloak"):
                     flinch[t] = max(flinch[t], eff)
                 alive[t] *= 1 - pko
                 if data.get("drain"):
                     hp[key] = min(mx[key], hp[key] + dmg * data["drain"][0] / data["drain"][1])
-            extra = min(o.misc, 0.0) if mid == "fakeout" else o.misc
+            if pa >= 0.5 and (charge or mid == "glaiverush"):
+                cur[key] = replace(cur[key], calc=replace(cur[key].calc, invuln=SEMI_INVULNERABLE[mid] if charge else "",
+                                                          glaive_rush=(mid == "glaiverush")))
+            # a Contrary user's own stat changes from its attack (Leaf Storm: +2 SpA). Other users keep the scorer's flat cost for
+            # self-lowering attacks (simulating those drops for everyone would be a separate change to the bot)
+            self_boosts = self_move_boosts(data, mc.ability) if mc.ability == "contrary" else {}
+            if self_boosts and landed >= 0.5:
+                for stat, n in self_boosts.items():
+                    bump(key, stat, n)
+                refresh(key)
+            misc = o.misc - o.sim_dup
+            extra = min(misc, 0.0) if mid == "fakeout" else misc
             if o.beatup_ally:                    # the hits land only if the partner does not Protect
                 extra *= 1 - prot.get((side_x, 1 - slot_x), 0.0)
             r += sign * extra   # extras the scorer prices; the flinch is simulated
@@ -730,7 +751,7 @@ class SearchPolicy(GreedyPolicy):
         elif mid in HEAL_FRAC:
             hp[key] = min(mx[key], hp[key] + HEAL_FRAC[mid] * mx[key] * pa)
         elif data.get("boosts") and data.get("target") == "self":
-            for stat, n in data["boosts"].items():
+            for stat, n in rules.contrary_boosts(data["boosts"], m.calc.ability).items():
                 old = boosts[key].get(stat, 0)
                 boosts[key][stat] = max(-6, min(6, old + n))
             refresh(key)

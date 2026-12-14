@@ -1,0 +1,68 @@
+== 1. score (strong opponents, CRN 1)
+  lab|strong        60.8 [57.2, 64.3]
+  pkmn-mc|strong    64.4 [60.9, 67.9]
+  real lab        44.6
+  per matchup: opponent | real | copy strong | copy - real
+  Charizard Tailwind     32   68.3  +36.3
+  Raichu Salamence       53   46.7   -6.3
+  Archaludon Rain        45   91.7  +46.7
+  Staraptor Raichu       13   58.3  +45.3
+  Volcarona Glimmora     41   80.0  +39.0
+  Sand                   26   35.0   +9.0
+  Gengar Perish          94   78.3  -15.7
+  Blastoise Salamence    31   78.3  +47.3
+  Golisopod Raichu       48   61.7  +13.7
+  Sun TR                 64   33.3  -30.7
+  Tailroom               37   68.3  +31.3
+  Snow                   51   30.0  -21.0
+  MAE 28.5  bias +16.2  spearman -0.12
+
+== 2. our bot's bring (free arm, 720 games; 'brought' = entered the field, so a benched 4th can be missing)
+  Salamence    brought 100.0%  led 100.0%
+  Sneasler     brought  99.4%  led  90.6%
+  Tyranitar    brought  70.6%  led   3.5%
+  Sylveon      brought  50.4%  led   6.0%
+  Snorlax      brought  39.9%  led   0.0%
+  Volcarona    brought  21.7%  led   0.0%
+  Salamence-Mega brought  10.4%  led   0.0%
+  lab: Sylveon never brought (0%)
+  per opponent, brought counts of each member (of 60):
+                        Salamence  Sneasler Tyranitar   Sylveon   Snorlax Volcarona Salamence
+    Charizard Tailwind          60        60        29        49         2        26         7
+    Raichu Salamence            60        60         3        39        44        24         8
+    Archaludon Rain             60        60        45        42         0         2         6
+    Staraptor Raichu            60        60        46         0        17        50         3
+    Volcarona Glimmora          60        60        18        37        44         0         3
+    Sand                        60        60        54        50         3         6         6
+    Gengar Perish               60        60        57        16        36        10         0
+    Blastoise Salamence         60        56        43        56         0         0         5
+    Golisopod Raichu            60        60        52        14        20        34         9
+    Sun TR                      60        60        59         2        58         0         4
+    Tailroom                    60        60        48        58         4         0        15
+    Snow                        60        60        54         0        59         4         9
+  KOs by our members: Salamence 620, Tyranitar 475, Sneasler 447, Sylveon 346, Snorlax 209, Volcarona 125
+  KOs on us by foe species: Salamence 169, Sneasler 165, Gardevoir 128, Rillaboom 117, Incineroar 117, Sylveon 108, Raichu 96, Farigiraf 91
+
+== 3. random bring (lab copy, strong, CRN 1, 60 per opponent)
+  free  60.8  random  48.1  free - random +12.8 [+1.0, +24.6]
+  gap (free copy - real) +16.2; drop/gap 79%
+  MAE vs real per matchup: free 28.5, random 16.5; spearman free -0.12, random +0.38
+  per opponent (real | free | random):
+    Charizard Tailwind     32   68.3   31.7
+    Raichu Salamence       53   46.7   36.7
+    Archaludon Rain        45   91.7   51.7
+    Staraptor Raichu       13   58.3   51.7
+    Volcarona Glimmora     41   80.0   55.0
+    Sand                   26   35.0   20.0
+    Gengar Perish          94   78.3   75.0
+    Blastoise Salamence    31   78.3   68.3
+    Golisopod Raichu       48   61.7   66.7
+    Sun TR                 64   33.3   68.3
+    Tailroom               37   68.3   31.7
+    Snow                   51   30.0   20.0
+  random arm, sylveon   : brought 501 won  50.1%, not brought 219 won  43.4%
+  random arm, snorlax   : brought 480 won  47.1%, not brought 240 won  50.0%
+  random arm, volcarona : brought 466 won  44.0%, not brought 254 won  55.5%
+  random arm, tyranitar : brought 458 won  46.9%, not brought 262 won  50.0%
+  random arm, salamence : brought 499 won  53.1%, not brought 221 won  36.7%
+  random arm, sneasler  : brought 476 won  46.6%, not brought 244 won  50.8%
