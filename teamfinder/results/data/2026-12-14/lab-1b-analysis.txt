@@ -1,0 +1,79 @@
+== 1. score
+  lab|strong        76.9 [73.7, 79.9]
+  lab|greedy        86.9 [84.3, 89.2]
+  pkmn-mc|strong    71.7 [68.3, 74.8]
+  pkmn-mc|greedy    81.9 [79.0, 84.6]
+  real lab        44.3
+
+  per matchup: opponent | real | copy strong | copy greedy | strong - real
+  Charizard Tailwind     17   73.3   91.7  +56.3
+  Raichu Salamence       36   75.0   81.7  +39.0
+  Archaludon Rain        36   66.7   93.3  +30.7
+  Staraptor Raichu       39   81.7   88.3  +42.7
+  Volcarona Glimmora     52   55.0   85.0   +3.0
+  Sand                   51   65.0   95.0  +14.0
+  Gengar Perish          62  100.0  100.0  +38.0
+  Blastoise Salamence    53   83.3   85.0  +30.3
+  Golisopod Raichu       49   68.3   76.7  +19.3
+  Sun TR                 44   90.0   96.7  +46.0
+  Tailroom               38   85.0   66.7  +47.0
+  Snow                   55   80.0   83.3  +25.0
+  MAE 32.6  bias +32.6  spearman +0.21
+
+== 2. predicted vs real, five teams (pkmn M-C / lab copy, strong / greedy)
+  four teams:
+    pkmn M-C strong  MAE  12.1  bias  +9.8  spearman +0.80  values [62.2, 56.0, 59.6, 65.4]
+    lab copy strong  MAE  13.1  bias +11.3  spearman +0.20  values [63.3, 48.9, 69.3, 67.6]
+    pkmn M-C greedy  MAE  22.8  bias +22.8  spearman +0.80  values [77.1, 63.9, 73.1, 81.2]
+    lab copy greedy  MAE  24.2  bias +24.2  spearman +0.40  values [76.1, 61.4, 80.3, 83.1]
+  five teams (+1b):
+    pkmn M-C strong  MAE  15.2  bias +13.3  spearman +0.30  values [62.2, 56.0, 59.6, 65.4, 71.7]
+    lab copy strong  MAE  17.0  bias +15.5  spearman +0.00  values [63.3, 48.9, 69.3, 67.6, 76.9]
+    pkmn M-C greedy  MAE  25.8  bias +25.8  spearman +0.30  values [77.1, 63.9, 73.1, 81.2, 81.9]
+    lab copy greedy  MAE  27.9  bias +27.9  spearman +0.10  values [76.1, 61.4, 80.3, 83.1, 86.9]
+  real [66.9, 30.9, 45.3, 61.0, 44.3]
+
+  gap (lab copy strong - real) per team: Top 1 (g7-17)  -3.6, Top 1 +18.0, Anti25 Top 2 R +24.0, Top 7 Glimmora +6.6, 1b +32.6
+  Dec 11 Top 1 per matchup, real / copy strong / gap: Sand 17/13/-3, Blastoise Salamence 43/22/-22, Volcarona Glimmora 100/58/-42, Sun TR 87/77/-10, Golisopod Raichu 83/78/-5
+  1b on the same five: Sand 51/65/+14, Blastoise Salamence 53/83/+30, Volcarona Glimmora 52/55/+3, Sun TR 44/90/+46, Golisopod Raichu 49/68/+19
+
+== 3. diagnostic (1b, free bring, strong opponents, 60 games per opponent)
+  720 games, won 554 (76.9%)
+  brought (seen on field) / led: Annihilape 718/701, Milotic 685/589, Baxcalibur 583/94, Ceruledge 575/54, Slowbro-Galar 22/2, Serperior 22/0
+  Serperior  moves: Leaf Storm 27, Energy Ball 17, Dragon Pulse 9, Glare 4
+  Annihilape moves: Phantom Force 1104, Close Combat 627, Rage Fist 250, Thunder Punch 76
+  Slowbro    moves: Hydro Pump 24, Ice Beam 17, Drain Punch 13, Stored Power 1
+  Baxcalibur moves: Glaive Rush 647, Ice Shard 501, Protect 478, High Horsepower 207
+  Milotic    moves: Muddy Water 831, Scald 776, Ice Beam 519, Protect 344
+  Ceruledge  moves: Bitter Blade 1400, Protect 435, Shadow Sneak 344, Swords Dance 18
+  KOs by our members: Milotic 959, Annihilape 596, Ceruledge 493, Baxcalibur 475, Serperior 17, Slowbro 14
+  KOs on us by foe species (per 100 games of that opponent's team is in the per-opponent table): Rillaboom 220, Salamence 144, Farigiraf 87, Golisopod 87, Kingambit 67, Gardevoir 64, Gholdengo 62, Staraptor 61
+  vs Charizard Tailwind: Charizard KOs 21 in 60 games (35 per 100); all KOs on us by species: Kingambit 55, Rillaboom 33, Salamence 25, Charizard 21
+  vs Archaludon Rain: Charizard KOs 25 in 60 games (42 per 100); all KOs on us by species: Golisopod 53, Farigiraf 35, Politoed 28, Charizard 25
+  vs Sun TR: Charizard KOs 14 in 60 games (23 per 100); all KOs on us by species: Gardevoir 64, Charizard 14, Indeedee 7, Incineroar 5
+  real lab: Charizard 203 KOs per 100 games (Charizard Tailwind)
+  games with a Serperior Leaf Storm: 14, won 12 (real lab 2-30); Serperior led 0 of 720; SpA peak in those games: Counter({2: 10, 4: 3, 0: 1})
+  Rage Fist uses 250; hits taken before each (power 50 + 50 per hit, max 350): Counter({0: 181, 1: 39, 2: 30}); Annihilape same-move repeats 1297
+  Stored Power uses 1; positive boosts at use: Counter({0: 1})
+  Glaive Rush uses 647; Baxcalibur damage taken the next turn (share of max HP): mean 0.06, >= 50% in 45
+
+== 4. random bring (lab copy, strong, CRN 1, 60 per opponent)
+  1b     free  76.9  random  46.8  free - random +30.1 [+23.5, +36.8]
+  dec11  free  65.1  random  47.8  free - random +17.4 [+6.5, +28.2]
+  1b gap (free copy - real) +32.6; drop/gap 92%; 1b drop - Dec 11 drop +12.8 [-0.5, +26.0]
+  per opponent (real | 1b free | 1b random | Dec11 free | Dec11 random): 
+    Charizard Tailwind     17   73.3   38.3   70.0   53.3
+    Raichu Salamence       36   75.0   51.7   78.3   36.7
+    Archaludon Rain        36   66.7   33.3   95.0   75.0
+    Staraptor Raichu       39   81.7   55.0   68.3   40.0
+    Volcarona Glimmora     52   55.0   46.7   61.7   40.0
+    Sand                   51   65.0   28.3   18.3   26.7
+    Gengar Perish          62  100.0   71.7   71.7   46.7
+    Blastoise Salamence    53   83.3   50.0   20.0   48.3
+    Golisopod Raichu       49   68.3   31.7   83.3   55.0
+    Sun TR                 44   90.0   70.0   85.0   58.3
+    Tailroom               38   85.0   28.3   75.0   45.0
+    Snow                   55   80.0   56.7   55.0   48.3
+  random arm, serperior: brought 475 games won 42.3%, led 244 won 36.5%, not brought 245 won 55.5%
+  random arm, slowbrogalar: brought 489 games won 42.5%, led 258 won 38.8%, not brought 231 won 55.8%
+  random arm: both fillers brought 294 won 35.4%; neither 50 won 64.0%

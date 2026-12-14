@@ -69,5 +69,31 @@
       "Snow": 34
     },
     "notes": "732-468 over 1200 games."
+  },
+  "Search No Prior Long/1b": {
+    "source": "real Battle Lab results supplied by the user (2026-12-14)",
+    "team": "Milotic, Slowbro-Galar, Baxcalibur, Ceruledge, Annihilape, Serperior (no-prior long run island 2 Top 1 with Serperior for Cryogonal)",
+    "names": [
+      "Search No Prior Long/1b Island 2 Top 1 with Serperior for Cryogonal (81.3%, +2.0 paired, CI includes 0)",
+      "Search No Prior Long/1b",
+      "1b"
+    ],
+    "games_per_opponent": 100,
+    "overall": 44.3,
+    "by_opponent": {
+      "Charizard Tailwind": 17,
+      "Raichu Salamence": 36,
+      "Archaludon Rain": 36,
+      "Staraptor Raichu": 39,
+      "Volcarona Glimmora": 52,
+      "Sand": 51,
+      "Gengar Perish": 62,
+      "Blastoise Salamence": 53,
+      "Golisopod Raichu": 49,
+      "Sun TR": 44,
+      "Tailroom": 38,
+      "Snow": 55
+    },
+    "notes": "532-667-1 over 1200 games. The user's names: Charizard Tailwind = 'Charizard Salamence Tailwind', Sand = 'Mega Tyranitar Sand', Sun TR = 'Sun Trick Room', Snow = 'Froslass Snow'. Lab notes: the opponents' Charizard got 203 KOs in 100 games; Serperior led 50 games with 2 KOs; games where Serperior used Leaf Storm went 2-30. Our sim's 150-opponent held-out pool gave 80.0% (fixed bot, greedy-mt)."
   }
 }
