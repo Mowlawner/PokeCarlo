@@ -1,0 +1,28 @@
+rank team                                                           M-C pool [95% CI]    M-D pool [95% CI]    flag
+   1 Mac/1b Island 2 Top 1 with Serperior for Cryogonal (81.3%, +2.  71.7 [68.3,74.8]    71.0 [67.6,74.2]   new
+   2 Mac/1 Island 2 Top 1 (g29-22) Milotic Ceruledge Annihilape, no  70.7 [67.3,73.9]    68.3 [64.8,71.6]   M-C ILLEGAL (played in M-D rules); new
+   3 Mac/3 Island 6 Top 4 (g26-18) Mega Floette Gyarados Mimikyu (7  70.0 [66.6,73.2]    66.7 [63.1,70.0]   new
+   4 Mac/4 Island 3 Top 4 (g30-37) Mega Dragonite Tinkaton (78.3%)   68.8 [65.3,72.0]    61.9 [58.3,65.4]   new
+   5 Lead/Top 7 Glimmora                                             65.4 [61.9,68.8]    65.1 [61.6,68.5]   baseline
+   6 Mac/2 Island 4 Top 1 (g27-40) Mega Salamence Snorlax Sylveon (  64.4 [60.9,67.9]    62.8 [59.2,66.2]   new
+   7 Search No Species Prior/Top 3 (g8-4) (85.7%)                    64.3 [60.7,67.7]    63.9 [60.3,67.3]   baseline
+   8 Search No Species Prior/Top 1 (g7-17) (91.0%)                   62.2 [58.6,65.7]    65.0 [61.4,68.4]   baseline
+   9 Search No Species Prior/Top 2 (g8-79) (84.7%)                   61.4 [57.8,64.9]    62.1 [58.5,65.6]   baseline
+  10 Mac/6 Island 1 Top 4 (g26-25) Mega Pyroar Heatran - Illusion b  60.8 [57.2,64.3]    63.6 [60.0,67.0]   M-C ILLEGAL (played in M-D rules); new
+  11 Lead/Anti25 Top 2 Repaired                                      59.6 [56.0,63.1]    57.2 [53.6,60.8]   baseline
+  12 Mac/5 Island 5 Top 4 (g26-3) Mega Tyranitar Mimikyu Milotic (7  59.2 [55.5,62.7]    57.5 [53.9,61.1]   new
+  13 Fixtures/Sand                                                   57.1 [53.4,60.7]    59.3 [55.7,62.8]   baseline
+  14 Search/Top 1                                                    56.0 [52.3,59.6]    51.4 [47.7,55.0]   baseline
+  15 Search No Species Prior/Top 5 (g7-2) (79.3%)                    50.7 [47.0,54.3]    57.8 [54.1,61.3]   M-C ILLEGAL (played in M-D rules); baseline
+  16 Search No Species Prior/Top 4 (g6-8) (78.7%)                    43.3 [39.8,47.0]    44.2 [40.6,47.8]   baseline
+  17 Fixtures/Pest Control                                           42.2 [38.7,45.9]    41.0 [37.4,44.6]   baseline
+  18 Search Mono Grass/3 Top 4 (g5-9) (36.0%)                        32.2 [28.9,35.7]    24.7 [21.7,28.0]   M-C ILLEGAL (played in M-D rules); baseline
+
+calibration, 5 teams with a real lab result (M-C pool strong minus real): Top 1 (g7-17) (91.0%) 62.2 vs 66.9; Top 1 56.0 vs 30.9; Anti25 Top 2 Repaired 59.6 vs 45.3; Top 7 Glimmora 65.4 vs 61.0; 1b Island 2 Top 1 with S 71.7 vs 44.3; mean bias +13.3, MAE 15.2
+
+anchor (Dec 11 no-prior Top 1, M-C pool strong): 62.2; eligibility threshold 59.2
+  eligible: Mac/3 Island 6 Top 4 (g26-18) Mega Floette Gyarados Mimikyu   M-C 70.0 (predicted real about 57 +-15)  M-D 66.7  drop +3.3
+  eligible: Mac/4 Island 3 Top 4 (g30-37) Mega Dragonite Tinkaton (78.3%  M-C 68.8 (predicted real about 55 +-15)  M-D 61.9  drop +6.8
+  eligible: Mac/2 Island 4 Top 1 (g27-40) Mega Salamence Snorlax Sylveon  M-C 64.4 (predicted real about 51 +-15)  M-D 62.8  drop +1.7
+  eligible: Search No Species Prior/Top 3 (g8-4) (85.7%)  M-C 64.3 (predicted real about 51 +-15)  M-D 63.9  drop +0.4
+  eligible: Search No Species Prior/Top 2 (g8-79) (84.7%)  M-C 61.4 (predicted real about 48 +-15)  M-D 62.1  drop -0.7
