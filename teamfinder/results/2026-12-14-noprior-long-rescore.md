@@ -31,7 +31,7 @@ M-C-illegal rows were played in M-D rules in both columns. Selection optimism: t
 
 ## Calibration with five real lab results
 M-C pool minus real: no-prior Top 1 62.2 vs 66.9, Search/Top 1 56.0 vs 30.9, Anti25 59.6 vs 45.3, Top 7 Glimmora 65.4 vs 61.0, 1b 71.7 vs 44.3. The bias is not a constant: -4.7, +25.1, +14.3, +4.4, +27.4. The two largest misses are Search/Top 1 and 1b; the pool's rank order of these five (1b highest) is the opposite of the real one at the top.
-The pre-registered offset and band (see the analysis file for the exact numbers) are used below as a rough guide only.
+Mean bias +13.3, mean absolute error 15.2. Predicted real = M-C pool rate - 13.3, with a +-15 band, as a rough guide only.
 
 ## Which teams are most worth a real Battle Lab run (the rule fixed in advance)
 Eligible (M-C legal, no real result, at least 59.2 = the Dec 11 Top 1's rate minus 3): Island 6 (70.0), Island 3 (68.8), Island 4 (64.4), Dec 11 Top 3 (64.3), No-prior Top 2 (61.4).
