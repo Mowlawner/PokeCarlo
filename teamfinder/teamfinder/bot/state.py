@@ -233,17 +233,27 @@ class BattleView:
 
     def _find_illusion(self, opp_actives) -> None:
         """An opposing Zoroark/Zorua (Illusion, visible on the open team sheet) that has never been seen
-        as itself may be any displayed foe: poke-env reports the disguise as the active Pokemon."""
-        from .rules import ILLUSION_USERS, illusion_weight
+        as itself may be any displayed foe: poke-env reports the disguise as the active Pokemon.
+        The suspicion is scaled by the chance it was brought at all, given the distinct other members seen so far,
+        and drops to 0 once the whole bring has been seen without it."""
+        from .rules import ILLUSION_USERS, illusion_brought_p, illusion_weight
         hidden = [p for p in self.battle.opponent_team.values()
                   if to_id(p.species) in ILLUSION_USERS and not p.fainted and not p.revealed
                   and to_id(p.ability or "") == "illusion"]
         hidden += [p for p in self._unseen_preview() if to_id(p.species) in ILLUSION_USERS]   # closed sheets
         if not hidden or not isinstance(opp_actives, list):
             return
-        self.illusion = self._opp(hidden[0], None)
         shown = [to_id(p.species) if p and not p.fainted else "" for p in opp_actives]
-        self._illusion_q = illusion_weight(shown, len(hidden)) + [0.0] * (2 - len(shown))
+        seen = {to_id(p.species) for p in self.battle.opponent_team.values()
+                if p.revealed and to_id(p.species) not in ILLUSION_USERS}
+        seen |= {sp for sp in shown if sp and sp not in ILLUSION_USERS}
+        fmt = self.dex.format
+        team = len(getattr(self.battle, "teampreview_opponent_team", None) or ()) or fmt.team_size
+        p_brought = illusion_brought_p(len(seen), fmt.picked_team_size, team)
+        n_left = fmt.picked_team_size - len(seen - set(shown))     # brought slots not confirmed off the field
+        self._illusion_q = illusion_weight(shown, len(hidden), n_left, p_brought) + [0.0] * (2 - len(shown))
+        if any(self._illusion_q):
+            self.illusion = self._opp(hidden[0], None)
 
     def illusion_q(self, slot: int) -> float:
         return self._illusion_q[slot] if self.illusion is not None and slot < len(self._illusion_q) else 0.0

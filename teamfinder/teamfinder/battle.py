@@ -202,6 +202,31 @@ class _Tracking:
     announced: set[str] = field(default_factory=set)
 
 
+def install_bare_name_fallback(battle) -> None:
+    """Resolve bare identifiers of regional formes (and other formes Showdown names after the base species).
+
+    Showdown names an un-nicknamed Arcanine-Hisui "Arcanine" in battle messages, while poke-env keys the member from the
+    team sheet / preview as "Arcanine-Hisui". `get_pokemon` re-matches such names only through a details string, so
+    paths that look a Pokemon up by identifier alone (`_pressure_on` -> `_get_target_mon`) miss it and try to add a
+    seventh member (ValueError "team already has 4 pokemons"). Here an unknown identifier with no details resolves to
+    the one member of that side whose base species it names, before poke-env would create a new Pokemon."""
+    orig = battle.get_pokemon
+
+    def get_pokemon(identifier: str, force_self_team: bool = False, details: str = "", request=None):
+        if not details and not request and len(identifier) > 3:
+            ident = identifier[:2] + identifier[3:] if identifier[3] != " " else identifier
+            if ident not in battle._team and ident not in battle._opponent_team:
+                mine = ident[:2] == battle.player_role or force_self_team
+                team = battle._team if mine else battle._opponent_team
+                name = ident[3:].strip()
+                hits = [m for m in team.values() if m.identifies_as(name)]
+                if len(hits) == 1:
+                    return hits[0]
+        return orig(identifier, force_self_team=force_self_team, details=details, request=request)
+
+    battle.get_pokemon = get_pokemon
+
+
 class PolicyPlayer(Player):
     def __init__(self, policy: Policy, bring: int, dex: Dex | None = None, **kwargs):
         super().__init__(**kwargs)
@@ -216,6 +241,13 @@ class PolicyPlayer(Player):
         self._rename: tuple[str, asyncio.Event, dict] | None = None
         self._orig_handle = self.ps_client._handle_message
         self.ps_client._handle_message = self._handle_ps_message
+
+    async def _create_battle(self, split_message):
+        battle = await super()._create_battle(split_message)
+        if not getattr(battle, "_bare_name_fallback", False):
+            install_bare_name_fallback(battle)
+            battle._bare_name_fallback = True
+        return battle
 
     async def _handle_ps_message(self, message: str):
         """Watch for the server's answer to a rename (|updateuser| accepted, |nametaken| refused) before poke-env

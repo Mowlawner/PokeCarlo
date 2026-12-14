@@ -468,6 +468,15 @@ Resuming is statistically equivalent, not bit-identical: the games of the interr
 machines or windows, then `python -m teamfinder search-merge <island dirs> [--save FOLDER --top N]` ranks all finalists on
 the shared held-out pool. The top of that list is the best of N finalists, so re-score the ones you keep on a fresh pool.
 
+### Pair synergy
+
+`python -m teamfinder synergy <run dirs or parents of island dirs> [--logs <earlier run dirs>] [--min-teams 30] [--out FILE]`
+reads every team a search evaluated (from each `checkpoint.pkl`) plus the logged games of earlier runs, fits an additive
+logistic model with one effect per species (ridge-penalised), and lists the pairs whose teams win more than the members'
+individual effects predict (observed − predicted on the pair's own teams, team-clustered 95% CI). Pairs that almost never
+appear apart are listed as inseparable instead. Lifts are conservative (the members' effects absorb part of a real
+interaction) and search records over-represent strong lineages, so read them as leads, not measurements.
+
 ### Calibration against the real lab
 
 `benchmarks/battle_lab_results.json` holds the real lab numbers (100 games per opponent) for Search/Top 1, Anti25 Top 2
@@ -524,3 +533,30 @@ bring+lead per Battle Lab opponent (90 options, staged with common random number
 `results/2026-12-10-lead-regret.md`). `regret report TEAMS --json FILE` writes the numbers; `shard merge ... --regret FILE` shows
 lead regret and forgiveness beside the robust score as information and a tiebreak. `regret.guide` gives the best bring+lead per
 opponent as a team-preview guide (`results/2026-12-10-preview-guide.json`).
+
+## Known issues
+
+Fixed 2026-12-14 (branch `noprior-long-mac`, see results/2026-12-14-noprior-long.md):
+
+- ~~Regional formes confuse poke-env's battle parser~~. Showdown names an un-nicknamed Arcanine-Hisui `Arcanine` in battle
+  messages while poke-env keys it from the sheet as `Arcanine-Hisui`; lookups by identifier alone (`_pressure_on` ->
+  `_get_target_mon` -> `get_pokemon`) tried to add a seventh member (`ValueError: ... cannot add p2: Arcanine`) and the
+  battle stalled until the 300 s timeout. Fix: `battle.install_bare_name_fallback` (installed by `PolicyPlayer._create_battle`)
+  resolves an unknown identifier with no details to the single member of that side whose base species it names
+  (`Pokemon.identifies_as`); exact keys and ambiguous names are left to poke-env. The team text is unchanged.
+  Test: `tests/test_bare_names.py`.
+- ~~The opposing bot's Illusion model rewards an unbrought Zoroark~~. `BattleView._find_illusion` kept a 1/3 suspicion on
+  every active foe all game whenever an unrevealed Zoroark was on the open sheet, even after all four brought Pokémon had
+  been seen. Fix: the per-slot weight is scaled by `rules.illusion_brought_p` = (bring - r) / (team - r), with r the
+  distinct other members seen (4/6 before anything is seen in doubles, 0 once the whole bring has been seen without it),
+  and spread over the brought slots not confirmed off the field. A species shown in both slots still means 50% each.
+  Tests: `test_illusion_brought_prior`, `test_no_illusion_suspicion_once_the_whole_bring_is_seen` (tests/test_bot_rules.py).
+
+Still open:
+
+- `IndexError: list index out of range` in poke-env's `showteam` handler (`preview_mon.identifies_as(m.nickname)` finds
+  no sheet entry for a preview Pokémon). Six occurrences in 1.2M games. It is *not* the regional-forme naming issue
+  (`identifies_as` matches Arcanine-Hisui to "Arcanine"); the cause is not identified yet. The battle stalls and is
+  replayed like the one above.
+- `KeyError: SideCondition.TAILWIND` in `side_end` (a Tailwind ending that poke-env never saw start; four occurrences).
+  Suggested fix: `conditions.pop(condition, None)` in a battle-level override.
