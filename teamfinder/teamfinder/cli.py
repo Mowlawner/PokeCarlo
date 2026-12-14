@@ -169,7 +169,8 @@ def _search_config(a):
                         distinct_finalists=a.distinct_finalists, archetype_share=a.archetype_share,
                         dead_slot_threshold=a.dead_slot_threshold, item_threshold=a.item_threshold, item_focus=a.item_focus, item_matter_bias=a.item_matter_bias,
                         tech_rate=a.tech_rate,
-                        opponent_pool=a.opponent_pool)
+                        opponent_pool=a.opponent_pool, lab_bring_share=a.lab_bring_share,
+                        dead_member_rate=a.dead_member_rate, dead_member_penalty=a.dead_member_penalty)
 
 
 def _print_estimate(sc, n_base, ablate_n, exploit_n) -> dict:
@@ -319,7 +320,9 @@ def cmd_search(a) -> int:
         for n in res.notes:
             rates = ", ".join(f"{sp} {r:.0%}" for sp, r in sorted(n["bring_rate"].items(), key=lambda kv: kv[1]))
             bad = "; ".join(f"{s} {it}: {why}" for s, it, why in n["unusable_items"]) or "none"
-            print(f"  {n['team']}: {rates}\n      unusable items: {bad}")
+            dead = ", ".join(n.get("dead_members", [])) or "none"
+            print(f"  {n['team']}: {rates}\n      dead members (our scorer's bring under {sc.dead_member_rate:.0%}): {dead}"
+                  f"\n      unusable items: {bad}")
     best_base = max((b.rate for b in res.baselines), default=0.0)
     top = sorted(res.finalists, key=lambda r: -r.rate)
     if res.baselines:
@@ -330,14 +333,14 @@ def cmd_search(a) -> int:
     pool = _pool_for(cfg)
     sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate)
     heldout = heldout_for(ctx, sc, spec)
-    pid = f"{policy_version(sc.policy)}/vs/{policy_version(sc.policy)}"
+    pid = f"{policy_version(sc.our_policy)}/vs/{policy_version(sc.policy)}"
     report = {"stats": stats_record(cfg.spec),
               "heldout": [{"team": r.team.name, "rate": r.rate, "ci": r.ci} for r in rows]}
 
     if a.ablate:
         print(f"\nABLATION (held-out; delta = team minus team with that member swapped for the best alternative):")
         report["ablation"] = {}
-        with ProcessBattlePool(spec, workers=sc.workers, policy=sc.policy) as bp:
+        with ProcessBattlePool(spec, workers=sc.workers, policy=sc.our_policy, opponent_policy=sc.policy) as bp:
             for r in top[: a.ablate]:
                 print(f"  {r.team.name}: {r.rate:.1%} on held-out")
                 rows_a = ablate(r.team, sampler, bp, ctx, heldout.teams, pid, games=sc.heldout_games,
@@ -1331,6 +1334,13 @@ def main(argv: list[str] | None = None) -> int:
                         "is a reasonable start)")
     p.add_argument("--archetype-share", type=float, default=0.0,
                    help="share of fresh opponents built around a Snow or Trick Room setter (default 0 = off)")
+    p.add_argument("--lab-bring-share", type=float, default=0.0,
+                   help="share of our games played with the lab-like team preview fitted on real Battle Lab reports "
+                        "(bot/labbring.py; default 0 = our own bring only)")
+    p.add_argument("--dead-member-rate", type=float, default=0.10,
+                   help="members our scorer brings in fewer than this share of games are flagged (default 0.10)")
+    p.add_argument("--dead-member-penalty", type=float, default=0.0,
+                   help="score points subtracted per flagged member during the search (default 0 = flag only)")
     p.add_argument("--heldout-opponents", type=int, default=150)
     p.add_argument("--heldout-games", type=int, default=2)
     p.add_argument("--heldout-seed", type=int, default=9001)

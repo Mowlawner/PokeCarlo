@@ -69,6 +69,16 @@ class SearchConfig:
     archetype_share: float = 0.0      # share of fresh opponents built around a Snow or Trick Room setter
     tech_rate: float = 0.05           # share of mutations drawing a rare move/ability from the full legal M-D learnset
     opponent_pool: str = ""           # "singles": fresh opponents come from the singles pool's select teams, held-out from its held-out third
+    lab_bring_share: float = 0.0      # share of our games played with the lab-like team preview (bot/labbring.py; opponents keep `policy`)
+    dead_member_rate: float = 0.10    # members our scorer brings in fewer than this share of games are flagged (notes, finalists)
+    dead_member_penalty: float = 0.0  # score points (0-100 scale) subtracted per flagged member once a team has dead_member_min_games
+    dead_member_min_games: int = 32
+
+    @property
+    def our_policy(self) -> str:
+        """Our side's policy: `policy`, plus the lab-like preview in `lab_bring_share` of games."""
+        pct = round(100 * self.lab_bring_share)
+        return f"{self.policy}+lab{pct}" if pct > 0 else self.policy
 
     def games_per_generation(self) -> int:
         n = self.population + self.offspring + self.immigrants
@@ -92,10 +102,19 @@ class Record:
     origin: str = "init"
     brought: dict = field(default_factory=dict)    # species id -> games brought (our side, during the search)
     fired: dict = field(default_factory=dict)      # species id -> games its item did something (itemuse.py)
+    penalty: float = 0.0                           # dead-member penalty (share units), see SearchConfig.dead_member_penalty
 
     @property
     def score(self) -> float:
-        return (self.wins + 1) / (self.games + 2)      # Beta(1,1) posterior mean
+        return (self.wins + 1) / (self.games + 2) - getattr(self, "penalty", 0.0)    # Beta(1,1) posterior mean, minus the penalty
+
+
+def dead_member_penalty(rec: "Record", sc: "SearchConfig") -> float:
+    """sc.dead_member_penalty points per member our scorer brings in under sc.dead_member_rate of the record's games."""
+    if sc.dead_member_penalty <= 0:
+        return 0.0
+    dead = dead_slots(rec.team, rec.brought, rec.games, sc.dead_member_rate, sc.dead_member_min_games)
+    return sc.dead_member_penalty / 100 * len(dead)
 
 
 class OpponentStream:
@@ -256,7 +275,7 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
     if stream.anchors:
         log("archetype opponents: " + "; ".join(f"{k}: {', '.join(v)}" for k, v in stream.anchors.items())
             + f" ({sc.archetype_share:.0%} of fresh opponents)")
-    policy_id = f"{policy_version(sc.policy)}/vs/{policy_version(sc.policy)}"
+    policy_id = f"{policy_version(sc.our_policy)}/vs/{policy_version(sc.policy)}"
 
     records: dict[tuple, Record] = {}
 
@@ -295,7 +314,8 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
         log(f"resumed from {ckpt_path}: generations 1-{state['generation']} are done ({search_games:,} games), "
             f"continuing at {start_gen}" if start_gen <= sc.generations else
             f"resumed from {ckpt_path}: all {sc.generations} generations done, going to the held-out evaluation")
-    with ProcessBattlePool(spec, workers=sc.workers, pairs=sc.pairs, policy=sc.policy, seed=sc.seed) as bp:
+    with ProcessBattlePool(spec, workers=sc.workers, pairs=sc.pairs, policy=sc.our_policy, opponent_policy=sc.policy,
+                           seed=sc.seed) as bp:
         for gen in range(start_gen, sc.generations + 1):
             t_gen = time.perf_counter()
             children: list[Record] = []
@@ -344,6 +364,8 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
                     for sp, n in getattr(res, "fired", {}).items():
                         rec.fired[sp] = rec.fired.get(sp, 0) + n
                 search_games += len(jobs) * sc.games
+                for rec in survivors:
+                    rec.penalty = dead_member_penalty(rec, sc)
                 rounds.append(len(survivors))
                 survivors.sort(key=lambda r: -r.score)
                 if len(survivors) <= sc.population:
@@ -394,6 +416,7 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
         rates = bring_rates(nt, rec.brought, rec.games)
         fired = getattr(rec, "fired", {})
         notes.append({"team": nt.name, "games": rec.games, "bring_rate": {k: round(v, 3) for k, v in rates.items()},
+                      "dead_members": [k for k, v in rates.items() if rec.games and v < sc.dead_member_rate],
                       "item_fire_rate": {s.species: (round(fired.get(to_id(s.species), 0) / rec.brought[to_id(s.species)], 3)
                                                      if observable(s.item, dex) and rec.brought.get(to_id(s.species)) else None)
                                          for s in nt.sets},

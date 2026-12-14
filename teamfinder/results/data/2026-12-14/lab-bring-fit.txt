@@ -1,0 +1,31 @@
+24 report matchups
+  held out anti25   : fitted (β_b, β_l) = (5, 2); test log-lik model -8494, uniform -9166, our argmax -17415; MAE of brought/led rates (points) model 23.1, uniform 27.0, argmax 30.6
+  held out glimmora : fitted (β_b, β_l) = (2, 5); test log-lik model -8325, uniform -9166, our argmax -19073; MAE of brought/led rates (points) model 23.1, uniform 26.5, argmax 33.5
+  fit on both: (3, 3); final (protocol fallback applied): (3, 3)
+  log-lik surface on both teams (rows β_b, cols β_l):
+              0     0.5       1       2       3       5       8      12      20
+      0  -18332  -18143  -17980  -17728  -17558  -17387  -17343  -17431  -17770
+    0.5  -17936  -17756  -17603  -17370  -17222  -17093  -17096  -17220  -17597
+      1  -17620  -17449  -17304  -17093  -16967  -16883  -16939  -17106  -17527
+      2  -17186  -17030  -16903  -16731  -16649  -16659  -16836  -17104  -17636
+      3  -16953  -16810  -16697  -16558  -16515  -16613  -16923  -17315  -17980
+      5  -16877  -16751  -16657  -16560  -16569  -16799  -17361  -18058  -19051
+      8  -17300  -17185  -17104  -17035  -17076  -17396  -18179  -19321  -21005
+     12  -18317  -18209  -18134  -18078  -18133  -18489  -19364  -20769  -23474
+     20  -19994  -19891  -19820  -19771  -19834  -20209  -21129  -22638  -25969
+  check island4 Sylveon brought: model 60.6%, our argmax 58.3%, lab 0%
+  check 1b Serperior led: model 26.2%, our argmax 0.0%, lab 50%
+  anti25: member brought% model / argmax / lab (mean over its 12 matchups)
+    Drampa            56.5  33.3  49.9
+    Aerodactyl        72.3 100.0  80.5
+    Glimmora          65.7 100.0  79.2
+    Dragonite         92.0 100.0  81.9
+    Samurott-Hisui    59.4  66.7  52.9
+    Kommo-o           54.1   0.0  55.6
+  glimmora: member brought% model / argmax / lab (mean over its 12 matchups)
+    Glimmora          56.2  25.0  68.0
+    Rillaboom         64.3  91.7  38.9
+    Mudsdale          55.4   8.3  59.8
+    Dragonite         87.9 100.0  97.2
+    Garchomp          56.6  75.0  44.4
+    Incineroar        79.6 100.0  91.7

@@ -170,6 +170,13 @@ POLICIES = {
 
 
 def make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Policy:
+    """`<policy>+lab<pct>` plays the lab-like team preview (bot/labbring.py) in pct% of battles, e.g. `search-d1-allystay+lab50`."""
+    base, _, suffix = name.partition("+lab")
+    if suffix and base in POLICIES and suffix.isdigit() and 0 <= int(suffix) <= 100:
+        from .bot.labbring import with_lab_bring
+        policy = with_lab_bring(POLICIES[base](ctx, seed), int(suffix) / 100)
+        policy.label = name
+        return policy
     if name not in POLICIES:
         raise KeyError(f"unknown policy {name!r}; known: {', '.join(POLICIES)}")
     policy = POLICIES[name](ctx, seed)
@@ -303,7 +310,9 @@ class PolicyPlayer(Player):
             mons = list(battle.team.values())
             slots = [int(ch) for ch in cmd.split()[-1] if ch.isdigit()]
             self.tracking.preview[tag] = cmd
-            self.tracking.brought[tag] = tuple(mons[i - 1].species for i in slots[: self.bring])
+            own = getattr(self.policy, "own_bring", None)      # lab-like preview: bring rates follow our scorer's own choice
+            self.tracking.brought[tag] = (own[tag] if own and tag in own
+                                          else tuple(mons[i - 1].species for i in slots[: self.bring]))
         return self.tracking.preview[tag]
 
     async def _handle_battle_message(self, split_messages):
