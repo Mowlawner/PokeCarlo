@@ -26,7 +26,7 @@ Generated pool = the frozen usage-sampled 180 teams of seed 20261216 (4 games ea
 | Mono-Grass 3 Top 4 **M-C illegal, played in doubles-md** | 41.7 [38.1, 45.3] | 41.5 / 47.6 / 36.2 | 40.6 [37.0, 44.2] | 27.1 | |
 
 - **Human-built pkmn teams are harder than usage-sampled ones**: 10 of 11 teams score lower on the pkmn M-C pool than on the generated pool (by 1.7 to 9.6 points, typically 3-7; Pest Control and Sand lose 7-9 points). Mono-Grass is the exception (+1.1).
-- **By opponent source regulation:** the Reg M-B teams are the easiest for most of our teams (about 80% for the no-prior Top 1-3 vs 73 against M-A teams), M-C the newest; the spread within a team is up to 15 points (Top 5: 71.5 vs 56.7 against M-C teams; mono-Grass 47.6 vs 36.2). The folder counts per regulation are ~60-80 teams in each split, so each cell is a few hundred games: read differences under ~5 points as noise.
+- **By opponent source regulation:** the Reg M-B teams are the easiest for most of our teams (about 80% for the no-prior Top 1-3 vs 73 against M-A teams), M-C the newest; the spread within a team is up to 15 points (Top 5: 71.5 vs 56.7 against M-C teams; mono-Grass 47.6 vs 36.2). The M-C pool's held-out sample has 71 / 53 / 56 teams from M-A / M-B / M-C, so each cell is a few hundred games: read differences under ~5 points as noise.
 - Earlier Sand/Pest Control "lab" numbers (59.8 / 47.6) were with the older greedy-pilot; here the allystay pilot is used throughout, so they are not comparable.
 
 ## Which pool tracks the real lab better (rule fixed beforehand; four teams have a full real lab run)
@@ -37,7 +37,7 @@ Generated pool = the frozen usage-sampled 180 teams of seed 20261216 (4 games ea
 | our lab copy | 24.2 | +24.2 | +0.40 | 76.1, 61.4, 80.3, 83.1 |
 | real lab | | | | 66.9, 30.9, 45.3, 61.0 |
 
-Read: all three overestimate the real lab results by 23-25 points (the real lab games were played by the user, not the bot, so the gap is mostly player and bot differences, not the pool); the pkmn M-C pool has the **smallest error (22.8 vs 25.0 and 24.2) and ties the generated pool on rank order (Spearman 0.80)**,
+Read: all three overestimate the real lab results by 23-25 points (a gap common to every source, so it is not about the pool; I did not investigate its cause, e.g. pilot differences); the pkmn M-C pool has the **smallest error (22.8 vs 25.0 and 24.2) and ties the generated pool on rank order (Spearman 0.80)**,
 while our lab copy ranks worst (0.40, it puts Anti25 above no-prior Top 1). The differences between pools in error (about 2 points) are far smaller than the 23-point bias, and n = 4, so this does not show that one pool tracks the lab better: **no significant difference**, with the pkmn pool nominally nearest. Over all nine M-C-legal teams, the pkmn pool agrees with our lab copy a little better than the generated pool does (Spearman +0.83 vs +0.78; mean absolute difference 3.7 vs 4.4 points), again not a significant gap. Its main difference is the level: it is 3-7 points harder than the generated pool, i.e. closer to the lab's level.
 
 ## Singles: the Takeout team (`Search Singles/Island 2 Top 4 (g6-42)`) on the singles M-D pool (34 teams = all unique legal BSS M-A..M-C teams; M-D rules; 100 games each)
