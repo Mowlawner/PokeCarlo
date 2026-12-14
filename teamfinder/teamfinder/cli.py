@@ -215,6 +215,29 @@ def cmd_calibrate(a) -> int:
     return 0
 
 
+def cmd_synergy(a) -> int:
+    """Pair win-rate lift over what each member does without the other, from search checkpoints and earlier logs."""
+    from .synergy import from_checkpoint, from_logs, pair_synergy, report
+    rows = []
+    for d in map(Path, a.dirs):
+        cps = [d / "checkpoint.pkl"] if (d / "checkpoint.pkl").exists() else sorted(d.glob("*/checkpoint.pkl"))
+        for cp in cps:
+            rows += from_checkpoint(cp)
+        if not cps and (d / "logs").is_dir():
+            rows += from_logs(d, a.file)
+    for d in map(Path, a.logs):
+        rows += from_logs(d, a.file)
+    if not rows:
+        print("no team results found")
+        return 1
+    stats, meta = pair_synergy(rows, min_teams=a.min_teams, min_apart=a.min_apart)
+    text = report(stats, meta, top=a.top, min_teams=a.min_teams)
+    print(text)
+    if a.out:
+        Path(a.out).write_text(text + "\n", encoding="utf-8")
+    return 0
+
+
 def cmd_search_merge(a) -> int:
     """Combine the finalists of several search islands (each already scored on the shared held-out pool)."""
     import json as _json
@@ -1185,6 +1208,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--save", metavar="FOLDER", help="append the top finalists to the team file under this folder")
     p.add_argument("--top", type=int, default=5)
     p.set_defaults(fn=cmd_search_merge)
+
+    p = sub.add_parser("synergy", help="species pairs: win-rate lift over what each member does without the other")
+    p.add_argument("dirs", nargs="*", default=[], help="run directories (or parents of island dirs) with checkpoint.pkl")
+    p.add_argument("--logs", nargs="*", default=[], help="earlier run directories whose logs/ (+ finalists.txt) to add")
+    p.add_argument("--file", type=Path, default=DEFAULT_TEAMS, help="team file for log names not in finalists.txt")
+    p.add_argument("--min-teams", type=int, default=30)
+    p.add_argument("--min-apart", type=int, default=10, help="teams each member needs without the other for a lift")
+    p.add_argument("--top", type=int, default=20)
+    p.add_argument("--out", help="also write the report to this file")
+    p.set_defaults(fn=cmd_synergy)
 
     p = sub.add_parser("sanity", help="report set-sanity problems and advisories (e.g. 0 Atk points on a physical set)")
     _format_args(p)

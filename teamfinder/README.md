@@ -468,6 +468,15 @@ Resuming is statistically equivalent, not bit-identical: the games of the interr
 machines or windows, then `python -m teamfinder search-merge <island dirs> [--save FOLDER --top N]` ranks all finalists on
 the shared held-out pool. The top of that list is the best of N finalists, so re-score the ones you keep on a fresh pool.
 
+### Pair synergy
+
+`python -m teamfinder synergy <run dirs or parents of island dirs> [--logs <earlier run dirs>] [--min-teams 30] [--out FILE]`
+reads every team a search evaluated (from each `checkpoint.pkl`) plus the logged games of earlier runs, fits an additive
+logistic model with one effect per species (ridge-penalised), and lists the pairs whose teams win more than the members'
+individual effects predict (observed − predicted on the pair's own teams, team-clustered 95% CI). Pairs that almost never
+appear apart are listed as inseparable instead. Lifts are conservative (the members' effects absorb part of a real
+interaction) and search records over-represent strong lineages, so read them as leads, not measurements.
+
 ### Calibration against the real lab
 
 `benchmarks/battle_lab_results.json` holds the real lab numbers (100 games per opponent) for Search/Top 1, Anti25 Top 2
