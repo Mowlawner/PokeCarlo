@@ -24,9 +24,9 @@ Turns the designated Mega could evolve (our pilot's battles with a chance: 4,189
 | off (`search-d1-allystay`, flat +0.45) | 3,570 (85.2%) | 549 | 70 | 771 |
 | on (`search-d1-megacmp`) | 3,681 (87.9%) | 423 | 85 | 630 |
 
-- Surprisingly the **on arm delays less often** here (630 vs 771 waited turns), the opposite of the first validation. The off arm's delays come from the existing rules (the hold penalty for other Mega holders, and the bot only Megas when the designated Mega is on the field and legal), not from the compare.
+- The **on arm delays less often** here (630 vs 771 waited turns), the opposite of the first validation. The off arm already delays on its own (see `docs/mega-timing.md`: the hold penalty and the timed/legality rules); I did not trace why it delays more here, so I make no claim about its causes.
 - By team, the compare changed things most for **no-prior Top 5 (Pyroar): waited turns 170 -> 208 and 126 -> 156 delayed-then-evolved**, and for the **mono-Grass team: 12 -> 65 waited turns** (Sceptile/Venusaur, 8 -> 41 delayed-then-evolved, never 4 -> 13). It evolved sooner on the Charizard teams (Top 1-3: 136/174/151 waited turns -> 90/76/85), i.e. the sun-turn-1 case.
-- Foes on the field when the Mega waited (share of chance-turns with that foe active, at least 60 turns): on arm: Blaziken 48% (43/89), Meowstic-F 31%, Camerupt 25%, Archaludon 22%, Salamence 22%, Rillaboom 20% (149/728). Off arm: Raichu 40% (224/562), Glimmora 32%, Garchomp 30%. The sets differ because the arms delay different Pokemon (Raichu-centred delays belong to the off arm on the Pyroar/Charizard teams; the compare removes them).
+- Foes on the field when the Mega waited (share of chance-turns with that foe active, at least 60 turns): on arm: Blaziken 48% (43/89), Meowstic-F 31%, Camerupt 25%, Archaludon 22%, Salamence 22%, Rillaboom 20% (149/728). Off arm: Raichu 40% (224/562), Glimmora 32%, Garchomp 30%. The two lists differ; I did not analyse why, and these are descriptive counts, not a causal reading.
 - Cost: move-choice time 0.06 s per game in both arms; wall time per cell 37-62 s in both.
 
-Takeaway: swapping the flat bonus for a per-turn comparison changes when it evolves on about 13% of chances but not the win rate by a measurable amount on these teams.
+Takeaway: swapping the flat bonus for a per-turn comparison changes when it evolves (first-chance evolutions 3,570 -> 3,681 of 4,189) but not the win rate by a measurable amount on these teams.
