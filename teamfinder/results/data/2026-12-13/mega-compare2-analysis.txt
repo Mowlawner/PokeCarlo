@@ -1,0 +1,25 @@
+Search No Species Prior/Top 1 (g7-17) (91.0%)  off  79.6 [76.5,82.4]  on  80.3 [77.2,83.0]  paired +0.69 [-1.60,+2.99] (n=360)
+Search No Species Prior/Top 2 (g8-79) (84.7%)  off  78.5 [75.3,81.3]  on  78.5 [75.3,81.3]  paired +0.00 [-2.28,+2.28] (n=360)
+Search No Species Prior/Top 3 (g8-4) (85.7%)   off  81.4 [78.4,84.1]  on  82.2 [79.3,84.8]  paired +0.83 [-1.28,+2.94] (n=360)
+Search No Species Prior/Top 4 (g6-8) (78.7%)   off  65.3 [61.7,68.7]  on  67.4 [63.9,70.7]  paired +2.08 [-0.83,+5.00] (n=360)
+Search No Species Prior/Top 5 (g7-2) (79.3%)   off  76.1 [72.9,79.1]  on  76.8 [73.6,79.7]  paired +0.69 [-1.43,+2.82] (n=360)
+Search Mono Grass/3 Top 4 (g5-9) (36.0%)       off  40.6 [37.0,44.2]  on  40.8 [37.3,44.5]  paired +0.28 [-1.69,+2.24] (n=360)
+POOLED                                         off  70.2 [68.9,71.6]  on  71.0 [69.6,72.3]  paired +0.76 [-0.18,+1.70] (n=2160)
+  seed 1: pooled +0.51
+  seed 2: pooled +1.02
+off  {'battles_with_chance': 4189, 'first_chance': 3570, 'delayed_then_evolved': 549, 'never': 70, 'waited_turns': 771}  decision seconds/game 0.06
+      Search No Species Prior/Top 1 (g7-17) (91.0% chances  686 first  580 later  96 never  10 waited turns 136
+      Search No Species Prior/Top 2 (g8-79) (84.7% chances  674 first  546 later 114 never  14 waited turns 174
+      Search No Species Prior/Top 3 (g8-4) (85.7%) chances  690 first  569 later 113 never   8 waited turns 151
+      Search No Species Prior/Top 4 (g6-8) (78.7%) chances  714 first  614 later  92 never   8 waited turns 128
+      Search No Species Prior/Top 5 (g7-2) (79.3%) chances  709 first  557 later 126 never  26 waited turns 170
+      Search Mono Grass/3 Top 4 (g5-9) (36.0%)     chances  716 first  704 later   8 never   4 waited turns 12
+on   {'battles_with_chance': 4189, 'first_chance': 3681, 'delayed_then_evolved': 423, 'never': 85, 'waited_turns': 630}  decision seconds/game 0.06
+      Search No Species Prior/Top 1 (g7-17) (91.0% chances  686 first  615 later  61 never  10 waited turns 90
+      Search No Species Prior/Top 2 (g8-79) (84.7% chances  674 first  619 later  40 never  15 waited turns 76
+      Search No Species Prior/Top 3 (g8-4) (85.7%) chances  690 first  625 later  55 never  10 waited turns 85
+      Search No Species Prior/Top 4 (g6-8) (78.7%) chances  714 first  633 later  70 never  11 waited turns 106
+      Search No Species Prior/Top 5 (g7-2) (79.3%) chances  709 first  527 later 156 never  26 waited turns 208
+      Search Mono Grass/3 Top 4 (g5-9) (36.0%)     chances  716 first  662 later  41 never  13 waited turns 65
+off: foe Pokemon most often on the field when the Mega waited (turns waited / turns with a chance, foe active, >=60): raichu 40% (224/562); glimmora 32% (35/109); garchomp 30% (94/310); maushold 27% (26/97); aerodactyl 25% (20/79); tyranitar 25% (43/173); absol 22% (26/118); gengar 21% (32/155); blastoise 20% (25/127); incineroar 19% (143/762)
+on: foe Pokemon most often on the field when the Mega waited (turns waited / turns with a chance, foe active, >=60): blaziken 48% (43/89); meowsticf 31% (19/62); camerupt 25% (56/228); archaludon 22% (15/67); salamence 22% (76/344); glimmora 22% (18/82); rillaboom 20% (149/728); blastoise 19% (24/124); incineroar 18% (136/761); sneasler 17% (116/701)
