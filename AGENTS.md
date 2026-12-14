@@ -74,8 +74,8 @@ cd teamfinder
   one-game jobs) stall on challenge validation and workers time out. That file is
   gitignored, so a fresh checkout must be edited by hand. Restart the server after
   changing it.
-- Known issues (e.g. poke-env mis-parsing regional formes like Arcanine-Hisui) are listed at the end of
-  `teamfinder/README.md`; check there before debugging battle-parser tracebacks.
+- Known issues (fixed and open, e.g. poke-env battle-parser tracebacks) are listed at the end of
+  `teamfinder/README.md`; check there before debugging them.
 - `BattlePool` replaces a stuck player pair and retries a job once, then counts it in
   `failed_jobs`. A run that reports failed jobs should be investigated, not ignored.
 - Caches: `teamfinder/data/cache/` (dex per Showdown revision, Smogon stats, SQLite

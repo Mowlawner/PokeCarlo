@@ -536,34 +536,27 @@ opponent as a team-preview guide (`results/2026-12-10-preview-guide.json`).
 
 ## Known issues
 
-- **Regional formes confuse poke-env's battle parser (Arcanine-Hisui, Slowbro-Galar, ...)** — seen 2026-12-14 in the
-  long no-prior run; not patched yet. Showdown names an un-nicknamed Pokémon after its *base* species, so Arcanine-Hisui
-  appears in battle messages as `p2a: Arcanine`, while poke-env keys the team member from the open team sheet / team
-  preview as `p2: Arcanine-Hisui`. Paths that look a Pokémon up by identifier alone (no details string) then miss it and
-  try to add a seventh member: `_pressure_on` -> `_get_target_mon` -> `get_pokemon("p2a: Arcanine")` raises
-  `ValueError: p2's team already has 4 pokemons: cannot add p2: Arcanine` (one log even shows both `Slowbro` and
-  `Slowbro-Galar` keys on one team), and the `showteam` handler's `preview_mon.identifies_as(m.nickname)` match comes
-  back empty (`IndexError: list index out of range`). The battle stalls, `BattlePool` times it out after 300 s and
-  replays it with a fresh player pair. Cost in the run: 25 battle timeouts in 1.2M search games (not all from this bug; island 1 had timeouts and no
-  tracebacks), every one replayed successfully, 0 lost jobs, a few minutes each, and
-  stalled games are replayed rather than scored (a negligible bias). Two unrelated rare poke-env errors appeared in the
-  same logs: `KeyError: SideCondition.TAILWIND` in `side_end` (Tailwind ending twice) is handled the same way.
-  **Suggested fix:** give every set an explicit nickname equal to its full species name when building the team text for
-  Showdown (`PolicyPlayer.update_team` in `battle.py`; Showdown allows 18 characters, the longest Champions forme names
-  fit), so battle identifiers, team preview and `showteam` all use the same name. A fallback that doesn't change the
-  team text: override `get_pokemon` in our battle class to resolve a bare `pX: Name` to the existing member whose base
-  species is `Name` before adding a new one. Either way add a regression test: an open-sheet doubles battle with a
-  regional forme that is targeted by a move (the `_pressure_on` path), plus a team holding both Slowbro and Slowbro-Galar.
-  For `side_end`, use `conditions.pop(condition, None)` in the same subclass.
-- **The opposing bot's Illusion model rewards an unbrought Zoroark** — found 2026-12-14; not patched yet.
-  `BattleView._find_illusion` (bot/state.py) treats every active foe as a hidden Zoroark with weight
-  `illusion_weight(...)` = 1/3 whenever an unrevealed Zoroark/Zorua is on the open sheet, and never lowers it: not
-  as the opponent's brought Pokémon are revealed, and not even once all four have been seen without Zoroark. A team can
-  therefore carry a Zoroark it never brings and degrade the opposing bot's damage estimates all game. Measured on
-  island 1's best no-prior team (Zoroark brought in 0.4% of games): with the model on, Zoroark vs the best non-Zoroark
-  filler is 77.7% vs 64.0% held-out; with the model switched off for both bots, both score 69.0%
-  (`benchmarks/illusion_gap.py`, results/2026-12-14-noprior-long.md). The search found and kept this: every island 1
-  finalist carries the dead Zoroark. **Suggested fix:** pass the real number of unrevealed brought Pokémon as
-  `n_brought_left` (bring size minus distinct revealed members), set the weight to 0 once the bring is fully revealed
-  without an Illusion user, and scale the prior by the chance the Zoroark was brought at all (e.g. 4/6 under open
-  sheets, or from preview). Add a test: a team whose four revealed members exclude Zoroark gets `illusion_q == 0`.
+Fixed 2026-12-14 (branch `noprior-long-mac`, see results/2026-12-14-noprior-long.md):
+
+- ~~Regional formes confuse poke-env's battle parser~~. Showdown names an un-nicknamed Arcanine-Hisui `Arcanine` in battle
+  messages while poke-env keys it from the sheet as `Arcanine-Hisui`; lookups by identifier alone (`_pressure_on` ->
+  `_get_target_mon` -> `get_pokemon`) tried to add a seventh member (`ValueError: ... cannot add p2: Arcanine`) and the
+  battle stalled until the 300 s timeout. Fix: `battle.install_bare_name_fallback` (installed by `PolicyPlayer._create_battle`)
+  resolves an unknown identifier with no details to the single member of that side whose base species it names
+  (`Pokemon.identifies_as`); exact keys and ambiguous names are left to poke-env. The team text is unchanged.
+  Test: `tests/test_bare_names.py`.
+- ~~The opposing bot's Illusion model rewards an unbrought Zoroark~~. `BattleView._find_illusion` kept a 1/3 suspicion on
+  every active foe all game whenever an unrevealed Zoroark was on the open sheet, even after all four brought Pokémon had
+  been seen. Fix: the per-slot weight is scaled by `rules.illusion_brought_p` = (bring - r) / (team - r), with r the
+  distinct other members seen (4/6 before anything is seen in doubles, 0 once the whole bring has been seen without it),
+  and spread over the brought slots not confirmed off the field. A species shown in both slots still means 50% each.
+  Tests: `test_illusion_brought_prior`, `test_no_illusion_suspicion_once_the_whole_bring_is_seen` (tests/test_bot_rules.py).
+
+Still open:
+
+- `IndexError: list index out of range` in poke-env's `showteam` handler (`preview_mon.identifies_as(m.nickname)` finds
+  no sheet entry for a preview Pokémon). Six occurrences in 1.2M games. It is *not* the regional-forme naming issue
+  (`identifies_as` matches Arcanine-Hisui to "Arcanine"); the cause is not identified yet. The battle stalls and is
+  replayed like the one above.
+- `KeyError: SideCondition.TAILWIND` in `side_end` (a Tailwind ending that poke-env never saw start; four occurrences).
+  Suggested fix: `conditions.pop(condition, None)` in a battle-level override.

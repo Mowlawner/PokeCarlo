@@ -21,7 +21,45 @@ once and were replayed (see Known issues).
 The bot changed since Dec 11 (Disguise fix and later commits), so the Dec 11 teams were re-scored here as baselines on the
 same pool and code: their old 91.0% / 85.7% are now **74.3% / 76.3%**.
 
-## Top 5 teams (held-out, 150 opponents x 2, 95% Wilson CI)
+## Update: both known issues fixed, re-scored (same 150 opponents x 2, fresh games, fixed bot `greedy-mt-10e205a7d5`)
+
+The Illusion fix (suspicion scaled by the chance the Zoroark was brought, 0 once the whole bring has been seen without
+it) and the bare-name lookup fix are on this branch with regression tests (338 tests pass). Every team below was re-played
+on the same held-out opponents with the fixed bot; none of these games were used to select anything.
+
+| team | before (selected on these games) | **fixed bot, fresh** | 95% CI | paired vs Dec 11 Top 3 |
+| --- | --- | --- | --- | --- |
+| Island 2 Top 1 + Serperior (for Cryogonal) | 81.3% | **80.0%** | 75.1-84.1 | |
+| Dec 11 no-prior Top 3 | 76.3% | **78.7%** | 73.7-82.9 | |
+| Island 2 Top 1 | 79.3% | **78.0%** | 73.0-82.3 | -0.7 [-8.0, +6.6] |
+| Island 6 Top 4 | 79.0% | **76.7%** | 71.6-81.1 | -2.0 [-9.5, +5.5] |
+| Island 5 Top 4 | 77.3% | **76.0%** | 70.9-80.5 | -2.7 [-9.9, +4.6] |
+| Island 4 Top 1 | 79.0% | **75.0%** | 69.8-79.6 | -3.7 [-10.9, +3.5] |
+| Dec 11 no-prior Top 1 | 74.3% | **74.3%** | 69.1-78.9 | |
+| Island 3 Top 4 | 78.3% | **72.0%** | 66.7-76.8 | -6.7 [-14.2, +0.8] |
+| Island 1 Top 4 (Zoroark) | 77.7% | **71.0%** | 65.6-75.8 | -7.7 [-15.3, -0.0] |
+| Island 1 Top 4 + Corviknight | 64.0% | **63.7%** | 58.1-68.9 | |
+| Sand | 61.0% | **61.7%** | 56.1-67.0 | |
+| Pest Control | 55.0% | **55.0%** | 49.3-60.5 | |
+
+- **Island 1's Zoroark edge shrank from +13.7 to +7.3** [+0.0, +14.7] over Corviknight (paired): what is left is the
+  legitimate early-game hedge (a Zoroark on the sheet is brought 4/6 of the time) and Corviknight being a worse sixth.
+  Island 1's best falls 6.7 points (per-opponent old vs new: -6.7 +- 6.0).
+- **Nothing else leaned on the gap.** Only 1 of the 150 held-out opponents has an Illusion user, so for a team without
+  Zoroark the fix changes the bot's decisions in at most that one matchup; the fixed and old code are otherwise identical.
+  The other top teams moved -1.3 to -6.3 (per-opponent intervals all include 0; mean -3.0), which is the best-of-30
+  selection optimism expected above, not the fix; the unselected teams (Dec 11, Sand, Pest Control) moved +2.3, 0.0,
+  +0.7, 0.0. Island 3 (-6.3 +- 6.2) is the biggest mover and has no Zoroark.
+- **Corrected picture: the new teams are level with the Dec 11 team, now slightly below it on average** (paired deltas
+  -0.7 to -6.7, all intervals but island 1's include 0). The best new team is island 2's, and with Serperior in the dead
+  Cryogonal slot it is the top score on the fixed bot (80.0%; +2.0 [-4.1, +8.1] over the original, still not significant).
+- All still beat Sand clearly (+10 to +16 points, paired intervals above 0).
+- No tracebacks in the 3,600 re-score games (the stalls came from the regional-forme bug or the rarer issues below).
+
+These are the numbers to hand to the real-team pools. Teams are in `my_teams.txt` under `Search No Prior Long` (their
+names still carry the pre-fix rates).
+
+## Top 5 teams before the fixes (held-out, 150 opponents x 2, 95% Wilson CI)
 
 `search-merge` ranks the 30 finalists (5 per island) on the shared held-out pool. The top 5 come from five different
 islands, each its own core; the top of a 30-way list carries a best-of-30 optimism (about +2-3 points).
@@ -93,7 +131,7 @@ Slowbro-Galar 6.2%); the lower one was filled.
   Pokémon are out. Every island 1 finalist carries this dead Zoroark: the search found and kept the exploit. The Dec 11
   teams (Zoroark-Hisui brought about a third of the time) don't depend on it: 78.3% / 75.7% with the model off vs
   74.3% / 76.3% on. Off and on are separate samples, so teams without Zoroark also move by up to +-5 points; the
-  within-run comparison (Zoroark vs Corviknight: +13.7 on, 0.0 off) is the evidence. Logged as a known issue, not patched.
+  within-run comparison (Zoroark vs Corviknight: +13.7 on, 0.0 off) is the evidence. Fixed since (see the update at the top): +7.3 on the fixed bot.
 
 ## Pair synergy
 
@@ -176,19 +214,17 @@ Each island fell from 129-160 species in generation 1 to 13-29 by generation 30 
 to 2-3 cores by generation 20, so their last 10 generations mostly tuned one core. Islands were what produced breadth.
 A diversity penalty (`--diversity-penalty 0.04`) would keep more cores alive inside each island.
 
-## Known issues (details in teamfinder/README.md, "Known issues"; not patched)
+## Known issues (details in teamfinder/README.md, "Known issues")
 
-- **poke-env mis-parses regional formes** (Arcanine-Hisui, Slowbro-Galar): Showdown calls an un-nicknamed Arcanine-Hisui
-  `Arcanine` in battle messages, poke-env keys it from the sheet as `Arcanine-Hisui`, and a lookup by identifier alone
-  (`_pressure_on` -> `get_pokemon`) tries to add a seventh member (`ValueError: ... cannot add p2: Arcanine`) or the
-  `showteam` match comes back empty (`IndexError`). The battle stalls and is replayed after the 300 s timeout. Suggested fix:
-  nickname every set with its full species name in the team text sent to Showdown (`PolicyPlayer.update_team`), or resolve
-  bare identifiers by base species in a `get_pokemon` override; add a regression test with a targeted regional forme.
-- **The opposing bot's Illusion model rewards an unbrought Zoroark** (above). Suggested fix: count down the unrevealed
-  brought Pokémon, drop the weight to 0 once all four are revealed without Zoroark, and scale by the chance it was brought.
+- Fixed on this branch: the regional-forme lookup (base-species fallback for bare identifiers, no team-text change) and
+  the Illusion weight (scaled by P(brought), 0 once the bring is fully seen). See the update at the top.
+- Still open: a rare `showteam` IndexError (6 in 1.2M games; not the naming issue, cause unknown) and a `side_end`
+  Tailwind KeyError (4). Both stall the battle, which is then replayed.
 
 ## Files
 
 - Run: `data/runs/noprior-long/island{1..6}of6/` (checkpoint, finalists, held-out, ablation, exploit check, logs), the
   island logs, `run_islands.sh`, `synergy.md`, `pairs_across.md`, `slot_fill.json`, `slot_filled.txt` (gitignored).
-- Code: `teamfinder/synergy.py` + `teamfinder synergy`, `benchmarks/slot_fill.py`, `benchmarks/illusion_gap.py`.
+- Code: `teamfinder/synergy.py` + `teamfinder synergy`, `benchmarks/slot_fill.py`, `benchmarks/illusion_gap.py`;
+  fixes in `teamfinder/bot/rules.py`, `teamfinder/bot/state.py`, `teamfinder/battle.py`; re-score in
+  `data/runs/noprior-long/rescore_fixed.{py,log,json}` and `old_vs_new.py`.
