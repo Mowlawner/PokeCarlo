@@ -479,9 +479,10 @@ Bring robustness (`results/2026-12-14-bring-robust.md`):
 - Bring scorer speed (`results/2026-12-15-speed-scorer.md`): in `ko` mode, a member that moves first and likely OHKOs
   the foe takes only part of the foe's hit: dfn × (1 − 0.8 × P(first-strike OHKO)). Moxie adds to off, and U-turn,
   Flip Turn and Volt Switch add to support. The old `flat` mode adds +0.1 for being faster.
-  - Since 2026-12-15, `ko` is the singles default (`PREVIEW_SPEED_DEFAULT`). It passed a pre-registered "doesn't drop"
-    check, but it is neutral on average and team effects range from −7 to +5 points.
-  - Doubles stay `flat`. `search-d1-allystay-ko` and `-flat` pin a mode.
+  - `flat` is the default in both formats (`PREVIEW_SPEED_DEFAULT`). `ko` passed a pre-registered "doesn't drop" check
+    and was the singles default briefly on 2026-12-15. It was reverted because that rule was too weak: `ko` is neutral
+    on average, team effects range from −7 to +5 points, and Takeout drops 2.7. `search-d1-allystay-ko` and `-flat` pin
+    a mode.
 
 `--estimate` prints the cost from the last measured throughput. Battles run in 8 worker
 processes (`battlepool.py`): ~80 battles/s vs ~22 in one process. This needs the

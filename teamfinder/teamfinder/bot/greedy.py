@@ -99,7 +99,20 @@ KO_DISCOUNT = 0.8          # dfn x (1 - KO_DISCOUNT x P(first-strike OHKO)); the
 MOXIE_VALUE = 0.10         # off += MOXIE_VALUE x P(first-strike OHKO) for a Moxie member
 PREVIEW_PIVOTS = {"uturn", "flipturn", "voltswitch"}
 PIVOT_VALUE = 0.10         # support term (Fake Out is 0.15)
-PREVIEW_SPEED_DEFAULT = {"singles": "ko", "doubles": "flat"}   # singles: passed the pre-registered check (results/2026-12-15-speed-scorer.md)
+# "ko" passed the pre-registered "doesn't drop" check (results/2026-12-15-speed-scorer.md) but is neutral on average and costs
+# Takeout 2.7 points, so it stays opt-in (search-d1-allystay-ko); flat is the default in both formats.
+PREVIEW_SPEED_DEFAULT = {"singles": "flat", "doubles": "flat"}
+# choice_lock (protocol benchmarks/preregistered/choice_lock_protocol.md): with a Choice item, a move is a commitment. Every move
+# option is charged the expected value lost next turn by being locked into it (vs choosing freely), against the foe that is
+# likely to be in front of it: the same foe, or a switch-in / replacement from the foe's bench, where the worst one for us
+# counts half. The charge is capped at what getting out costs (LOCK_EXIT) and scaled by the chance the user is still in next
+# turn. When already locked, the same charge lands on staying in, and switching compares against the locked move's damage.
+CHOICE_ITEMS = {"choiceband", "choicespecs", "choicescarf"}
+LOCK_FOE_SWITCH = 0.3      # chance the current foe (if it survives) is replaced by a bench member before our next move
+LOCK_WORST = 0.5           # bench switch-ins: weight of the worst one for the locked move (the rest is the bench mean)
+LOCK_EXIT = 0.35           # cap on the charge: a bad lock is escaped by switching (SWITCH_COST + the free hit the switch-in takes)
+LOCK_FREE = {"trick", "switcheroo"}     # these pass the Choice item on: no lock
+CHOICE_LOCK_DEFAULT = {"singles": False, "doubles": False}
 DROP_BLOCKED = {"clearbody", "whitesmoke", "fullmetalbody", "mirrorarmor"}   # no drop lands (Mirror Armor bounces it)
 REDIRECT = {"followme", "ragepowder", "spotlight"}
 SETUP_VALUE = {"swordsdance": 0.3, "nastyplot": 0.3, "calmmind": 0.25, "dragondance": 0.35, "quiverdance": 0.35,
@@ -158,7 +171,9 @@ class GreedyPolicy:
                  lead_aware: bool = True, preview_mode: str = "best", ally_status: bool = True,
                  ally_cost: bool = False, ally_stay: bool = False, mega_timing: str = "always", bring_weights: str = "old",
                  disguise_preview: float = 0.0, lead_fragility: float = 0.0, bring_punish: float | None = None, lead_weak: float = 0.0,
-                 mega_compare: bool = False, mega_margin: float = MEGA_COMPARE_MARGIN, preview_speed: str | None = None):
+                 mega_compare: bool = False, mega_margin: float = MEGA_COMPARE_MARGIN, preview_speed: str | None = None,
+                 choice_lock: bool | None = None):
+        self.choice_lock = choice_lock          # True | False | None (the format's default, CHOICE_LOCK_DEFAULT)
         self.preview_speed = preview_speed      # "flat" | "ko" | None (the format's default, PREVIEW_SPEED_DEFAULT)
         self.mega_compare = mega_compare        # search policies, doubles: no Mega bonus; the search compares the best Mega line with the best plain line (see SearchPolicy._search)
         self.mega_margin = mega_margin          # ... and waits only when the plain line is better by more than this
@@ -479,10 +494,11 @@ class GreedyPolicy:
             best = max(best, first * _accuracy(data, a.as_calc(mega), view) * res.ko_chance(tgt.max_hp))
         return best
 
-    def _best_frac(self, view: BattleView, a: MonView, b: MonView, *, mega: bool, foe_mega: bool) -> float:
+    def _best_frac(self, view: BattleView, a: MonView, b: MonView, *, mega: bool, foe_mega: bool,
+                   moves: tuple[str, ...] | None = None) -> float:
         best = 0.0
         tgt = b.as_calc(foe_mega)
-        for mv in a.moves:
+        for mv in (a.moves if moves is None else moves):
             data = self.dex.moves.get(mv)
             if not data or data["category"] == "Status":
                 continue
@@ -666,11 +682,70 @@ class GreedyPolicy:
                     o = self._move_option(battle, view, i, mv.id, t, mega, threats, probs, weights)
                     o.order = SingleBattleOrder(mv, move_target=t, mega=mega)
                     opts.append(o)
+        locked = self._locked_move(me, moves)
         if not (battle.trapped[i] if doubles else battle.trapped):
             for sw in switches:
                 opts.append(Option(i, SingleBattleOrder(sw), "switch", switch_to=sw,
-                                   misc=self._switch_value(view, threats, probs, i, sw)))
+                                   misc=self._switch_value(view, threats, probs, i, sw, locked=locked)))
         return opts
+
+    def _choice_lock_on(self) -> bool:
+        if self.choice_lock is not None:
+            return self.choice_lock
+        return CHOICE_LOCK_DEFAULT["doubles" if self.dex.format.doubles else "singles"]
+
+    def _locked_move(self, me: MonView, moves) -> str | None:
+        """The move a Choice item holds `me` to: the request offers only one move although it has more (choice_lock only)."""
+        if not self._choice_lock_on() or me.calc.item not in CHOICE_ITEMS or len(moves) != 1 or len(me.moves) < 2:
+            return None
+        return moves[0].id
+
+    def _lock_value(self, view: BattleView, me: MonView, foe: MonView, move: str, mega: bool) -> float:
+        """E[frac] + KO_BONUS x P(KO) of `move` into `foe` at its current HP (0 for status moves and immunities)."""
+        data = self.dex.moves.get(move)
+        if not data or data["category"] == "Status":
+            return 0.0
+        fm = bool(foe.mega_calc)
+        res = view.dmg(me, foe, move, atk_mega=mega, dfn_mega=fm,
+                       spread=self.dex.format.doubles and data["target"] in SPREAD_FOES | SPREAD_ALL)
+        if not res.rolls:
+            return 0.0
+        if res.disguised:
+            return DISGUISE_CHIP + DISGUISE_POP
+        acc = _accuracy(data, me.as_calc(mega), view)
+        hp = max(foe.as_calc(fm).cur_hp, 1)
+        return acc * (min(1.0, res.mean / hp) + KO_BONUS * res.ko_chance(hp))
+
+    def _lock_regret(self, view: BattleView, i: int, move: str, mega: bool, p_ko: float) -> float:
+        """Expected value lost on our next move by being locked into `move` instead of choosing freely.
+
+        The foe in front of us next turn is the current one, or with chance P(KO) + (1 - P(KO)) x LOCK_FOE_SWITCH a member of
+        its bench (mean regret, the worst switch-in counting LOCK_WORST). Doubles: the locked move may aim at either foe."""
+        me = view.me[i]
+        attacks = [m for m in me.moves if self.dex.moves.get(m, {}).get("category", "Status") != "Status"]
+        foes = [f for f in view.opp if f]
+        if not foes or not attacks:
+            return 0.0
+
+        def regret(fs):
+            return max(0.0, max(max(self._lock_value(view, me, f, m, mega) for m in attacks) for f in fs)
+                       - max(self._lock_value(view, me, f, move, mega) for f in fs))
+
+        r_cur = regret(foes)
+        bench = [b for b in view.opp_bench if b.hp_frac > 0]
+        if not bench:
+            return r_cur
+        rs = [regret([b]) for b in bench]
+        r_bench = LOCK_WORST * max(rs) + (1 - LOCK_WORST) * sum(rs) / len(rs)
+        p_new = p_ko + (1 - p_ko) * LOCK_FOE_SWITCH
+        return p_new * r_bench + (1 - p_new) * r_cur
+
+    def _lock_cost(self, view: BattleView, i: int, o: Option, data: dict, mega: bool, act: float) -> float:
+        """The charge on a move option of a Choice holder (choice_lock): next turn's lock regret, capped at LOCK_EXIT."""
+        if o.move in LOCK_FREE or (data.get("selfSwitch") and any(b.calc.cur_hp > 0 for b in view.my_bench)):
+            return 0.0      # the item goes, or the user leaves the field: no lock
+        p_ko = max((p for _, p in o.dmg.values()), default=0.0)
+        return act * min(LOCK_EXIT, self._lock_regret(view, i, o.move, mega, p_ko))
 
     def _move_option(self, battle, view: BattleView, i: int, move: str, target: int, mega: bool,
                      threats, probs, weights) -> Option:
@@ -813,6 +888,9 @@ class GreedyPolicy:
             if move in ("tailwind", "trickroom") and o.misc > 0.1:
                 o.speed_setter = o.setup = True
             self._setup_seen = None
+
+        if self._choice_lock_on() and mc.item in CHOICE_ITEMS:
+            o.misc -= self._lock_cost(view, i, o, data, mega, act)
 
         # ---- Mega Evolution
         if mega:
@@ -1201,7 +1279,8 @@ class GreedyPolicy:
                 p = max(p, probs.get((j, i), 0.5) if probs else 0.5)
         return FLINCH_COST * p * (1 if then else -1)
 
-    def _switch_value(self, view: BattleView, threats, probs, i: int, sw, forced: bool = False) -> float:
+    def _switch_value(self, view: BattleView, threats, probs, i: int, sw, forced: bool = False,
+                      locked: str | None = None) -> float:
         cand = next((b for b in view.my_bench if b.poke is sw), None)
         if cand is None:
             return -1.0
@@ -1213,8 +1292,8 @@ class GreedyPolicy:
         if forced:
             return off_new - 0.8 * in_new + 0.1 * (cand.spe > max((f.spe for f in foes), default=0)) - hz
         cur = view.me[i]
-        off_cur = max((self._best_frac(view, cur, f, mega=False, foe_mega=bool(f.mega_calc)) for f in foes),
-                      default=0.0)
+        off_cur = max((self._best_frac(view, cur, f, mega=False, foe_mega=bool(f.mega_calc),
+                                       moves=(locked,) if locked else None) for f in foes), default=0.0)
         in_cur = self._incoming(threats, probs, i)
         # the foes aiming at this slot would hit the switch-in instead: use *their* predicted damage into it
         my_abilities = [m.calc.ability for m in view.me if m]

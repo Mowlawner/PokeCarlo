@@ -142,8 +142,9 @@ The user cares about statistical honesty more than headline numbers:
   singles; `+lab<pct>b<beta>` sets β explicitly). 18 of the 60 finalist members are never or almost never brought.
 - 2026-12-15 (`teamfinder/results/2026-12-15-takeout-bring.md`, `2026-12-15-speed-scorer.md`): in our sim, Takeout's
   playbook Quaquaval brings lose 11-17 points to our scorer's pick.
-  - The singles bring scorer now values first-strike OHKOs, Moxie and pivots (`ko` mode). It is the singles default after
-    a pre-registered "doesn't drop" check; it is neutral on average, mixed per team. Doubles stay `flat`.
+  - The bring scorer has an opt-in `ko` mode (first-strike OHKOs, Moxie, pivots; `search-d1-allystay-ko`). It passed a
+    "doesn't drop" check but was reverted to opt-in, because that rule was too weak for a change that is neutral on
+    average and costs Takeout. `flat` stays the default in both formats.
   - Fixed: the pivot bonus was given with no teammate left.
   - Known gap: the bot ignores what a Choice item locks it into when picking a move.
 - Known bot blind spots worth fixing: contact recoil (Rocky Helmet, Rough Skin) isn't

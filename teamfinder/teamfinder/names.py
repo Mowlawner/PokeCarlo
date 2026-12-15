@@ -28,7 +28,7 @@ POLICY_TAGS = {
     "random": "rnd", "greedy": "gr", "greedy-argmax": "gra", "greedy-switchy": "grs", "greedy-protective": "grp",
     "greedy-noprotect": "grn", "greedy-mode": "grm", "greedy-oldlead": "gro", "greedy-rp": "grr", "greedy-mt": "grt",
     "search": "sr", "search-d1": "sd1", "search-d1-mode": "sdm", "search-d1-rp": "sdr", "search-d1-labopp": "sdl",
-    "search-d1-lab": "sdb", "search-d1-noally": "sdn", "search-d1-allycost": "sdc", "search-d1-allystay": "sds", "search-d1-allystay-ko": "sko", "search-d1-allystay-flat": "sfl", "search-d1-forced": "sdf", "search-d1-mt": "smt", "search-d1-bw": "sbw", "search-d1-mtbw": "smw",
+    "search-d1-lab": "sdb", "search-d1-noally": "sdn", "search-d1-allycost": "sdc", "search-d1-allystay": "sds", "search-d1-allystay-ko": "sko", "search-d1-allystay-flat": "sfl", "search-d1-allystay-choice": "sch", "search-d1-allystay-nochoice": "snc", "search-d1-forced": "sdf", "search-d1-mt": "smt", "search-d1-bw": "sbw", "search-d1-mtbw": "smw",
     "greedy-labopp": "grl", "search-d1-allystay-labopp": "sal", "search-d1-allystay-labours": "sao", "search-d1-simprev": "sdp", "search-d1-weak": "sdk", "search-d1-megacmp": "smc",
     "search-pos": "sp", "search-minimax": "sm", "search-wide": "sw",
     "mcts": "mcts", "mcts-fast": "mcf", "mcts-deep": "mcd", "mcts-search": "mcs", "mcts-closed": "mcc"}

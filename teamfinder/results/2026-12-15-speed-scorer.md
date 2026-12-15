@@ -143,6 +143,11 @@ Caveats on this decision:
   or lose.
 - Takeout's own estimate is −2.7, with a CI that only just includes 0.
 - To revert, set the singles default back to `flat`, or pin `search-d1-allystay-flat`.
+
+**Reverted (later on 2026-12-15, user decision).** The singles default is back to `flat`. The "doesn't drop" rule was too
+weak for a change that is neutral on average and hurts Takeout. `ko` stays available as the opt-in variant
+`search-d1-allystay-ko`. The pivot fix (no pivot bonus without a teammate) stays. Follow-up studies use a pass rule that
+requires a gain: `benchmarks/preregistered/choice_lock_protocol.md`.
 - Old singles search checkpoints and cached results won't carry over, because the bot changed (`policy_version`).
 
 ## Reading
