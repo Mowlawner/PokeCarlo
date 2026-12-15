@@ -582,9 +582,8 @@ Still open:
 - `calc-check` (2026-12-14): one of 1978 scenarios mismatches, Whimsicott's Moonblast into Mega Meowstic in sand
   (calc 69-82, sim 58-69). It is already present before the 2026-12-14 mechanics changes. Not yet investigated.
 
-- `IndexError: list index out of range` in poke-env's `showteam` handler (`preview_mon.identifies_as(m.nickname)` finds
-  no sheet entry for a preview Pokémon). Six occurrences in 1.2M games. It is *not* the regional-forme naming issue
-  (`identifies_as` matches Arcanine-Hisui to "Arcanine"); the cause is not identified yet. The battle stalls and is
-  replayed like the one above.
-- `KeyError: SideCondition.TAILWIND` in `side_end` (a Tailwind ending that poke-env never saw start; four occurrences).
-  Suggested fix: `conditions.pop(condition, None)` in a battle-level override.
+- Mitigated 2026-12-14 (branch `feature/singles-hazards`, tests/test_battle_stalls.py): the `showteam` IndexError (a preview Pokémon
+  with no sheet entry; 6 in 1.2M games) is avoided by `battle.unmatched_preview`, which takes such entries out of the preview list for
+  the duration of poke-env's handler and puts them back; each case is recorded in `battle.SHOWTEAM_MISMATCHES` (preview details and the
+  sheet's names). **The cause of the unmatched entry is still unknown** (every species in the M-D dex matches its own preview details), so the
+  next occurrence's record is the lead. The Tailwind `side_end` KeyError (4) is fixed by `battle.install_safe_side_end` (`pop(condition, None)`).

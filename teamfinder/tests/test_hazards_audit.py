@@ -192,3 +192,9 @@ def test_gap_rocks_are_worth_more_against_a_bench_that_is_weak_to_them(ctx):
     assert hazards.setter_value(weak, "stealthrock") == pytest.approx(hazards.setter_value(resist, "stealthrock"))   # basic: blind to it
     w, r, b = (hazards.setter_value(x, "stealthrock", 3, True) for x in (weak, resist, booted))
     assert w > 2 * r and b == 0.0
+
+
+def test_default_model_is_the_audited_one(ctx):
+    assert GreedyPolicy(ctx.dex, ctx.prior, seed=0).hazard_model == "full"
+    from teamfinder import battle
+    assert [battle.make_policy(n, ctx, 0).hazard_model for n in ("search-d1-allystay", "search-d1-allystay-hzbasic", "search-d1-allystay-hznone")] == ["full", "basic", "none"]

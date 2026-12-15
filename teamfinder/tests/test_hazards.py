@@ -83,7 +83,7 @@ def test_removal_value_follows_the_bench(ctx):
 
 def test_switch_value_pays_the_rocks(ctx):
     from teamfinder.bot.greedy import GreedyPolicy
-    p = GreedyPolicy(ctx.dex, ctx.prior, seed=0, temperature=0)
+    p = GreedyPolicy(ctx.dex, ctx.prior, seed=0, temperature=0, hazards="basic")    # the flat entry cost; the full model also feeds the chip into the KO term
     clean = view_with(ctx, bench_texts=(CHARIZARD,))
     rocks = view_with(ctx, mine=(SideCondition.STEALTH_ROCK,), bench_texts=(CHARIZARD,))
     sw = clean.my_bench[0].poke

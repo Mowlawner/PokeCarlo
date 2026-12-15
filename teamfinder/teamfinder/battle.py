@@ -151,6 +151,7 @@ POLICIES = {
     # singles hazards study (results/2026-12-14-singles-hazards.md): the bot's entry-hazard model off / audited
     "search-d1-allystay-hznone": _search_variant(depth=1, ally_cost=True, ally_stay=True, hazards="none"),
     "search-d1-allystay-hzfull": _search_variant(depth=1, ally_cost=True, ally_stay=True, hazards="full"),
+    "search-d1-allystay-hzbasic": _search_variant(depth=1, ally_cost=True, ally_stay=True, hazards="basic"),      # the model before 2026-12-14
     "search-d1-mt": _search_variant(depth=1, ally_cost=True, ally_stay=True, mega_timing="timed"),
     "search-d1-megacmp": _search_variant(depth=1, ally_cost=True, ally_stay=True, mega_compare=True),   # Mega vs plain line compared by the search
     "search-d1-weak": _search_variant(depth=1, ally_cost=True, ally_stay=True, lead_weak=0.5),     # lead pair also scored by its weaker member

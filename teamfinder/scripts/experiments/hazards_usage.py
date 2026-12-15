@@ -10,13 +10,13 @@ from teamfinder.formats import get_format                                       
 from teamfinder.teams import TeamFile                                           # noqa: E402
 
 TEAMS = ["Search Singles/Island 1 Top 2 (g6-70) (19-opp held-out 68%)", "Search Singles/Island 1 Top 3 (g6-1) (19-opp held-out 74%)", "Search Singles/Island 2 Top 2 (g4-22) (19-opp held-out 68%)"]
-ARMS = {"none": "search-d1-allystay-hznone", "basic": "search-d1-allystay", "full": "search-d1-allystay-hzfull"}
+ARMS = {"none": "search-d1-allystay-hznone", "basic": "search-d1-allystay-hzbasic", "full": "search-d1-allystay-hzfull"}
 SET = {"stealthrock", "spikes", "toxicspikes", "stickyweb"}; REM = {"rapidspin", "defog", "courtchange", "mortalspin", "tidyup"}
 spec = get_format("singles-md"); ctx = battle.policy_context(spec); showdown.ensure_server()
 opps = [t for _, _, t in pkmnteams.held_out("singles-md")]; tf = TeamFile.load("my_teams.txt"); out = {}
 for tn in TEAMS:
     for arm, pol in ARMS.items():
-        logs = collect_logs(spec, ctx, tf.get(tn), opps, games=4, seed=5, policy=pol, opponent_policy="search-d1-allystay")
+        logs = collect_logs(spec, ctx, tf.get(tn), opps, games=4, seed=5, policy=pol, opponent_policy="search-d1-allystay-hzbasic")
         c = Counter()
         for g in logs:
             c["games"] += 1; c["wins"] += g.won

@@ -151,9 +151,9 @@ class GreedyPolicy:
                  lead_aware: bool = True, preview_mode: str = "best", ally_status: bool = True,
                  ally_cost: bool = False, ally_stay: bool = False, mega_timing: str = "always", bring_weights: str = "old",
                  disguise_preview: float = 0.0, lead_fragility: float = 0.0, bring_punish: float | None = None, lead_weak: float = 0.0,
-                 mega_compare: bool = False, mega_margin: float = MEGA_COMPARE_MARGIN, hazards: str = "basic"):
+                 mega_compare: bool = False, mega_margin: float = MEGA_COMPARE_MARGIN, hazards: str = "full"):
         assert hazards in ("none", "basic", "full")
-        self.hazard_model = hazards             # singles: "none" ignores entry hazards, "basic" = bot/hazards.py as first written (default), "full" = the audited model (see hazards.py)
+        self.hazard_model = hazards             # singles: "none" ignores entry hazards, "basic" = bot/hazards.py as first written, "full" = the audited model (default since 2026-12-14, see hazards.py)
         self.mega_compare = mega_compare        # search policies, doubles: no Mega bonus; the search compares the best Mega line with the best plain line (see SearchPolicy._search)
         self.mega_margin = mega_margin          # ... and waits only when the plain line is better by more than this
         self._cmp_ok = False                    # set while scoring: the designated Mega can evolve this turn

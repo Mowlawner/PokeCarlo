@@ -13,8 +13,8 @@ from frag_validation import wilson                                              
 
 OUT = Path("data/runs/hazards_validation.json")
 TEAMS = [f"Search Singles/Island {i} Top {k}" for i in (1, 2) for k in (1, 2, 3, 4, 5)]
-ARMS = {"none": "search-d1-allystay-hznone", "basic": "search-d1-allystay", "full": "search-d1-allystay-hzfull"}
-OPP = "search-d1-allystay"
+ARMS = {"none": "search-d1-allystay-hznone", "basic": "search-d1-allystay-hzbasic", "full": "search-d1-allystay-hzfull"}
+OPP = "search-d1-allystay-hzbasic"  # the default pilot as it was when the validation ran (the default is now hazards="full")
 CRNS, GAMES = (1, 2), 20
 
 

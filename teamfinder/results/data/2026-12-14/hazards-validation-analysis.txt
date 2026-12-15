@@ -1,0 +1,20 @@
+team                                                         none  basic   full   full-none [CI]            full-basic [CI]
+Search Singles/Island 1 Top 1 (g2-91) (19-opp held-out 66%   70.5   70.4   70.4   -0.15 [-0.74,+0.44]   +0.00 [+0.00,+0.00]
+Search Singles/Island 1 Top 2 (g6-70) (19-opp held-out 68%   73.2   73.7   73.7   +0.44 [-0.07,+1.03]   +0.00 [-0.44,+0.44]
+Search Singles/Island 1 Top 3 (g6-1) (19-opp held-out 74%)   60.4   60.7   60.7   +0.22 [-0.44,+0.96]   -0.00 [-0.22,+0.22]
+Search Singles/Island 1 Top 4 (g5-42) (19-opp held-out 53%   66.9   66.8   66.8   -0.15 [-0.66,+0.37]   +0.00 [+0.00,+0.00]
+Search Singles/Island 1 Top 5 (g6-92) (19-opp held-out 74%   74.4   74.4   74.4   -0.00 [-0.59,+0.59]   +0.00 [+0.00,+0.00]
+Search Singles/Island 2 Top 1 (g6-36) (19-opp held-out 79%   73.9   73.9   73.9   -0.00 [-0.22,+0.22]   +0.00 [+0.00,+0.00]
+Search Singles/Island 2 Top 2 (g4-22) (19-opp held-out 68%   65.1   65.4   65.4   +0.29 [-0.15,+0.88]   +0.00 [-0.29,+0.29]
+Search Singles/Island 2 Top 3 (g6-39) (19-opp held-out 79%   70.9   71.2   71.2   +0.29 [+0.00,+0.66]   +0.00 [+0.00,+0.00]
+Search Singles/Island 2 Top 4 (g6-42) (19-opp held-out 82%   76.0   76.3   76.4   +0.37 [-0.07,+0.96]   +0.07 [+0.00,+0.22]
+Search Singles/Island 2 Top 5 (g6-68) (19-opp held-out 84%   69.6   69.9   69.9   +0.22 [-0.22,+0.81]   +0.00 [+0.00,+0.00]
+
+pooled full - none: +0.15 [+0.02, +0.30]; teams with CI above 0: 0, below 0: 0 []
+
+pooled full - basic: +0.01 [-0.04, +0.07]; teams with CI above 0: 0, below 0: 0 []
+
+pooled basic - none: +0.15 [+0.01, +0.30]; teams with CI above 0: 0, below 0: 0 []
+
+PRIMARY (full vs none): PASS
+DEFAULT RULE (primary passes, full-vs-basic pooled CI not entirely below 0, no team's CI below 0): default -> full

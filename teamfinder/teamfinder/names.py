@@ -29,7 +29,7 @@ POLICY_TAGS = {
     "greedy-noprotect": "grn", "greedy-mode": "grm", "greedy-oldlead": "gro", "greedy-rp": "grr", "greedy-mt": "grt",
     "search": "sr", "search-d1": "sd1", "search-d1-mode": "sdm", "search-d1-rp": "sdr", "search-d1-labopp": "sdl",
     "search-d1-lab": "sdb", "search-d1-noally": "sdn", "search-d1-allycost": "sdc", "search-d1-allystay": "sds", "search-d1-forced": "sdf", "search-d1-mt": "smt", "search-d1-bw": "sbw", "search-d1-mtbw": "smw",
-    "greedy-labopp": "grl", "search-d1-allystay-labopp": "sal", "search-d1-allystay-labours": "sao", "search-d1-simprev": "sdp", "search-d1-weak": "sdk", "search-d1-megacmp": "smc", "search-d1-allystay-hznone": "shn", "search-d1-allystay-hzfull": "shf",
+    "greedy-labopp": "grl", "search-d1-allystay-labopp": "sal", "search-d1-allystay-labours": "sao", "search-d1-simprev": "sdp", "search-d1-weak": "sdk", "search-d1-megacmp": "smc", "search-d1-allystay-hznone": "shn", "search-d1-allystay-hzfull": "shf", "search-d1-allystay-hzbasic": "shb",
     "search-pos": "sp", "search-minimax": "sm", "search-wide": "sw",
     "mcts": "mcts", "mcts-fast": "mcf", "mcts-deep": "mcd", "mcts-search": "mcs", "mcts-closed": "mcc"}
 NOT_MEGA_STONES = {"eviolite"}
