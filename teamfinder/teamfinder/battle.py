@@ -18,9 +18,10 @@ from dataclasses import dataclass, field
 from typing import Protocol
 
 from poke_env import AccountConfiguration, LocalhostServerConfiguration, ServerConfiguration
-from poke_env.battle import AbstractBattle
+from poke_env.battle import AbstractBattle, SideCondition
 from poke_env.concurrency import POKE_LOOP, handle_threaded_coroutines
 from poke_env.player import BattleOrder, Player
+from poke_env.teambuilder import Teambuilder
 
 from . import names, showdown
 from .dex import Dex, to_id
@@ -234,6 +235,43 @@ def install_bare_name_fallback(battle) -> None:
     battle.get_pokemon = get_pokemon
 
 
+def install_safe_side_end(battle) -> None:
+    """poke-env's `side_end` does `conditions.pop(condition)`: a side condition it never saw start (a Tailwind that began before the
+    battle was tracked, or whose start message was folded away) raises KeyError and stalls the battle (4 in 1.2M games).
+    An unknown condition ending is a no-op."""
+    def side_end(side: str, condition_str: str):
+        conditions = battle.side_conditions if side[:2] == battle.player_role else battle.opponent_side_conditions
+        condition = SideCondition.from_showdown_message(condition_str)
+        if condition is not SideCondition.UNKNOWN:
+            conditions.pop(condition, None)
+
+    battle.side_end = side_end
+
+
+SHOWTEAM_MISMATCHES: list[dict] = []        # diagnostics: preview entries with no sheet entry (see `unmatched_preview`)
+
+
+def unmatched_preview(battle, split_messages) -> list[tuple[list, int, object]]:
+    """Preview Pokemon that a `|showteam|` line in `split_messages` cannot be matched to.
+
+    poke-env's showteam handler does `[m for m in sheet if preview_mon.identifies_as(m.nickname)][0]`; a preview entry with no sheet
+    entry raises IndexError, the message handler dies and the battle stalls (6 in 1.2M games; the cause of the unmatched entry is not
+    known). Returned as (team list, index, mon) so the caller can take them out for the duration of the call and put them back;
+    every case is also appended to SHOWTEAM_MISMATCHES with the preview details and the sheet's names."""
+    out = []
+    for msg in split_messages[1:]:
+        if len(msg) < 4 or msg[1] != "showteam":
+            continue
+        role = msg[2]
+        team = battle.teampreview_team if role == battle.player_role else battle.teampreview_opponent_team
+        sheet = [m.nickname for m in Teambuilder.parse_packed_team("|".join(msg[3:])) if m.nickname is not None]
+        for i, mon in reversed(list(enumerate(team))):
+            if not any(mon.identifies_as(n) for n in sheet):
+                out.append((team, i, mon))
+                SHOWTEAM_MISMATCHES.append({"battle": battle.battle_tag, "role": role, "preview": getattr(mon, "_last_details", None), "sheet": sheet})
+    return out
+
+
 class PolicyPlayer(Player):
     def __init__(self, policy: Policy, bring: int, dex: Dex | None = None, **kwargs):
         super().__init__(**kwargs)
@@ -254,6 +292,7 @@ class PolicyPlayer(Player):
         if not getattr(battle, "_bare_name_fallback", False):
             install_bare_name_fallback(battle)
             battle._bare_name_fallback = True
+            install_safe_side_end(battle)
         if getattr(battle, "_tf_hits", None) is None:
             from .bot.state import HitCounter
             battle._tf_hits = HitCounter()      # Rage Fist hit counts (bot/state.py)
@@ -362,7 +401,15 @@ class PolicyPlayer(Player):
                     seen.append(species)
             elif len(msg) > 2 and msg[1] == "error":
                 self.tracking.errors.setdefault(tag, []).append("|".join(msg[2:]))
-        return await super()._handle_battle_message(split_messages)
+        battle = self.battles.get(tag) if tag else None
+        skipped = unmatched_preview(battle, split_messages) if battle is not None else []
+        for team, i, _ in skipped:                 # reversed order: indices stay valid
+            del team[i]
+        try:
+            return await super()._handle_battle_message(split_messages)
+        finally:
+            for team, i, mon in reversed(skipped):
+                team.insert(i, mon)
 
 
 # --- results -------------------------------------------------------------------
