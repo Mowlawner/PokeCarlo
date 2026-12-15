@@ -366,10 +366,17 @@ class GreedyPolicy:
                 lw = [1.0 + pressure.lead_p[j] for j in range(m)]       # foes that start the game (Fake Out, setup, hazards) lead more often
                 lw = [x + 0.6 * bool({"stealthrock", "spikes", "toxicspikes", "stickyweb"} & set(foe_views[j].moves)) for j, x in enumerate(lw)]
                 z = sum(lw)
-                lead = (max(best, key=lambda i: sum(lw[j] * matchup[i][j] for j in range(m)) / z
-                            + 0.1 * bool(hazard_setters[i])),)
+
+                def lead_value(one: tuple[int], brought: tuple[int, ...] | None = None) -> float:
+                    i = one[0]
+                    return sum(lw[j] * matchup[i][j] for j in range(m)) / z + 0.1 * bool(hazard_setters[i])
             else:
-                lead = (max(best, key=lambda i: sum(matchup[i])),)
+                def lead_value(one: tuple[int], brought: tuple[int, ...] | None = None) -> float:
+                    return sum(matchup[one[0]]) / max(m, 1)      # mean, not sum: same argmax, a scale comparable to doubles
+            lead = max(((i,) for i in best), key=lead_value)
+            self.last_preview = {"names": [v.set.species for v in my_views], "parts": parts, "lead_value": lead_value,
+                                 "lead_size": 1, "matchup": matchup, "off": off, "dfn": dfn, "support": support,
+                                 "mega_value": mega_value, "foes": [v.set.species for v in foe_views], "best": best}
         order = list(lead) + [i for i in best if i not in lead]
         return [i + 1 for i in order]
 

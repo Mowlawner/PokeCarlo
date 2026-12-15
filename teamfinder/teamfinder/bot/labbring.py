@@ -12,6 +12,10 @@ BETA_* are fitted by maximum likelihood on the per-member brought/led counts of 
 
 `LabBringMixin` plays the lab-like bring in a share `lab_share` of battles (1.0 = always) and records our scorer's own bring
 for every battle in `own_bring`, so bring rates (dead-member flags) stay those of our own choice.
+
+Singles (bring 3, lead 1): the fitted β come from doubles reports only, and there is no real singles lab data to check that
+they transfer (`benchmarks/preregistered/singles_bring_protocol.md`). So in singles the mixin is a no-op unless β is given
+explicitly (`+lab<pct>b<beta>`, e.g. `+lab100b0` = uniform random bring and lead).
 """
 
 from __future__ import annotations
@@ -36,13 +40,14 @@ def _softmax(xs: list[float], beta: float) -> list[float]:
     return [x / z for x in e]
 
 
-def option_table(lp: dict, bring: int = 4) -> tuple[list[tuple[int, ...]], list[float], list[list[tuple[tuple[int, int], float]]]]:
-    """(brings, their subset values, per bring the lead pairs with their lead values) from a preview's `last_preview`."""
+def option_table(lp: dict, bring: int = 4) -> tuple[list[tuple[int, ...]], list[float], list[list[tuple[tuple[int, ...], float]]]]:
+    """(brings, their subset values, per bring the leads (pairs in doubles, single members in singles) with their lead values)
+    from a preview's `last_preview`."""
     n = len(lp["names"])
-    parts, lead_value = lp["parts"], lp["lead_value"]
+    parts, lead_value, k = lp["parts"], lp["lead_value"], lp.get("lead_size", 2)
     subs = list(itertools.combinations(range(n), min(bring, n)))
     sv = [sum(parts(s).values()) for s in subs]
-    leads = [[(pr, lead_value(pr, s)) for pr in itertools.combinations(s, 2)] for s in subs]
+    leads = [[(pr, lead_value(pr, s)) for pr in itertools.combinations(s, k)] for s in subs]
     return subs, sv, leads
 
 
@@ -77,7 +82,7 @@ def sample(dist, rng) -> tuple[tuple[int, ...], tuple[int, int]]:
 
 
 class LabBringMixin:
-    """Mix in before a GreedyPolicy subclass (doubles). `lab_share` of battles use the lab-like bring."""
+    """Mix in before a GreedyPolicy subclass. `lab_share` of battles use the lab-like bring (singles: only with explicit β)."""
     lab_share: float = 1.0
     beta_bring: float | None = None      # None: the module's fitted values
     beta_lead: float | None = None
@@ -91,7 +96,10 @@ class LabBringMixin:
             own = self.own_bring = {}
         own[tag] = tuple(mine[i - 1].species for i in order[:bring])
         lp = getattr(self, "last_preview", None)
-        if not lp or not self.dex.format.doubles or bring < 2 or self.rng.random() >= self.lab_share:
+        doubles = self.dex.format.doubles
+        if not lp or (doubles and bring < 2) or (not doubles and self.beta_bring is None) or lp.get("lead_size", 2) != (2 if doubles else 1):
+            return order
+        if self.rng.random() >= self.lab_share:
             return order
         bb = BETA_BRING if self.beta_bring is None else self.beta_bring
         bl = BETA_LEAD if self.beta_lead is None else self.beta_lead

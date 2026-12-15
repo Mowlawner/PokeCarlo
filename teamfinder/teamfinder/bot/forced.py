@@ -30,7 +30,7 @@ class ForcedSearch(SearchPolicy):
             idx.append(hit)
         if not self.force and getattr(self, "last_preview", None):      # the scorer's best lead pair for this bring
             lp = self.last_preview
-            pair = max(itertools.combinations(idx, 2), key=lambda pr: lp["lead_value"](pr, tuple(idx)))
+            pair = max(itertools.combinations(idx, lp.get("lead_size", 2)), key=lambda pr: lp["lead_value"](pr, tuple(idx)))
             idx = list(pair) + [i for i in idx if i not in pair]
         info = self.preview.get(battle.battle_tag)
         if info is not None:

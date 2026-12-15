@@ -92,3 +92,64 @@ def test_search_config_lab_share_and_dead_member_penalty(sand):
     assert rec.score == pytest.approx(31 / 42 - 0.03)
     young = Record(sand, wins=10, games=20, brought={})
     assert dead_member_penalty(young, sc) == 0.0                               # too few games to judge
+
+
+# ---------------------------------------------------------------- singles (bring 3, lead 1)
+def singles_lp(values):
+    """A minimal `last_preview` for singles: member i is worth values[i]; the lead value is the member's value."""
+    return {"names": [f"m{i}" for i in range(6)], "parts": lambda s: {"v": sum(values[i] for i in s)},
+            "lead_value": lambda one, s=None: values[one[0]], "lead_size": 1}
+
+
+def test_singles_option_table_has_single_member_leads():
+    subs, sv, leads = labbring.option_table(singles_lp([0, 1, 2, 3, 4, 5]), 3)
+    assert len(subs) == 20 and all(len(s) == 3 for s in subs)
+    assert all(len(ls) == 3 and all(len(pr) == 1 for pr, _ in ls) for ls in leads)
+    dist = labbring.distribution(subs, sv, leads, 0, 0)
+    b, ld = labbring.marginals(dist, 6)
+    assert all(x == pytest.approx(0.5) for x in b) and all(x == pytest.approx(1 / 6) for x in ld)    # uniform: 3/6 brought, 1/6 leads
+    s, pr, p = max(labbring.distribution(subs, sv, leads, 200, 200), key=lambda x: x[2])
+    assert p > 0.99 and s == (3, 4, 5) and pr == (5,)
+
+
+@needs_showdown
+def test_policy_suffix_with_explicit_beta(ctx):
+    from teamfinder.battle import make_policy
+    p = make_policy("search-d1-allystay+lab100b0", ctx, 1)
+    assert isinstance(p, labbring.LabBringMixin) and p.lab_share == 1.0 and p.beta_bring == 0.0 and p.beta_lead == 0.0
+    q = make_policy("search-d1-allystay+lab50b2.5", ctx, 1)
+    assert q.lab_share == 0.5 and q.beta_bring == 2.5
+    assert make_policy("search-d1-allystay+lab50", ctx, 1).beta_bring is None       # the fitted doubles values
+    with pytest.raises(KeyError):
+        make_policy("search-d1-allystay+lab50bx", ctx, 1)
+
+
+def _singles_games(sand, pest, name, n=6):
+    from teamfinder.battle import MatchRunner, make_policy, policy_context
+    from teamfinder.formats import get_format
+    spec = get_format("singles-md")
+    ctx = policy_context(spec)
+    r = MatchRunner(spec.sim_format, make_policy(name, ctx, 3), make_policy("greedy", ctx, 4), concurrency=2, validate=False)
+    res = asyncio.run(r.play(sand, pest, n, crn=1))
+    return r, res
+
+
+@needs_server
+def test_singles_without_explicit_beta_keeps_our_own_bring(sand, pest):
+    r, res = _singles_games(sand, pest, "search-d1-allystay+lab100")
+    pol = r.player_a.policy
+    for g in res.games:
+        assert r.player_a.tracking.played[g.battle_tag] == pol.own_bring[g.battle_tag]     # no singles model: a no-op
+        assert len(pol.own_bring[g.battle_tag]) == 3
+    assert pol.last_preview["lead_size"] == 1
+
+
+@needs_server
+def test_singles_random_bring_varies_and_tracks_own_choice(sand, pest):
+    r, res = _singles_games(sand, pest, "search-d1-allystay+lab100b0", 8)
+    pol, tr = r.player_a.policy, r.player_a.tracking
+    played = [tr.played[g.battle_tag] for g in res.games]
+    assert all(len(p) == 3 for p in played)
+    assert all(tuple(g.brought_a) == pol.own_bring[g.battle_tag] for g in res.games)     # bring rates follow our scorer
+    own = {pol.own_bring[g.battle_tag] for g in res.games}
+    assert len({frozenset(p) for p in played}) > len({frozenset(o) for o in own})        # uniform: far more brings than ours

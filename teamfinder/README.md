@@ -473,6 +473,9 @@ Bring robustness (`results/2026-12-14-bring-robust.md`):
   the real lab from 16.8 to 12.1 (lab copy) and from 15.9 to 10.8 (pkmn M-C). The penalty defaults to 0, so dead
   members are only flagged. Searches started before this change resume only with `--lab-bring-share 0`, because the
   checkpoint key includes the config.
+- Singles (`results/2026-12-14-singles-bring.md`): the fitted β come from doubles reports. There is no real singles
+  data to show they transfer, so in singles `+lab<pct>` is a no-op and singles searches keep our own bring. An explicit
+  β applies in either format: `+lab<pct>b<beta>`, e.g. `+lab100b0` for a uniform random bring of 3 and lead.
 
 `--estimate` prints the cost from the last measured throughput. Battles run in 8 worker
 processes (`battlepool.py`): ~80 battles/s vs ~22 in one process. This needs the

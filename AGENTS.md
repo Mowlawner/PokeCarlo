@@ -136,6 +136,10 @@ The user cares about statistical honesty more than headline numbers:
   adopted because it passed a pre-registered six-team check. Finalists list members our scorer brings in under 10%.
   Rage Fist, Glaive Rush, two-turn semi-invulnerable moves and Contrary self-drops are now modeled; they did not
   change the lab gap.
+- 2026-12-14 (`teamfinder/results/2026-12-14-singles-bring.md`): the doubles-fitted bring model is not used in singles,
+  because there is no real singles data. Under a uniform random bring of 3, all 10 singles finalists lose 12-29 points;
+  Takeout loses the least and ranks first on the 50/50 blend. Singles defaults are unchanged (`+lab<pct>` is a no-op in
+  singles; `+lab<pct>b<beta>` sets β explicitly). 18 of the 60 finalist members are never or almost never brought.
 - Known bot blind spots worth fixing: contact recoil (Rocky Helmet, Rough Skin) isn't
   modeled, so Population Bomb can self-KO; Overheat is spammed despite SpA drops; a
   second consecutive Protect is sometimes chosen when it's likely to fail.

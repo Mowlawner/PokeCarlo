@@ -169,12 +169,23 @@ POLICIES = {
 }
 
 
+def _is_float(x: str) -> bool:
+    try:
+        float(x)
+        return True
+    except ValueError:
+        return False
+
+
 def make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Policy:
-    """`<policy>+lab<pct>` plays the lab-like team preview (bot/labbring.py) in pct% of battles, e.g. `search-d1-allystay+lab50`."""
+    """`<policy>+lab<pct>` plays the lab-like team preview (bot/labbring.py) in pct% of battles, e.g. `search-d1-allystay+lab50`;
+    `+lab<pct>b<beta>` sets β explicitly (`b0` = uniform random bring). Singles ignore `+lab<pct>` without an explicit β."""
     base, _, suffix = name.partition("+lab")
-    if suffix and base in POLICIES and suffix.isdigit() and 0 <= int(suffix) <= 100:
+    pct, _, beta = suffix.partition("b")         # `+lab<pct>b<beta>`: an explicit β for bring and lead (needed in singles)
+    if suffix and base in POLICIES and pct.isdigit() and 0 <= int(pct) <= 100 and (not beta or _is_float(beta)):
         from .bot.labbring import with_lab_bring
-        policy = with_lab_bring(POLICIES[base](ctx, seed), int(suffix) / 100)
+        b = float(beta) if beta else None
+        policy = with_lab_bring(POLICIES[base](ctx, seed), int(pct) / 100, b, b)
         policy.label = name
         return policy
     if name not in POLICIES:
@@ -199,6 +210,7 @@ class _Tracking:
     megas: dict[str, list[str]] = field(default_factory=dict)    # battle tag -> mega lines
     preview: dict[str, str] = field(default_factory=dict)         # battle tag -> /team command
     brought: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    played: dict[str, tuple[str, ...]] = field(default_factory=dict)  # battle tag -> species actually sent, leads first
     errors: dict[str, list[str]] = field(default_factory=dict)
     switched_in: dict[str, dict[str, list[str]]] = field(default_factory=dict)  # tag -> side -> species
     log: dict[str, list[list[str]]] | None = None   # raw protocol per battle, when enabled
@@ -310,6 +322,7 @@ class PolicyPlayer(Player):
             mons = list(battle.team.values())
             slots = [int(ch) for ch in cmd.split()[-1] if ch.isdigit()]
             self.tracking.preview[tag] = cmd
+            self.tracking.played[tag] = tuple(mons[i - 1].species for i in slots[: self.bring])
             own = getattr(self.policy, "own_bring", None)      # lab-like preview: bring rates follow our scorer's own choice
             self.tracking.brought[tag] = (own[tag] if own and tag in own
                                           else tuple(mons[i - 1].species for i in slots[: self.bring]))
