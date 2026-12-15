@@ -1,0 +1,16 @@
+pre-fix (204 games of arm b)
+  Flip Turn: 29
+  Flip Turn with no teammate left: 19
+  turns locked (2nd+ use): 116
+  locked: into a resist: 53
+  locked into a resist with a teammate available: 33
+  voluntary switch-out while locked: 48
+  Flip Turn with no teammate (game, turn, use# in lock): [('1678387', 10, 1), ('1678387', 11, 2), ('1678387', 12, 3), ('1678392', 9, 1), ('1678392', 10, 2), ('1678392', 11, 3), ('1678399', 6, 1), ('1678452', 8, 1), ('1678468', 8, 1), ('1678541', 11, 1), ('1678578', 7, 1), ('1678588', 6, 1), ('1678588', 7, 2), ('1678588', 8, 3), ('1678588', 9, 4), ('1678590', 6, 1), ('1678590', 7, 2), ('1678590', 8, 3), ('1678590', 9, 4)]
+post-fix
+  turns locked (2nd+ use): 116
+  locked: into a resist: 53
+  Flip Turn: 22
+  Flip Turn with no teammate left: 12
+  locked into a resist with a teammate available: 33
+  voluntary switch-out while locked: 48
+  Flip Turn with no teammate (game, turn, use# in lock): [('1678596', 9, 1), ('1678596', 10, 2), ('1678596', 11, 3), ('1678672', 8, 1), ('1678700', 9, 1), ('1678701', 7, 1), ('1678701', 8, 2), ('1678772', 5, 1), ('1678792', 6, 1), ('1678792', 7, 2), ('1678792', 8, 3), ('1678792', 9, 4)]

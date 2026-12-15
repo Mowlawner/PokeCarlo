@@ -93,6 +93,13 @@ DROP_PERSIST = 1.5         # turns a stat drop on the staying partner is expecte
 DROP_FUTURE = 2.0          # ally_stay: turns the drop would matter if the holder is sure to stay in; scaled by P(it survives) and P(it stays)
 DROP_LEAVE_P = 0.15        # chance a staying partner switches out on a later turn (a stat drop resets on switch-out)
 PIVOT_MOVES = {"uturn", "voltswitch", "flipturn", "partingshot", "teleport", "batonpass", "shedtail", "chillyreception"}
+# preview_speed = "ko" (bring scorer; protocol benchmarks/preregistered/speed_scorer_protocol.md): a member that moves first and
+# likely OHKOs takes the foe's hit only partly; Moxie and pivot moves get a modest value. "flat" = the old +0.1 speed edge.
+KO_DISCOUNT = 0.8          # dfn x (1 - KO_DISCOUNT x P(first-strike OHKO)); the rest: switches, Protect, Sash, foe priority
+MOXIE_VALUE = 0.10         # off += MOXIE_VALUE x P(first-strike OHKO) for a Moxie member
+PREVIEW_PIVOTS = {"uturn", "flipturn", "voltswitch"}
+PIVOT_VALUE = 0.10         # support term (Fake Out is 0.15)
+PREVIEW_SPEED_DEFAULT = {"singles": "ko", "doubles": "flat"}   # singles: passed the pre-registered check (results/2026-12-15-speed-scorer.md)
 DROP_BLOCKED = {"clearbody", "whitesmoke", "fullmetalbody", "mirrorarmor"}   # no drop lands (Mirror Armor bounces it)
 REDIRECT = {"followme", "ragepowder", "spotlight"}
 SETUP_VALUE = {"swordsdance": 0.3, "nastyplot": 0.3, "calmmind": 0.25, "dragondance": 0.35, "quiverdance": 0.35,
@@ -151,7 +158,8 @@ class GreedyPolicy:
                  lead_aware: bool = True, preview_mode: str = "best", ally_status: bool = True,
                  ally_cost: bool = False, ally_stay: bool = False, mega_timing: str = "always", bring_weights: str = "old",
                  disguise_preview: float = 0.0, lead_fragility: float = 0.0, bring_punish: float | None = None, lead_weak: float = 0.0,
-                 mega_compare: bool = False, mega_margin: float = MEGA_COMPARE_MARGIN):
+                 mega_compare: bool = False, mega_margin: float = MEGA_COMPARE_MARGIN, preview_speed: str | None = None):
+        self.preview_speed = preview_speed      # "flat" | "ko" | None (the format's default, PREVIEW_SPEED_DEFAULT)
         self.mega_compare = mega_compare        # search policies, doubles: no Mega bonus; the search compares the best Mega line with the best plain line (see SearchPolicy._search)
         self.mega_margin = mega_margin          # ... and waits only when the plain line is better by more than this
         self._cmp_ok = False                    # set while scoring: the designated Mega can evolve this turn
@@ -260,18 +268,12 @@ class GreedyPolicy:
         mega_gain = [0.0] * n
         mega_match = [0.0] * n      # Mega forme's matchup vs the opponent's six
         mega_term = [[0.0] * m for _ in range(n)]
+        ko_mode = self._preview_speed_mode() == "ko"
         for i, a in enumerate(my_views):
             for j, b in enumerate(foe_views):
-                o_base = self._best_frac(view, a, b, mega=False, foe_mega=bool(b.mega_calc))
-                o_mega = self._best_frac(view, a, b, mega=True, foe_mega=bool(b.mega_calc)) if a.mega_calc else o_base
-                d_base = self._best_frac(view, b, a, mega=bool(b.mega_calc), foe_mega=False)
-                d_mega = self._best_frac(view, b, a, mega=bool(b.mega_calc), foe_mega=True) if a.mega_calc else d_base
-                speed_edge = 0.1 if (a.mega_spe if a.mega_calc else a.spe) > (b.mega_spe or b.spe) else 0.0
-                off[i][j] = max(o_base, o_mega) + speed_edge
-                dfn[i][j] = min(d_base, d_mega)
+                off[i][j], dfn[i][j], o_base, o_mega, d_base, d_mega, mega_speed = self._preview_pair(view, a, b, ko_mode)
                 if a.mega_calc:
                     mega_gain[i] += ((o_mega - o_base) + (d_base - d_mega)) / m
-                    mega_speed = 0.1 if a.mega_spe > (b.mega_spe or b.spe) else 0.0
                     mega_match[i] += (o_mega + mega_speed - 0.7 * d_mega) / m
                     mega_term[i][j] = o_mega + mega_speed - 0.7 * d_mega
         matchup = [[off[i][j] - 0.7 * dfn[i][j] for j in range(m)] for i in range(n)]
@@ -285,7 +287,7 @@ class GreedyPolicy:
         mega_value = {i: MEGA_BASE + mega_match[i] for i in mega_ids}
         intimidators = any(f.calc.ability == "intimidate" for f in foe_views)
 
-        support = [self._support_value(v) for v in my_views]
+        support = [self._preview_support(v, ko_mode) for v in my_views]
         hazard_setters = [set(v.moves) & set(hazards.SETTERS) for v in my_views]
         weather_of = [self._weather_roles(v) for v in my_views]
 
@@ -421,6 +423,61 @@ class GreedyPolicy:
         if "weatherball" in v.moves:
             abuses |= {"sun", "rain", "sand", "snow"}
         return sets, abuses
+
+    def _preview_pair(self, view: BattleView, a: MonView, b: MonView, ko_mode: bool):
+        """Preview matchup terms of our member a vs foe b: (off, dfn, o_base, o_mega, d_base, d_mega, mega_speed).
+
+        flat: off gets +0.1 when a is faster. ko: dfn x (1 - KO_DISCOUNT x P(a OHKOs b first)), Moxie adds to off."""
+        o_base = self._best_frac(view, a, b, mega=False, foe_mega=bool(b.mega_calc))
+        o_mega = self._best_frac(view, a, b, mega=True, foe_mega=bool(b.mega_calc)) if a.mega_calc else o_base
+        d_base = self._best_frac(view, b, a, mega=bool(b.mega_calc), foe_mega=False)
+        d_mega = self._best_frac(view, b, a, mega=bool(b.mega_calc), foe_mega=True) if a.mega_calc else d_base
+        if ko_mode:
+            p_base = self._first_ko(view, a, b, mega=False)
+            p_mega = self._first_ko(view, a, b, mega=True) if a.mega_calc else p_base
+            o_base, o_mega = o_base + self._moxie(a, False) * p_base, o_mega + self._moxie(a, True) * p_mega
+            d_base, d_mega = d_base * (1 - KO_DISCOUNT * p_base), d_mega * (1 - KO_DISCOUNT * p_mega)
+            speed_edge = mega_speed = 0.0
+        else:
+            speed_edge = 0.1 if (a.mega_spe if a.mega_calc else a.spe) > (b.mega_spe or b.spe) else 0.0
+            mega_speed = 0.1 if a.mega_calc and a.mega_spe > (b.mega_spe or b.spe) else 0.0
+        return max(o_base, o_mega) + speed_edge, min(d_base, d_mega), o_base, o_mega, d_base, d_mega, mega_speed
+
+    def _preview_support(self, v: MonView, ko_mode: bool) -> float:
+        """Support term at preview; the ko mode adds PIVOT_VALUE for U-turn / Flip Turn / Volt Switch."""
+        return self._support_value(v) + (PIVOT_VALUE if ko_mode and PREVIEW_PIVOTS & set(v.moves) else 0.0)
+
+    def _preview_speed_mode(self) -> str:
+        if self.preview_speed:
+            return self.preview_speed
+        return PREVIEW_SPEED_DEFAULT["doubles" if self.dex.format.doubles else "singles"]
+
+    @staticmethod
+    def _moxie(a: MonView, mega: bool) -> float:
+        return MOXIE_VALUE if (a.mega_calc if mega and a.mega_calc else a.calc).ability == "moxie" else 0.0
+
+    def _first_ko(self, view: BattleView, a: MonView, b: MonView, *, mega: bool) -> float:
+        """P(a OHKOs b from full HP before b moves): the best over a's damaging moves of accuracy x P(OHKO from the rolls),
+        counted when a outspeeds b (a tie counts half) or the move has positive priority. An intact Disguise is never OHKO'd."""
+        foe_mega = bool(b.mega_calc)
+        my_spe = a.mega_spe if mega and a.mega_calc else a.spe
+        foe_spe = (b.mega_spe or b.spe) if foe_mega else b.spe
+        faster = 1.0 if my_spe > foe_spe else 0.5 if my_spe == foe_spe else 0.0
+        tgt = b.as_calc(foe_mega)
+        best = 0.0
+        for mv in a.moves:
+            data = self.dex.moves.get(mv)
+            if not data or data["category"] == "Status":
+                continue
+            first = 1.0 if data.get("priority", 0) > 0 else faster
+            if first <= 0:
+                continue
+            res = view.dmg(a, b, mv, atk_mega=mega, dfn_mega=foe_mega,
+                           spread=self.dex.format.doubles and data["target"] in SPREAD_FOES | SPREAD_ALL)
+            if res.disguised:
+                continue
+            best = max(best, first * _accuracy(data, a.as_calc(mega), view) * res.ko_chance(tgt.max_hp))
+        return best
 
     def _best_frac(self, view: BattleView, a: MonView, b: MonView, *, mega: bool, foe_mega: bool) -> float:
         best = 0.0
@@ -860,7 +917,7 @@ class GreedyPolicy:
         if data.get("recoil"):
             v -= 0.08
         v += self_drop_value(me, data, act)
-        if data.get("selfSwitch"):
+        if data.get("selfSwitch") and any(b.calc.cur_hp > 0 for b in view.my_bench):     # a pivot needs someone to pivot to
             v += 0.05
         if me.calc.item == "lifeorb":
             v -= 0.03

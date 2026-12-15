@@ -1,0 +1,35 @@
+Takeout, singles M-D pool 34 x 50, CRN 1 (same seeds as 2026-12-15), final bot (pivot fix). Wilson 95% CI.
+  own-flat   74.9 [72.8, 76.9]  lineups: mimikyu charizard sneasler 823, mimikyu charizard metagross 642, charizard metagross sneasler 67, metagross charizard sneasler 67
+  own-ko     72.2 [70.0, 74.3]  lineups: mimikyu charizard sneasler 502, mimikyu charizard metagross 411, mimikyu charizard quaquaval 265, quaquaval charizard metagross 91
+  b          61.1 [58.8, 63.4]  lineups: quaquaval charizard mimikyu 1700
+  c          58.0 [55.6, 60.3]  lineups: quaquaval charizard primarina 1700
+  d          77.5 [75.5, 79.5]  lineups: mimikyu charizard sneasler 1576, charizard mimikyu sneasler 81, sneasler charizard mimikyu 43
+  old bot a:  74.9 [72.8, 76.9]
+  old bot b:  60.8 [58.4, 63.1]
+  old bot c:  58.4 [56.0, 60.7]
+  old bot d:  77.5 [75.4, 79.4]
+
+Quaquaval gap (own - forced), opponent-clustered paired 95% CI:
+  (i) old bot, old scorer (2026-12-15)   own-(b) +14.1 [+6.1, +22.1]   own-(c) +16.5 [+7.5, +25.5]   (d)-own  +2.6 [+0.8, +4.4]
+  (ii) final bot, old scorer             own-(b) +13.8 [+5.8, +21.7]   own-(c) +16.9 [+7.9, +25.9]   (d)-own  +2.6 [+0.9, +4.4]
+  (iii) final bot, new scorer            own-(b) +11.1 [+3.1, +19.0]   own-(c) +14.2 [+5.7, +22.6]   (d)-own  +5.4 [+1.4, +9.3]
+  forced arms, final bot minus old bot (same seeds): b  +0.4 [-0.0, +0.7]  c  -0.4 [-0.8, +0.0]  d  +0.1 [-0.2, +0.3]
+  own-ko brings quaquaval in 593/1700 games, leads it in 142
+  own-ko brings primarina in 0/1700 games, leads it in 0
+  own-flat member means: primarina m 0.327 off 0.656 dfn 0.470 sup 0.00; charizard m 0.447 off 0.787 dfn 0.485 sup 0.00; quaquaval m 0.278 off 0.783 dfn 0.721 sup 0.00; metagross m 0.388 off 0.769 dfn 0.543 sup 0.00; mimikyu m 0.708 off 0.714 dfn 0.008 sup 0.00; sneasler m 0.307 off 0.706 dfn 0.571 sup 0.15
+  own-ko member means: primarina m 0.304 off 0.633 dfn 0.470 sup 0.00; charizard m 0.427 off 0.745 dfn 0.455 sup 0.00; quaquaval m 0.327 off 0.720 dfn 0.562 sup 0.10; metagross m 0.355 off 0.707 dfn 0.503 sup 0.00; mimikyu m 0.670 off 0.676 dfn 0.008 sup 0.00; sneasler m 0.273 off 0.645 dfn 0.532 sup 0.15
+
+DECISION RULE: own-ko - own-flat over the 10 singles finalists (pooled: per opponent mean over teams; CI clustered by opponent)
+  I1T1             flat  70.2 [68.0, 72.4]  ko  62.9 [60.6, 65.2]  ko-flat  -7.3 [-12.0, -2.5]
+  I1T2             flat  72.7 [70.5, 74.8]  ko  73.4 [71.3, 75.5]  ko-flat  +0.7 [-1.5, +2.9]
+  I1T3             flat  61.5 [59.2, 63.8]  ko  64.8 [62.5, 67.1]  ko-flat  +3.3 [+0.1, +6.5]
+  I1T4             flat  66.1 [63.8, 68.3]  ko  68.1 [65.9, 70.3]  ko-flat  +2.1 [-1.1, +5.2]
+  I1T5             flat  74.4 [72.2, 76.4]  ko  75.5 [73.4, 77.5]  ko-flat  +1.1 [-2.0, +4.3]
+  I2T1             flat  76.4 [74.3, 78.4]  ko  74.8 [72.7, 76.8]  ko-flat  -1.6 [-6.1, +2.9]
+  I2T2             flat  65.1 [62.8, 67.3]  ko  65.6 [63.4, 67.9]  ko-flat  +0.6 [-0.4, +1.6]
+  I2T3             flat  70.0 [67.8, 72.1]  ko  74.6 [72.5, 76.6]  ko-flat  +4.6 [+0.9, +8.3]
+  I2T4 (Takeout)   flat  74.9 [72.8, 76.9]  ko  72.2 [70.0, 74.3]  ko-flat  -2.7 [-6.1, +0.7]
+  I2T5             flat  71.4 [69.2, 73.5]  ko  67.4 [65.1, 69.5]  ko-flat  -4.0 [-7.0, -1.0]
+  pooled ko-flat  -0.3 [-1.3, +0.7] -> pass (upper bound >= 0)
+  Takeout ko-flat  -2.7 [-6.1, +0.7] -> pass
+  => new scorer becomes the singles default

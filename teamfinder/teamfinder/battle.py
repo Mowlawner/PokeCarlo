@@ -147,6 +147,9 @@ POLICIES = {
     "search-d1-forced": _forced_variant(),
     "search-d1-allycost": _search_variant(depth=1, ally_cost=True),
     "search-d1-allystay": _search_variant(depth=1, ally_cost=True, ally_stay=True),
+    # bring scorer speed modes (speed_scorer_protocol.md): explicit, so comparisons stay valid if a format's default changes
+    "search-d1-allystay-ko": _search_variant(depth=1, ally_cost=True, ally_stay=True, preview_speed="ko"),
+    "search-d1-allystay-flat": _search_variant(depth=1, ally_cost=True, ally_stay=True, preview_speed="flat"),
     "search-d1-mt": _search_variant(depth=1, ally_cost=True, ally_stay=True, mega_timing="timed"),
     "search-d1-megacmp": _search_variant(depth=1, ally_cost=True, ally_stay=True, mega_compare=True),   # Mega vs plain line compared by the search
     "search-d1-weak": _search_variant(depth=1, ally_cost=True, ally_stay=True, lead_weak=0.5),     # lead pair also scored by its weaker member

@@ -140,6 +140,12 @@ The user cares about statistical honesty more than headline numbers:
   because there is no real singles data. Under a uniform random bring of 3, all 10 singles finalists lose 12-29 points;
   Takeout loses the least and ranks first on the 50/50 blend. Singles defaults are unchanged (`+lab<pct>` is a no-op in
   singles; `+lab<pct>b<beta>` sets β explicitly). 18 of the 60 finalist members are never or almost never brought.
+- 2026-12-15 (`teamfinder/results/2026-12-15-takeout-bring.md`, `2026-12-15-speed-scorer.md`): in our sim, Takeout's
+  playbook Quaquaval brings lose 11-17 points to our scorer's pick.
+  - The singles bring scorer now values first-strike OHKOs, Moxie and pivots (`ko` mode). It is the singles default after
+    a pre-registered "doesn't drop" check; it is neutral on average, mixed per team. Doubles stay `flat`.
+  - Fixed: the pivot bonus was given with no teammate left.
+  - Known gap: the bot ignores what a Choice item locks it into when picking a move.
 - Known bot blind spots worth fixing: contact recoil (Rocky Helmet, Rough Skin) isn't
   modeled, so Population Bomb can self-KO; Overheat is spammed despite SpA drops; a
   second consecutive Protect is sometimes chosen when it's likely to fail.
