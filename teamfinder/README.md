@@ -483,6 +483,12 @@ Bring robustness (`results/2026-12-14-bring-robust.md`):
     and was the singles default briefly on 2026-12-15. It was reverted because that rule was too weak: `ko` is neutral
     on average, team effects range from −7 to +5 points, and Takeout drops 2.7. `search-d1-allystay-ko` and `-flat` pin
     a mode.
+- Choice lock (`results/2026-12-15-choice-lock.md`), opt-in through `choice_lock` / `search-d1-allystay-choice`.
+  - A Choice holder's move is charged next turn's lock regret, against the current foe and its likely switch-ins, capped
+    at the cost of switching out. When locked, staying carries that charge, and switching is compared against the
+    locked move.
+  - It failed the pre-registered gain rule: singles +0.1 [−0.0, +0.2], doubles +0.0 [−0.5, +0.5]. `CHOICE_LOCK_DEFAULT`
+    is off in both formats.
 
 `--estimate` prints the cost from the last measured throughput. Battles run in 8 worker
 processes (`battlepool.py`): ~80 battles/s vs ~22 in one process. This needs the
