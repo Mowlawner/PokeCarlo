@@ -149,8 +149,12 @@ The user cares about statistical honesty more than headline numbers:
   - The Choice-lock model is the **singles default** since a powered pre-registered test with the holder always brought:
     +0.8 [+0.3, +1.2] (`results/2026-12-15-choice-lock-power.md`). The first, underpowered test failed
     (`2026-12-15-choice-lock.md`). It stays off in doubles until a matching doubles test passes.
-  - Exploratory: forcing the Scarf holder in beats our scorer's own pick by 5–6 points for I1T5, I2T1 and I2T3, so the
-    bring scorer may underrate Scarf revenge-killers. This needs a pre-registered study.
+  - Exploratory: forcing the Scarf holder in beats our scorer's own pick by 5–6 points for I1T5, I2T1 and I2T3.
+- 2026-12-16 (`teamfinder/results/2026-12-15-revenge-scorer.md`): the scorer leaves those holders out mostly through the
+  support term (Fake Out, Intimidate and Aurora Veil teammates). The holders win through revenge KOs after a faint.
+  - A general revenge-kill bring term failed validation (pooled −0.3, I1T2 and I2T5 down, I1T5 +3.9), so it stays opt-in.
+  - Doubles `choice_lock` with holders forced in failed (+0.0), so it stays off in doubles.
+  - Next candidate: singles-specific support weights (pre-register first).
   - Fixed: teams with our own Mimikyu + Zoroark-H were not run-to-run deterministic. An `id()`-keyed damage memo served
     freed temporaries' calcs, and the fix is in the README known issues.
 - Known bot blind spots worth fixing: contact recoil (Rocky Helmet, Rough Skin) isn't

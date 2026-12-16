@@ -493,6 +493,12 @@ Bring robustness (`results/2026-12-14-bring-robust.md`):
     brought passed: +0.8 [+0.3, +1.2] (`results/2026-12-15-choice-lock-power.md`). It is off in doubles.
     `search-d1-allystay-choice` and `-nochoice` pin it.
 - `ForcedSearch.force_include` always brings the named members, and our scorer picks the rest of the bring and the lead.
+- Revenge-kill bring term (`results/2026-12-15-revenge-scorer.md`), opt-in through `revenge` /
+  `search-d1-allystay-revenge`, singles only.
+  - It credits a bring for members that move first and KO the foe's fast threats from half HP.
+  - It failed its pre-registered validation: pooled −0.3 [−0.7, +0.2], with two finalists significantly down, although
+    I1T5 gained +3.9. `REVENGE_DEFAULT` is 0.
+  - Doubles `choice_lock` with Choice holders forced in also failed (+0.0 [−0.6, +0.6]) and stays off.
 
 `--estimate` prints the cost from the last measured throughput. Battles run in 8 worker
 processes (`battlepool.py`): ~80 battles/s vs ~22 in one process. This needs the

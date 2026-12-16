@@ -1,0 +1,15 @@
+Revenge-kill bring term: 10 singles finalists, own pick, singles M-D pool 34 x 50, CRN 1; opponents search-d1-allystay.
+Wilson 95% CI; on - off paired by seed, CI clustered by opponent (t, df 33).
+  I1T1             off  69.7 [67.5, 71.8]  on  69.4 [67.1, 71.5]  on-off  -0.4 [-1.0, +0.3]   bring shifts >=10 pts: none
+  I1T2             off  72.6 [70.5, 74.7]  on  70.7 [68.5, 72.8]  on-off  -1.9 [-3.2, -0.7]   bring shifts >=10 pts: delphox 17->31
+  I1T3             off  63.4 [61.0, 65.6]  on  63.5 [61.2, 65.8]  on-off  +0.2 [-0.1, +0.4]   bring shifts >=10 pts: none
+  I1T4             off  65.9 [63.7, 68.2]  on  65.2 [62.9, 67.4]  on-off  -0.8 [-1.8, +0.3]   bring shifts >=10 pts: none
+  I1T5             off  74.8 [72.6, 76.8]  on  78.6 [76.6, 80.5]  on-off  +3.9 [+1.3, +6.4]   bring shifts >=10 pts: garchomp 38->71, primarina 22->10, feraligatr 29->17
+  I2T1             off  75.9 [73.9, 77.9]  on  74.8 [72.6, 76.8]  on-off  -1.2 [-2.5, +0.1]   bring shifts >=10 pts: none
+  I2T2             off  66.6 [64.3, 68.8]  on  67.2 [64.9, 69.4]  on-off  +0.6 [-0.1, +1.3]   bring shifts >=10 pts: none
+  I2T3             off  70.0 [67.8, 72.1]  on  70.2 [68.0, 72.3]  on-off  +0.2 [-0.2, +0.6]   bring shifts >=10 pts: none
+  I2T4 (Takeout)   off  74.6 [72.5, 76.7]  on  74.1 [71.9, 76.1]  on-off  -0.6 [-2.2, +1.0]   bring shifts >=10 pts: metagross 51->62, sneasler 61->50
+  I2T5             off  70.9 [68.7, 73.0]  on  68.4 [66.1, 70.5]  on-off  -2.5 [-4.4, -0.6]   bring shifts >=10 pts: greninja 71->84, sylveon 17->6
+  pooled (10 finalists) on-off  -0.3 [-0.7, +0.2] -> FAIL (lower bound > 0)
+  finalists with a significant drop: ['I1T2', 'I2T5'] -> FAIL
+  => singles default unchanged

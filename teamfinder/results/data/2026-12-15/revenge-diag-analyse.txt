@@ -1,0 +1,195 @@
+
+===== I1T5 (holder Garchomp, force_include): own 74.1 [69.2, 78.5]  forced 82.4 [77.9, 86.0]  (34 x 10)
+  scorer mean per-member values over own-arm previews:
+    metagross          matchup +0.353  off 0.757  dfn 0.576  support 0.00  lead +0.358  in own bring 100%
+    delphox            matchup +0.055  off 0.493  dfn 0.625  support 0.00  lead +0.066  in own bring 15%
+    garchomp           matchup +0.350  off 0.824  dfn 0.676  support 0.00  lead +0.354  in own bring 40%
+    primarina          matchup +0.319  off 0.678  dfn 0.513  support 0.00  lead +0.331  in own bring 24%
+    mimikyu            matchup +0.543  off 0.548  dfn 0.008  support 0.00  lead +0.542  in own bring 96%
+    feraligatr         matchup +0.338  off 0.773  dfn 0.621  support 0.00  lead +0.349  in own bring 25%
+  best bring minus best holder-including bring: mean 0.025 (0 = holder in our best); holder-bring rank: {1: 137, 2: 71, 3: 53, 4: 63, 5: 11, 6: 3}
+    per part (own - holder): cover +0.014  avg +0.001  mega +0.010  support +0.000  synergy +0.000  extra +0.000
+  forced: holder on the field in 245/340 games; KOs/game 0.97; revenge KOs/game 0.44; led 22; last alive 54 (won 26); fainted 118; turns on field 2.6; win rate when on field 75.5%
+  own: holder on the field in 96/340 games; KOs/game 0.65; revenge KOs/game 0.31; led 20; last alive 15 (won 7); fainted 52; turns on field 2.2; win rate when on field 74.0%
+  paired seeds (forced won, own won): {(True, False): 43, (True, True): 237, (False, False): 45, (False, True): 15}
+  in the 43 seeds where forcing won: holder KOs/game 1.42, revenge KOs 21, last alive 9, fainted 13
+    vs Corviknight, Delphox, Garchomp, Gyarados, Mawile, Swampert (game 0): own sent mimikyu+primarina+metagross | forced sent mimikyu+garchomp+metagross; holder KOs 2 revenge 2 last-alive True fainted False turns 3
+      scorer: own bring metagross+primarina+mimikyu 0.930 vs best with holder metagross+garchomp+mimikyu 0.915 (rank 2)
+      members: metagross m +0.14 off 0.65 dfn 0.73; delphox m -0.05 off 0.43 dfn 0.68; garchomp m +0.33 off 0.82 dfn 0.71; primarina m +0.33 off 0.69 dfn 0.52; mimikyu m +0.51 off 0.59 dfn 0.11; feraligatr m +0.32 off 0.73 dfn 0.59
+    vs Corviknight, Delphox, Garchomp, Gyarados, Mawile, Swampert (game 4): own sent mimikyu+metagross+primarina | forced sent mimikyu+garchomp+metagross; holder KOs 1 revenge 1 last-alive False fainted False turns 2
+      scorer: own bring metagross+primarina+mimikyu 1.020 vs best with holder metagross+garchomp+mimikyu 1.010 (rank 3)
+      members: metagross m +0.19 off 0.66 dfn 0.67; delphox m -0.05 off 0.44 dfn 0.70; garchomp m +0.38 off 0.81 dfn 0.62; primarina m +0.37 off 0.67 dfn 0.44; mimikyu m +0.52 off 0.59 dfn 0.10; feraligatr m +0.40 off 0.74 dfn 0.49
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 0): own sent metagross+mimikyu+metagrossmega+delphox | forced sent metagross+mimikyu+garchomp; holder KOs 3 revenge 0 last-alive False fainted False turns 5
+      scorer: own bring metagross+delphox+mimikyu 1.335 vs best with holder metagross+garchomp+mimikyu 1.314 (rank 2)
+      members: metagross m +0.51 off 0.81 dfn 0.43; delphox m +0.10 off 0.50 dfn 0.56; garchomp m +0.22 off 0.73 dfn 0.72; primarina m +0.11 off 0.57 dfn 0.65; mimikyu m +0.54 off 0.54 dfn 0.00; feraligatr m +0.25 off 0.73 dfn 0.68
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 1): own sent mimikyu+metagross+delphox | forced sent mimikyu+garchomp; holder KOs 3 revenge 1 last-alive False fainted False turns 4
+      scorer: own bring metagross+delphox+mimikyu 1.265 vs best with holder metagross+garchomp+mimikyu 1.250 (rank 2)
+      members: metagross m +0.45 off 0.79 dfn 0.49; delphox m +0.07 off 0.53 dfn 0.67; garchomp m +0.31 off 0.82 dfn 0.72; primarina m +0.28 off 0.65 dfn 0.52; mimikyu m +0.60 off 0.60 dfn 0.00; feraligatr m +0.30 off 0.74 dfn 0.63
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 5): own sent metagross+mimikyu+metagrossmega+delphox | forced sent metagross+mimikyu+garchomp+metagrossmega; holder KOs 2 revenge 0 last-alive False fainted True turns 4
+      scorer: own bring metagross+delphox+mimikyu 1.445 vs best with holder metagross+garchomp+mimikyu 1.395 (rank 3)
+      members: metagross m +0.59 off 0.81 dfn 0.32; delphox m +0.20 off 0.52 dfn 0.46; garchomp m +0.37 off 0.81 dfn 0.64; primarina m +0.31 off 0.63 dfn 0.45; mimikyu m +0.60 off 0.60 dfn 0.00; feraligatr m +0.39 off 0.76 dfn 0.53
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 6): own sent mimikyu+metagross+delphox | forced sent mimikyu+garchomp+metagross; holder KOs 1 revenge 0 last-alive False fainted True turns 3
+      scorer: own bring metagross+delphox+mimikyu 1.370 vs best with holder metagross+garchomp+mimikyu 1.316 (rank 4)
+      members: metagross m +0.51 off 0.76 dfn 0.36; delphox m +0.17 off 0.50 dfn 0.48; garchomp m +0.29 off 0.80 dfn 0.73; primarina m +0.29 off 0.62 dfn 0.47; mimikyu m +0.60 off 0.60 dfn 0.00; feraligatr m +0.35 off 0.74 dfn 0.55
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 9): own sent metagross+mimikyu+metagrossmega+delphox | forced sent metagross+mimikyu+garchomp+metagrossmega; holder KOs 1 revenge 0 last-alive False fainted True turns 3
+      scorer: own bring metagross+delphox+mimikyu 1.333 vs best with holder metagross+garchomp+mimikyu 1.290 (rank 4)
+      members: metagross m +0.55 off 0.77 dfn 0.31; delphox m +0.09 off 0.49 dfn 0.57; garchomp m +0.18 off 0.75 dfn 0.80; primarina m +0.31 off 0.60 dfn 0.41; mimikyu m +0.53 off 0.53 dfn 0.00; feraligatr m +0.35 off 0.74 dfn 0.56
+    vs Basculegion, Charizard, Corviknight, Garchomp, Hippowdon, Meowscarada (game 2): own sent feraligatr+mimikyu+metagross | forced sent mimikyu+garchomp+metagross; holder KOs 1 revenge 0 last-alive False fainted True turns 16
+      scorer: own bring metagross+mimikyu+feraligatr 1.391 vs best with holder metagross+garchomp+mimikyu 1.290 (rank 3)
+      members: metagross m +0.49 off 0.88 dfn 0.57; delphox m +0.14 off 0.51 dfn 0.53; garchomp m +0.33 off 0.78 dfn 0.65; primarina m +0.47 off 0.76 dfn 0.41; mimikyu m +0.55 off 0.55 dfn 0.00; feraligatr m +0.53 off 0.86 dfn 0.48
+
+===== I2T1 (holder Basculegion, force_include): own 77.4 [72.6, 81.5]  forced 82.4 [77.9, 86.0]  (34 x 10)
+  scorer mean per-member values over own-arm previews:
+    dragonite          matchup +0.517  off 0.746  dfn 0.328  support 0.00  lead +0.520  in own bring 99%
+    taurospaldeaaqua   matchup +0.216  off 0.713  dfn 0.711  support 0.15  lead +0.222  in own bring 40%
+    mimikyu            matchup +0.729  off 0.736  dfn 0.010  support 0.00  lead +0.731  in own bring 93%
+    greninja           matchup +0.158  off 0.682  dfn 0.748  support 0.00  lead +0.168  in own bring 2%
+    basculegion        matchup +0.293  off 0.749  dfn 0.651  support 0.00  lead +0.299  in own bring 0%
+    kangaskhan         matchup +0.268  off 0.713  dfn 0.636  support 0.15  lead +0.270  in own bring 66%
+  best bring minus best holder-including bring: mean 0.136 (0 = holder in our best); holder-bring rank: {1: 1, 2: 7, 3: 46, 4: 165, 5: 61, 6: 26}
+    per part (own - holder): cover -0.007  avg +0.002  mega +0.001  support +0.139  synergy +0.000  extra +0.002
+  forced: holder on the field in 235/340 games; KOs/game 1.06; revenge KOs/game 0.46; led 15; last alive 86 (won 58); fainted 101; turns on field 2.2; win rate when on field 74.5%
+  own: holder on the field in 1/340 games; KOs/game 3.00; revenge KOs/game 1.00; led 1; last alive 1 (won 1); fainted 0; turns on field 4.0; win rate when on field 100.0%
+  paired seeds (forced won, own won): {(False, True): 29, (True, True): 234, (False, False): 31, (True, False): 46}
+  in the 46 seeds where forcing won: holder KOs/game 1.50, revenge KOs 28, last alive 23, fainted 14
+    vs Corviknight, Delphox, Garchomp, Gyarados, Mawile, Swampert (game 6): own sent mimikyu+dragonite+kangaskhan+dragonitemega | forced sent mimikyu+dragonite+basculegion+dragonitemega; holder KOs 1 revenge 0 last-alive False fainted True turns 2
+      scorer: own bring dragonite+mimikyu+kangaskhan 1.616 vs best with holder dragonite+mimikyu+basculegion 1.471 (rank 4)
+      members: dragonite m +0.49 off 0.80 dfn 0.44; taurospaldeaaqua m +0.09 off 0.62 dfn 0.77; mimikyu m +0.76 off 0.76 dfn 0.00; greninja m +0.13 off 0.67 dfn 0.77; basculegion m +0.38 off 0.82 dfn 0.63; kangaskhan m +0.26 off 0.74 dfn 0.68
+    vs Corviknight, Delphox, Garchomp, Gyarados, Mawile, Swampert (game 7): own sent mimikyu+dragonite+taurospaldeaaqua | forced sent mimikyu+basculegion+dragonite; holder KOs 2 revenge 0 last-alive False fainted False turns 5
+      scorer: own bring dragonite+taurospaldeaaqua+mimikyu 1.482 vs best with holder dragonite+mimikyu+basculegion 1.312 (rank 3)
+      members: dragonite m +0.33 off 0.72 dfn 0.57; taurospaldeaaqua m +0.15 off 0.75 dfn 0.85; mimikyu m +0.75 off 0.83 dfn 0.12; greninja m -0.03 off 0.56 dfn 0.85; basculegion m +0.26 off 0.73 dfn 0.67; kangaskhan m +0.21 off 0.72 dfn 0.73
+    vs Banette, Clefable, Espathra, Incineroar, Ninetales-Alola, Sharpedo (game 9): own sent kangaskhan+dragonite+taurospaldeaaqua | forced sent kangaskhan+dragonite+basculegion; holder KOs 3 revenge 1 last-alive False fainted False turns 3
+      scorer: own bring dragonite+taurospaldeaaqua+kangaskhan 1.853 vs best with holder dragonite+basculegion+kangaskhan 1.697 (rank 7)
+      members: dragonite m +0.51 off 0.69 dfn 0.26; taurospaldeaaqua m +0.51 off 0.90 dfn 0.54; mimikyu m +0.83 off 0.83 dfn 0.00; greninja m +0.44 off 0.69 dfn 0.36; basculegion m +0.70 off 1.09 dfn 0.56; kangaskhan m +0.73 off 0.98 dfn 0.36
+    vs Bellibolt, Glimmora, Meowscarada, Pyroar, Starmie, Umbreon (game 1): own sent mimikyu+dragonite+kangaskhan | forced sent mimikyu+basculegion+dragonite; holder KOs 0 revenge 0 last-alive False fainted False turns 1
+      scorer: own bring dragonite+mimikyu+kangaskhan 1.450 vs best with holder dragonite+mimikyu+basculegion 1.359 (rank 7)
+      members: dragonite m +0.46 off 0.69 dfn 0.32; taurospaldeaaqua m +0.26 off 0.82 dfn 0.80; mimikyu m +0.67 off 0.67 dfn 0.00; greninja m +0.29 off 0.75 dfn 0.67; basculegion m +0.34 off 0.84 dfn 0.72; kangaskhan m +0.35 off 0.79 dfn 0.62
+    vs Bellibolt, Glimmora, Meowscarada, Pyroar, Starmie, Umbreon (game 3): own sent mimikyu+taurospaldeaaqua+dragonite | forced sent mimikyu+basculegion+dragonite; holder KOs 1 revenge 1 last-alive False fainted False turns 1
+      scorer: own bring dragonite+taurospaldeaaqua+mimikyu 1.406 vs best with holder dragonite+mimikyu+basculegion 1.307 (rank 7)
+      members: dragonite m +0.35 off 0.64 dfn 0.41; taurospaldeaaqua m +0.41 off 0.82 dfn 0.58; mimikyu m +0.66 off 0.66 dfn 0.00; greninja m +0.29 off 0.71 dfn 0.60; basculegion m +0.51 off 0.87 dfn 0.52; kangaskhan m +0.39 off 0.78 dfn 0.55
+    vs Bellibolt, Glimmora, Meowscarada, Pyroar, Starmie, Umbreon (game 8): own sent mimikyu+kangaskhan+mimikyubusted+dragonite | forced sent mimikyu+dragonite+basculegion; holder KOs 3 revenge 1 last-alive False fainted False turns 4
+      scorer: own bring dragonite+mimikyu+kangaskhan 1.478 vs best with holder dragonite+mimikyu+basculegion 1.443 (rank 3)
+      members: dragonite m +0.49 off 0.66 dfn 0.24; taurospaldeaaqua m +0.23 off 0.81 dfn 0.83; mimikyu m +0.68 off 0.68 dfn 0.00; greninja m +0.25 off 0.74 dfn 0.69; basculegion m +0.39 off 0.82 dfn 0.62; kangaskhan m +0.35 off 0.77 dfn 0.61
+    vs Archaludon, Garchomp, Lopunny, Mimikyu, Rotom-Wash, Scizor (game 7): own sent mimikyu+kangaskhan+dragonite | forced sent mimikyu+dragonite+basculegion; holder KOs 2 revenge 1 last-alive True fainted False turns 2
+      scorer: own bring dragonite+mimikyu+kangaskhan 1.494 vs best with holder dragonite+mimikyu+basculegion 1.325 (rank 5)
+      members: dragonite m +0.45 off 0.66 dfn 0.29; taurospaldeaaqua m +0.21 off 0.65 dfn 0.64; mimikyu m +0.65 off 0.65 dfn 0.00; greninja m -0.00 off 0.54 dfn 0.78; basculegion m +0.12 off 0.62 dfn 0.72; kangaskhan m +0.23 off 0.58 dfn 0.51
+    vs Baxcalibur, Gholdengo, Hippowdon, Lucario, Meowscarada, Salamence (game 4): own sent mimikyu+dragonite+taurospaldeaaqua | forced sent mimikyu+dragonite+basculegion; holder KOs 2 revenge 1 last-alive True fainted False turns 2
+      scorer: own bring dragonite+taurospaldeaaqua+mimikyu 1.631 vs best with holder dragonite+mimikyu+basculegion 1.534 (rank 4)
+      members: dragonite m +0.52 off 0.89 dfn 0.53; taurospaldeaaqua m +0.32 off 0.77 dfn 0.64; mimikyu m +0.75 off 0.75 dfn 0.00; greninja m +0.35 off 0.82 dfn 0.66; basculegion m +0.31 off 0.71 dfn 0.57; kangaskhan m +0.16 off 0.61 dfn 0.65
+
+===== I2T3 (holder Basculegion, force_include): own 70.6 [65.5, 75.2]  forced 79.4 [74.8, 83.4]  (34 x 10)
+  scorer mean per-member values over own-arm previews:
+    mimikyu            matchup +0.667  off 0.674  dfn 0.010  support 0.15  lead +0.667  in own bring 100%
+    ninetalesalola     matchup +0.047  off 0.505  dfn 0.653  support 0.12  lead +0.062  in own bring 78%
+    politoed           matchup -0.001  off 0.315  dfn 0.452  support 0.04  lead +0.005  in own bring 0%
+    archaludon         matchup +0.337  off 0.655  dfn 0.453  support 0.00  lead +0.339  in own bring 9%
+    garchomp           matchup +0.279  off 0.694  dfn 0.593  support 0.00  lead +0.277  in own bring 100%
+    basculegion        matchup +0.249  off 0.723  dfn 0.676  support 0.00  lead +0.256  in own bring 13%
+  best bring minus best holder-including bring: mean 0.065 (0 = holder in our best); holder-bring rank: {1: 44, 2: 106, 3: 109, 4: 76, 5: 5}
+    per part (own - holder): cover -0.010  avg -0.018  mega +0.001  support +0.092  synergy +0.000  extra +0.000
+  forced: holder on the field in 256/340 games; KOs/game 1.09; revenge KOs/game 0.50; led 1; last alive 116 (won 64); fainted 128; turns on field 2.4; win rate when on field 72.7%
+  own: holder on the field in 33/340 games; KOs/game 1.42; revenge KOs/game 0.55; led 1; last alive 20 (won 14); fainted 14; turns on field 2.6; win rate when on field 75.8%
+  paired seeds (forced won, own won): {(True, True): 219, (False, True): 21, (True, False): 51, (False, False): 49}
+  in the 51 seeds where forcing won: holder KOs/game 1.14, revenge KOs 26, last alive 17, fainted 16
+    vs Corviknight, Delphox, Garchomp, Gyarados, Mawile, Swampert (game 2): own sent mimikyu+garchomp+ninetalesalola | forced sent mimikyu+garchomp+basculegion; holder KOs 1 revenge 1 last-alive True fainted False turns 1
+      scorer: own bring mimikyu+ninetalesalola+garchomp 1.339 vs best with holder mimikyu+garchomp+basculegion 1.285 (rank 3)
+      members: mimikyu m +0.62 off 0.72 dfn 0.14; ninetalesalola m +0.03 off 0.47 dfn 0.63; politoed m +0.09 off 0.34 dfn 0.37; archaludon m +0.34 off 0.64 dfn 0.43; garchomp m +0.26 off 0.63 dfn 0.52; basculegion m +0.42 off 0.77 dfn 0.49
+    vs Banette, Clefable, Espathra, Incineroar, Ninetales-Alola, Sharpedo (game 7): own sent mimikyu+archaludon+garchomp | forced sent mimikyu+basculegion+mimikyubusted+garchomp; holder KOs 0 revenge 0 last-alive False fainted True turns 1
+      scorer: own bring mimikyu+archaludon+garchomp 1.461 vs best with holder mimikyu+garchomp+basculegion 1.438 (rank 3)
+      members: mimikyu m +0.77 off 0.77 dfn 0.00; ninetalesalola m +0.11 off 0.53 dfn 0.60; politoed m +0.10 off 0.36 dfn 0.37; archaludon m +0.56 off 0.80 dfn 0.35; garchomp m +0.23 off 0.64 dfn 0.58; basculegion m +0.47 off 0.93 dfn 0.66
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 0): own sent mimikyu+ninetalesalola+garchomp | forced sent mimikyu+basculegion; holder KOs 3 revenge 1 last-alive False fainted False turns 3
+      scorer: own bring mimikyu+ninetalesalola+garchomp 1.346 vs best with holder mimikyu+garchomp+basculegion 1.260 (rank 3)
+      members: mimikyu m +0.68 off 0.68 dfn 0.00; ninetalesalola m +0.15 off 0.57 dfn 0.60; politoed m -0.07 off 0.26 dfn 0.47; archaludon m +0.48 off 0.78 dfn 0.43; garchomp m +0.14 off 0.69 dfn 0.78; basculegion m +0.34 off 0.71 dfn 0.53
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 3): own sent mimikyu+ninetalesalola+garchomp | forced sent mimikyu+basculegion; holder KOs 3 revenge 0 last-alive False fainted False turns 5
+      scorer: own bring mimikyu+ninetalesalola+garchomp 1.317 vs best with holder mimikyu+garchomp+basculegion 1.252 (rank 3)
+      members: mimikyu m +0.65 off 0.65 dfn 0.00; ninetalesalola m -0.01 off 0.49 dfn 0.71; politoed m -0.01 off 0.26 dfn 0.39; archaludon m +0.44 off 0.73 dfn 0.41; garchomp m +0.21 off 0.66 dfn 0.65; basculegion m +0.30 off 0.66 dfn 0.52
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 5): own sent mimikyu+ninetalesalola+garchomp | forced sent mimikyu+basculegion+garchomp; holder KOs 1 revenge 1 last-alive False fainted True turns 3
+      scorer: own bring mimikyu+ninetalesalola+garchomp 1.246 vs best with holder mimikyu+garchomp+basculegion 1.202 (rank 3)
+      members: mimikyu m +0.69 off 0.69 dfn 0.00; ninetalesalola m +0.02 off 0.47 dfn 0.64; politoed m -0.01 off 0.23 dfn 0.35; archaludon m +0.45 off 0.72 dfn 0.38; garchomp m +0.06 off 0.64 dfn 0.83; basculegion m +0.28 off 0.65 dfn 0.54
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 7): own sent mimikyu+ninetalesalola+garchomp | forced sent mimikyu+basculegion; holder KOs 3 revenge 1 last-alive False fainted False turns 4
+      scorer: own bring mimikyu+ninetalesalola+garchomp 1.289 vs best with holder mimikyu+garchomp+basculegion 1.182 (rank 4)
+      members: mimikyu m +0.65 off 0.65 dfn 0.00; ninetalesalola m +0.08 off 0.48 dfn 0.58; politoed m -0.09 off 0.26 dfn 0.50; archaludon m +0.43 off 0.71 dfn 0.41; garchomp m +0.15 off 0.64 dfn 0.70; basculegion m +0.16 off 0.65 dfn 0.70
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 8): own sent mimikyu+ninetalesalola+garchomp | forced sent mimikyu+basculegion+garchomp; holder KOs 3 revenge 1 last-alive False fainted False turns 5
+      scorer: own bring mimikyu+ninetalesalola+garchomp 1.232 vs best with holder mimikyu+garchomp+basculegion 1.165 (rank 3)
+      members: mimikyu m +0.68 off 0.68 dfn 0.00; ninetalesalola m -0.09 off 0.47 dfn 0.79; politoed m -0.11 off 0.24 dfn 0.50; archaludon m +0.36 off 0.69 dfn 0.48; garchomp m +0.08 off 0.63 dfn 0.79; basculegion m +0.15 off 0.61 dfn 0.66
+    vs Blastoise, Garchomp, Golisopod, Indeedee, Rotom-Heat, Sneasler (game 1): own sent mimikyu+garchomp+ninetalesalola | forced sent mimikyu+garchomp+basculegion+garchompmegaz; holder KOs 0 revenge 0 last-alive False fainted True turns 1
+      scorer: own bring mimikyu+ninetalesalola+garchomp 1.413 vs best with holder mimikyu+garchomp+basculegion 1.359 (rank 2)
+      members: mimikyu m +0.62 off 0.62 dfn 0.00; ninetalesalola m +0.02 off 0.45 dfn 0.63; politoed m +0.07 off 0.35 dfn 0.40; archaludon m +0.25 off 0.60 dfn 0.49; garchomp m +0.35 off 0.66 dfn 0.44; basculegion m +0.36 off 0.82 dfn 0.66
+
+===== I1T1 (holder Staraptor, force_include): own 69.7 [64.6, 74.3]  forced 67.1 [61.9, 71.8]  (34 x 10)
+  scorer mean per-member values over own-arm previews:
+    delphox            matchup +0.204  off 0.644  dfn 0.629  support 0.00  lead +0.199  in own bring 28%
+    sylveon            matchup +0.244  off 0.603  dfn 0.512  support 0.00  lead +0.259  in own bring 0%
+    sneasler           matchup +0.364  off 0.893  dfn 0.756  support 0.15  lead +0.362  in own bring 97%
+    staraptor          matchup +0.247  off 0.776  dfn 0.756  support 0.00  lead +0.249  in own bring 1%
+    garchomp           matchup +0.441  off 0.829  dfn 0.554  support 0.00  lead +0.446  in own bring 92%
+    mimikyu            matchup +0.572  off 0.579  dfn 0.011  support 0.00  lead +0.576  in own bring 82%
+  best bring minus best holder-including bring: mean 0.158 (0 = holder in our best); holder-bring rank: {1: 3, 2: 12, 3: 56, 4: 77, 5: 74, 6: 51}
+    per part (own - holder): cover +0.039  avg +0.025  mega +0.015  support +0.079  synergy +0.000  extra +0.000
+  forced: holder on the field in 232/340 games; KOs/game 0.92; revenge KOs/game 0.37; led 2; last alive 105 (won 30); fainted 161; turns on field 2.2; win rate when on field 51.7%
+  own: holder on the field in 1/340 games; KOs/game 0.00; revenge KOs/game 0.00; led 0; last alive 1 (won 0); fainted 1; turns on field 1.0; win rate when on field 0.0%
+  paired seeds (forced won, own won): {(True, True): 191, (False, False): 66, (True, False): 37, (False, True): 46}
+  in the 46 seeds where forcing lost: holder KOs/game 0.54, revenge KOs 19, last alive 27, fainted 46
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 4): own sent mimikyu+delphox+sneasler+delphoxmega | forced sent mimikyu+delphox+staraptor+delphoxmega; holder KOs 1 revenge 0 last-alive True fainted True turns 3
+      scorer: own bring delphox+sneasler+mimikyu 1.448 vs best with holder delphox+staraptor+mimikyu 1.239 (rank 7)
+      members: delphox m +0.30 off 0.74 dfn 0.63; sylveon m +0.25 off 0.57 dfn 0.46; sneasler m +0.43 off 0.94 dfn 0.73; staraptor m +0.19 off 0.75 dfn 0.81; garchomp m +0.35 off 0.81 dfn 0.65; mimikyu m +0.64 off 0.64 dfn 0.00
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 7): own sent mimikyu+delphox+sneasler+delphoxmega | forced sent sneasler+staraptor+delphox; holder KOs 0 revenge 0 last-alive True fainted True turns 2
+      scorer: own bring delphox+sneasler+mimikyu 1.414 vs best with holder delphox+sneasler+staraptor 1.193 (rank 6)
+      members: delphox m +0.31 off 0.74 dfn 0.62; sylveon m +0.22 off 0.54 dfn 0.45; sneasler m +0.36 off 0.92 dfn 0.80; staraptor m +0.18 off 0.69 dfn 0.73; garchomp m +0.33 off 0.77 dfn 0.63; mimikyu m +0.57 off 0.57 dfn 0.00
+    vs Archaludon, Garchomp, Lopunny, Mimikyu, Rotom-Wash, Scizor (game 6): own sent mimikyu+sneasler+garchomp | forced sent mimikyu+staraptor+garchomp; holder KOs 0 revenge 0 last-alive True fainted True turns 2
+      scorer: own bring sneasler+garchomp+mimikyu 1.327 vs best with holder staraptor+garchomp+mimikyu 1.115 (rank 7)
+      members: delphox m +0.21 off 0.62 dfn 0.59; sylveon m +0.27 off 0.62 dfn 0.51; sneasler m +0.35 off 0.85 dfn 0.71; staraptor m +0.16 off 0.72 dfn 0.80; garchomp m +0.39 off 0.81 dfn 0.61; mimikyu m +0.51 off 0.51 dfn 0.00
+    vs Baxcalibur, Gholdengo, Hippowdon, Lucario, Meowscarada, Salamence (game 7): own sent mimikyu+delphox | forced sent mimikyu+garchomp+staraptor; holder KOs 0 revenge 0 last-alive True fainted True turns 1
+      scorer: own bring delphox+garchomp+mimikyu 1.482 vs best with holder staraptor+garchomp+mimikyu 1.279 (rank 8)
+      members: delphox m +0.40 off 0.84 dfn 0.63; sylveon m +0.27 off 0.77 dfn 0.71; sneasler m +0.19 off 0.85 dfn 0.93; staraptor m +0.19 off 0.73 dfn 0.77; garchomp m +0.51 off 0.97 dfn 0.66; mimikyu m +0.63 off 0.63 dfn 0.00
+    vs Corviknight, Garchomp, Gengar, Meowscarada, Primarina, Umbreon (game 0): own sent mimikyu+sneasler+garchomp | forced sent garchomp+sneasler+staraptor; holder KOs 1 revenge 1 last-alive True fainted True turns 2
+      scorer: own bring sneasler+garchomp+mimikyu 1.603 vs best with holder sneasler+staraptor+garchomp 1.394 (rank 7)
+      members: delphox m +0.23 off 0.74 dfn 0.72; sylveon m +0.33 off 0.65 dfn 0.46; sneasler m +0.46 off 0.96 dfn 0.70; staraptor m +0.27 off 0.78 dfn 0.73; garchomp m +0.49 off 0.85 dfn 0.51; mimikyu m +0.69 off 0.69 dfn 0.00
+    vs Ceruledge, Corviknight, Garchomp, Greninja, Meowscarada, Sneasler (game 0): own sent mimikyu+garchomp+sneasler | forced sent mimikyu+garchomp+staraptor+garchompmegaz; holder KOs 0 revenge 0 last-alive False fainted True turns 2
+      scorer: own bring sneasler+garchomp+mimikyu 1.608 vs best with holder staraptor+garchomp+mimikyu 1.460 (rank 4)
+      members: delphox m +0.12 off 0.64 dfn 0.75; sylveon m +0.25 off 0.68 dfn 0.60; sneasler m +0.34 off 0.90 dfn 0.80; staraptor m +0.35 off 0.91 dfn 0.79; garchomp m +0.63 off 1.02 dfn 0.56; mimikyu m +0.72 off 0.72 dfn 0.00
+    vs Ceruledge, Corviknight, Garchomp, Greninja, Meowscarada, Sneasler (game 7): own sent mimikyu+garchomp+sneasler+garchompmegaz | forced sent mimikyu+staraptor+garchomp; holder KOs 2 revenge 2 last-alive True fainted True turns 4
+      scorer: own bring sneasler+garchomp+mimikyu 1.493 vs best with holder staraptor+garchomp+mimikyu 1.337 (rank 3)
+      members: delphox m +0.06 off 0.61 dfn 0.79; sylveon m +0.32 off 0.70 dfn 0.55; sneasler m +0.38 off 0.91 dfn 0.76; staraptor m +0.32 off 0.92 dfn 0.87; garchomp m +0.47 off 0.91 dfn 0.63; mimikyu m +0.70 off 0.70 dfn 0.00
+    vs Ceruledge, Corviknight, Garchomp, Greninja, Meowscarada, Sneasler (game 9): own sent mimikyu+sneasler+garchomp | forced sent mimikyu+garchomp+staraptor; holder KOs 0 revenge 0 last-alive True fainted True turns 1
+      scorer: own bring sneasler+garchomp+mimikyu 1.515 vs best with holder staraptor+garchomp+mimikyu 1.354 (rank 4)
+      members: delphox m +0.13 off 0.67 dfn 0.77; sylveon m +0.24 off 0.68 dfn 0.63; sneasler m +0.42 off 0.83 dfn 0.59; staraptor m +0.35 off 0.88 dfn 0.76; garchomp m +0.54 off 0.97 dfn 0.62; mimikyu m +0.66 off 0.66 dfn 0.00
+
+===== Takeout (holder Quaquaval, forced lineup Quaquaval+Charizard+Mimikyu): own 76.2 [71.4, 80.4]  forced 59.7 [54.4, 64.8]  (34 x 10)
+  scorer mean per-member values over own-arm previews:
+    primarina          matchup +0.328  off 0.658  dfn 0.471  support 0.00  lead +0.342  in own bring 0%
+    charizard          matchup +0.450  off 0.787  dfn 0.482  support 0.00  lead +0.451  in own bring 100%
+    quaquaval          matchup +0.275  off 0.781  dfn 0.723  support 0.00  lead +0.286  in own bring 0%
+    metagross          matchup +0.389  off 0.769  dfn 0.542  support 0.00  lead +0.395  in own bring 52%
+    mimikyu            matchup +0.710  off 0.716  dfn 0.008  support 0.00  lead +0.713  in own bring 89%
+    sneasler           matchup +0.307  off 0.707  dfn 0.573  support 0.15  lead +0.312  in own bring 59%
+  best bring minus best holder-including bring: mean 0.165 (0 = holder in our best); holder-bring rank: {2: 3, 3: 34, 4: 128, 5: 104, 6: 50, 7: 19}
+    per part (own - holder): cover +0.017  avg +0.021  mega +0.042  support +0.082  synergy +0.001  extra +0.002
+  forced: holder on the field in 340/340 games; KOs/game 0.52; revenge KOs/game 0.22; led 340; last alive 93 (won 25); fainted 227; turns on field 2.4; win rate when on field 59.7%
+  own: holder never sent out
+  paired seeds (forced won, own won): {(True, False): 39, (False, True): 95, (False, False): 42, (True, True): 164}
+  in the 95 seeds where forcing lost: holder KOs/game 0.18, revenge KOs 15, last alive 48, fainted 95
+    vs Corviknight, Delphox, Garchomp, Gyarados, Mawile, Swampert (game 1): own sent mimikyu+charizard+sneasler | forced sent quaquaval+mimikyu+charizard; holder KOs 1 revenge 1 last-alive True fainted True turns 4
+      scorer: own bring charizard+mimikyu+sneasler 1.624 vs best with holder charizard+quaquaval+mimikyu 1.499 (rank 3)
+      members: primarina m +0.28 off 0.63 dfn 0.50; charizard m +0.37 off 0.84 dfn 0.67; quaquaval m +0.26 off 0.83 dfn 0.82; metagross m +0.29 off 0.65 dfn 0.52; mimikyu m +0.66 off 0.73 dfn 0.10; sneasler m +0.14 off 0.66 dfn 0.74
+    vs Corviknight, Delphox, Garchomp, Gyarados, Mawile, Swampert (game 2): own sent mimikyu+charizard+sneasler | forced sent quaquaval+mimikyu+charizard; holder KOs 1 revenge 1 last-alive True fainted True turns 3
+      scorer: own bring charizard+mimikyu+sneasler 1.837 vs best with holder charizard+quaquaval+mimikyu 1.669 (rank 4)
+      members: primarina m +0.36 off 0.65 dfn 0.41; charizard m +0.52 off 0.85 dfn 0.48; quaquaval m +0.24 off 0.81 dfn 0.81; metagross m +0.20 off 0.63 dfn 0.62; mimikyu m +0.73 off 0.79 dfn 0.09; sneasler m +0.17 off 0.70 dfn 0.76
+    vs Corviknight, Delphox, Garchomp, Gyarados, Mawile, Swampert (game 3): own sent mimikyu+charizard+sneasler | forced sent quaquaval+mimikyu+charizard; holder KOs 0 revenge 0 last-alive True fainted True turns 3
+      scorer: own bring charizard+mimikyu+sneasler 1.756 vs best with holder charizard+quaquaval+mimikyu 1.638 (rank 3)
+      members: primarina m +0.37 off 0.67 dfn 0.43; charizard m +0.39 off 0.85 dfn 0.66; quaquaval m +0.40 off 0.87 dfn 0.68; metagross m +0.26 off 0.67 dfn 0.59; mimikyu m +0.71 off 0.78 dfn 0.11; sneasler m +0.24 off 0.71 dfn 0.67
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 0): own sent mimikyu+charizard+metagross | forced sent quaquaval+mimikyu+charizard; holder KOs 0 revenge 0 last-alive True fainted True turns 2
+      scorer: own bring charizard+metagross+mimikyu 1.770 vs best with holder charizard+quaquaval+mimikyu 1.532 (rank 7)
+      members: primarina m +0.31 off 0.58 dfn 0.38; charizard m +0.51 off 0.82 dfn 0.46; quaquaval m +0.05 off 0.66 dfn 0.86; metagross m +0.52 off 0.74 dfn 0.32; mimikyu m +0.76 off 0.76 dfn 0.00; sneasler m +0.26 off 0.76 dfn 0.72
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 2): own sent mimikyu+metagross | forced sent quaquaval+mimikyu+charizard; holder KOs 0 revenge 0 last-alive True fainted True turns 2
+      scorer: own bring charizard+metagross+mimikyu 1.798 vs best with holder charizard+quaquaval+mimikyu 1.606 (rank 5)
+      members: primarina m +0.29 off 0.61 dfn 0.46; charizard m +0.50 off 0.86 dfn 0.51; quaquaval m +0.11 off 0.70 dfn 0.85; metagross m +0.42 off 0.78 dfn 0.51; mimikyu m +0.75 off 0.75 dfn 0.00; sneasler m +0.32 off 0.76 dfn 0.62
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 3): own sent mimikyu+charizard+metagross | forced sent quaquaval+mimikyu+charizard+charizardmegay; holder KOs 0 revenge 0 last-alive False fainted True turns 3
+      scorer: own bring charizard+metagross+mimikyu 1.811 vs best with holder charizard+quaquaval+mimikyu 1.607 (rank 5)
+      members: primarina m +0.25 off 0.58 dfn 0.47; charizard m +0.50 off 0.82 dfn 0.46; quaquaval m +0.22 off 0.73 dfn 0.73; metagross m +0.51 off 0.79 dfn 0.41; mimikyu m +0.77 off 0.77 dfn 0.00; sneasler m +0.33 off 0.78 dfn 0.64
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 5): own sent mimikyu+metagross | forced sent quaquaval+mimikyu+charizard+charizardmegay; holder KOs 0 revenge 0 last-alive False fainted True turns 3
+      scorer: own bring charizard+metagross+mimikyu 1.753 vs best with holder charizard+quaquaval+mimikyu 1.545 (rank 5)
+      members: primarina m +0.22 off 0.58 dfn 0.51; charizard m +0.50 off 0.85 dfn 0.50; quaquaval m +0.11 off 0.68 dfn 0.82; metagross m +0.44 off 0.75 dfn 0.46; mimikyu m +0.70 off 0.70 dfn 0.00; sneasler m +0.21 off 0.73 dfn 0.74
+    vs Corviknight, Floette-Eternal, Garchomp, Meowscarada, Metagross, Primarina (game 7): own sent mimikyu+charizard+metagross | forced sent quaquaval+mimikyu+charizard; holder KOs 0 revenge 0 last-alive False fainted True turns 1
+      scorer: own bring charizard+metagross+mimikyu 1.799 vs best with holder charizard+quaquaval+mimikyu 1.520 (rank 7)
+      members: primarina m +0.23 off 0.61 dfn 0.53; charizard m +0.41 off 0.84 dfn 0.62; quaquaval m +0.13 off 0.73 dfn 0.86; metagross m +0.56 off 0.80 dfn 0.34; mimikyu m +0.77 off 0.77 dfn 0.00; sneasler m +0.34 off 0.78 dfn 0.63
