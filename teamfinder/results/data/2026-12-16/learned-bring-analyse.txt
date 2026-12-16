@@ -1,0 +1,16 @@
+Learned singles bring: 10 finalists, singles M-D pool 34 x 50 held out (leave-one-team-out), CRN 1, strong opponents.
+current = recorded 2026-12-16 off arm; learned - current paired by seed, CI clustered by opponent (t, df 33).
+best fixed = per held-out opponent, the bring best on the other 33 opponents' training games (arm result of that bring vs this opponent).
+  I1T1             current  69.7 [67.5, 71.8]  learned  68.5 [66.3, 70.7]  best fixed  71.2 [69.0, 73.3]   learned-current  -1.2 [-5.7, +3.3]  fixed-current  +1.5 [-0.8, +3.8]  model used 34/34  (in-sample per-opponent best, 8-game cells: 89%)
+  I1T2             current  72.6 [70.5, 74.7]  learned  74.4 [72.3, 76.4]  best fixed  76.6 [74.6, 78.6]   learned-current  +1.8 [-2.0, +5.6]  fixed-current  +4.0 [+1.0, +7.0]  model used 34/34  (in-sample per-opponent best, 8-game cells: 93%)
+  I1T3             current  63.4 [61.0, 65.6]  learned  60.8 [58.4, 63.1]  best fixed  62.4 [60.1, 64.7]   learned-current  -2.6 [-8.1, +2.9]  fixed-current  -0.9 [-6.2, +4.3]  model used 34/34  (in-sample per-opponent best, 8-game cells: 82%)
+  I1T4             current  65.9 [63.7, 68.2]  learned  67.3 [65.0, 69.5]  best fixed  69.3 [67.1, 71.4]   learned-current  +1.4 [-2.4, +5.1]  fixed-current  +3.4 [+0.5, +6.2]  model used 34/34  (in-sample per-opponent best, 8-game cells: 84%)
+  I1T5             current  74.8 [72.6, 76.8]  learned  80.8 [78.9, 82.6]  best fixed  82.7 [80.8, 84.4]   learned-current  +6.1 [+1.7, +10.4]  fixed-current  +7.9 [+3.6, +12.2]  model used 34/34  (in-sample per-opponent best, 8-game cells: 93%)
+  I2T1             current  75.9 [73.9, 77.9]  learned  77.2 [75.2, 79.2]  best fixed  82.5 [80.7, 84.3]   learned-current  +1.3 [-3.9, +6.5]  fixed-current  +6.6 [+1.8, +11.4]  model used 34/34  (in-sample per-opponent best, 8-game cells: 92%)
+  I2T2             current  66.6 [64.3, 68.8]  learned  66.1 [63.8, 68.3]  best fixed  67.1 [64.8, 69.3]   learned-current  -0.5 [-3.4, +2.4]  fixed-current  +0.5 [-1.3, +2.2]  model used 34/34  (in-sample per-opponent best, 8-game cells: 82%)
+  I2T3             current  70.0 [67.8, 72.1]  learned  74.2 [72.0, 76.2]  best fixed  75.2 [73.1, 77.2]   learned-current  +4.2 [-0.6, +8.9]  fixed-current  +5.2 [+0.2, +10.2]  model used 34/34  (in-sample per-opponent best, 8-game cells: 88%)
+  I2T4 (Takeout)   current  74.6 [72.5, 76.7]  learned  72.9 [70.8, 75.0]  best fixed  80.0 [78.0, 81.8]   learned-current  -1.7 [-7.6, +4.2]  fixed-current  +5.4 [+0.2, +10.5]  model used 33/34  (in-sample per-opponent best, 8-game cells: 96%)
+  I2T5             current  70.9 [68.7, 73.0]  learned  72.0 [69.8, 74.1]  best fixed  69.1 [66.8, 71.2]   learned-current  +1.1 [-3.4, +5.6]  fixed-current  -1.8 [-7.1, +3.5]  model used 34/34  (in-sample per-opponent best, 8-game cells: 90%)
+  pooled learned-current  +1.0 [-0.5, +2.5] -> FAIL (lower bound > 0);  pooled best fixed-current  +3.2 [+1.6, +4.7] (report only)
+  teams with a significant drop: none -> pass
+  => nothing changes

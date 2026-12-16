@@ -59,7 +59,7 @@ def _setup():
         battle.POLICIES[f"lb-{i}-empty"] = _factory(i, names, "empty")
         for c in range(20):
             battle.POLICIES[f"lb-{i}-{c}"] = _factory(i, names, str(c))
-    opps = [(n, t) for n, _, t in pkmnteams.held_out("singles-md")]
+    opps = [(t.name, t) for _, _, t in pkmnteams.held_out("singles-md")]
     assert len(opps) == 34
     return teams, opps
 
