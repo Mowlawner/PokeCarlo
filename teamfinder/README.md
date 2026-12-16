@@ -593,6 +593,19 @@ Fixed 2026-12-14 (branch `noprior-long-mac`, see results/2026-12-14-noprior-long
   and spread over the brought slots not confirmed off the field. A species shown in both slots still means 50% each.
   Tests: `test_illusion_brought_prior`, `test_no_illusion_suspicion_once_the_whole_bring_is_seen` (tests/test_bot_rules.py).
 
+Fixed 2026-12-15 (results/2026-12-15-choice-lock-power.md):
+
+- ~~Identical-seed runs differ for teams with our own Mimikyu and Zoroark-Hisui~~. `BattleView.dmg` memoised on `id()` of
+  the two MonViews, and the temporaries built for an intact Disguise (`busted()`) and a hidden Illusion user
+  (`illusion_view()`) are freed right after use. A later temporary could reuse an id and be served the earlier Pokemon's
+  damage, which happened to the opponent's view of our Zoroark disguised as our Mimikyu. Whether ids were reused depended on
+  the process's allocation history, so a full arm replayed twice in one process differed in 22 of 1,700 games.
+  - Fix: memo entries keep both views alive, and the search's content-keyed memo keys on stat values instead of
+    `id(stats)`. The same replay now differs in 0 of 1,700 games, for both I1T3 and I2T2.
+  - Tests: `tests/test_calc_memo_ids.py`, and `test_damage_memo_matches_fresh_calcs_in_illusion_battles` /
+    `test_illusion_and_disguise_team_replays_identically` (tests/test_crn.py).
+  - Replay tool: `scripts/experiments/illusion_replay.py`.
+
 Still open:
 
 - `calc-check` (2026-12-14): one of 1978 scenarios mismatches, Whimsicott's Moonblast into Mega Meowstic in sand

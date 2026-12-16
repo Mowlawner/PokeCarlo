@@ -149,7 +149,8 @@ The user cares about statistical honesty more than headline numbers:
   - The Choice-lock model (`results/2026-12-15-choice-lock.md`) is opt-in (`search-d1-allystay-choice`). It failed the
     pre-registered gain rule: singles +0.1 [−0.0, +0.2], doubles neutral. The finalists' Choice holders are rarely
     brought, so the test had little power; on forced Scarf Quaquaval it was +0.6 [−0.8, +2.1].
-  - Open: teams with our own Zoroark-H (Illusion) are not run-to-run deterministic (about 1 game in 1,700 differs).
+  - Fixed: teams with our own Mimikyu + Zoroark-H were not run-to-run deterministic. An `id()`-keyed damage memo served
+    freed temporaries' calcs, and the fix is in the README known issues.
 - Known bot blind spots worth fixing: contact recoil (Rocky Helmet, Rough Skin) isn't
   modeled, so Population Bomb can self-KO; Overheat is spammed despite SpA drops; a
   second consecutive Protect is sometimes chosen when it's likely to fail.

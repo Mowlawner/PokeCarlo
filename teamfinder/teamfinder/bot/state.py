@@ -469,8 +469,11 @@ class BattleView:
             spread: bool = False, helping: bool = False) -> DamageResult:
         if self.shared_cache is not None:
             return self._dmg_shared(atk, dfn, move, atk_mega, dfn_mega, spread, helping)
+        # keyed on the two MonViews' identity; each entry keeps both views alive, so a freed temporary (busted(),
+        # illusion_view()) can't hand its id, and with it this entry, to a different Pokemon (tests/test_calc_memo_ids.py)
         key = (id(atk), id(dfn), move, atk_mega, dfn_mega, spread, helping)
-        hit = self._dmg_cache.get(key)
+        entry = self._dmg_cache.get(key)
+        hit = entry[0] if entry is not None else None
         if hit is None:
             if move not in self.dex.moves:
                 hit = DamageResult([], "???")
@@ -480,7 +483,7 @@ class BattleView:
                     attacker = replace(attacker, helping_hand=True)
                 hit = total_damage(self.dex, attacker, dfn.as_calc(dfn_mega), move,
                                    self.field_against(dfn), spread=spread)
-            self._dmg_cache[key] = hit
+            self._dmg_cache[key] = (hit, atk, dfn)
         return hit
 
     def _dmg_shared(self, atk, dfn, move, atk_mega, dfn_mega, spread, helping) -> DamageResult:
@@ -503,7 +506,7 @@ class BattleView:
 
 
 def _calc_key(c: CalcMon) -> tuple:
-    return (id(c.stats), c.species, c.hp, tuple(sorted(c.boosts.items())), c.status, c.item, c.ability,
+    return (tuple(sorted(c.stats.items())), tuple(sorted(c.attack_stats.items())) if c.attack_stats else None, c.species, c.hp, tuple(sorted(c.boosts.items())), c.status, c.item, c.ability,
             c.helping_hand, c.fainted_allies, c.flash_fire, c.can_mega, c.times_hit, c.glaive_rush, c.invuln)
 
 
