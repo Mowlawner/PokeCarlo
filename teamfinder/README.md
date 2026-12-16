@@ -487,8 +487,12 @@ Bring robustness (`results/2026-12-14-bring-robust.md`):
   - A Choice holder's move is charged next turn's lock regret, against the current foe and its likely switch-ins, capped
     at the cost of switching out. When locked, staying carries that charge, and switching is compared against the
     locked move.
-  - It failed the pre-registered gain rule: singles +0.1 [−0.0, +0.2], doubles +0.0 [−0.5, +0.5]. `CHOICE_LOCK_DEFAULT`
-    is off in both formats.
+  - The first test failed the pre-registered gain rule (singles +0.1 [−0.0, +0.2], doubles +0.0 [−0.5, +0.5]), because
+    the singles finalists seldom bring their Choice holders.
+  - Since 2026-12-15 it is **on by default in singles** (`CHOICE_LOCK_DEFAULT`). A powered test with the holder always
+    brought passed: +0.8 [+0.3, +1.2] (`results/2026-12-15-choice-lock-power.md`). It is off in doubles.
+    `search-d1-allystay-choice` and `-nochoice` pin it.
+- `ForcedSearch.force_include` always brings the named members, and our scorer picks the rest of the bring and the lead.
 
 `--estimate` prints the cost from the last measured throughput. Battles run in 8 worker
 processes (`battlepool.py`): ~80 battles/s vs ~22 in one process. This needs the

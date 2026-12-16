@@ -146,9 +146,11 @@ The user cares about statistical honesty more than headline numbers:
     "doesn't drop" check but was reverted to opt-in, because that rule was too weak for a change that is neutral on
     average and costs Takeout. `flat` stays the default in both formats.
   - Fixed: the pivot bonus was given with no teammate left.
-  - The Choice-lock model (`results/2026-12-15-choice-lock.md`) is opt-in (`search-d1-allystay-choice`). It failed the
-    pre-registered gain rule: singles +0.1 [−0.0, +0.2], doubles neutral. The finalists' Choice holders are rarely
-    brought, so the test had little power; on forced Scarf Quaquaval it was +0.6 [−0.8, +2.1].
+  - The Choice-lock model is the **singles default** since a powered pre-registered test with the holder always brought:
+    +0.8 [+0.3, +1.2] (`results/2026-12-15-choice-lock-power.md`). The first, underpowered test failed
+    (`2026-12-15-choice-lock.md`). It stays off in doubles until a matching doubles test passes.
+  - Exploratory: forcing the Scarf holder in beats our scorer's own pick by 5–6 points for I1T5, I2T1 and I2T3, so the
+    bring scorer may underrate Scarf revenge-killers. This needs a pre-registered study.
   - Fixed: teams with our own Mimikyu + Zoroark-H were not run-to-run deterministic. An `id()`-keyed damage memo served
     freed temporaries' calcs, and the fix is in the README known issues.
 - Known bot blind spots worth fixing: contact recoil (Rocky Helmet, Rough Skin) isn't

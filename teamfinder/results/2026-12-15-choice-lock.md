@@ -112,3 +112,7 @@ No clear new misplays caused by the model were found in the 26 games.
 - `CHOICE_LOCK_DEFAULT` stays off in both formats.
 - `PREVIEW_SPEED_DEFAULT` is `flat` in both formats (the revert).
 - No team changes.
+
+**Update (later on 2026-12-15).** A powered follow-up, with the Choice holder always brought, passed (+0.8 [+0.3, +1.2]), and
+`choice_lock` is now the singles default: `results/2026-12-15-choice-lock-power.md`. The I1T3 / I2T2 noise above was an
+`id()`-keyed damage memo, fixed in the same note.

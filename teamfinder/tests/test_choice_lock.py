@@ -145,6 +145,9 @@ def test_staying_in_a_bad_lock_is_charged(ctx, on, off):
     assert option(on, v, 0, "stoneedge", 0).misc == pytest.approx(option(off, v, 0, "stoneedge", 0).misc)
 
 
-def test_default_is_off_until_the_protocol_passes(ctx):
+def test_defaults_singles_on_doubles_off(ctx):
+    """Singles: passed benchmarks/preregistered/choice_lock_power_protocol.md. Doubles: no passing doubles test yet."""
     from teamfinder.battle import make_policy
-    assert make_policy("search-d1-allystay", ctx, 1)._choice_lock_on() is greedy.CHOICE_LOCK_DEFAULT["singles"]
+    assert greedy.CHOICE_LOCK_DEFAULT == {"singles": True, "doubles": False}
+    assert make_policy("search-d1-allystay", ctx, 1)._choice_lock_on() is True
+    assert make_policy("search-d1-allystay-nochoice", ctx, 1)._choice_lock_on() is False

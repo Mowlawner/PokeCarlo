@@ -112,7 +112,9 @@ LOCK_FOE_SWITCH = 0.3      # chance the current foe (if it survives) is replaced
 LOCK_WORST = 0.5           # bench switch-ins: weight of the worst one for the locked move (the rest is the bench mean)
 LOCK_EXIT = 0.35           # cap on the charge: a bad lock is escaped by switching (SWITCH_COST + the free hit the switch-in takes)
 LOCK_FREE = {"trick", "switcheroo"}     # these pass the Choice item on: no lock
-CHOICE_LOCK_DEFAULT = {"singles": False, "doubles": False}
+# singles: passed the powered pre-registered test (results/2026-12-15-choice-lock-power.md, +0.8 [+0.3, +1.2]);
+# doubles: off until a matching doubles test passes (the 2026-12-15 doubles check was neutral)
+CHOICE_LOCK_DEFAULT = {"singles": True, "doubles": False}
 DROP_BLOCKED = {"clearbody", "whitesmoke", "fullmetalbody", "mirrorarmor"}   # no drop lands (Mirror Armor bounces it)
 REDIRECT = {"followme", "ragepowder", "spotlight"}
 SETUP_VALUE = {"swordsdance": 0.3, "nastyplot": 0.3, "calmmind": 0.25, "dragondance": 0.35, "quiverdance": 0.35,
