@@ -1,0 +1,6 @@
+d_us (mean fraction of our max HP per direct foe hit) 0.4724 over 14775 hits; d_foe 0.4476 over 20831 hits
+trick room: f_tr 0.293 (82 turns), f_0 0.596 (1503 turns)
+fakeout     games with a user brought 552, events 222, v 0.1900 -> weight 0.19  (current 0.15)
+intimidate  games with a user brought 109, events 113, v 0.0783 -> weight 0.08  (current 0.15)
+auroraveil  games with a user brought 194, events 41, v 0.1603 -> weight 0.16  (current 0.12)
+trickroom   games with a user brought 340, events 35, v 0.0000 -> weight 0.00  (current 0.15)

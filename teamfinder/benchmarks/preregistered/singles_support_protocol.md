@@ -72,3 +72,25 @@ In `results/2026-12-15-revenge-scorer.md` the Off-meta Top 1 arms of the doubles
   one (protocol log, both teams, seed, and the last turns).
 - Find the root cause from the log. Fix it in the simulator code (not by raising a timeout) and add a regression test.
 - Verify the same arm runs at about the normal speed. No result of the earlier study changes (a stalled game was replayed, not lost).
+
+## Addendum (written after Part 1, before any Part 2 game): the derived weights
+Derivation run: 10 finalists x 34 opponents x 10 games, CRN 2, default bot, 3,400 logged games
+(`scripts/experiments/support_derive.py`; output `results/data/2026-12-16/support-derive-analyse.txt`). The rule above was applied
+as written. One parser fix was made before the numbers were final: Trick Room turns count only our own Trick Rooms (a foe's are
+excluded from both shares), as "only our own side's use is counted" says. It did not change any number.
+
+| effect | games with a user brought | events | realized value v | weight (clip(round(v, 2), 0, 0.30)) | doubles value |
+|---|---|---|---|---|---|
+| Fake Out | 552 | 222 flinches | 0.190 | **0.19** | 0.15 |
+| Intimidate | 109 | 113 drops | 0.078 | **0.08** | 0.15 |
+| Aurora Veil | 194 | 41 veils | 0.160 | **0.16** | 0.12 |
+| Trick Room | 340 | 35 | 0.000 (our move came first in 29% of Trick Room turns against 60% of the others: no lift) | **0.00** | 0.15 |
+
+`d_us` = 0.472 of max HP per direct foe hit (14,775 hits), `d_foe` = 0.448 (20,831 hits).
+Note that the premise "Fake Out is worth less in singles" is **not** what the logs say: the rule gives Fake Out and Aurora Veil
+more than their doubles values (a singles hit takes about half the HP, so a flinch saves a lot), and only Intimidate and
+Trick Room lower. The weights are used as derived and not adjusted.
+
+These are `SINGLES_SUPPORT_MOVES` = {fakeout 0.19, auroraveil 0.16, trickroom 0.0} and `SINGLES_SUPPORT_ABILITIES` =
+{intimidate 0.08} in `bot/greedy.py`, used only by the opt-in `singles_support` option. The on arm is
+`search-d1-allystay-sgsupport`. Part 2 is run exactly as written above.

@@ -115,6 +115,10 @@ CHOICE_ITEMS = {"choiceband", "choicespecs", "choicescarf"}
 REVENGE_HP = 0.5
 REVENGE_WEIGHT = 0.5       # the "revenge" bring part when the term is on
 REVENGE_DEFAULT = {"singles": 0.0, "doubles": 0.0}
+# singles support weights (protocol benchmarks/preregistered/singles_support_protocol.md): derived from logged games, fixed
+# before the validation; they replace the doubles-tuned values of these four entries when `singles_support` is on in singles.
+SINGLES_SUPPORT_MOVES = {"fakeout": 0.19, "auroraveil": 0.16, "trickroom": 0.0}
+SINGLES_SUPPORT_ABILITIES = {"intimidate": 0.08}
 LOCK_FOE_SWITCH = 0.3      # chance the current foe (if it survives) is replaced by a bench member before our next move
 LOCK_WORST = 0.5           # bench switch-ins: weight of the worst one for the locked move (the rest is the bench mean)
 LOCK_EXIT = 0.35           # cap on the charge: a bad lock is escaped by switching (SWITCH_COST + the free hit the switch-in takes)
@@ -181,7 +185,8 @@ class GreedyPolicy:
                  ally_cost: bool = False, ally_stay: bool = False, mega_timing: str = "always", bring_weights: str = "old",
                  disguise_preview: float = 0.0, lead_fragility: float = 0.0, bring_punish: float | None = None, lead_weak: float = 0.0,
                  mega_compare: bool = False, mega_margin: float = MEGA_COMPARE_MARGIN, preview_speed: str | None = None,
-                 choice_lock: bool | None = None, revenge: float | None = None):
+                 choice_lock: bool | None = None, revenge: float | None = None, singles_support: bool = False):
+        self.singles_support = singles_support  # singles only: the four support values derived from singles logs (SINGLES_SUPPORT_*)
         self.revenge = revenge                  # revenge-kill bring term weight; None = the format's default (REVENGE_DEFAULT)
         self.choice_lock = choice_lock          # True | False | None (the format's default, CHOICE_LOCK_DEFAULT)
         self.preview_speed = preview_speed      # "flat" | "ko" | None (the format's default, PREVIEW_SPEED_DEFAULT)
@@ -442,8 +447,11 @@ class GreedyPolicy:
 
     def _support_value(self, v: MonView) -> float:
         abilities = {v.calc.ability} | ({v.mega_calc.ability} if v.mega_calc else set())
-        return (sum(SUPPORT_MOVES.get(m, 0.0) for m in v.moves)
-                + max((SUPPORT_ABILITIES.get(a, 0.0) for a in abilities), default=0.0))
+        moves, abil = SUPPORT_MOVES, SUPPORT_ABILITIES
+        if self.singles_support and not self.dex.format.doubles:
+            moves, abil = {**SUPPORT_MOVES, **SINGLES_SUPPORT_MOVES}, {**SUPPORT_ABILITIES, **SINGLES_SUPPORT_ABILITIES}
+        return (sum(moves.get(m, 0.0) for m in v.moves)
+                + max((abil.get(a, 0.0) for a in abilities), default=0.0))
 
     def _weather_roles(self, v: MonView) -> tuple[set[str], set[str]]:
         abilities = {v.calc.ability} | ({v.mega_calc.ability} if v.mega_calc else set())
