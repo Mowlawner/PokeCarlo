@@ -153,6 +153,9 @@ POLICIES = {
     # Choice-lock model on / off (choice_lock_protocol.md): explicit, so comparisons stay valid if a format's default changes
     "search-d1-allystay-choice": _search_variant(depth=1, ally_cost=True, ally_stay=True, choice_lock=True),
     "search-d1-allystay-nochoice": _search_variant(depth=1, ally_cost=True, ally_stay=True, choice_lock=False),
+    # revenge-kill bring term on / off (revenge_scorer_protocol.md): explicit, so comparisons stay valid if a format's default changes
+    "search-d1-allystay-revenge": _search_variant(depth=1, ally_cost=True, ally_stay=True, revenge=0.5),
+    "search-d1-allystay-norevenge": _search_variant(depth=1, ally_cost=True, ally_stay=True, revenge=0.0),
     "search-d1-mt": _search_variant(depth=1, ally_cost=True, ally_stay=True, mega_timing="timed"),
     "search-d1-megacmp": _search_variant(depth=1, ally_cost=True, ally_stay=True, mega_compare=True),   # Mega vs plain line compared by the search
     "search-d1-weak": _search_variant(depth=1, ally_cost=True, ally_stay=True, lead_weak=0.5),     # lead pair also scored by its weaker member

@@ -1,0 +1,11 @@
+Bring rates (one preview per opponent, 34 per team), revenge term off -> on. Outcomes not recorded.
+  I1T1             delphox 29->38  sylveon 0->0  sneasler 97->88  staraptor 0->0  garchomp 94->94  mimikyu 79->79
+  I1T2             garchomp 35->32  archaludon 12->9  delphox 15->32  metagross 97->97  primarina 44->32  mimikyu 97->97
+  I1T3             mimikyu 97->94  zoroarkhisui 0->0  volcarona 29->32  starmie 100->100  archaludon 0->0  goodrahisui 74->74
+  I1T4             mimikyu 97->94  volcarona 44->44  delphox 41->47  scovillain 18->15  metagross 100->100  corviknight 0->0
+  I1T5             metagross 100->100  delphox 12->9  garchomp 38->74  primarina 26->6  mimikyu 94->91  feraligatr 29->21
+  I2T1             dragonite 100->100  taurospaldeaaqua 35->32  mimikyu 91->91  greninja 6->6  basculegion 3->6  kangaskhan 65->65
+  I2T2             volcarona 91->88  sneasler 6->6  mimikyu 100->100  greninja 3->6  starmie 100->100  zoroarkhisui 0->0
+  I2T3             mimikyu 100->100  ninetalesalola 82->82  politoed 0->0  archaludon 9->9  garchomp 100->100  basculegion 9->9
+  I2T4 (Takeout)   primarina 0->0  charizard 100->100  quaquaval 0->0  metagross 53->71  mimikyu 85->82  sneasler 62->47
+  I2T5             charizard 100->100  sneasler 15->9  greninja 65->85  hippowdon 0->0  mimikyu 100->100  sylveon 21->6

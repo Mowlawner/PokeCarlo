@@ -108,6 +108,13 @@ PREVIEW_SPEED_DEFAULT = {"singles": "flat", "doubles": "flat"}
 # counts half. The charge is capped at what getting out costs (LOCK_EXIT) and scaled by the chance the user is still in next
 # turn. When already locked, the same charge lands on staying in, and switching compares against the locked move's damage.
 CHOICE_ITEMS = {"choiceband", "choicespecs", "choicescarf"}
+# revenge (singles bring scorer; protocol benchmarks/preregistered/revenge_scorer_protocol.md): a bring is credited for answering
+# the foe's fast threats once they are weakened. rk(i, j) = P(member i KOs foe j from REVENGE_HP of its max HP before j moves:
+# i outspeeds j, Mega included, a tie counts half, or the move has priority); w_j = j's speed threat to our six = mean over our
+# members k of [j moves first vs k] x min(1, j's best damage into k). Term = weight x mean_j w_j x max_{i in bring} rk(i, j).
+REVENGE_HP = 0.5
+REVENGE_WEIGHT = 0.5       # the "revenge" bring part when the term is on
+REVENGE_DEFAULT = {"singles": 0.0, "doubles": 0.0}
 LOCK_FOE_SWITCH = 0.3      # chance the current foe (if it survives) is replaced by a bench member before our next move
 LOCK_WORST = 0.5           # bench switch-ins: weight of the worst one for the locked move (the rest is the bench mean)
 LOCK_EXIT = 0.35           # cap on the charge: a bad lock is escaped by switching (SWITCH_COST + the free hit the switch-in takes)
@@ -174,7 +181,8 @@ class GreedyPolicy:
                  ally_cost: bool = False, ally_stay: bool = False, mega_timing: str = "always", bring_weights: str = "old",
                  disguise_preview: float = 0.0, lead_fragility: float = 0.0, bring_punish: float | None = None, lead_weak: float = 0.0,
                  mega_compare: bool = False, mega_margin: float = MEGA_COMPARE_MARGIN, preview_speed: str | None = None,
-                 choice_lock: bool | None = None):
+                 choice_lock: bool | None = None, revenge: float | None = None):
+        self.revenge = revenge                  # revenge-kill bring term weight; None = the format's default (REVENGE_DEFAULT)
         self.choice_lock = choice_lock          # True | False | None (the format's default, CHOICE_LOCK_DEFAULT)
         self.preview_speed = preview_speed      # "flat" | "ko" | None (the format's default, PREVIEW_SPEED_DEFAULT)
         self.mega_compare = mega_compare        # search policies, doubles: no Mega bonus; the search compares the best Mega line with the best plain line (see SearchPolicy._search)
@@ -305,6 +313,8 @@ class GreedyPolicy:
         intimidators = any(f.calc.ability == "intimidate" for f in foe_views)
 
         support = [self._preview_support(v, ko_mode) for v in my_views]
+        rv_w = self._revenge_weight()
+        rk, threat_w = self._revenge_tables(view, my_views, foe_views, dfn) if rv_w > 0 else (None, None)
         hazard_setters = [set(v.moves) & set(hazards.SETTERS) for v in my_views]
         weather_of = [self._weather_roles(v) for v in my_views]
 
@@ -325,8 +335,10 @@ class GreedyPolicy:
             extra = lead_mod.bring_extra(sub, tr, pressure, self.bring_punish) if self.lead_aware else 0.0
             out = {"cover": cover, "avg": 0.5 * avg, "mega": 0.5 * mega_term, "support": sum(sup[:2]) + 0.5 * sum(sup[2:]),
                    "synergy": synergy, "extra": extra}
+            if rk is not None:
+                out["revenge"] = rv_w * sum(threat_w[j] * max(rk[i][j] for i in sub) for j in range(m)) / m
             if self.bring_weights == "fit":
-                out = {k: v * BRING_WEIGHTS_FIT[k] for k, v in out.items()}
+                out = {k: v * BRING_WEIGHTS_FIT.get(k, 1.0) for k, v in out.items()}
             return out
 
         def subset_value(sub: tuple[int, ...]) -> float:
@@ -459,6 +471,47 @@ class GreedyPolicy:
             speed_edge = 0.1 if (a.mega_spe if a.mega_calc else a.spe) > (b.mega_spe or b.spe) else 0.0
             mega_speed = 0.1 if a.mega_calc and a.mega_spe > (b.mega_spe or b.spe) else 0.0
         return max(o_base, o_mega) + speed_edge, min(d_base, d_mega), o_base, o_mega, d_base, d_mega, mega_speed
+
+    def _revenge_weight(self) -> float:
+        if self.dex.format.doubles:
+            return 0.0                              # singles term: doubles previews are not tested by the protocol
+        return REVENGE_DEFAULT["singles"] if self.revenge is None else self.revenge
+
+    def _revenge_ko(self, view: BattleView, a: MonView, b: MonView) -> float:
+        """P(a KOs b from REVENGE_HP of its max HP before b moves), the better of a's plain and Mega form: the best over a's
+        damaging moves of accuracy x P(KO), counted when a outspeeds b (a tie counts half) or the move has priority."""
+        foe_mega = bool(b.mega_calc)
+        foe_spe = (b.mega_spe or b.spe) if foe_mega else b.spe
+        tgt = b.as_calc(foe_mega)
+        best = 0.0
+        for mega in ([False, True] if a.mega_calc else [False]):
+            my_spe = a.mega_spe if mega else a.spe
+            faster = 1.0 if my_spe > foe_spe else 0.5 if my_spe == foe_spe else 0.0
+            for mv in a.moves:
+                data = self.dex.moves.get(mv)
+                if not data or data["category"] == "Status":
+                    continue
+                first = 1.0 if data.get("priority", 0) > 0 else faster
+                if first <= best:
+                    continue
+                res = view.dmg(a, b, mv, atk_mega=mega, dfn_mega=foe_mega)
+                if res.disguised or not res.rolls:
+                    continue
+                best = max(best, first * _accuracy(data, a.as_calc(mega), view) * res.ko_chance(max(1, round(REVENGE_HP * tgt.max_hp))))
+        return best
+
+    def _revenge_tables(self, view: BattleView, my_views, foe_views, dfn) -> tuple[list[list[float]], list[float]]:
+        """(rk[i][j], w[j]) for the revenge bring term: our member i revenge-KOs foe j; foe j's speed threat to our six."""
+        rk = [[self._revenge_ko(view, a, b) for b in foe_views] for a in my_views]
+        w = []
+        for j, b in enumerate(foe_views):
+            b_spe = (b.mega_spe or b.spe) if b.mega_calc else b.spe
+            tot = 0.0
+            for k, a in enumerate(my_views):
+                first = 1.0 if b_spe > a.spe else 0.5 if b_spe == a.spe else 0.0
+                tot += first * min(1.0, dfn[k][j])
+            w.append(tot / max(len(my_views), 1))
+        return rk, w
 
     def _preview_support(self, v: MonView, ko_mode: bool) -> float:
         """Support term at preview; the ko mode adds PIVOT_VALUE for U-turn / Flip Turn / Volt Switch."""
