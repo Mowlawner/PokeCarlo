@@ -111,12 +111,25 @@ class MatchupStat:
         return self.wins / self.games if self.games else 0.0
 
 
+SLOW_FLOOR = 20.0     # a matchup is "slow" above this many seconds ...
+SLOW_FACTOR = 10.0    # ... and above this multiple of the median matchup time so far (needs SLOW_MIN_HISTORY earlier ones)
+SLOW_MIN_HISTORY = 5
+
+
+def is_slow_matchup(seconds: float, history: list[float]) -> bool:
+    """True when a matchup took far longer than the others of the same arm (a stalled game, a hung player, a loaded machine)."""
+    if seconds < SLOW_FLOOR or len(history) < SLOW_MIN_HISTORY:
+        return False
+    return seconds > SLOW_FACTOR * sorted(history)[len(history) // 2]
+
+
 @dataclass
 class EvalResult:
     team: Team
     matchups: list[MatchupStat] = field(default_factory=list)
     seconds: float = 0.0
     new_games: int = 0
+    slow: list[tuple[str, float]] = field(default_factory=list)     # (opponent name, seconds) of matchups that is_slow_matchup flagged
 
     @property
     def wins(self) -> float:
@@ -193,15 +206,23 @@ class Evaluator:
         th = team_hash(team)
         res = EvalResult(team)
         t0 = time.perf_counter()
+        times: list[float] = []
         for opp in self.opponents.teams:
             oh = team_hash(opp)
             w, l, t = self.cache.get(self.spec.sim_format, self.policy_id, th, oh)
             need = self.games - (w + l + t)
             if need > 0:
+                t1 = time.perf_counter()
                 m = await runner.play(team, opp, need, timeout=60 + self.seconds_per_game * need,
                                       crn=self.crn, first_game=w + l + t)
                 self.cache.add(self.spec.sim_format, self.policy_id, th, oh, m.wins_a, m.wins_b, m.ties)
                 res.new_games += len(m.games)
+                dt = time.perf_counter() - t1
+                if is_slow_matchup(dt, times):
+                    res.slow.append((opp.name, dt))
+                    import logging
+                    logging.getLogger(__name__).warning("slow matchup: %s took %.0fs (median %.1fs); check the battle log", opp.name, dt, sorted(times)[len(times) // 2])
+                times.append(dt)
                 w, l, t = w + m.wins_a, l + m.wins_b, t + m.ties
             res.matchups.append(MatchupStat(opp, w + 0.5 * t, w + l + t))
         res.seconds = time.perf_counter() - t0

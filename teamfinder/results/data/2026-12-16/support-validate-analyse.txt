@@ -1,0 +1,15 @@
+Singles support weights: 10 singles finalists, own pick, singles M-D pool 34 x 50, CRN 1; opponents search-d1-allystay.
+Wilson 95% CI; on - off paired by seed, CI clustered by opponent (t, df 33).
+  I1T1             off  69.7 [67.5, 71.8]  on  69.9 [67.7, 72.0]  on-off  +0.2 [-0.1, +0.4]   bring shifts >=10 pts: none
+  I1T2             off  72.6 [70.5, 74.7]  on  72.6 [70.5, 74.7]  on-off  +0.0 [+0.0, +0.0]   bring shifts >=10 pts: none
+  I1T3             off  63.4 [61.0, 65.6]  on  63.4 [61.0, 65.6]  on-off  +0.0 [+0.0, +0.0]   bring shifts >=10 pts: none
+  I1T4             off  65.9 [63.7, 68.2]  on  65.9 [63.7, 68.2]  on-off  +0.0 [+0.0, +0.0]   bring shifts >=10 pts: none
+  I1T5             off  74.8 [72.6, 76.8]  on  74.8 [72.6, 76.8]  on-off  +0.0 [+0.0, +0.0]   bring shifts >=10 pts: none
+  I2T1             off  75.9 [73.9, 77.9]  on  76.9 [74.8, 78.8]  on-off  +0.9 [-1.4, +3.3]   bring shifts >=10 pts: taurospaldeaaqua 42->3, kangaskhan 65->100
+  I2T2             off  66.6 [64.3, 68.8]  on  66.6 [64.3, 68.8]  on-off  +0.0 [+0.0, +0.0]   bring shifts >=10 pts: none
+  I2T3             off  70.0 [67.8, 72.1]  on  68.9 [66.7, 71.1]  on-off  -1.1 [-2.7, +0.6]   bring shifts >=10 pts: ninetalesalola 78->95
+  I2T4 (Takeout)   off  74.6 [72.5, 76.7]  on  75.4 [73.3, 77.4]  on-off  +0.8 [-0.5, +2.0]   bring shifts >=10 pts: metagross 51->31, sneasler 61->85
+  I2T5             off  70.9 [68.7, 73.0]  on  70.9 [68.7, 73.0]  on-off  +0.0 [+0.0, +0.0]   bring shifts >=10 pts: none
+  pooled (10 finalists) on-off  +0.1 [-0.3, +0.4] -> FAIL (lower bound > 0)
+  finalists with a significant drop: none -> pass
+  => singles default unchanged

@@ -102,3 +102,13 @@ def test_doubles_ignores_the_option():
 def test_weights_are_in_the_preregistered_range():
     vals = list(greedy.SINGLES_SUPPORT_MOVES.values()) + list(greedy.SINGLES_SUPPORT_ABILITIES.values())
     assert all(0.0 <= v <= 0.30 and round(v, 2) == v for v in vals)       # the rule: clip(round(v, 2), 0, 0.30)
+
+
+def test_slow_matchup_flag():
+    """The stall watchdog (evaluate.is_slow_matchup): a matchup far above the arm's median and the absolute floor."""
+    from teamfinder.evaluate import is_slow_matchup
+    normal = [1.0, 1.2, 1.1, 1.3, 1.2, 1.0]
+    assert not is_slow_matchup(3.0, normal)               # 3x the median, under the floor
+    assert not is_slow_matchup(25.0, normal[:3])           # too little history to judge
+    assert is_slow_matchup(25.0, normal)                   # 20x the median and above the floor
+    assert not is_slow_matchup(25.0, [3.0] * 6)            # a uniformly slow arm (slow machine) is not a stall
