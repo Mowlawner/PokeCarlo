@@ -3,6 +3,8 @@
   noprior_judge.py eval GAMES TEAM [TEAM ...]     # TEAM = name in my_teams.txt or a .txt paste; held-out 184 opponents
   noprior_judge.py table BASE REF TEAM [...]      # win rates, paired differences vs BASE and REF, worst matchups, bring rates
   noprior_judge.py h2h GAMES BASE TEAM [...]      # head to head vs BASE (information only)
+  noprior_judge.py eval-random GAMES TEAM [...]   # the same games with a uniform random bring of 3 and lead (addendum 2.3)
+  noprior_judge.py report BASE REF TEAM [...]     # the full addendum-2 report: both bars, generated/real split, bot/random bring
 
 Held-out = benchmarks/singles_md_usage.json "held_out" (150 usage-built teams) + the 34 real pkmn/teams singles teams.
 Our pilot and the opponents': search-d1-allystay (current singles defaults: flat scorer, choice_lock on, revenge 0).
@@ -25,6 +27,8 @@ from md_opponents import heldout_all                                            
 
 DIR = Path("data/runs/noprior/judge")
 PILOT = "search-d1-allystay"
+RANDOM = "search-d1-allystay+lab100b0"       # uniform random bring of 3 and lead; opponents keep PILOT
+M_FINALISTS = 12                             # Bonferroni divisor fixed by the protocol
 T975 = {33: 2.035, 183: 1.973}
 
 
@@ -73,18 +77,37 @@ def evaluate(team, games: int, opps, out: Path, policy: str = PILOT, opp_policy:
     return data
 
 
-def cmd_eval(games: int, names: list[str]):
+def cmd_eval(games: int, names: list[str], random_bring: bool = False):
     showdown.ensure_server(); DIR.mkdir(parents=True, exist_ok=True)
     opps = heldout_all()
     for n in names:
         t0 = time.perf_counter()
-        d = evaluate(get_team(n), games, opps, DIR / f"{slug(n)}.json")
+        if random_bring:
+            d = evaluate(get_team(n), games, opps, DIR / f"{slug(n)}-random.json", policy=RANDOM)
+        else:
+            d = evaluate(get_team(n), games, opps, DIR / f"{slug(n)}.json")
         w = sum(v[0] for v in d["opp"].values()); g = sum(v[1] for v in d["opp"].values())
         print(f"{n[:60]:60} {wilson(w, g)[0]:5.1f}%  {g} games  {time.perf_counter() - t0:.0f}s", flush=True)
 
 
-def load(name: str) -> dict:
-    return json.loads((DIR / f"{slug(name)}.json").read_text())
+def load(name: str, random_bring: bool = False) -> dict:
+    return json.loads((DIR / f"{slug(name)}{'-random' if random_bring else ''}.json").read_text())
+
+
+def is_real(opp_name: str) -> bool:
+    return opp_name.startswith("pkmn-")
+
+
+def subset(d: dict, real: bool | None) -> dict:
+    """d restricted to the 34 real pkmn teams (real=True), the 150 generated ones (False) or all (None)."""
+    if real is None:
+        return d
+    return dict(d, opp={k: v for k, v in d["opp"].items() if is_real(k) == real})
+
+
+def rate(d: dict) -> tuple[float, float, float]:
+    w = sum(v[0] for v in d["opp"].values()); g = sum(v[1] for v in d["opp"].values())
+    return wilson(w, g)
 
 
 def paired(a: dict, b: dict) -> tuple[float, float, int]:
@@ -137,6 +160,94 @@ def table(base: str, ref: str, names: list[str], m_adjust: int | None = None, ou
         out(f"- {n.split('/')[-1]}: " + ", ".join(f"{sp} {b:.0f}/{l:.0f}" + (" **<5%**" if b < 5 else "") for sp, (b, l) in br.items()))
 
 
+def ci(mu, se, k, m=1):
+    q = t_quantile(k - 1, 1 - 0.025 / m)
+    return mu - q * se, mu + q * se
+
+
+def fmt_ci(mu, se, k, m=1):
+    lo, hi = ci(mu, se, k, m)
+    return f"{mu:+.1f} [{lo:+.1f}, {hi:+.1f}]"
+
+
+def welch_gap(d: dict) -> tuple[float, float, float]:
+    """Real-team minus generated-team mean per-opponent win rate (points), Welch 95% CI."""
+    xs = [100 * w / g for k, (w, g) in d["opp"].items() if is_real(k)]
+    ys = [100 * w / g for k, (w, g) in d["opp"].items() if not is_real(k)]
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    vx = sum((x - mx) ** 2 for x in xs) / (len(xs) - 1); vy = sum((y - my) ** 2 for y in ys) / (len(ys) - 1)
+    a, b = vx / len(xs), vy / len(ys)
+    se = math.sqrt(a + b)
+    df = (a + b) ** 2 / (a * a / (len(xs) - 1) + b * b / (len(ys) - 1))
+    q = t_quantile(df)
+    return mx - my, mx - my - q * se, mx - my + q * se
+
+
+def label(lo, hi) -> str:
+    return "beats Takeout" if lo > 0 else "worse than Takeout" if hi < 0 else "level with Takeout"
+
+
+def report(base: str, ref: str, names: list[str], out=print):
+    """Addendum 2: pass rule vs BASE, Takeout bar vs REF (both Bonferroni over 12), generated/real split, bot/random bring."""
+    B, R = load(base), load(ref)
+    fins = [x for x in names if x not in (base, ref)]
+    m = M_FINALISTS
+    out(f"### 1. Held-out, bot's bring (184 opponents x 20 games, shared seeds). Adjusted CIs: Bonferroni over {m}.")
+    out("| team | win % [95% CI] | vs The Last in Line, adjusted CI | passes | vs Takeout, adjusted CI | Takeout bar | worst 5 matchups |")
+    out("|---|---|---|---|---|---|---|")
+    rows = []
+    for n in [base, ref] + fins:
+        d = load(n)
+        p, lo, hi = rate(d)
+        c1 = c2 = "–"; ok = lab = "–"
+        if n != base:
+            mu, se, k = paired(d, B); l1, h1 = ci(mu, se, k, m); c1 = fmt_ci(mu, se, k, m)
+            ok = "**yes**" if l1 > 0 else "no"
+        if n != ref:
+            mu, se, k = paired(d, R); l2, h2 = ci(mu, se, k, m); c2 = fmt_ci(mu, se, k, m)
+            lab = label(l2, h2) if n in fins else "–"
+        ws = "; ".join(f"{o[:14]} {r:.0f}%" for o, r in worst(d))
+        out(f"| {n.split('/')[-1]} | {p:.1f} [{lo:.1f}, {hi:.1f}] | {c1} | {ok} | {c2} | {lab} | {ws} |")
+    out("\n### 2. Generated (150) vs real pkmn (34) opponents. Unadjusted 95% CIs (t, 149 / 33 df); Welch CI for the gap.")
+    out("| team | generated win % | real win % | real − generated [95% CI] | vs LiL gen / real | vs Takeout gen / real | flag |")
+    out("|---|---|---|---|---|---|---|")
+    for n in [base, ref] + fins:
+        d = load(n)
+        g, r = subset(d, False), subset(d, True)
+        pg, lg, hg = rate(g); pr, lr, hr = rate(r)
+        gap, gl, gh = welch_gap(d)
+        cells = []
+        flags = []
+        for other, nm in ((B, base), (R, ref)):
+            if n == nm:
+                cells.append("–"); continue
+            a = fmt_ci(*paired(g, subset(other, False))); b = fmt_ci(*paired(r, subset(other, True)))
+            cells.append(f"{a} / {b}")
+            if nm == ref and n in fins:
+                lo_r, hi_r = ci(*paired(r, subset(other, True)))
+                if hi_r < 0:
+                    flags.append("(a) below Takeout on real")
+        if gh < 0 and n in fins:
+            flags.append("(b) real < generated")
+        out(f"| {n.split('/')[-1]} | {pg:.1f} [{lg:.1f}, {hg:.1f}] | {pr:.1f} [{lr:.1f}, {hr:.1f}] | {gap:+.1f} [{gl:+.1f}, {gh:+.1f}] | "
+            f"{cells[0]} | {cells[1]} | {'; '.join(flags) or ('–' if n not in fins else 'none')} |")
+    out("\n### 3. Bot's bring vs uniform random bring (same opponents and seeds)")
+    out("| team | bot bring % | random bring % | random − bot [95% CI] | brought < 5% by the bot |")
+    out("|---|---|---|---|---|")
+    for n in [base, ref] + fins:
+        d = load(n)
+        try:
+            rd = load(n, random_bring=True)
+        except FileNotFoundError:
+            out(f"| {n.split('/')[-1]} | {rate(d)[0]:.1f} | (not played) | | |"); continue
+        dead = [sp for sp, (b, _) in bring_rates(d).items() if b < 5]
+        out(f"| {n.split('/')[-1]} | {rate(d)[0]:.1f} | {rate(rd)[0]:.1f} | {fmt_ci(*paired(rd, d))} | {', '.join(dead) or '–'} |")
+    out("\n### Bring / lead rates with the bot's bring (% of games)")
+    for n in [base, ref] + fins:
+        br = bring_rates(load(n))
+        out(f"- {n.split('/')[-1]}: " + ", ".join(f"{sp} {b:.0f}/{l:.0f}" + (" **<5%**" if b < 5 else "") for sp, (b, l) in br.items()))
+
+
 def cmd_h2h(games: int, base: str, names: list[str]):
     showdown.ensure_server(); DIR.mkdir(parents=True, exist_ok=True)
     bt = get_team(base)
@@ -155,3 +266,7 @@ if __name__ == "__main__":
         table(sys.argv[2], sys.argv[3], sys.argv[4:])
     elif c == "h2h":
         cmd_h2h(int(sys.argv[2]), sys.argv[3], sys.argv[4:])
+    elif c == "eval-random":
+        cmd_eval(int(sys.argv[2]), sys.argv[3:], random_bring=True)
+    elif c == "report":
+        report(sys.argv[2], sys.argv[3], sys.argv[4:])
