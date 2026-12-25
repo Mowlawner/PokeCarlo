@@ -78,6 +78,7 @@ class RunConfig:
     include_unused: bool = False
     prior_free_rate: float = 0.2
     rb_sets: bool = False                 # dex-only species take their sets from Showdown random-battle sets
+    usage_free: bool = False              # no usage stats at all: every legal forme is a dex candidate (with rb_sets: random-battle sets)
     species_prior: str = "usage"          # "usage" | "even" (every legal species equally likely)
     sane_sets: bool = False               # prior-free draws pick species only; sets keep the sensible priors
     seed: int = 0
@@ -99,7 +100,7 @@ class RunConfig:
         cons = dict(d.get("constraints", {}))
         if "build_around" in cons:
             cons["build_around"] = resolve_build_around(cons["build_around"], team_file)
-        for section, allowed in (("stats", {"month", "cutoff", "format"}), ("pool", {"include_unused", "rb_sets"}),
+        for section, allowed in (("stats", {"month", "cutoff", "format"}), ("pool", {"include_unused", "rb_sets", "usage_free"}),
                                  ("generation", {"seed", "prior_free_rate", "species_prior", "sane_sets"})):
             extra = set(d.get(section, {})) - allowed
             if extra:
@@ -118,7 +119,7 @@ class RunConfig:
         return cls(format=fmt, month=stats.get("month"), cutoff=stats.get("cutoff"),
                    stats_format=stats.get("format"), stats_source=src, constraints=constraints_from_dict(cons),
                    include_unused=bool(pool.get("include_unused", False)), prior_free_rate=rate,
-                   rb_sets=bool(pool.get("rb_sets", False)), species_prior=prior,
+                   rb_sets=bool(pool.get("rb_sets", False)), usage_free=bool(pool.get("usage_free", False)), species_prior=prior,
                    sane_sets=bool(gen.get("sane_sets", False)), seed=int(gen.get("seed", 0)), source=source)
 
     @classmethod

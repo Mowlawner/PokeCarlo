@@ -1,0 +1,16 @@
+# Reg M-D singles (bring 3 of 6, level 50) search with no usage information at all (2026-12-25 study,
+# results/2026-12-25-singles-md-noprior.md). Every legal species is equally likely (species_prior = "even"), and no
+# candidate reads usage stats (usage_free): sets come from Showdown's Champions random-battle sets (rb_sets) with the
+# dex-derived prior as a thin tail; set sanity repairs every new slot. Opponents: --opponent-pool md-usage (the usage-built
+# TRAINING pool; the held-out pool is only read for the end-of-search report).
+format = "singles-md"
+
+[pool]
+usage_free = true
+rb_sets = true
+
+[generation]
+seed = 1225
+prior_free_rate = 1.0
+species_prior = "even"
+sane_sets = true

@@ -494,8 +494,9 @@ class MatchRunner:
             raise InvalidTeamError(f"Illegal in {self.format}: {bad}")
 
     async def play(self, team_a: Team, team_b: Team, n_games: int = 1, timeout: float | None = None, *,
-                   crn: int | None = None, first_game: int = 0) -> MatchResult:
-        """Play n_games. With `crn`, game k of this matchup (k = first_game, first_game + 1, ...) gets a battle PRNG
+                   crn: int | None = None, first_game: int = 0, crn_shared: bool = False) -> MatchResult:
+        """Play n_games. `crn_shared`: the seeds depend on (crn, opponent team, k) only, so different teams of ours face
+        the same opponent with the same battle seeds (cross-team pairing; the dice diverge once the play differs). With `crn`, game k of this matchup (k = first_game, first_game + 1, ...) gets a battle PRNG
         seed and policy seeds derived from (crn, both teams, k) alone, so the same matchup played by two different
         policies sees the same dice (until the decisions differ). Needs `forcewin` for the default group in
         Showdown's config.js (see the README)."""
@@ -512,7 +513,8 @@ class MatchRunner:
                 player.crn = None
                 player.crn_reseed = False
         else:
-            key = f"{crn}|{sorted(map(str, team_a.key()))}|{sorted(map(str, team_b.key()))}"
+            mine = "shared" if crn_shared else sorted(map(str, team_a.key()))
+            key = f"{crn}|{mine}|{sorted(map(str, team_b.key()))}"
             ordinals: dict[str, int] = {}
 
             def seed_for(tag: str) -> int:

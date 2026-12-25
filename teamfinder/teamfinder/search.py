@@ -69,6 +69,7 @@ class SearchConfig:
     archetype_share: float = 0.0      # share of fresh opponents built around a Snow or Trick Room setter
     tech_rate: float = 0.05           # share of mutations drawing a rare move/ability from the full legal M-D learnset
     opponent_pool: str = ""           # "singles": fresh opponents come from the singles pool's select teams, held-out from its held-out third
+    lab_bring_beta: float | None = None  # explicit beta for the lab-like preview (needed in singles; 0 = uniform random bring)
     lab_bring_share: float = 0.5      # share of our games played with the lab-like team preview (bot/labbring.py; opponents keep `policy`).
                                       # 0.5 since 2026-12-14: predicted the real lab better on six teams (results/2026-12-14-bring-robust.md)
     dead_member_rate: float = 0.10    # members our scorer brings in fewer than this share of games are flagged (notes, finalists)
@@ -79,7 +80,8 @@ class SearchConfig:
     def our_policy(self) -> str:
         """Our side's policy: `policy`, plus the lab-like preview in `lab_bring_share` of games."""
         pct = round(100 * self.lab_bring_share)
-        return f"{self.policy}+lab{pct}" if pct > 0 else self.policy
+        beta = "" if self.lab_bring_beta is None else f"b{self.lab_bring_beta:g}"
+        return f"{self.policy}+lab{pct}{beta}" if pct > 0 else self.policy
 
     def games_per_generation(self) -> int:
         n = self.population + self.offspring + self.immigrants
@@ -180,6 +182,9 @@ class PoolStream:
 
 
 def heldout_for(ctx: PolicyContext, sc: "SearchConfig", spec) -> OpponentPool:
+    if sc.opponent_pool == "md-usage":
+        from . import mdusage
+        return OpponentPool(mdusage.load_pool("held_out", with_real=True), sc.heldout_seed)
     if sc.opponent_pool == "singles":
         from . import singlespool
         return OpponentPool(singlespool.load(singlespool.HELD_OUT), sc.heldout_seed)
@@ -187,6 +192,9 @@ def heldout_for(ctx: PolicyContext, sc: "SearchConfig", spec) -> OpponentPool:
 
 
 def stream_for(ctx: PolicyContext, sc: "SearchConfig", seed: int, exclude=frozenset(), archetype_share: float = 0.0):
+    if sc.opponent_pool == "md-usage":
+        from . import mdusage
+        return PoolStream(mdusage.load_pool("train"), seed)
     if sc.opponent_pool == "singles":
         from . import singlespool
         return PoolStream(singlespool.load(singlespool.SELECT), seed)
@@ -262,7 +270,8 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
     ctx = policy_context(spec)
     dex = ctx.dex
     pool = CandidatePool.build(load_usage(spec), dex, cfg.constraints, include_unused=cfg.include_unused,
-                               rank_stats=load_rank_stats(spec, cfg.constraints), rb_sets=cfg.rb_sets)
+                               rank_stats=load_rank_stats(spec, cfg.constraints), rb_sets=cfg.rb_sets,
+                               usage_free=getattr(cfg, "usage_free", False))
     sampler = TeamSampler(pool, prior_free_rate=cfg.prior_free_rate, tech_rate=sc.tech_rate,
                           species_prior=cfg.species_prior, sane_sets=cfg.sane_sets, item_matter_bias=sc.item_matter_bias)
     rng = random.Random(sc.seed)

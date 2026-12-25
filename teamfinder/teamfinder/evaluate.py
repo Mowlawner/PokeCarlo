@@ -166,7 +166,8 @@ class Evaluator:
                  policy: str = "greedy", opponent_policy: str | None = None, games_per_opponent: int = 2,
                  concurrency: int = 10, cache: ResultCache | None = None, seed: int = 0,
                  sheets: str = "open", seconds_per_game: float = 5.0, crn: int | None = None,
-                 announce=None):
+                 announce=None, crn_shared: bool = False):
+        self.crn_shared = crn_shared  # crn seeds from (crn, opponent, k) only: different teams of ours get the same seeds
         self.announce = announce     # callable(room id, our team, their team) for every battle as it starts
         self.crn = crn      # common random numbers: game k of a matchup gets the same dice under every policy
         self.sheets = sheets
@@ -184,7 +185,7 @@ class Evaluator:
         if sheets != "open":
             self.policy_id += f"/{sheets}"
         if crn is not None:
-            self.policy_id += f"/crn{crn}"
+            self.policy_id += f"/crn{crn}" + ("s" if crn_shared else "")
         self._runner: MatchRunner | None = None
 
     async def _get_runner(self) -> MatchRunner:
@@ -214,7 +215,7 @@ class Evaluator:
             if need > 0:
                 t1 = time.perf_counter()
                 m = await runner.play(team, opp, need, timeout=60 + self.seconds_per_game * need,
-                                      crn=self.crn, first_game=w + l + t)
+                                      crn=self.crn, first_game=w + l + t, crn_shared=self.crn_shared)
                 self.cache.add(self.spec.sim_format, self.policy_id, th, oh, m.wins_a, m.wins_b, m.ties)
                 res.new_games += len(m.games)
                 dt = time.perf_counter() - t1

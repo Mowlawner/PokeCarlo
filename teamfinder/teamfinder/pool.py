@@ -228,10 +228,12 @@ class CandidatePool:
     @classmethod
     def build(cls, stats: UsageStats, dex: Dex, constraints: Constraints = NO_CONSTRAINTS,
               include_unused: bool = False, rank_stats: UsageStats | None = None,
-              rb_sets: bool = False) -> "CandidatePool":
+              rb_sets: bool = False, usage_free: bool = False) -> "CandidatePool":
         """include_unused: also add format-legal formes with no usage data (neutral priors, usage 0;
         reachable only through prior-free mutations or constraints).
-        rank_stats: rank species for `exclude_top_n` by these stats instead (e.g. the hybrid Pikalytics M-D source)."""
+        rank_stats: rank species for `exclude_top_n` by these stats instead (e.g. the hybrid Pikalytics M-D source).
+        usage_free: ignore the usage data entirely; every format-legal forme gets a dex candidate (neutral priors, or
+        Showdown's random-battle sets with rb_sets), so nothing about a candidate depends on usage."""
         # species-level usage: a team holds at most one forme of a species, so forme shares add
         species_usage: dict[str, float] = defaultdict(float)
         base_of: dict[str, str] = {}
@@ -253,7 +255,7 @@ class CandidatePool:
 
         kept: dict[str, Candidate] = {}
         dropped: list[tuple[str, str]] = []
-        for rank, u in enumerate(stats.ranked(), 1):
+        for rank, u in enumerate(() if usage_free else stats.ranked(), 1):
             cand, why = _make_candidate(u, stats, dex, constraints, rank, species_rank[base_of[u.name]])
             if cand is None:
                 dropped.append((u.name, why))
@@ -265,7 +267,7 @@ class CandidatePool:
             kept[cand.forme] = cand
 
         seen_formes = {to_id(c.forme) for c in kept.values()} | {to_id(f) for f, _ in dropped}
-        extra = [f for f in dex_formes(dex) if to_id(f) not in seen_formes] if include_unused else []
+        extra = [f for f in dex_formes(dex) if to_id(f) not in seen_formes] if include_unused or usage_free else []
         # mandatory species with no usage data still get a (dex-prior) candidate
         for m in mandatory:
             if not any(MemberInfo.of_candidate(c).matches(m) for c in kept.values()):

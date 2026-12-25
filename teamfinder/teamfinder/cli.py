@@ -169,7 +169,8 @@ def _search_config(a):
                         distinct_finalists=a.distinct_finalists, archetype_share=a.archetype_share,
                         dead_slot_threshold=a.dead_slot_threshold, item_threshold=a.item_threshold, item_focus=a.item_focus, item_matter_bias=a.item_matter_bias,
                         tech_rate=a.tech_rate,
-                        opponent_pool=a.opponent_pool, lab_bring_share=a.lab_bring_share,
+                        opponent_pool=a.opponent_pool, lab_bring_share=a.lab_bring_share, lab_bring_beta=a.lab_bring_beta,
+                        policy=a.policy,
                         dead_member_rate=a.dead_member_rate, dead_member_penalty=a.dead_member_penalty)
 
 
@@ -1337,6 +1338,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--lab-bring-share", type=float, default=0.5,
                    help="share of our games played with the lab-like team preview fitted on real Battle Lab reports "
                         "(bot/labbring.py; default 0.5, which predicted the real lab better; 0 = our own bring only)")
+    p.add_argument("--lab-bring-beta", type=float, default=None,
+                   help="explicit beta for the lab-like preview (singles needs one: 0 = uniform random bring of 3 and lead, "
+                        "so --lab-bring-share 0.5 --lab-bring-beta 0 is the singles blend)")
+    p.add_argument("--policy", default="greedy-mt", help="pilot for both sides in the search (default greedy-mt)")
     p.add_argument("--dead-member-rate", type=float, default=0.10,
                    help="members our scorer brings in fewer than this share of games are flagged (default 0.10)")
     p.add_argument("--dead-member-penalty", type=float, default=0.0,
@@ -1344,7 +1349,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--heldout-opponents", type=int, default=150)
     p.add_argument("--heldout-games", type=int, default=2)
     p.add_argument("--heldout-seed", type=int, default=9001)
-    p.add_argument("--opponent-pool", default="", choices=["", "singles"],
+    p.add_argument("--opponent-pool", default="", choices=["", "singles", "md-usage"],
                    help="singles: opponents are the singles pool's teams (select third in the search, held-out third for the "
                         "held-out evaluation); default: usage-sampled teams")
     p.add_argument("--workers", type=int, default=8)
