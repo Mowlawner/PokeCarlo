@@ -84,3 +84,29 @@ reported with the result.
   `bash scripts/experiments/noprior_islands.sh` (resumable: rerun the same command).
 - Judging afterwards: `scripts/experiments/noprior_judge.py eval 20 <finalist pastes>`, then
   `table "User Singles/The Last in Line" "<Takeout>" <finalists>` and `h2h 200 "User Singles/The Last in Line" <finalists>`.
+
+## Addendum 2 (user's additions, committed while the search runs and before any search result was looked at)
+1. **Second bar: Takeout.** The pass rule vs The Last in Line is unchanged.
+   - Each finalist also gets its paired difference vs Takeout ("Search Singles/Island 2 Top 4 (g6-42)") on the same 184
+     held-out opponents with the same shared seeds.
+   - That difference uses the same method: the per-opponent mean and a t CI with 183 df, Bonferroni-adjusted for 12
+     finalists (two-sided level 0.05/12).
+   - Labels: **beats Takeout** (adjusted CI entirely above 0), **level with Takeout** (adjusted CI includes 0) or **worse
+     than Takeout** (adjusted CI entirely below 0).
+   - Only "beats Takeout" counts as a real upgrade. "Level" teams are listed as alternatives.
+2. **Generated vs real opponents.** Win rates are reported separately for the 150 generated held-out opponents and the 34
+   real pkmn teams, each with a Wilson 95% CI over games. Paired differences vs The Last in Line and vs Takeout are also given
+   per subset, as unadjusted 95% t CIs with 149 and 33 df.
+   - The generated opponents come from the same recipe as the training pool, so a finalist is **flagged** as doing clearly
+     worse on the real teams if either holds:
+     - (a) its paired difference vs Takeout on the 34 real teams has a 95% CI entirely below 0; or
+     - (b) its real-team win rate is lower than its generated-team win rate by a margin whose 95% CI excludes 0. That CI is a
+       Welch two-sample CI over per-opponent win rates, 34 vs 150 opponents.
+   - Flags are reported and don't change the pass rule. The width of the 34-opponent CIs is stated next to them.
+3. **Bot bring vs random bring.**
+   - Every finalist, The Last in Line and Takeout are also played with a uniform random bring of 3 and lead:
+     `search-d1-allystay+lab100b0`. That means the same 184 opponents × 20 games, CRN 1 with shared seeds, and opponents on
+     `search-d1-allystay`.
+   - Both win rates are reported, plus the paired random − bot difference (95% t CI, 183 df), with the members brought
+     under 5% by the bot next to them.
+   - This is information only. The pass rule and both bars use the bot's bring.
