@@ -69,9 +69,11 @@ class BattlePool:
     def _new_runner(self) -> MatchRunner:
         i = self._made
         self._made += 1
-        return MatchRunner(self.spec.sim_format, make_policy(self.policy, self.ctx, self.seed + 2 * i),
-                           make_policy(self.opponent_policy, self.ctx, self.seed + 2 * i + 1),
-                           concurrency=self.concurrency, validate=False)
+        r = MatchRunner(self.spec.sim_format, make_policy(self.policy, self.ctx, self.seed + 2 * i),
+                        make_policy(self.opponent_policy, self.ctx, self.seed + 2 * i + 1),
+                        concurrency=self.concurrency, validate=False)
+        r.keep_battles = False      # only JobResults leave the pool: don't keep every Battle object (memory)
+        return r
 
     async def run(self, jobs: list[Job]) -> list[JobResult]:
         """Teams must already be legal (the generator and OpponentPool guarantee it). A job whose
@@ -97,7 +99,13 @@ class BattlePool:
                         break
                     except Exception as e:      # timeouts, dropped connections: fresh players, retry once
                         log.warning("battle job failed (attempt %d): %r; replacing player pair", attempt + 1, e)
+                        old = self.runners[slot]
                         self.runners[slot] = self._new_runner()
+                        for pl in (old.player_a, old.player_b):     # disconnect the stuck pair (best effort)
+                            try:
+                                await asyncio.wait_for(pl.ps_client.stop_listening(), 5)
+                            except Exception:
+                                pass
                 else:
                     self.failed_jobs += 1
                     out[i] = JobResult(j.tag, 0, 0, 0, 0.0)

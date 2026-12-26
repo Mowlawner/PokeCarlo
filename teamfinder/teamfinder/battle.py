@@ -541,6 +541,11 @@ class MatchRunner:
         self.announce = None      # callable(room id, "user [team id]" a, "user [team id]" b): print a battle's room
         self.names: dict[str, dict] = {}     # username -> {"id", "policy", "members"} for every name this runner used
         self.rename_players = True           # readable per-matchup usernames (names.py)
+        # False: drop finished battles (poke-env Battle objects, ~85 KB each per player) and their tracking entries at the
+        # start of each play(). A long-lived runner that keeps them grows ~170 MB per 1,000 games, which is what made the
+        # 2026-12-25 islands swap and time out late in each island (results/2026-12-26-singles-bot-fixes.md). Callers
+        # that read battles or tracking after play() (exploit check, judge lineups, logged runs) keep the default.
+        self.keep_battles = True
 
     async def _name_players(self, team_a: Team, team_b: Team) -> None:
         """Rename both players for this matchup: `<team tag> <policy> <token+serial>` (names.py)."""
@@ -571,6 +576,8 @@ class MatchRunner:
         seed and policy seeds derived from (crn, both teams, k) alone, so the same matchup played by two different
         policies sees the same dice (until the decisions differ). Needs `forcewin` for the default group in
         Showdown's config.js (see the README)."""
+        if not self.keep_battles:
+            self.drop_finished()
         if self.validate:
             self.check_teams(team_a, team_b)   # an illegal team makes Showdown drop the challenge silently
         for player, team in ((self.player_a, team_a), (self.player_b, team_b)):
@@ -611,6 +618,24 @@ class MatchRunner:
         games = [self._result(tag, b, team_a) for tag, b in self.player_a.battles.items() if tag not in before]
         self._forget(set(self.player_a.battles) - before)
         return MatchResult(team_a, team_b, self.format, games)
+
+    def drop_finished(self) -> int:
+        """Forget every finished battle of both players (Battle objects and per-battle tracking); returns the count."""
+        n = 0
+        for p in (self.player_a, self.player_b):
+            done = [tag for tag, b in p._battles.items() if b.finished]
+            for tag in done:
+                del p._battles[tag]
+                for d in (p.tracking.megas, p.tracking.preview, p.tracking.brought, p.tracking.played, p.tracking.errors,
+                          p.tracking.switched_in, p.tracking.items, p.tracking.matter, p.tracking.recent, p.tracking.seeds,
+                          p.tracking.think):
+                    d.pop(tag, None)
+                p.tracking.seeded.discard(tag)
+                p.tracking.announced.discard(tag)
+                if p.tracking.log is not None:
+                    p.tracking.log.pop(tag, None)
+            n += len(done)
+        return n
 
     def _forget(self, tags) -> None:
         for p in (self.player_a, self.player_b):
