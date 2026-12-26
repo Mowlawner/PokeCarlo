@@ -192,7 +192,8 @@ def _is_float(x: str) -> bool:
         return False
 
 
-CALC_RULE_OPTS = {"nopb": "pb", "noendure": "endure"}     # `~` options that switch a calc rule off for one player
+CALC_RULE_OPTS = {"nopb": "pb", "noendure": "endure",     # `~` options that switch a rule off for one player
+                  "nomegastay": "megastay"}
 BOT_OPTS = {"oldcalc": ("nopb", "noendure")}                # shorthands
 
 

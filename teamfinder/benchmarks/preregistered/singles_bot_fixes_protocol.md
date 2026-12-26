@@ -51,3 +51,27 @@ at f834b54. Nothing here touches `feature/pikapro-trial`. No new search.
   - the 34 real teams separately.
 - These opponents and seeds were already used to select and report the finalists, so the result is a **correction** of
   the 2026-12-25 numbers, not a fresh test.
+
+## Addendum 1 (before any fix 2 validation game)
+- **Fix 1 validation done:** −0.05 [−0.31, +0.21] points over 6,000 pairs (12,000 games, 0 dropped). The Mega Kangaskhan
+  subset is +0.25 [−2.54, +3.05] over 197 pairs. There is no clear harm, so **fix 1 is kept** and is on for both sides
+  in the fix 2 test and the re-judge.
+- **Fix 3 found:** the stalls came from battle-pool runners keeping every finished battle, about 170 MB per 1,000 games
+  per worker (commit 74c3da4). This changes no decision.
+- **Fix 2 diagnosis** (`immunity_diag.py`; I2T1 and I1T3 vs the training pool, 2 games each, both sides diagnosed):
+  - Of 18,160 attacks, 476 went into an immunity in the target's current forme. Ability immunities: 7.
+  - 262 were free choices scored against a believed Mega forme. The SetGuesser samples Gyaradosite, the bot scores
+    Mega Gyarados (Water/Dark), and Earthquake becomes its top move: for example 3.08 vs 1.28 for the best alternative.
+  - 68 were Choice-locked, with switching as the alternative.
+  - 146 were other free choices: 101 picks below the top value (softmax temperature 0.08), and 43 ties where every
+    option scored 0 (the bot expects to faint before acting).
+- **Fix 2 (singles only):**
+  - A foe that has spent a whole turn on the field without Mega Evolving, while its side still could, is taken not to
+    hold its stone. The set guesser re-samples it without the Mega, and it is no longer scored as its Mega forme.
+  - This covers every type or ability change a Mega would bring.
+  - Implementation: `bot/state.py` (`HitCounter.had_full_turn`, `BattleView._stayed_without_mega`, `MEGA_STAY`). Off
+    with `~nomegastay`.
+  - Check on the same diagnostic: Mega-belief attacks into an immunity fall from 262 to 37 (foes on their first turn).
+- **Fix 2 validation:** NEW = `search-d1-allystay`, OLD = `search-d1-allystay~nomegastay`, both with fix 1, run with
+  `bot_ab.py run fix2 ...` (6,000 pairs, seed 0, as for fix 1).
+  - **Default on this branch only if the 95% CI is entirely above 0.** Otherwise `MEGA_STAY` is set to False.
