@@ -39,11 +39,17 @@ the 50 teams of the per-team win rate; a team-resampled CI is reported with it (
 fallbacks, unfinished games and failed jobs are logged and must be zero. **No held-out team is used here.** The 50 teams are in the
 opponent pool B trains on, so this is a training-pool measure and may be optimistic; only the final test is held-out.
 
-### Baseline (our bot's Takeout, same teams, same bot) *(filled in later)*
+### Baseline (our bot's Takeout, same teams, same bot)
 
 Before training, our bot piloting Takeout plays the same 50 `HC` teams, 20 games per direction per team = 2,000 games, same policy
 `search-d1-allystay`, same seat swap. That mean-of-teams rate is the line the hourly curve has to beat. (The net's hourly rate is
 measured with 4 games per direction, so it is noisier than the baseline: compare with the team-resampled CIs.)
+
+**Measured before any pilot training** (bot commit `1fb835f`, seed 777, 8 jobs in parallel, 0 invalid/unfinished/failed jobs):
+our bot's Takeout wins **70.1% [64.2, 75.8]** (mean of 50 teams, team-resampled CI; per-team rates from 25% to 100%, median 72.5%).
+For scale, the 8-hour generalist's Takeout scored 56% (88 of 156 finished games, a check I cut short; not part of the protocol), and the warm
+start scored 61% on the smoke test's 100 games. **The net has to get above about 70% on the hourly check to have caught up with the bot.**
+(`results/data/2026-12-26/pikapro-pilot-baseline.txt`)
 
 ## Final test (final checkpoint only, run once after training stops)
 
@@ -70,6 +76,36 @@ the user's decision, and only a repeat of the held-out test decides success.
 Report the pilot's use of each bring and lead by opponent type (generated, real, our own pool, mirror), with win rates, and the three
 clearest habits that can be copied on the ladder, with example games.
 
-## Smoke test *(filled in later)*
+## Smoke test (done before the hand-over)
 
-10 minutes, one evaluation, one stop and resume. Confirms the learner plays only Takeout and reports games/s.
+10 training minutes in two segments: stopped with the `STOP` file at update 241 (5.1 min), resumed with the same command
+(state, B, optimizers and the past-checkpoint pool restored: 5 entries), finished at update 448. Evaluation every 3 minutes with 1 game per
+direction per team (100 games) instead of 4, so there were 4 evaluations. Results:
+
+- Learner plays only Takeout: `--check-only` over 2,968 episodes: **1 distinct team in the learner seat, equal to Takeout**; 305
+  distinct opponent-seat teams, 6.8% Takeout mirrors. The learner pool also holds exactly one team (asserted at start-up).
+- Speed: **~1,850 games/s** while training (about 22,200 games per 10 updates in ~12 s), ~1,660 games/s including start-up, versus 1,830
+  for the generalist: training two nets cost little. Time split: inference ~61%, learning ~33%, battles ~6%.
+- Hourly check, smoke-sized (n=100): 61%, 59%, 61%, 65% after 3, 6, 9 and 10 minutes (CIs about +-9 points, so these show
+  only that the machinery works, not learning), 0 invalid, unavailable, fallback or unfinished games and 0 failed jobs.
+  A hourly check of 400 games takes about 3 to 5 minutes (100 games took 137 s, mostly process start-up).
+- Training win rate against the opponent side rose from 66% to 75% in 10 minutes (against the live B 64% to 69%, against past B 68% to 82%),
+  which says A beats an opponent that is also learning; it is not held-out evidence.
+
+## Hand-over (the long run is started by the user, in their own terminal, from the repo root)
+
+Start or resume (3 training hours, hourly checks at 60, 120 and 180 minutes; the trainer starts its own Showdown server if none listens
+on :8000 and stops it on exit):
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\teamfinder\scripts\pikapro\run_takeout.ps1
+
+Stop (saves state first; the window then prints `stopped:`): create the file `vendor\pikapro\work\takeout\STOP`, or press Ctrl+C in the
+run window. Resume: run the start command again. When it stops at the cap it writes `final.pt` (the Takeout net, the one the final test uses),
+`final_b.pt` (the opponent net) and `STOPPED.txt`; hourly results are in `vendor\pikapro\work\takeout\evals\eval_NN.json` and the log is
+`vendor\pikapro\work\takeout\train.log`.
+
+## Final-test commands (run by me after the user reports the run has stopped; the bridge script and statistics are already written)
+
+    takeout_eval.py --mode net --checkpoint vendor/pikapro/work/takeout/final.pt --opp-set hold+real --games 6 --out <dir>/net.json
+    takeout_eval.py --mode bot --opp-set hold+real --games 6 --out <dir>/bot.json     (same bot commit, same seed)
+    pilot_stats.py paired <dir>/net.json <dir>/bot.json

@@ -1,0 +1,1 @@
+teamfinder/data/runs/pikapro_pilot/baseline/hc_bot.json: mean of 50 teams 70.1% [64.2, 75.8] | 2000 games (asked 2000) | {'invalid': 0, 'unavailable': 0, 'fallbacks': 0, 'unfinished': 0, 'errors': 2, 'bot_errors': 0, 'failed_jobs': 0}
