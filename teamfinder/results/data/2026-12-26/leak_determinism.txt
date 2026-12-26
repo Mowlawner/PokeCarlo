@@ -1,0 +1,24 @@
+Fixed-seed check of the stray-message fix (scripts/experiments/leak_determinism.py), 2026-12-26.
+240 singles + 240 doubles CRN jobs (every 4th job 5 games, others 1), greedy-mt, in-process BattlePool 6 pairs x 4 concurrent.
+old = before the fix (99e699f), new = with the fix. Runs in order: old1, new1, old2, new2.
+
+singles old1: games 480, failed 0, policy generators left 960, strays seen 0
+singles old2: games 480, failed 0, policy generators left 960, strays seen 0
+singles new1: games 480, failed 0, policy generators left 28, strays seen 0
+singles new2: games 480, failed 0, policy generators left 28, strays seen 0
+  singles old1 vs old2: 1 of 240 jobs differ [(196, [2, 3, 0, 8.2], [3, 2, 0, 8.2])]
+  singles new1 vs new2: 1 of 240 jobs differ [(196, [3, 2, 0, 8.2], [2, 3, 0, 8.2])]
+  singles old1 vs new2: 0 of 240 jobs differ []
+  singles old2 vs new1: 0 of 240 jobs differ []
+  singles old1 vs new1: 1 of 240 jobs differ [(196, [2, 3, 0, 8.2], [3, 2, 0, 8.2])]
+  singles old2 vs new2: 1 of 240 jobs differ [(196, [3, 2, 0, 8.2], [2, 3, 0, 8.2])]
+doubles old1: games 480, failed 0, policy generators left 960, strays seen 0
+doubles old2: games 480, failed 0, policy generators left 960, strays seen 0
+doubles new1: games 480, failed 0, policy generators left 28, strays seen 0
+doubles new2: games 480, failed 0, policy generators left 28, strays seen 0
+  doubles old1 vs old2: 2 of 240 jobs differ [(86, [0, 1, 0, 10.0], [1, 0, 0, 12.0]), (185, [0, 1, 0, 6.0], [0, 1, 0, 7.0])]
+  doubles new1 vs new2: 2 of 240 jobs differ [(86, [1, 0, 0, 12.0], [0, 1, 0, 10.0]), (185, [0, 1, 0, 7.0], [0, 1, 0, 6.0])]
+  doubles old1 vs new2: 0 of 240 jobs differ []
+  doubles old2 vs new1: 0 of 240 jobs differ []
+  doubles old1 vs new1: 2 of 240 jobs differ [(86, [0, 1, 0, 10.0], [1, 0, 0, 12.0]), (185, [0, 1, 0, 6.0], [0, 1, 0, 7.0])]
+  doubles old2 vs new2: 2 of 240 jobs differ [(86, [1, 0, 0, 12.0], [0, 1, 0, 10.0]), (185, [0, 1, 0, 7.0], [0, 1, 0, 6.0])]

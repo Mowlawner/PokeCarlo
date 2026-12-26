@@ -10,7 +10,7 @@ swapped. Off switches: `~nohazards`, `~nobeatup`.
 | default | on − off | rule | outcome |
 | --- | --- | --- | --- |
 | singles hazard terms | ON share − 50% = **−0.25 [−0.56, +0.06]** points, 6000 pairs, 12,000 games | off only if the CI is entirely below 0 | **stays on** (CI includes 0) |
-| Beat Up partner combo (4 teams, descriptive only) | ON share − 50% = **−3.68 [−4.59, −2.78]**; Beat Up teams' win rate on − off **−7.4 [−9.2, −5.6]** | descriptive (fewer than 10 teams) | **CI entirely below 0, so I recommend switching it off** (your call) |
+| Beat Up partner combo (4 teams, descriptive only) | ON share − 50% = **−3.68 [−4.59, −2.78]**; Beat Up teams' win rate on − off **−7.4 [−9.2, −5.6]** | descriptive (fewer than 10 teams) | **switched off by default** (your decision, 2026-12-26); opt-in `~beatup` |
 | `--tech-rate 0.05` | not tested | needs paired full searches | unchanged |
 
 ## 1. Singles hazard terms
@@ -66,9 +66,13 @@ The combo costs the teams that it is meant to help. All four point estimates are
 The Virizion teams lose less, but still lose. There the value function probably overrates the boost against what
 Whimsicott's own turn (Tailwind, Moonblast) is worth. That is also unchecked.
 
-**By the protocol** (descriptive, fewer than 10 teams), I haven't switched the default off. My recommendation is to
-switch the combo off (`beatup_combo = False` by default), or fix the Mega/ability check and re-test. Four teams is a
-small sample, but the effect is large and consistent.
+**By the protocol** (descriptive, fewer than 10 teams), the test alone did not switch the default off. My recommendation
+was to switch it off; four teams is a small sample, but the effect is large and consistent.
+
+**Decision (2026-12-26, after review):** the combo is **off by default** (`GreedyPolicy.beatup_combo = False`) and stays
+available as the opt-in policy option `~beatup` (`~nobeatup` still means off). Reason: the result above, −7.4
+[−9.2, −5.6] on every team that has the combo, with no team better off. The hazard terms stay on. Before switching the
+combo back on, fix the Mega/ability check and re-run this A/B.
 
 ## 3. Not tested: `--tech-rate 0.05`
 
@@ -87,9 +91,35 @@ searches with and without it (same seeds, held-out comparison of the finalists).
 - **Side effect:** each such message re-adds a little per-battle state. Separately, `GreedyPolicy._battle_rngs` (three
   `random.Random` per battle) is never cleaned up. Together they are a plausible cause of the ~4 MB per 1000 games drift
   seen in `2026-12-26-doubles-calc-check.md`.
-- **Suggested fix, not made here:** have `drop_finished` drop the policy's `_battle_rngs` entry, and keep a set of
-  finished tags so stray messages are ignored.
+- **Fixed (2026-12-26, after review):** `drop_finished` now remembers the tags it forgets (the last 4096) and calls the
+  policy's new `end_battle(tag)`, which frees `_battle_rngs`, `preview` and `own_bring` for that battle. Messages for a
+  remembered tag are ignored, so they no longer re-seed the policy or re-create the battle. Test:
+  `tests/test_battle_memory.py::test_late_messages_for_dropped_battles_are_ignored_and_policy_state_freed`.
+- **Fixed seeds unchanged.** `scripts/experiments/leak_determinism.py`: 240 singles + 240 doubles CRN jobs (1- and 5-game,
+  960 games), in-process pool of 6 pairs, played twice on the old code and twice on the fixed code
+  (`results/data/2026-12-26/leak_determinism.txt`). Every job result the fixed code gave, the old code also gave. 3 of
+  480 jobs (singles 196, doubles 86 and 185) flip between the same two outcomes from run to run **in both versions**: a
+  pre-existing source of run-to-run variation that this fix neither causes nor removes. No stray message arrived in
+  these runs, so the ignore path is covered by the unit test, not by these games.
+  Policy generators left after the runs: 960 on the old code, 28 on the fixed code (the last job of each player).
+- **Memory probe after the fix** (`scripts/experiments/mem_probe_doubles.py`, same settings as the doubles calc check:
+  8 × 1000 doubles games, 6 pairs, 4 concurrent; `results/data/2026-12-26/mem_probe_doubles_after_fix.txt`):
+
+  | games | 1000 | 2000 | 3000 | 4000 | 5000 | 6000 | 7000 | 8000 |
+  | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  | RSS before the fix (MB) | 221 | 217 | 230 | 232 | 236 | 241 | 243 | 246 |
+  | RSS after the fix (MB) | 196 | 204 | 145 | 220 | 154 | 229 | 156 | 149 |
+  | stray messages ignored (cumulative) | 6 | 25 | 55 | 95 | 152 | 179 | 200 | 219 |
+
+  - Battles kept stay at 12 and there were 0 failed jobs.
+  - The before-fix series rose steadily, about 4 MB per 1000 games. The after-fix series has no upward trend.
+  - It swings by up to 80 MB between steps because the Mac was under load during steps 4-7 (those steps took 220-410 s
+    instead of about 120 s), and macOS compresses idle pages, so `ps` RSS is noisy here. "No upward trend" is the
+    claim, not a precise slope.
+  - This probe plays without CRN, so the policy generators never grew in it. That leak is shown by the determinism runs
+    above: 960 generators left on the old code, 28 on the fixed code.
+  - Stray messages are frequent: 219 in 8000 games. Before the fix, each of them re-created a battle entry.
 
 ## Tests
 
-Full suite on this branch: 442 passed (440 on master, plus the two switch tests).
+Full suite on this branch: 443 passed (440 on master, plus the two switch tests and the stray-message test).

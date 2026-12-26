@@ -222,7 +222,8 @@ class GreedyPolicy:
         self._redir: dict[tuple[int, str], tuple[float, float, float]] = {}
         self.trace: list[str] | None = None   # set to [] to record decisions (debugging)
         self.hazard_model = True    # singles entry-hazard terms (bot/hazards.py); False = `~nohazards` (A/B tests)
-        self.beatup_combo = True    # Beat Up at a Justified partner (move value + bring/lead combo); False = `~nobeatup`
+        self.beatup_combo = False   # Beat Up at a Justified partner (move value + bring/lead combo): opt-in `~beatup`, off
+                                    # by default since it cost its 4 teams -7.4 [-9.2, -5.6] (results/2026-12-26-defaults-audit.md)
 
     # ---- policy API
     def on_team(self, team: Team) -> None:
@@ -233,6 +234,14 @@ class GreedyPolicy:
     def begin_battle(self, tag: str, seed: int) -> None:
         self._battle_rngs = getattr(self, "_battle_rngs", {})
         self._battle_rngs[tag] = (random.Random(seed), random.Random(seed + 1), random.Random(seed + 2))
+
+    def end_battle(self, tag: str) -> None:
+        """Free this battle's per-battle state (generators, preview info, lab-bring record) once it is over."""
+        getattr(self, "_battle_rngs", {}).pop(tag, None)
+        self.preview.pop(tag, None)
+        own = getattr(self, "own_bring", None)
+        if own:
+            own.pop(tag, None)
 
     def focus(self, tag: str) -> None:
         """Switch the policy's generators to this battle's (decisions are synchronous, so no interleaving)."""

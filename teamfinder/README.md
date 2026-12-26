@@ -550,11 +550,13 @@ These defaults are on without a test showing they help. Each is kept until a tes
 - **`--tech-rate 0.05`** (search): 5% of mutations draw a rare move or ability from the full legal learnset. It changes
   what the search proposes, not how teams are scored, so a fair test needs paired full searches with and without it.
   Not tested yet.
-- **Beat Up partner combo** (doubles bot): Beat Up aimed at a Justified partner is valued by the Attack it gives, and
-  the bring and lead scorers add a combo bonus (`results/2026-12-11-beatup.md` shows that it fires). `~nobeatup` switches
-  it off. On/off A/B (`results/2026-12-26-defaults-audit.md`, 4 teams, descriptive): Beat Up teams' win rate is
-  −7.4 [−9.2, −5.6] points with the combo on vs off. The worst case is −18 with a Mega Absol-Z partner, whose Mega
-  ability is not Justified. Switching it off is recommended but pending a decision.
+- **Beat Up partner combo** (doubles bot): **off by default since 2026-12-26, opt-in with `~beatup`.** When on, Beat
+  Up aimed at a Justified partner is valued by the Attack it gives, and the bring and lead scorers add a combo bonus
+  (`results/2026-12-11-beatup.md` shows that it fires). Reason for switching it off: in the on/off A/B
+  (`results/2026-12-26-defaults-audit.md`, the only 4 such teams, so descriptive) the Beat Up teams' win rate was
+  −7.4 [−9.2, −5.6] points with the combo on vs off, with all four point estimates negative. The worst case is −18 with a
+  Mega Absol-Z partner, whose Mega ability is not Justified. Re-test before switching it back on (fix the Mega/ability
+  check first).
 - **Singles hazard terms** (`bot/hazards.py`): setter and remover values, entry cost in switch decisions, and a hazard
   weight in the lead scorer. `~nohazards` switches them off. On/off A/B (`results/2026-12-26-defaults-audit.md`):
   −0.25 [−0.56, +0.06] points over 6000 singles pairs. That isn't harm by the rule, so they stay on, but there's no sign
