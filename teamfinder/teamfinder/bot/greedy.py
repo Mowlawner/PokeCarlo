@@ -20,7 +20,7 @@ from __future__ import annotations
 import itertools
 import math
 import random
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from poke_env.battle import AbstractBattle, DoubleBattle
 from poke_env.player import BattleOrder, DefaultBattleOrder, DoubleBattleOrder, PassBattleOrder, SingleBattleOrder
@@ -221,6 +221,8 @@ class GreedyPolicy:
         self._no_attack: dict[int, bool] = {}
         self._redir: dict[tuple[int, str], tuple[float, float, float]] = {}
         self.trace: list[str] | None = None   # set to [] to record decisions (debugging)
+        self.hazard_model = True    # singles entry-hazard terms (bot/hazards.py); False = `~nohazards` (A/B tests)
+        self.beatup_combo = True    # Beat Up at a Justified partner (move value + bring/lead combo); False = `~nobeatup`
 
     # ---- policy API
     def on_team(self, team: Team) -> None:
@@ -320,7 +322,7 @@ class GreedyPolicy:
         support = [self._preview_support(v, ko_mode) for v in my_views]
         rv_w = self._revenge_weight()
         rk, threat_w = self._revenge_tables(view, my_views, foe_views, dfn) if rv_w > 0 else (None, None)
-        hazard_setters = [set(v.moves) & set(hazards.SETTERS) for v in my_views]
+        hazard_setters = [set(v.moves) & set(hazards.SETTERS) if self.hazard_model else set() for v in my_views]
         weather_of = [self._weather_roles(v) for v in my_views]
 
         def parts(sub: tuple[int, ...]) -> dict[str, float]:
@@ -351,6 +353,8 @@ class GreedyPolicy:
 
         pressure = lead_mod.foe_pressure(self.dex, foe_views)
         tr = [lead_mod.traits(self.dex, v) for v in my_views]
+        if not self.beatup_combo:
+            tr = [replace(t, beatup=False) for t in tr]
         offavg = [sum(off[i]) / m for i in range(n)]
         dfnavg = [sum(dfn[i]) / m for i in range(n)]
         bring = min(bring, n)
@@ -400,7 +404,8 @@ class GreedyPolicy:
         else:
             if self.lead_aware and m:
                 lw = [1.0 + pressure.lead_p[j] for j in range(m)]       # foes that start the game (Fake Out, setup, hazards) lead more often
-                lw = [x + 0.6 * bool({"stealthrock", "spikes", "toxicspikes", "stickyweb"} & set(foe_views[j].moves)) for j, x in enumerate(lw)]
+                if self.hazard_model:
+                    lw = [x + 0.6 * bool({"stealthrock", "spikes", "toxicspikes", "stickyweb"} & set(foe_views[j].moves)) for j, x in enumerate(lw)]
                 z = sum(lw)
 
                 def lead_value(one: tuple[int], brought: tuple[int, ...] | None = None) -> float:
@@ -931,7 +936,7 @@ class GreedyPolicy:
                                             weights, battle)
             if mc.ability == "contrary":
                 o.sim_dup += self_drop_value(me, data, act)   # the search applies a Contrary user's stat change itself
-            if move == "beatup" and ally_targeted and ally is not None:
+            if move == "beatup" and ally_targeted and ally is not None and self.beatup_combo:
                 o.misc += self._beatup_ally_value(view, i, ally, weights, act)
                 o.beatup_ally = ally.calc.ability == "justified"
         else:
@@ -1039,7 +1044,7 @@ class GreedyPolicy:
         me = view.me[i]
         v = 0.0
         mid = data["id"]
-        if mid in hazards.REMOVERS and not self.dex.format.doubles:      # Rapid Spin / Mortal Spin clear our side's hazards
+        if mid in hazards.REMOVERS and not self.dex.format.doubles and self.hazard_model:   # Rapid Spin / Mortal Spin clear our side's hazards
             v += hazards.removal_value(self.dex, view, self.dex.format.picked_team_size) * act
         if mid == "fakeout":
             if not me.poke.first_turn:
@@ -1082,8 +1087,12 @@ class GreedyPolicy:
             return self._perish_song_value(view, i, mega)
         if not self.dex.format.doubles:
             if mid in hazards.SETTERS:
+                if not self.hazard_model:
+                    return 0.0
                 return hazards.setter_value(view, mid, self.dex.format.picked_team_size) * (1 - danger)
             if mid in hazards.REMOVERS:
+                if not self.hazard_model:
+                    return 0.0
                 return hazards.removal_value(self.dex, view, self.dex.format.picked_team_size) * (1 - danger)
         if mid == "wideguard":
             spread_threat = sum(t[0] for (j, ii), t in threats.items() if t[3])
@@ -1353,7 +1362,7 @@ class GreedyPolicy:
         off_new = max((self._best_frac(view, cand, f, mega=False, foe_mega=bool(f.mega_calc)) for f in foes),
                       default=0.0)
         in_new = sum(self._best_frac(view, f, cand, mega=bool(f.mega_calc), foe_mega=False) for f in foes) / max(len(foes), 1)
-        hz = 0.0 if self.dex.format.doubles else hazards.entry_cost(self.dex, view, cand, True)
+        hz = 0.0 if self.dex.format.doubles or not self.hazard_model else hazards.entry_cost(self.dex, view, cand, True)
         if forced:
             return off_new - 0.8 * in_new + 0.1 * (cand.spe > max((f.spe for f in foes), default=0)) - hz
         cur = view.me[i]

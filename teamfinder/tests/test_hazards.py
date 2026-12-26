@@ -93,3 +93,17 @@ def test_switch_value_pays_the_rocks(ctx):
     th2 = p._threats(rocks)
     b = p._switch_value(rocks, th2, p._target_probs(rocks, th2), 0, rocks.my_bench[0].poke)
     assert a - b == pytest.approx(0.5, abs=0.01)
+
+
+def test_nohazards_option_drops_the_entry_cost(ctx):
+    """`~nohazards` (A/B switch, 2026-12-26): the switch-in no longer pays the rocks."""
+    from teamfinder.battle import make_policy
+    p = make_policy("greedy~nohazards", ctx, seed=0)
+    assert p.hazard_model is False and make_policy("greedy", ctx, seed=0).hazard_model is True
+    p.temperature = 0
+    clean = view_with(ctx, bench_texts=(CHARIZARD,))
+    rocks = view_with(ctx, mine=(SideCondition.STEALTH_ROCK,), bench_texts=(CHARIZARD,))
+    th, th2 = p._threats(clean), p._threats(rocks)
+    a = p._switch_value(clean, th, p._target_probs(clean, th), 0, clean.my_bench[0].poke)
+    b = p._switch_value(rocks, th2, p._target_probs(rocks, th2), 0, rocks.my_bench[0].poke)
+    assert a == pytest.approx(b)

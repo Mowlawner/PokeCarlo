@@ -200,7 +200,8 @@ BOT_OPTS = {"oldcalc": ("nopb", "noendure")}                # shorthands
 
 def make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Policy:
     """`<policy>~<opt>~...`: per-player options (`~nopb`, `~noendure`, `~oldcalc` = both: the calc rules before
-    2026-12-26; `~megastay` / `~nomegastay`: fix 2 on / off), applied around each of this player's decisions."""
+    2026-12-26; `~megastay` / `~nomegastay`: fix 2 on / off), applied around each of this player's decisions.
+    `~nohazards` / `~nobeatup` switch the singles hazard terms / the Beat Up partner combo off (A/B tests)."""
     base, *opts = name.split("~")
     if opts:
         flat = [o2 for o in opts for o2 in BOT_OPTS.get(o, (o,))]
@@ -219,6 +220,19 @@ def make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Polic
 
 
 BEHAVIOUR_OPTS: dict = {}       # option -> function(policy) that changes its play (filled by bot modules)
+
+
+def _set_attr(attr: str, value):
+    def apply(policy):
+        target = getattr(policy, "inner", policy)          # +lab wrappers delegate to the wrapped policy
+        setattr(target, attr, value)
+        if target is not policy:
+            setattr(policy, attr, value)
+    return apply
+
+
+BEHAVIOUR_OPTS["nohazards"] = _set_attr("hazard_model", False)     # singles entry-hazard terms off (A/B, 2026-12-26)
+BEHAVIOUR_OPTS["nobeatup"] = _set_attr("beatup_combo", False)      # Beat Up partner combo off (A/B, 2026-12-26)
 
 
 def _make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Policy:

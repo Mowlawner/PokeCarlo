@@ -544,6 +544,22 @@ rank flips with the suspect cells as unreliable.
 reported: `uninvested-attack` (a set with 2+ attacks on a stat that has 0 points and no raising nature, e.g. Impish Kommo-o
 with X-Scissor / Double-Edge).
 
+### Defaults without a gain test
+
+These defaults are on without a test showing they help. Each is kept until a test shows harm (95% CI entirely below 0):
+- **`--tech-rate 0.05`** (search): 5% of mutations draw a rare move or ability from the full legal learnset. It changes
+  what the search proposes, not how teams are scored, so a fair test needs paired full searches with and without it.
+  Not tested yet.
+- **Beat Up partner combo** (doubles bot): Beat Up aimed at a Justified partner is valued by the Attack it gives, and
+  the bring and lead scorers add a combo bonus (`results/2026-12-11-beatup.md` shows that it fires). `~nobeatup` switches
+  it off. On/off A/B: `results/2026-12-26-defaults-audit.md`.
+- **Singles hazard terms** (`bot/hazards.py`): setter and remover values, entry cost in switch decisions, and a hazard
+  weight in the lead scorer. `~nohazards` switches them off. On/off A/B: `results/2026-12-26-defaults-audit.md`. The
+  audited `full` model on the unmerged `feature/singles-hazards` branch is not on master.
+- **`greedy-mt` as the search pilot** (`SearchConfig.policy`): ally-stay pricing plus timed Mega, adopted on "no worse
+  within noise" (`results/2026-12-10-allystay.md`, `results/2026-12-11-mega-timing.md`: +0.7 points mean, ±2.7 per team),
+  not on a pre-registered gain test.
+
 ## Sharded, resumable benchmark runs
 
 Long benchmark jobs (robust re-checks, matrices) are split into shards with `python -m teamfinder shard plan|run|merge`

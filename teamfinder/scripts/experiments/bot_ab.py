@@ -15,6 +15,10 @@ new bot's win rate minus 50%) with a t CI over pairs.
 same generator as the doubles search's training stream (never the held-out seed 9001). Saved to
 data/runs/bot_ab/doubles_train_pool.json on first use so every run reads the same teams.
 
+--beatup (2026-12-26 defaults audit, benchmarks/preregistered/defaults_audit_protocol.md): doubles, X = every team with
+Beat Up plus a Justified partner (my_teams.txt and the pkmn M-C pool, played under M-D rules), Y = the doubles training
+pool. All X x Y pairs (PAIRS is ignored), GAMES games per pair (different seeds per game index).
+
 Workers 2, nice 19 (run the script under nice). Policies: battle.make_policy names, e.g.
   fix 1: NEW = search-d1-allystay, OLD = search-d1-allystay~oldcalc
 """
@@ -67,15 +71,53 @@ def load_teams(doubles: bool) -> list:
     return doubles_pool() if doubles else mdusage.load_pool("train")
 
 
-def run(name: str, new: str, old: str, n_pairs: int, seed: int = 0, doubles: bool = False):
+def has_beatup_combo(t) -> bool:
+    bu = [s for s in t.sets if "beatup" in {to_id(m) for m in s.moves}]
+    ju = [s for s in t.sets if to_id(s.ability or "") == "justified"]
+    return any(j is not b for j in ju for b in bu)
+
+
+def beatup_teams() -> list:
+    """Every team with Beat Up and a Justified partner: my_teams.txt plus the pkmn M-C pool, as M-D teams."""
+    from dataclasses import replace
+    from teamfinder import pkmnteams
+    from teamfinder.teams import TeamFile
+    spec = get_format("doubles-md")
+    out = [t for t in TeamFile.load("my_teams.txt").teams if has_beatup_combo(t)]
+    out += [t for _, _, t in pkmnteams.held_out("doubles-mc") if has_beatup_combo(t)]
+    return [replace(t, format=spec.sim_format) for t in out]
+
+
+def teams_for(state: dict) -> list:
+    if state.get("mode") == "beatup":
+        return beatup_teams() + doubles_pool()
+    return load_teams(state.get("doubles", False))
+
+
+def beatup_pairs(n_x: int, n_y: int) -> list[tuple[int, int]]:
+    return [(x, n_x + y) for x in range(n_x) for y in range(n_y)]
+
+
+def run(name: str, new: str, old: str, n_pairs: int, seed: int = 0, doubles: bool = False, mode: str = "",
+        games: int = 1):
     showdown.ensure_server(); DIR.mkdir(parents=True, exist_ok=True)
     out = DIR / f"{name}.json"
+    doubles = doubles or mode == "beatup"
     state = json.loads(out.read_text()) if out.exists() else {"new": new, "old": old, "pairs": n_pairs, "seed": seed,
-                                                                "doubles": doubles, "results": {}}
-    assert (state["new"], state["old"], state["pairs"], state["seed"], state.get("doubles", False)) == \
-        (new, old, n_pairs, seed, doubles), "different run in this file"
-    teams = load_teams(doubles)
-    pairs = pairs_for(n_pairs, seed)
+                                                                "doubles": doubles, "mode": mode, "games": games,
+                                                                "results": {}}
+    assert (state["new"], state["old"], state["pairs"], state["seed"], state.get("doubles", False),
+            state.get("mode", ""), state.get("games", 1)) == (new, old, n_pairs, seed, doubles, mode, games), \
+        "different run in this file"
+    teams = teams_for(state)
+    if mode == "beatup":
+        n_x = len(beatup_teams())
+        pairs = beatup_pairs(n_x, len(teams) - n_x)
+        n_pairs = len(pairs)
+        print(f"{name}: {n_x} Beat Up + Justified teams x {len(teams) - n_x} opponents = {n_pairs} pairs x {games} games",
+              flush=True)
+    else:
+        pairs = pairs_for(n_pairs, seed)
     spec = get_format("doubles-md" if doubles else "singles-md")
     t0 = time.perf_counter()
     # one pool per orientation (2 worker processes at a time), all chunks through it; each chunk is saved
@@ -86,7 +128,7 @@ def run(name: str, new: str, old: str, n_pairs: int, seed: int = 0, doubles: boo
         with ProcessBattlePool(spec, workers=2, pairs=6, policy=pa, opponent_policy=pb, seed=seed) as bp:
             for start in todo:
                 chunk = pairs[start:start + CHUNK]
-                jobs = [Job(teams[x], teams[y], 1, tag=i, crn=CRN + seed) for i, (x, y) in enumerate(chunk)]
+                jobs = [Job(teams[x], teams[y], games, tag=i, crn=CRN + seed) for i, (x, y) in enumerate(chunk)]
                 r = bp.run(jobs)
                 state["results"][f"{run_i}:{start}"] = [[x, y, [z.wins, z.losses, z.ties]] for (x, y), z in zip(chunk, r)]
                 out.write_text(json.dumps(state))
@@ -135,7 +177,7 @@ def summary(ds: list[float]) -> tuple[float, float, float, int]:
 
 def report(name: str, subset: str | None = None):
     state = json.loads((DIR / f"{name}.json").read_text())
-    teams = load_teams(state.get("doubles", False))
+    teams = teams_for(state)
     keep = None
     if subset == "kanga":
         has = {i for i, t in enumerate(teams) if any(to_id(s.species) == "kangaskhan" and to_id(s.item or "") == "kangaskhanite"
@@ -146,14 +188,27 @@ def report(name: str, subset: str | None = None):
     print(f"{name}{' [' + subset + ']' if subset else ''}: NEW {state['new']} vs OLD {state['old']}: "
           f"new win rate - 50% = {m:+.2f} [{lo:+.2f}, {hi:+.2f}] points over {n} pairs ({2 * n} games); "
           f"pairs dropped for a failed job: {dropped}")
+    g = state.get("games", 1)
+    if g > 1:
+        print(f"  ({g} games per pair: {2 * n * g} games in all)")
+    if state.get("mode") == "beatup":       # per Beat Up team: its win rate with the combo on minus off (= 2 x the share)
+        for x in sorted({r[0] for r in _rows(state)}):
+            d = [2 * v for v in scores(state, lambda xx, yy, x=x: xx == x)]
+            mx, lx, hx, nx = summary(d)
+            print(f"  {teams[x].name[:60]:60} on - off {mx:+.2f} [{lx:+.2f}, {hx:+.2f}] over {nx} opponents")
+        mm, ll, hh, _ = summary([2 * v for v in scores(state)])
+        print(f"  all Beat Up teams: on - off {mm:+.2f} [{ll:+.2f}, {hh:+.2f}]")
     return m, lo, hi, n
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "run":
         dbl = "--doubles" in sys.argv
-        a = [x for x in sys.argv if x != "--doubles"]
-        run(a[2], a[3], a[4], int(a[5]), int(a[6]) if len(a) > 6 else 0, doubles=dbl)
+        mode = "beatup" if "--beatup" in sys.argv else ""
+        g = int(sys.argv[sys.argv.index("--games") + 1]) if "--games" in sys.argv else 1
+        a = [x for i, x in enumerate(sys.argv) if x not in ("--doubles", "--beatup", "--games")
+             and not (i > 0 and sys.argv[i - 1] == "--games")]
+        run(a[2], a[3], a[4], int(a[5]), int(a[6]) if len(a) > 6 else 0, doubles=dbl, mode=mode, games=g)
     else:
         sub = sys.argv[sys.argv.index("--subset") + 1] if "--subset" in sys.argv else None
         report(sys.argv[2], sub)
