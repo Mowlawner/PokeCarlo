@@ -1,0 +1,10 @@
+Choice holder always brought; singles M-D pool 34 x 50, CRN 1; opponents search-d1-allystay (model off).
+Wilson 95% CI; on - off paired by seed, CI clustered by opponent (t, df 33).
+  Takeout (b)  off  61.1 [58.8, 63.4]  on  61.8 [59.4, 64.0]  on-off  +0.6 [-0.8, +2.1]   holder brought 1700/1700, leads 1700/1700; lineups off==on: True; top: quaquaval charizard mimikyu 1700
+  I1T1         off  64.6 [62.3, 66.8]  on  65.6 [63.4, 67.9]  on-off  +1.1 [+0.3, +1.8]   holder brought 1700/1700, leads 10/1700; lineups off==on: True; top: mimikyu staraptor garchomp 686, garchomp sneasler staraptor 467, sneasler staraptor garchomp 252
+  I1T5         off  80.8 [78.8, 82.6]  on  82.1 [80.2, 83.9]  on-off  +1.4 [+0.3, +2.4]   holder brought 1700/1700, leads 107/1700; lineups off==on: True; top: mimikyu metagross garchomp 1376, garchomp metagross mimikyu 81, feraligatr metagross garchomp 68
+  I2T1         off  81.5 [79.6, 83.2]  on  81.8 [79.9, 83.5]  on-off  +0.3 [-0.4, +1.0]   holder brought 1700/1700, leads 61/1700; lineups off==on: True; top: mimikyu dragonite basculegion 1404, dragonite taurospaldeaaqua basculegion 107, dragonite basculegion kangaskhan 69
+  I2T3         off  76.2 [74.1, 78.1]  on  76.6 [74.6, 78.6]  on-off  +0.5 [-0.6, +1.6]   holder brought 1700/1700, leads 3/1700; lineups off==on: True; top: mimikyu garchomp basculegion 1676, mimikyu ninetalesalola basculegion 11, garchomp mimikyu basculegion 10
+  pooled (5 arms) on-off  +0.8 [+0.3, +1.2] -> pass (lower bound > 0)
+  arms with a significant drop: none -> pass
+  => choice_lock becomes the singles default

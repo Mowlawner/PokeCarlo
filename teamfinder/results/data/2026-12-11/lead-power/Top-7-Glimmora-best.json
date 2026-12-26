@@ -1,0 +1,14 @@
+{
+ "0": "Dragonite,Garchomp|Glimmora,Incineroar",
+ "1": "Rillaboom,Dragonite|Glimmora,Garchomp",
+ "2": "Dragonite,Incineroar|Glimmora,Garchomp",
+ "3": "Rillaboom,Dragonite|Glimmora,Mudsdale",
+ "4": "Glimmora,Rillaboom|Dragonite,Garchomp",
+ "5": "Dragonite,Garchomp|Glimmora,Rillaboom",
+ "6": "Mudsdale,Dragonite|Glimmora,Garchomp",
+ "7": "Dragonite,Incineroar|Glimmora,Garchomp",
+ "8": "Glimmora,Dragonite|Rillaboom,Incineroar",
+ "9": "Mudsdale,Garchomp|Glimmora,Dragonite",
+ "10": "Rillaboom,Dragonite|Garchomp,Incineroar",
+ "11": "Rillaboom,Incineroar|Glimmora,Garchomp"
+}

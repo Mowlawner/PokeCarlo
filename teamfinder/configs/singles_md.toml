@@ -1,0 +1,8 @@
+# Champions BSS Reg M-D singles (bring 3 of 6, level 50). Use with --opponent-pool singles: the search plays the select
+# two thirds of benchmarks/singles_pool.json (synthetic archetypes + community teams) and the held-out third is only
+# used for the final evaluation. Set sanity is on (the sampler default); species with no usage data stay out.
+format = "singles-md"
+
+[generation]
+seed = 51
+prior_free_rate = 0.2

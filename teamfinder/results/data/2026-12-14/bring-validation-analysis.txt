@@ -1,0 +1,42 @@
+
+== lab (12 x 60), strong opponents, CRN 1
+  team        real        current mechanics only PRIMARY blend  blend w=0.5 -             w=1  dead members (own arm)
+  dec11       66.9           63.3           65.0           59.7           56.7           54.3  mamoswine
+  top1        30.9           48.9           54.0           47.8           41.8           41.5  audino, zoroarkhisui
+  anti25      45.3           69.3           68.2           56.2           53.2           44.3  kommoo
+  glimmora    61.0           67.6           67.4           61.3           61.3           55.3  -
+  1b          44.3           76.9           78.5           68.3           62.3           58.2  slowbrogalar, serperior
+  island4     44.6           60.8           61.1           57.7           57.7           54.3  -
+  current (old code, own bring)              MAE  16.8  bias +15.7  spearman +0.20 | 4 out-of-sample: MAE  17.6 spearman +0.40 | |error| below current for 0/6
+  mechanics only (new code, own bring)       MAE  17.5  bias +16.9  spearman +0.20 | 4 out-of-sample: MAE  18.9 spearman +0.40 | |error| below current for 3/6
+  PRIMARY blend w=0.5                        MAE  12.1  bias  +9.7  spearman +0.31 | 4 out-of-sample: MAE  15.3 spearman +0.40 | |error| below current for 5/6
+  blend w=0.5 - 3/dead member                MAE  10.1  bias  +6.7  spearman +0.14 | 4 out-of-sample: MAE  13.1 spearman +0.20 | |error| below current for 5/6
+  w=1 (lab-like bring only)                  MAE   8.9  bias  +2.5  spearman +0.23 | 4 out-of-sample: MAE  11.7 spearman +0.32 | |error| below current for 5/6
+  per-matchup MAE over cells with real values (Dec 11: 5 cells, others 12):
+    current           26.8 over 65 cells
+    mechanics only    27.0 over 65 cells
+    PRIMARY blend     20.7 over 65 cells
+    w=1               17.1 over 65 cells
+  mechanics effect per team (new - old code, own bring), paired over the 12 lab opponents:
+    dec11       +1.7 [-2.5, +5.8]
+    top1        +5.1 [+0.2, +10.1]
+    anti25      -1.1 [-3.3, +1.1]
+    glimmora    -0.3 [-0.8, +0.3]
+    1b          +1.5 [-4.2, +7.2]
+    island4     +0.3 [-0.3, +0.8]
+
+== pkmn-mc (180 x 4), strong opponents, CRN 1
+  team        real        current mechanics only PRIMARY blend  blend w=0.5 -             w=1  dead members (own arm)
+  dec11       66.9           62.2           63.9           59.7           56.7           55.6  mamoswine
+  top1        30.9           56.0           56.4           48.5           42.5           40.7  audino, zoroarkhisui
+  anti25      45.3           59.6           59.6           51.1           48.1           42.6  kommoo
+  glimmora    61.0           65.4           64.6           60.8           60.8           56.9  -
+  1b          44.3           71.7           75.3           65.8           62.8           56.4  slowbrogalar
+  island4     44.6           64.4           64.2           57.3           57.3           50.4  -
+  current (old code, own bring)              MAE  15.9  bias +14.4  spearman +0.14 | 4 out-of-sample: MAE  19.2 spearman +0.20 | |error| below current for 0/6
+  mechanics only (new code, own bring)       MAE  16.2  bias +15.1  spearman +0.14 | 4 out-of-sample: MAE  19.8 spearman +0.20 | |error| below current for 3/6
+  PRIMARY blend w=0.5                        MAE  10.8  bias  +8.4  spearman +0.31 | 4 out-of-sample: MAE  14.8 spearman +0.40 | |error| below current for 5/6
+  blend w=0.5 - 3/dead member                MAE   9.3  bias  +5.9  spearman +0.14 | 4 out-of-sample: MAE  13.3 spearman +0.20 | |error| below current for 5/6
+  w=1 (lab-like bring only)                  MAE   7.6  bias  +1.6  spearman +0.49 | 4 out-of-sample: MAE   9.8 spearman +0.40 | |error| below current for 5/6
+
+== decision rule: (1) lab MAE -3 and 5/6 teams better: True; (2) pkmn MAE no worse: True; (3) out-of-sample lab MAE lower: True -> change search defaults: True

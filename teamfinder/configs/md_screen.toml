@@ -1,0 +1,7 @@
+# Broad screen on the whole Reg M-D pool (no type or usage constraints), greedy as both pilots. The finalists are
+# re-checked with the robust score (see results/2026-12-10-md-screen.md).
+format = "doubles-md"
+
+[generation]
+seed = 11
+prior_free_rate = 0.25

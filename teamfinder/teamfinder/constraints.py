@@ -62,6 +62,7 @@ class MemberInfo:
 @dataclass(frozen=True)
 class Constraints:
     exclude_top_n: int = 0                       # drop the N most-used species (candidates only)
+    exclude_rank: str = "smogon"                 # which usage ranks them: "smogon" (the stats source) | "pikalytics"
     allowed_types: frozenset[str] = frozenset()  # empty = any type
     type_forme: str = "base"                     # which forme the type check looks at
     type_match: str = "any"                      # any: >=1 allowed type; all: only allowed types
@@ -80,6 +81,8 @@ class Constraints:
             raise ConstraintError(f"type_forme must be one of {TYPE_FORMES}")
         if self.type_match not in TYPE_MATCHES:
             raise ConstraintError(f"type_match must be one of {TYPE_MATCHES}")
+        if self.exclude_rank not in ("smogon", "pikalytics"):
+            raise ConstraintError("exclude_rank must be 'smogon' or 'pikalytics'")
         if self.exclude_top_n < 0 or self.min_megas < 0:
             raise ConstraintError("exclude_top_n and min_megas must be >= 0")
         if self.min_megas > 6:
@@ -101,6 +104,7 @@ class Constraints:
                  else self.allowed_types or other.allowed_types)
         return Constraints(
             exclude_top_n=max(self.exclude_top_n, other.exclude_top_n), allowed_types=types,
+            exclude_rank="pikalytics" if "pikalytics" in (self.exclude_rank, other.exclude_rank) else "smogon",
             type_forme=other.type_forme if other.allowed_types else self.type_forme,
             type_match=other.type_match if other.allowed_types else self.type_match,
             build_around=self.build_around + other.build_around,

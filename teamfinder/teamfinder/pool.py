@@ -121,8 +121,10 @@ GENERIC_ITEMS = ("Sitrus Berry", "Focus Sash", "Life Orb", "Leftovers", "Choice 
 PROTECT_LIKE = {"protect", "detect", "spikyshield", "kingsshield", "banefulbunker", "silktrap", "burningbulwark"}
 
 
-def dex_candidate(dex: Dex, forme_name: str, cons: Constraints = NO_CONSTRAINTS) -> Candidate | None:
-    """A candidate for a format-legal forme with no usage data: neutral, structured priors."""
+def dex_candidate(dex: Dex, forme_name: str, cons: Constraints = NO_CONSTRAINTS, rb: bool = False) -> Candidate | None:
+    """A candidate for a format-legal forme with no usage data: neutral, structured priors. rb=True takes moves, abilities
+    and items from Showdown's Champions random-battle sets where the species has one (see rbsets.py); the stat-based
+    prior stays as a thin tail so mutations can still explore."""
     sp = dex.species.get(to_id(forme_name))
     if sp is None or sp["banned"]:
         return None
@@ -172,6 +174,28 @@ def dex_candidate(dex: Dex, forme_name: str, cons: Constraints = NO_CONSTRAINTS)
     scale = 0.9 / top if top else 1.0
     moves = {m: (min(0.9, w) if m in status else min(0.9, w * scale)) for m, w in raw.items()}
     moves = {m: p for m, p in sorted(moves.items(), key=lambda kv: -kv[1]) if p > 0.01}
+    rbp = None
+    if rb:
+        from . import rbsets
+        rbp = rbsets.prior(to_id(sp["name"]), to_id(team_sp["name"]), dex.format.doubles)
+    if rbp:
+        legal = {to_id(m): dex.moves[to_id(m)]["name"] for m in dex.learnset(team_sp["name"]) if to_id(m) in dex.moves
+                 and not dex.moves[to_id(m)]["banned"] and to_id(m) not in banned_moves}
+        tail = {m: p * 0.15 for m, p in moves.items()}
+        top = {legal[to_id(m)]: w for m, w in rbp["moves"].items() if to_id(m) in legal}
+        moves = {m: max(top.get(m, 0.0), tail.get(m, 0.0)) for m in set(top) | set(tail)}
+        moves = {m: p for m, p in sorted(moves.items(), key=lambda kv: -kv[1]) if p > 0.01}
+        ab = {a: w for a, w in rbp["abilities"].items() if a in team_sp["abilities"]}
+        if ab:
+            abilities = _renorm(ab)
+        if not stone:
+            it = {i: w for i, w in rbp["items"].items() if not dex.item_banned(i) and to_id(i) not in banned_items}
+            if it:
+                items = _renorm(it)
+        dmg = [m for m in top if dex.moves[to_id(m)]["category"] != "Status"]
+        phys = sum(dex.moves[to_id(m)]["category"] == "Physical" for m in dmg)
+        if dmg:
+            physical = phys * 2 >= len(dmg)
     atk_nat = "Adamant" if physical else "Modest"
     spe_nat = "Jolly" if physical else "Timid"
     off = (0, 32, 0, 0, 0, 32) if physical else (0, 0, 0, 32, 0, 32)
@@ -203,9 +227,13 @@ class CandidatePool:
 
     @classmethod
     def build(cls, stats: UsageStats, dex: Dex, constraints: Constraints = NO_CONSTRAINTS,
-              include_unused: bool = False) -> "CandidatePool":
+              include_unused: bool = False, rank_stats: UsageStats | None = None,
+              rb_sets: bool = False, usage_free: bool = False) -> "CandidatePool":
         """include_unused: also add format-legal formes with no usage data (neutral priors, usage 0;
-        reachable only through prior-free mutations or constraints)."""
+        reachable only through prior-free mutations or constraints).
+        rank_stats: rank species for `exclude_top_n` by these stats instead (e.g. the hybrid Pikalytics M-D source).
+        usage_free: ignore the usage data entirely; every format-legal forme gets a dex candidate (neutral priors, or
+        Showdown's random-battle sets with rb_sets), so nothing about a candidate depends on usage."""
         # species-level usage: a team holds at most one forme of a species, so forme shares add
         species_usage: dict[str, float] = defaultdict(float)
         base_of: dict[str, str] = {}
@@ -217,11 +245,17 @@ class CandidatePool:
         species_order = sorted(species_usage, key=lambda b: -species_usage[b])
         species_rank = {b: i + 1 for i, b in enumerate(species_order)}
         mandatory = constraints.mandatory_species()
+        if rank_stats is not None and constraints.exclude_top_n:
+            rank_usage: dict[str, float] = defaultdict(float)
+            for u in rank_stats.ranked():
+                sp = dex.species.get(to_id(u.name))
+                rank_usage[sp["baseSpecies"] if sp else u.name] += u.usage
+            species_order = sorted(rank_usage, key=lambda b: -rank_usage[b])
         excluded_top = frozenset(to_id(b) for b in species_order[: constraints.exclude_top_n])
 
         kept: dict[str, Candidate] = {}
         dropped: list[tuple[str, str]] = []
-        for rank, u in enumerate(stats.ranked(), 1):
+        for rank, u in enumerate(() if usage_free else stats.ranked(), 1):
             cand, why = _make_candidate(u, stats, dex, constraints, rank, species_rank[base_of[u.name]])
             if cand is None:
                 dropped.append((u.name, why))
@@ -233,14 +267,14 @@ class CandidatePool:
             kept[cand.forme] = cand
 
         seen_formes = {to_id(c.forme) for c in kept.values()} | {to_id(f) for f, _ in dropped}
-        extra = [f for f in dex_formes(dex) if to_id(f) not in seen_formes] if include_unused else []
+        extra = [f for f in dex_formes(dex) if to_id(f) not in seen_formes] if include_unused or usage_free else []
         # mandatory species with no usage data still get a (dex-prior) candidate
         for m in mandatory:
             if not any(MemberInfo.of_candidate(c).matches(m) for c in kept.values()):
                 extra += [f for f in dex_formes(dex) if m in (to_id(f), to_id(dex.get_species(f)["baseSpecies"]),
                                                            to_id(dex.get_species(f)["outOfBattle"]))]
         for f in dict.fromkeys(extra):
-            cand = dex_candidate(dex, f, constraints)
+            cand = dex_candidate(dex, f, constraints, rb=rb_sets)
             if cand is None or cand.forme in kept:
                 continue
             probs = constraints.allows_candidate(cand, excluded_top)

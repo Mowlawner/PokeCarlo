@@ -1,0 +1,810 @@
+{
+ "base|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 53.0,
+  "games": 400
+ },
+ "mamo|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 83.0,
+  "games": 400
+ },
+ "lead-ty|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 140.0,
+  "games": 400
+ },
+ "lead-emp|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 100.0,
+  "games": 400
+ },
+ "mamo-lead-ty|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 125.0,
+  "games": 400
+ },
+ "mamo-lead-emp|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 124.0,
+  "games": 400
+ },
+ "mt|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 53.0,
+  "games": 400
+ },
+ "base|Charizard Tailwind|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 228.0,
+  "games": 300
+ },
+ "base|Raichu Salamence|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 275.0,
+  "games": 300
+ },
+ "base|Archaludon Rain|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 292.0,
+  "games": 300
+ },
+ "base|Staraptor Raichu|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 259.0,
+  "games": 300
+ },
+ "base|Volcarona Glimmora|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 246.0,
+  "games": 300
+ },
+ "base|Gengar Perish|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 220.0,
+  "games": 300
+ },
+ "base|Blastoise Salamence|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 174.0,
+  "games": 300
+ },
+ "base|Golisopod Raichu|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 284.0,
+  "games": 300
+ },
+ "base|Sun TR|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 255.0,
+  "games": 300
+ },
+ "base|Tailroom|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 259.0,
+  "games": 300
+ },
+ "base|Snow|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 214.0,
+  "games": 300
+ },
+ "mamo|Charizard Tailwind|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 227.0,
+  "games": 300
+ },
+ "mamo|Raichu Salamence|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 268.0,
+  "games": 300
+ },
+ "mamo|Archaludon Rain|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 292.0,
+  "games": 300
+ },
+ "mamo|Staraptor Raichu|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 279.0,
+  "games": 300
+ },
+ "mamo|Volcarona Glimmora|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 280.0,
+  "games": 300
+ },
+ "mamo|Gengar Perish|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 243.0,
+  "games": 300
+ },
+ "mamo|Blastoise Salamence|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 172.0,
+  "games": 300
+ },
+ "mamo|Golisopod Raichu|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 260.0,
+  "games": 300
+ },
+ "mamo|Sun TR|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 250.0,
+  "games": 300
+ },
+ "mamo|Tailroom|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 213.0,
+  "games": 300
+ },
+ "mamo|Snow|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 214.0,
+  "games": 300
+ },
+ "lead-ty|Charizard Tailwind|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 212.0,
+  "games": 300
+ },
+ "lead-ty|Raichu Salamence|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 269.0,
+  "games": 300
+ },
+ "lead-ty|Archaludon Rain|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 237.0,
+  "games": 300
+ },
+ "lead-ty|Staraptor Raichu|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 271.0,
+  "games": 300
+ },
+ "lead-ty|Volcarona Glimmora|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 254.0,
+  "games": 300
+ },
+ "lead-ty|Gengar Perish|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 157.0,
+  "games": 300
+ },
+ "lead-ty|Blastoise Salamence|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 182.0,
+  "games": 300
+ },
+ "lead-ty|Golisopod Raichu|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 256.0,
+  "games": 300
+ },
+ "lead-ty|Sun TR|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 268.0,
+  "games": 300
+ },
+ "lead-ty|Tailroom|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 261.0,
+  "games": 300
+ },
+ "lead-ty|Snow|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 210.0,
+  "games": 300
+ },
+ "dis50|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 53.0,
+  "games": 400
+ },
+ "dis100|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 65.0,
+  "games": 400
+ },
+ "frag10|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 58.0,
+  "games": 400
+ },
+ "frag30|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 64.0,
+  "games": 400
+ },
+ "frag100|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 80.0,
+  "games": 400
+ },
+ "punish3|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 54.0,
+  "games": 400
+ },
+ "punish0|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 54.0,
+  "games": 400
+ },
+ "frag200|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 83.0,
+  "games": 400
+ },
+ "frag400|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 85.0,
+  "games": 400
+ },
+ "frag800|Sand|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 84.0,
+  "games": 400
+ },
+ "frag100|Charizard Tailwind|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 257.0,
+  "games": 300
+ },
+ "frag100|Raichu Salamence|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 297.0,
+  "games": 300
+ },
+ "frag100|Archaludon Rain|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 287.0,
+  "games": 300
+ },
+ "frag100|Staraptor Raichu|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 262.0,
+  "games": 300
+ },
+ "frag100|Volcarona Glimmora|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 267.0,
+  "games": 300
+ },
+ "frag100|Gengar Perish|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 283.0,
+  "games": 300
+ },
+ "frag100|Blastoise Salamence|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 138.0,
+  "games": 300
+ },
+ "frag100|Golisopod Raichu|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 285.0,
+  "games": 300
+ },
+ "frag100|Sun TR|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 263.0,
+  "games": 300
+ },
+ "frag100|Tailroom|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 259.0,
+  "games": 300
+ },
+ "frag100|Snow|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 287.0,
+  "games": 300
+ },
+ "frag200|Charizard Tailwind|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 256.0,
+  "games": 300
+ },
+ "frag200|Raichu Salamence|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 296.0,
+  "games": 300
+ },
+ "frag200|Archaludon Rain|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 287.0,
+  "games": 300
+ },
+ "frag200|Staraptor Raichu|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 261.0,
+  "games": 300
+ },
+ "frag200|Volcarona Glimmora|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 267.0,
+  "games": 300
+ },
+ "frag200|Gengar Perish|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 282.0,
+  "games": 300
+ },
+ "frag200|Blastoise Salamence|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 138.0,
+  "games": 300
+ },
+ "frag200|Golisopod Raichu|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 285.0,
+  "games": 300
+ },
+ "frag200|Sun TR|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 263.0,
+  "games": 300
+ },
+ "frag200|Tailroom|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 258.0,
+  "games": 300
+ },
+ "frag200|Snow|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 287.0,
+  "games": 300
+ },
+ "base|M-D: MD Tourney Winner|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 193.0,
+  "games": 200
+ },
+ "base|M-D: MD Regirock Floette|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 189.0,
+  "games": 200
+ },
+ "base|M-D: MD Psychic Terrain|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 193.0,
+  "games": 200
+ },
+ "base|M-D: MD Regieleki Sylveon|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 171.0,
+  "games": 200
+ },
+ "base|M-D: MD Rain|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 141.0,
+  "games": 200
+ },
+ "frag100|M-D: MD Tourney Winner|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 193.0,
+  "games": 200
+ },
+ "frag100|M-D: MD Regirock Floette|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 193.0,
+  "games": 200
+ },
+ "frag100|M-D: MD Psychic Terrain|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 193.0,
+  "games": 200
+ },
+ "frag100|M-D: MD Regieleki Sylveon|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 171.0,
+  "games": 200
+ },
+ "frag100|M-D: MD Rain|greedy|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 129.0,
+  "games": 200
+ },
+ "base|Charizard Tailwind|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 137.0,
+  "games": 200
+ },
+ "base|Raichu Salamence|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 169.0,
+  "games": 200
+ },
+ "base|Archaludon Rain|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 198.0,
+  "games": 200
+ },
+ "base|Staraptor Raichu|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 136.0,
+  "games": 200
+ },
+ "base|Volcarona Glimmora|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 119.0,
+  "games": 200
+ },
+ "base|Sand|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 33.0,
+  "games": 200
+ },
+ "base|Gengar Perish|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 152.0,
+  "games": 200
+ },
+ "base|Blastoise Salamence|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 51.0,
+  "games": 200
+ },
+ "base|Golisopod Raichu|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 180.0,
+  "games": 200
+ },
+ "base|Sun TR|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 159.0,
+  "games": 200
+ },
+ "base|Tailroom|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 112.0,
+  "games": 200
+ },
+ "base|Snow|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 117.0,
+  "games": 200
+ },
+ "frag100|Charizard Tailwind|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 146.0,
+  "games": 200
+ },
+ "frag100|Raichu Salamence|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 171.0,
+  "games": 200
+ },
+ "frag100|Archaludon Rain|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 196.0,
+  "games": 200
+ },
+ "frag100|Staraptor Raichu|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 133.0,
+  "games": 200
+ },
+ "frag100|Volcarona Glimmora|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 111.0,
+  "games": 200
+ },
+ "frag100|Sand|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 33.0,
+  "games": 200
+ },
+ "frag100|Gengar Perish|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 190.0,
+  "games": 200
+ },
+ "frag100|Blastoise Salamence|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 54.0,
+  "games": 200
+ },
+ "frag100|Golisopod Raichu|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 178.0,
+  "games": 200
+ },
+ "frag100|Sun TR|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 166.0,
+  "games": 200
+ },
+ "frag100|Tailroom|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 109.0,
+  "games": 200
+ },
+ "frag100|Snow|search-d1|Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "wins": 173.0,
+  "games": 200
+ },
+ "base|Charizard Tailwind|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 127.0,
+  "games": 200
+ },
+ "base|Raichu Salamence|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 110.0,
+  "games": 200
+ },
+ "base|Archaludon Rain|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 194.0,
+  "games": 200
+ },
+ "base|Staraptor Raichu|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 163.0,
+  "games": 200
+ },
+ "base|Volcarona Glimmora|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 161.0,
+  "games": 200
+ },
+ "base|Sand|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 41.0,
+  "games": 200
+ },
+ "base|Gengar Perish|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 182.0,
+  "games": 200
+ },
+ "base|Blastoise Salamence|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 115.0,
+  "games": 200
+ },
+ "base|Golisopod Raichu|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 187.0,
+  "games": 200
+ },
+ "base|Sun TR|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 171.0,
+  "games": 200
+ },
+ "base|Tailroom|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 165.0,
+  "games": 200
+ },
+ "base|Snow|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 112.0,
+  "games": 200
+ },
+ "frag100|Charizard Tailwind|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 141.0,
+  "games": 200
+ },
+ "frag100|Raichu Salamence|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 178.0,
+  "games": 200
+ },
+ "frag100|Archaludon Rain|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 192.0,
+  "games": 200
+ },
+ "frag100|Staraptor Raichu|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 158.0,
+  "games": 200
+ },
+ "frag100|Volcarona Glimmora|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 157.0,
+  "games": 200
+ },
+ "frag100|Sand|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 46.0,
+  "games": 200
+ },
+ "frag100|Gengar Perish|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 191.0,
+  "games": 200
+ },
+ "frag100|Blastoise Salamence|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 96.0,
+  "games": 200
+ },
+ "frag100|Golisopod Raichu|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 191.0,
+  "games": 200
+ },
+ "frag100|Sun TR|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 173.0,
+  "games": 200
+ },
+ "frag100|Tailroom|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 166.0,
+  "games": 200
+ },
+ "frag100|Snow|greedy|Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "wins": 130.0,
+  "games": 200
+ },
+ "base|Charizard Tailwind|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 164.0,
+  "games": 200
+ },
+ "base|Raichu Salamence|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 177.0,
+  "games": 200
+ },
+ "base|Archaludon Rain|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 197.0,
+  "games": 200
+ },
+ "base|Staraptor Raichu|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 174.0,
+  "games": 200
+ },
+ "base|Volcarona Glimmora|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 159.0,
+  "games": 200
+ },
+ "base|Sand|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 50.0,
+  "games": 200
+ },
+ "base|Gengar Perish|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 147.0,
+  "games": 200
+ },
+ "base|Blastoise Salamence|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 121.0,
+  "games": 200
+ },
+ "base|Golisopod Raichu|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 194.0,
+  "games": 200
+ },
+ "base|Sun TR|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 170.0,
+  "games": 200
+ },
+ "base|Tailroom|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 169.0,
+  "games": 200
+ },
+ "base|Snow|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 149.0,
+  "games": 200
+ },
+ "frag100|Charizard Tailwind|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 168.0,
+  "games": 200
+ },
+ "frag100|Raichu Salamence|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 196.0,
+  "games": 200
+ },
+ "frag100|Archaludon Rain|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 195.0,
+  "games": 200
+ },
+ "frag100|Staraptor Raichu|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 175.0,
+  "games": 200
+ },
+ "frag100|Volcarona Glimmora|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 175.0,
+  "games": 200
+ },
+ "frag100|Sand|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 56.0,
+  "games": 200
+ },
+ "frag100|Gengar Perish|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 189.0,
+  "games": 200
+ },
+ "frag100|Blastoise Salamence|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 93.0,
+  "games": 200
+ },
+ "frag100|Golisopod Raichu|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 196.0,
+  "games": 200
+ },
+ "frag100|Sun TR|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 173.0,
+  "games": 200
+ },
+ "frag100|Tailroom|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 168.0,
+  "games": 200
+ },
+ "frag100|Snow|greedy|Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "wins": 193.0,
+  "games": 200
+ },
+ "base|Charizard Tailwind|greedy|Fixtures/Sand": {
+  "wins": 94.0,
+  "games": 200
+ },
+ "base|Raichu Salamence|greedy|Fixtures/Sand": {
+  "wins": 176.0,
+  "games": 200
+ },
+ "base|Archaludon Rain|greedy|Fixtures/Sand": {
+  "wins": 155.0,
+  "games": 200
+ },
+ "base|Staraptor Raichu|greedy|Fixtures/Sand": {
+  "wins": 147.0,
+  "games": 200
+ },
+ "base|Volcarona Glimmora|greedy|Fixtures/Sand": {
+  "wins": 126.0,
+  "games": 200
+ },
+ "base|Sand|greedy|Fixtures/Sand": {
+  "wins": 153.0,
+  "games": 200
+ },
+ "base|Gengar Perish|greedy|Fixtures/Sand": {
+  "wins": 177.0,
+  "games": 200
+ },
+ "base|Blastoise Salamence|greedy|Fixtures/Sand": {
+  "wins": 165.0,
+  "games": 200
+ },
+ "base|Golisopod Raichu|greedy|Fixtures/Sand": {
+  "wins": 161.0,
+  "games": 200
+ },
+ "base|Sun TR|greedy|Fixtures/Sand": {
+  "wins": 157.0,
+  "games": 200
+ },
+ "base|Tailroom|greedy|Fixtures/Sand": {
+  "wins": 102.0,
+  "games": 200
+ },
+ "base|Snow|greedy|Fixtures/Sand": {
+  "wins": 130.0,
+  "games": 200
+ },
+ "frag100|Charizard Tailwind|greedy|Fixtures/Sand": {
+  "wins": 103.0,
+  "games": 200
+ },
+ "frag100|Raichu Salamence|greedy|Fixtures/Sand": {
+  "wins": 176.0,
+  "games": 200
+ },
+ "frag100|Archaludon Rain|greedy|Fixtures/Sand": {
+  "wins": 125.0,
+  "games": 200
+ },
+ "frag100|Staraptor Raichu|greedy|Fixtures/Sand": {
+  "wins": 144.0,
+  "games": 200
+ },
+ "frag100|Volcarona Glimmora|greedy|Fixtures/Sand": {
+  "wins": 127.0,
+  "games": 200
+ },
+ "frag100|Sand|greedy|Fixtures/Sand": {
+  "wins": 159.0,
+  "games": 200
+ },
+ "frag100|Gengar Perish|greedy|Fixtures/Sand": {
+  "wins": 183.0,
+  "games": 200
+ },
+ "frag100|Blastoise Salamence|greedy|Fixtures/Sand": {
+  "wins": 164.0,
+  "games": 200
+ },
+ "frag100|Golisopod Raichu|greedy|Fixtures/Sand": {
+  "wins": 162.0,
+  "games": 200
+ },
+ "frag100|Sun TR|greedy|Fixtures/Sand": {
+  "wins": 156.0,
+  "games": 200
+ },
+ "frag100|Tailroom|greedy|Fixtures/Sand": {
+  "wins": 103.0,
+  "games": 200
+ },
+ "frag100|Snow|greedy|Fixtures/Sand": {
+  "wins": 128.0,
+  "games": 200
+ },
+ "base|Charizard Tailwind|greedy|Fixtures/Pest Control": {
+  "wins": 63.0,
+  "games": 200
+ },
+ "base|Raichu Salamence|greedy|Fixtures/Pest Control": {
+  "wins": 135.0,
+  "games": 200
+ },
+ "base|Archaludon Rain|greedy|Fixtures/Pest Control": {
+  "wins": 180.0,
+  "games": 200
+ },
+ "base|Staraptor Raichu|greedy|Fixtures/Pest Control": {
+  "wins": 134.0,
+  "games": 200
+ },
+ "base|Volcarona Glimmora|greedy|Fixtures/Pest Control": {
+  "wins": 193.0,
+  "games": 200
+ },
+ "base|Sand|greedy|Fixtures/Pest Control": {
+  "wins": 130.0,
+  "games": 200
+ },
+ "base|Gengar Perish|greedy|Fixtures/Pest Control": {
+  "wins": 91.0,
+  "games": 200
+ },
+ "base|Blastoise Salamence|greedy|Fixtures/Pest Control": {
+  "wins": 155.0,
+  "games": 200
+ },
+ "base|Golisopod Raichu|greedy|Fixtures/Pest Control": {
+  "wins": 190.0,
+  "games": 200
+ },
+ "base|Sun TR|greedy|Fixtures/Pest Control": {
+  "wins": 95.0,
+  "games": 200
+ },
+ "base|Tailroom|greedy|Fixtures/Pest Control": {
+  "wins": 87.0,
+  "games": 200
+ },
+ "base|Snow|greedy|Fixtures/Pest Control": {
+  "wins": 97.0,
+  "games": 200
+ },
+ "frag100|Charizard Tailwind|greedy|Fixtures/Pest Control": {
+  "wins": 43.0,
+  "games": 200
+ },
+ "frag100|Raichu Salamence|greedy|Fixtures/Pest Control": {
+  "wins": 125.0,
+  "games": 200
+ },
+ "frag100|Archaludon Rain|greedy|Fixtures/Pest Control": {
+  "wins": 186.0,
+  "games": 200
+ },
+ "frag100|Staraptor Raichu|greedy|Fixtures/Pest Control": {
+  "wins": 112.0,
+  "games": 200
+ },
+ "frag100|Volcarona Glimmora|greedy|Fixtures/Pest Control": {
+  "wins": 191.0,
+  "games": 200
+ },
+ "frag100|Sand|greedy|Fixtures/Pest Control": {
+  "wins": 143.0,
+  "games": 200
+ },
+ "frag100|Gengar Perish|greedy|Fixtures/Pest Control": {
+  "wins": 103.0,
+  "games": 200
+ },
+ "frag100|Blastoise Salamence|greedy|Fixtures/Pest Control": {
+  "wins": 162.0,
+  "games": 200
+ },
+ "frag100|Golisopod Raichu|greedy|Fixtures/Pest Control": {
+  "wins": 151.0,
+  "games": 200
+ },
+ "frag100|Sun TR|greedy|Fixtures/Pest Control": {
+  "wins": 101.0,
+  "games": 200
+ },
+ "frag100|Tailroom|greedy|Fixtures/Pest Control": {
+  "wins": 88.0,
+  "games": 200
+ },
+ "frag100|Snow|greedy|Fixtures/Pest Control": {
+  "wins": 52.0,
+  "games": 200
+ }
+}

@@ -1,0 +1,35 @@
+# Mono-Grass doubles (Reg M-D) built around one idea: Whimsicott (Prankster, faster than Virizion) uses Beat Up on its partner
+# Virizion. Beat Up is a Dark move that hits once per healthy party member, and every hit sets off Justified (+1 Attack), so
+# Virizion is at +2 to +4 Attack before it moves and sweeps. Both sets are fixed; the search fills the other four slots
+# from Grass types in their battle form (same constraints as mono_grass.toml). Needs the bot to aim Beat Up at its own
+# partner on purpose (greedy._beatup_ally_value).
+format = "doubles-md"
+
+[pool]
+include_unused = true
+rb_sets = true
+
+[generation]
+seed = 41
+prior_free_rate = 0.30
+sane_sets = true
+
+[constraints]
+allowed_types = ["Grass"]
+type_forme = "both"
+type_match = "any"
+build_around = ["""Whimsicott @ Focus Sash
+Ability: Prankster
+EVs: 32 HP / 2 SpD / 32 Spe
+Timid Nature
+- Beat Up
+- Tailwind
+- Moonblast
+- Protect""", """Virizion @ Life Orb
+Ability: Justified
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Leaf Blade
+- Stone Edge
+- Protect"""]

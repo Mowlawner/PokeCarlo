@@ -1,0 +1,32 @@
+baseline copy vs real: {'Search No Spec': (76.1, 66.9), 'Search/Top 1': (61.4, 30.9), 'Lead/Anti25 To': (80.3, 45.3), 'Lead/Top 7 Gli': (83.1, 61.0)}  mean gap 24.2
+F1   closes +12.8 [ +8.6,+17.1] of 24.2 ( 53%)  CLEARLY closes    remaining gap  11.3   Top 1 (g7-17 76.1->63.3, Top 1 61.4->49.2, Anti25 Top 2 80.3->69.3, Top 7 Glimmo 83.1->67.6
+F1b  closes +10.3 [ +6.5,+14.2] of 24.2 ( 43%)  partly closes     remaining gap  13.8   Top 1 (g7-17 76.1->70.4, Top 1 61.4->50.8, Anti25 Top 2 80.3->71.8, Top 7 Glimmo 83.1->66.4
+F2   closes  +3.6 [ -0.1, +7.4] of 24.2 ( 15%)  does not explain  remaining gap  20.5   Top 1 (g7-17 76.1->71.4, Top 1 61.4->51.9, Anti25 Top 2 80.3->78.8, Top 7 Glimmo 83.1->84.2
+F3a  closes  +3.4 [ -1.9, +8.7] of 28.5 ( 12%)  does not explain  remaining gap  25.1   Anti25 Top 2 80.3->72.4, Top 7 Glimmo 83.1->84.2
+F3b  closes  +7.2 [ +1.2,+13.1] of 28.5 ( 25%)  partly closes     remaining gap  21.4   Anti25 Top 2 80.3->67.1, Top 7 Glimmo 83.1->81.9
+F3   closes +13.3 [ +6.2,+20.5] of 28.5 ( 47%)  partly closes     remaining gap  15.2   Anti25 Top 2 80.3->61.4, Top 7 Glimmo 83.1->75.3
+ALL  closes +25.3 [+19.6,+31.0] of 24.2 (105%)  CLEARLY closes    remaining gap  -1.2   Top 1 (g7-17 76.1->52.2, Top 1 61.4->37.2, Anti25 Top 2 80.3->44.3, Top 7 Glimmo 83.1->65.7
+
+per-cell residual (copy minus real), baseline and after ALL; furthest 12 cells
+  Top 1                Gengar Perish        real  16.0 copy  98.3 gap  +82.3  after ALL  +59.0  biggest mover F2 -11.7
+  Anti25 Top 2 Repaire Archaludon Rain      real  17.0 copy  98.3 gap  +81.3  after ALL  +13.0  biggest mover F3b -35.0
+  Anti25 Top 2 Repaire Raichu Salamence     real  16.0 copy  88.3 gap  +72.3  after ALL  +17.3  biggest mover F1 -33.3
+  Top 1                Blastoise Salamence  real   4.0 copy  75.0 gap  +71.0  after ALL  +46.0  biggest mover F1 -25.0
+  Top 1                Archaludon Rain      real  27.0 copy  93.3 gap  +66.3  after ALL  +54.7  biggest mover F1 -25.0
+  Top 1                Golisopod Raichu     real  14.0 copy  71.7 gap  +57.7  after ALL   -7.3  biggest mover F2 -48.3
+  Anti25 Top 2 Repaire Staraptor Raichu     real  12.0 copy  68.3 gap  +56.3  after ALL  +26.3  biggest mover F3a -30.0
+  Anti25 Top 2 Repaire Sand                 real  25.0 copy  76.7 gap  +51.7  after ALL   +6.7  biggest mover F3b -31.7
+  Top 7 Glimmora       Charizard Tailwind   real  56.0 copy  95.0 gap  +39.0  after ALL   +9.0  biggest mover F1 -18.3
+  Top 1                Staraptor Raichu     real  30.0 copy  65.0 gap  +35.0  after ALL   -5.0  biggest mover F1 -20.0
+  Top 7 Glimmora       Blastoise Salamence  real  57.0 copy  91.7 gap  +34.7  after ALL  +31.3  biggest mover F1 -13.3
+  Top 7 Glimmora       Snow                 real  34.0 copy  68.3 gap  +34.3  after ALL   +2.7  biggest mover F1  -5.0
+
+furthest after ALL:
+  Top 1                Gengar Perish        real  16.0  after ALL gap  +59.0 (baseline  +82.3)
+  Top 7 Glimmora       Tailroom             real  36.0  after ALL gap  +55.7 (baseline  +30.7)
+  Top 1                Archaludon Rain      real  27.0  after ALL gap  +54.7 (baseline  +66.3)
+  Top 1                Blastoise Salamence  real   4.0  after ALL gap  +46.0 (baseline  +71.0)
+  Top 1 (g7-17) (91.0% Volcarona Glimmora   real 100.0  after ALL gap  -38.3 (baseline  -16.7)
+  Top 7 Glimmora       Blastoise Salamence  real  57.0  after ALL gap  +31.3 (baseline  +34.7)
+  Top 1                Raichu Salamence     real  54.0  after ALL gap  -30.7 (baseline  +22.7)
+  Anti25 Top 2 Repaire Blastoise Salamence  real  49.0  after ALL gap  -27.3 (baseline  +27.7)

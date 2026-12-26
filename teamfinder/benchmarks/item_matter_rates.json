@@ -1,0 +1,86 @@
+{
+ "airballoon": {
+  "item": "Air Balloon",
+  "n": 297,
+  "rate": 0.6801,
+  "rule": "activated"
+ },
+ "choicescarf": {
+  "item": "Choice Scarf",
+  "n": 467,
+  "rate": 0.1028,
+  "rule": "speed"
+ },
+ "expertbelt": {
+  "item": "Expert Belt",
+  "n": 1090,
+  "rate": 0.0292,
+  "rule": "damage"
+ },
+ "fairyfeather": {
+  "item": "Fairy Feather",
+  "n": 1047,
+  "rate": 0.0743,
+  "rule": "damage"
+ },
+ "focusband": {
+  "item": "Focus Band",
+  "n": 1,
+  "rate": 0.0,
+  "rule": "activated"
+ },
+ "focussash": {
+  "item": "Focus Sash",
+  "n": 562,
+  "rate": 0.6424,
+  "rule": "activated"
+ },
+ "lifeorb": {
+  "item": "Life Orb",
+  "n": 2119,
+  "rate": 0.1937,
+  "rule": "damage"
+ },
+ "lumberry": {
+  "item": "Lum Berry",
+  "n": 407,
+  "rate": 0.0049,
+  "rule": "activated"
+ },
+ "miracleseed": {
+  "item": "Miracle Seed",
+  "n": 1920,
+  "rate": 0.0506,
+  "rule": "damage"
+ },
+ "mirrorherb": {
+  "item": "Mirror Herb",
+  "n": 46,
+  "rate": 0.087,
+  "rule": "activated"
+ },
+ "normalgem": {
+  "item": "Normal Gem",
+  "n": 197,
+  "rate": 0.0,
+  "rule": "activated"
+ },
+ "rockyhelmet": {
+  "item": "Rocky Helmet",
+  "n": 381,
+  "rate": 0.1916,
+  "rule": "activated"
+ },
+ "silkscarf": {
+  "item": "Silk Scarf",
+  "n": 173,
+  "rate": 0.0892,
+  "rule": "damage"
+ },
+ "sitrusberry": {
+  "item": "Sitrus Berry",
+  "n": 1326,
+  "rate": 0.5173,
+  "rule": "activated"
+ }
+}

@@ -1,0 +1,7 @@
+# Pre-registration: fitted bring/lead scorer (written 2026-12-12, weights frozen before any validation game)
+
+- **Fit:** ridge regression on the random-choice dataset (`results/2026-12-12-random-choice-dataset.md`), TRAIN = the 6 lab opponents with even index (18 team-opponent matchups), lambda by leave-one-matchup-out on TRAIN only. Weights in `fitted_scorer_weights.json` (bring: the current scorer's six terms plus frag, minmem, sumoff; lead: lead_value, pair_avg, pair_frag, pair_cover). TEST = the other 6 lab opponents; never used to fit or choose lambda.
+- **Arms:** current `search-d1-allystay` (off) vs `search-d1-fit` (bring and lead picked by the frozen weights; all play after preview unchanged). Opponent policy greedy, CRN.
+- **Tests (same rule as lead_fragility, `lead_fragility_protocol.md`):** (a) the 6 held-out lab opponents x 3 teams, 300 games per cell; (b) the 180 pre-registered pool opponents x 3 teams, 4 games per opponent. Primary outcome: the pooled paired per-opponent difference (fit minus off) with a 95% normal CI over opponents, per team and pooled.
+- **Validated only if:** the pooled CI on the 180-opponent pool excludes 0 on the positive side and no team's CI excludes 0 on the negative side. The 180 pool is being used for a second comparison (the first was lead_fragility), so this is a second look at the same opponents; the held-out lab half is reported as a second, independent check but does not override the rule.
+- No re-fitting after seeing results; defaults unchanged either way.

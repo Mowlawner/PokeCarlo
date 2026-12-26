@@ -1,0 +1,4 @@
+# Pre-registration 4: lead pair scored by its weaker member too (`search-d1-weak`, written 2026-12-12, before any game)
+
+- **Change:** in the lead pair score, each foe's term was `max(matchup[a][j], matchup[b][j])` (best member only). With `lead_weak = w` it is `max - w * (max - min)`; **w = 0.5 is the only setting tested** (the average of the two members; not tuned, no other value will be tried). Everything else, including the bring choice, is unchanged. Option `lead_weak` in `GreedyPolicy` (default 0 = off), policy `search-d1-weak`.
+- **Test:** identical to `simprev_protocol.md`: the 4 frozen out-of-fit teams, the 180-opponent pool of seed 20261213 (third use of this pool), 4 games per opponent, greedy opponents, CRN, the current-scorer arm from `results/data/2026-12-12/fit-validation2.json`. Same pass rule: pooled paired CI above 0 and no team's CI below 0. Defaults unchanged either way.

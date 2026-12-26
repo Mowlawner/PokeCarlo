@@ -3,11 +3,13 @@
 Pokémon Champions team search using poke-env against a local Showdown server.
 Independent of the PokeCarlo simulator in `../src`.
 
+See [SETUP.md](SETUP.md) for setup (one command) and for watching bot battles from other machines.
+
 ## Setup
 
 ```bash
 # 1. Python env (3.13+)
-python3.13 -m venv .venv && .venv/bin/pip install -e . pytest      # Windows: .venv\Scripts\python.exe -m pip ...
+python3.13 -m venv .venv && .venv/bin/pip install -e . pytest      # Windows: .venv\Scripts\pip; then activate the venv (the commands below assume `python` is the venv's)
 
 # 2. Showdown checkout - see "Local Pokemon Showdown checkout" below (about 2 minutes)
 ```
@@ -60,8 +62,8 @@ that owns port 8000 (Windows PowerShell: `Get-NetTCPConnection -LocalPort 8000 -
 **Verify.**
 
 ```bash
-.venv/bin/python -m teamfinder pool --top 5      # builds the dex (cached per revision), prints a candidate pool
-.venv/bin/python -m pytest                        # with the checkout built: 128 passed, 0 skipped
+python -m teamfinder pool --top 5      # builds the dex (cached per revision), prints a candidate pool
+python -m pytest                        # with the checkout built: 128 passed, 0 skipped
 ```
 
 **Pinned revision.** `59d1ddf` (Showdown master on 2026-12-08) is what the "Verified facts" section and
@@ -83,21 +85,21 @@ test suite again before trusting results, since Champions rules and learnsets ar
 ## Usage
 
 ```bash
-.venv/bin/python -m teamfinder teams                       # list + validate my_teams.txt
-.venv/bin/python -m teamfinder pool --top 30               # candidate pool (default: doubles-md, M-C stats)
-.venv/bin/python -m teamfinder pool --exclude-top-n 10 --allowed-types Normal --min-megas 2
-.venv/bin/python -m teamfinder battle Sand "Pest Control" -n 100
-.venv/bin/python -m teamfinder bench -n 300 --concurrency 1 4 10 20
-.venv/bin/python -m teamfinder evaluate Sand "Pest Control" sample:8 weak:4 --heldout-seed 12   # 150 opponents x 2 games
-.venv/bin/python -m teamfinder calc Sand Tyranitar "Rock Slide" "Pest Control" Dragonite --mega-attacker --spread --weather sandstorm
-.venv/bin/python -m teamfinder calc-check -n 5000            # Python calc vs Showdown, roll for roll
-.venv/bin/python -m teamfinder generate --config configs/normal_no_top10.toml -n 10 [--save Generated]
-.venv/bin/python -m teamfinder generate --build-around Sand/Tyranitar --min-megas 2 --ban-items "Focus Sash"
-.venv/bin/python -m teamfinder neighbors "Pest Control" -k 4 -n 5
-.venv/bin/python -m teamfinder mutate "Pest Control" -n 10 --prior-free-rate 0.3
-.venv/bin/python -m teamfinder search --config configs/normal_no_top10.toml --estimate   # cost first
-.venv/bin/python -m teamfinder search --config configs/normal_no_top10.toml --generations 15
-.venv/bin/python -m pytest                                  # battle tests need the server running
+python -m teamfinder teams                       # list + validate my_teams.txt
+python -m teamfinder pool --top 30               # candidate pool (default: doubles-md, M-C stats)
+python -m teamfinder pool --exclude-top-n 10 --allowed-types Normal --min-megas 2
+python -m teamfinder battle Sand "Pest Control" -n 100
+python -m teamfinder bench -n 300 --concurrency 1 4 10 20
+python -m teamfinder evaluate Sand "Pest Control" sample:8 weak:4 --heldout-seed 12   # 150 opponents x 2 games
+python -m teamfinder calc Sand Tyranitar "Rock Slide" "Pest Control" Dragonite --mega-attacker --spread --weather sandstorm
+python -m teamfinder calc-check -n 5000            # Python calc vs Showdown, roll for roll
+python -m teamfinder generate --config configs/normal_no_top10.toml -n 10 [--save Generated]
+python -m teamfinder generate --build-around Sand/Tyranitar --min-megas 2 --ban-items "Focus Sash"
+python -m teamfinder neighbors "Pest Control" -k 4 -n 5
+python -m teamfinder mutate "Pest Control" -n 10 --prior-free-rate 0.3
+python -m teamfinder search --config configs/normal_no_top10.toml --estimate   # cost first
+python -m teamfinder search --config configs/normal_no_top10.toml --generations 15
+python -m pytest                                  # battle tests need the server running
 ```
 
 `evaluate` defaults to many opponents with few games each (150 x 2): the bot's games
@@ -165,9 +167,23 @@ Teams live in one file, `my_teams.txt`, under `=== [format] Folder/Name ===` hea
 unchanged). `calc-check` samples usage-weighted attacker/defender sets and random state
 (Megas, weather, terrain, boosts, status, HP, spread, crits, screens, Helping Hand) and
 compares all 16 rolls with the simulator: 100% exact on ~25k scenarios across doubles
-and singles. A few history-dependent moves/abilities (Stomping Tantrum, Rage Fist, Beat
+and singles. A few history-dependent moves/abilities (Stomping Tantrum, Beat
 Up, Rivalry, ...) are flagged `unmodeled` instead of guessed. Showdown is treated as
 matching the real game, so no separate real-game roll check is planned.
+
+Battle-state mechanics (2026-12-14, `tests/test_mechanics_twoturn.py`):
+- **Rage Fist:** base power 50 + 50 per hit taken, max 350. `CalcMon.times_hit` comes from
+  `state.HitCounter`, which reads the battle messages. One hit is counted per damaging hit of another Pokémon's move,
+  and the Champions mod resets the count when the Pokémon leaves the field.
+- **Glaive Rush:** the user takes double damage until it next moves (`CalcMon.glaive_rush`, from poke-env's effect).
+  Moves into it always hit.
+- **Two-turn semi-invulnerable moves** (Phantom Force, Fly/Bounce, Dig, Dive): `CalcMon.invuln` is set while the
+  user is charging (poke-env's `-prepare`). Only the exceptions connect: Earthquake into Dig and Surf into Dive
+  (both for double damage), Thunder or Hurricane into Fly, or No Guard on either side. A charging foe is locked into
+  its prepared move at its chosen target and can't Protect. Our own charge turn discounts the damage (it lands next
+  turn) and values the dodge.
+- **Contrary:** a self-lowering attack such as Leaf Storm is a gain, not a cost. The search applies a Contrary
+  user's stat changes; for everyone else, self-drops keep the flat scorer cost.
 
 ## Greedy bot
 
@@ -325,7 +341,7 @@ sheets with stat points (Blastoise Salamence, Sun TR) and ten open team sheets w
   Charizard Blaze and Gardevoir Trace on team 10) stay as listed and are recorded as `"placeholder"`
 
 ```bash
-.venv/bin/python -m teamfinder eval --pool battle-lab Sand "Pest Control" "Search/Top 1" --games 100 \
+python -m teamfinder eval --pool battle-lab Sand "Pest Control" "Search/Top 1" --games 100 \
     --json benchmarks/calibration/run.json
 ```
 
@@ -342,9 +358,9 @@ command. Pikalytics is for Champions doubles (VGC) only; Reg M-D has no Smogon s
 only has BSS singles for Reg M-A, so singles formats stay on Smogon M-C and the run results say so.
 
 ```bash
-.venv/bin/python -m teamfinder pool --format doubles-md --stats-source pikalytics
-.venv/bin/python -m teamfinder generate --config configs/pikalytics_md.toml -n 10
-.venv/bin/python -m teamfinder stats-compare        # Pikalytics vs Smogon M-C, then what Reg M-D adds
+python -m teamfinder pool --format doubles-md --stats-source pikalytics
+python -m teamfinder generate --config configs/pikalytics_md.toml -n 10
+python -m teamfinder stats-compare        # Pikalytics vs Smogon M-C, then what Reg M-D adds
 ```
 
 Data comes from Pikalytics' markdown endpoints for automated clients (`/ai/pokedex/{format}` and
@@ -396,7 +412,7 @@ Pikalytics data above for those species and then adds:
   lists every forme with its source, plus `source_counts` and the scale applied.
 
 ```bash
-.venv/bin/python -m teamfinder pool --format doubles-md --stats-source hybrid --top 80
+python -m teamfinder pool --format doubles-md --stats-source hybrid --top 80
 ```
 
 Entries Smogon M-C has that are illegal in Reg M-D are dropped by the pool with a reason, as for any source
@@ -447,6 +463,167 @@ get a dex-derived candidate automatically.
    protects more, protects rarely) plus behaviour counts and readable logs in
    `data/runs/<run>/logs/`.
 
+Bring robustness (`results/2026-12-14-bring-robust.md`):
+- `--lab-bring-share S` plays the lab-like team preview (`bot/labbring.py`, a softmax over our scorer's own bring and
+  lead values, fitted on the real lab reports) in a share S of our games. Opponents keep the plain policy.
+- Any policy accepts the `+lab<pct>` suffix, e.g. `search-d1-allystay+lab50`.
+- Finalists list their **dead members**: members our own scorer brings in under `--dead-member-rate` (10%) of games.
+  `--dead-member-penalty P` subtracts P points per dead member during the search.
+- The lab-bring share defaults to 0.5 since 2026-12-14: in the pre-registered six-team check it cut the MAE against
+  the real lab from 16.8 to 12.1 (lab copy) and from 15.9 to 10.8 (pkmn M-C). The penalty defaults to 0, so dead
+  members are only flagged. Searches started before this change resume only with `--lab-bring-share 0`, because the
+  checkpoint key includes the config.
+- Singles (`results/2026-12-14-singles-bring.md`): the fitted β come from doubles reports. There is no real singles
+  data to show they transfer, so in singles `+lab<pct>` is a no-op and singles searches keep our own bring. An explicit
+  β applies in either format: `+lab<pct>b<beta>`, e.g. `+lab100b0` for a uniform random bring of 3 and lead.
+- Bring scorer speed (`results/2026-12-15-speed-scorer.md`): in `ko` mode, a member that moves first and likely OHKOs
+  the foe takes only part of the foe's hit: dfn × (1 − 0.8 × P(first-strike OHKO)). Moxie adds to off, and U-turn,
+  Flip Turn and Volt Switch add to support. The old `flat` mode adds +0.1 for being faster.
+  - `flat` is the default in both formats (`PREVIEW_SPEED_DEFAULT`). `ko` passed a pre-registered "doesn't drop" check
+    and was the singles default briefly on 2026-12-15. It was reverted because that rule was too weak: `ko` is neutral
+    on average, team effects range from −7 to +5 points, and Takeout drops 2.7. `search-d1-allystay-ko` and `-flat` pin
+    a mode.
+- Choice lock (`results/2026-12-15-choice-lock.md`), opt-in through `choice_lock` / `search-d1-allystay-choice`.
+  - A Choice holder's move is charged next turn's lock regret, against the current foe and its likely switch-ins, capped
+    at the cost of switching out. When locked, staying carries that charge, and switching is compared against the
+    locked move.
+  - The first test failed the pre-registered gain rule (singles +0.1 [−0.0, +0.2], doubles +0.0 [−0.5, +0.5]), because
+    the singles finalists seldom bring their Choice holders.
+  - Since 2026-12-15 it is **on by default in singles** (`CHOICE_LOCK_DEFAULT`). A powered test with the holder always
+    brought passed: +0.8 [+0.3, +1.2] (`results/2026-12-15-choice-lock-power.md`). It is off in doubles.
+    `search-d1-allystay-choice` and `-nochoice` pin it.
+- `ForcedSearch.force_include` always brings the named members, and our scorer picks the rest of the bring and the lead.
+- Revenge-kill bring term (`results/2026-12-15-revenge-scorer.md`), opt-in through `revenge` /
+  `search-d1-allystay-revenge`, singles only.
+  - It credits a bring for members that move first and KO the foe's fast threats from half HP.
+  - It failed its pre-registered validation: pooled −0.3 [−0.7, +0.2], with two finalists significantly down, although
+    I1T5 gained +3.9. `REVENGE_DEFAULT` is 0.
+  - Doubles `choice_lock` with Choice holders forced in also failed (+0.0 [−0.6, +0.6]) and stays off.
+
 `--estimate` prints the cost from the last measured throughput. Battles run in 8 worker
 processes (`battlepool.py`): ~80 battles/s vs ~22 in one process. This needs the
 Showdown server's `simulator` subprocess count raised in `config/config.js` (8 here).
+
+### Search islands: sharding and resuming the search itself
+
+A search is resumable and splits into independent islands. After every generation `run_search` writes
+`<run dir>/checkpoint.pkl` (population, every record, the RNG and opponent-stream state; atomic replace, so a kill during
+the write keeps the previous generation). **To resume, rerun the same command with the same `--run-dir`**; a checkpoint is
+used only if the configuration and seed teams match its key. A finished run restored this way plays 0 new games: the search
+part comes from the checkpoint and the held-out part from the result cache (checked: identical finalists and held-out
+numbers, 0 new games; and a run killed during generation 3 continued at generation 3).
+Resuming is statistically equivalent, not bit-identical: the games of the interrupted generation are replayed with new seeds.
+
+`--island I/N` runs search island I of N: an independent search with seed `base seed + I` (its own run dir suffix
+`-islandIofN`; pass `--run-dir` to pick the folder), the same held-out pool (seed 9001) for all. Run islands on several
+machines or windows, then `python -m teamfinder search-merge <island dirs> [--save FOLDER --top N]` ranks all finalists on
+the shared held-out pool. The top of that list is the best of N finalists, so re-score the ones you keep on a fresh pool.
+
+### Pair synergy
+
+`python -m teamfinder synergy <run dirs or parents of island dirs> [--logs <earlier run dirs>] [--min-teams 30] [--out FILE]`
+reads every team a search evaluated (from each `checkpoint.pkl`) plus the logged games of earlier runs, fits an additive
+logistic model with one effect per species (ridge-penalised), and lists the pairs whose teams win more than the members'
+individual effects predict (observed − predicted on the pair's own teams, team-clustered 95% CI). Pairs that almost never
+appear apart are listed as inseparable instead. Lifts are conservative (the members' effects absorb part of a real
+interaction) and search records over-represent strong lineages, so read them as leads, not measurements.
+
+### Calibration against the real lab
+
+`benchmarks/battle_lab_results.json` holds the real lab numbers (100 games per opponent) for Search/Top 1, Anti25 Top 2
+Repaired and Top 7 Glimmora. `python -m teamfinder calibrate <eval --json files>` prints copy vs real per opponent for every
+team that has real numbers, lists *suspect cells* (a team's difference from the real lab departs from its own mean gap by more
+than 2.5 sd, with sd from 100 real and 400 copy games) and, for each team in the file, how its rank changes without them
+(flagged: 2+ places or in/out of the top 3). The copy is too optimistic everywhere (the bots are weaker than the lab's
+opponents), so only departures from the average gap count. Put this table in every results note and read finalists whose
+rank flips with the suspect cells as unreliable.
+
+### Set sanity advisories
+
+`python -m teamfinder sanity [team ...]` reports set problems (repaired by the generator) and advisories that are only
+reported: `uninvested-attack` (a set with 2+ attacks on a stat that has 0 points and no raising nature, e.g. Impish Kommo-o
+with X-Scissor / Double-Edge).
+
+## Sharded, resumable benchmark runs
+
+Long benchmark jobs (robust re-checks, matrices) are split into shards with `python -m teamfinder shard plan|run|merge`
+(see SETUP.md, "Long jobs"). With `--crn` a (policy pair, team, opponent, game range) cell gives the same wins on any
+machine, so a 2-way split merges to exactly the single-run result (checked on 48 cells, and against a plain
+`eval --pool` run); each finished cell is appended to the shard file at once, so a killed run resumes where it stopped.
+
+## Tech discovery and the M-D opponent pool
+
+- **Tech mutation:** the search draws, at `--tech-rate` (default 0.05), a move or ability of a species from its full legal
+  M-D learnset/abilities with under 5% usage. Legality (learnset, item clause, species clause) is decided by Showdown's
+  validator like every other candidate. `python -m teamfinder tech report TEAM...` lists a team's rare options and writes the
+  same team with the standard (most-used) option instead to a scratch file under `<runs_dir>/tech/`; run both through
+  `shard run` (robust check) and `tech verdict` calls an option tech only if the paired-by-opponent interval of the
+  difference excludes 0 on the positive side and no policy pair gets worse. Species with under 1% usage are skipped
+  (too few sets to call an option rare) unless `--min-species-usage` is lowered; `--force NAME` ablates a named option
+  whatever its usage. The bot has no model of some moves (e.g. Topsy-Turvy), so "no gain" can mean the bot can't use it.
+- **M-D smoke pool:** your own Reg M-D teams in `md_opponents/` (see its README; stat points, validated on load). Score
+  with `eval --pool md` or `shard run --pool md|both`; the merged table reports it next to the Battle Lab, always as a
+  separate held-out column (never tuned or selected on; the search code never reads it).
+
+### Real Battle Lab reports, lineup replay
+
+`python benchmarks/labcompare.py audit|build` parses the exported lab reports in `benchmarks/lab_reports/` and derives each matchup's 2-3 fixed
+lineups (`benchmarks/lab_lineups.json`). `search-d1-labopp` replays them for the lab's opponents, `search-d1-lab` for both sides (only for the
+teams the reports cover; elsewhere the normal preview is used). `benchmarks/labmeasure.py` measures brought/led/Mega rates and credited KOs per
+matchup. See `results/2026-12-10-lab-lineups.md`. `search-d1-noally` stops harmful single-target status moves being aimed at the partner
+(`ally_status=False`; the default stays `True`).
+
+Calibration baseline for the lab teams: `search-d1` vs `search-d1-labopp` (the opponents replay the lab's lineups). The both-sides run is fitted to the
+same reports and is for diagnosis only. Policy tags are unique per policy (see `results/2026-12-10-calibration-followups.md`); `search-d1-allycost`
+(`sdc`) prices Parting Shot at the partner and never aims other harmful status moves at a live partner.
+
+## Lead regret
+
+`python -m teamfinder regret plan|picks|run|report` measures, for a finalist, how much its preview scorer loses against the best
+bring+lead per Battle Lab opponent (90 options, staged with common random numbers, 22,200 games per team, shardable; see
+`results/2026-12-10-lead-regret.md`). `regret report TEAMS --json FILE` writes the numbers; `shard merge ... --regret FILE` shows
+lead regret and forgiveness beside the robust score as information and a tiebreak. `regret.guide` gives the best bring+lead per
+opponent as a team-preview guide (`results/2026-12-10-preview-guide.json`).
+
+## Known issues
+
+Fixed 2026-12-14 (branch `noprior-long-mac`, see results/2026-12-14-noprior-long.md):
+
+- ~~Regional formes confuse poke-env's battle parser~~. Showdown names an un-nicknamed Arcanine-Hisui `Arcanine` in battle
+  messages while poke-env keys it from the sheet as `Arcanine-Hisui`; lookups by identifier alone (`_pressure_on` ->
+  `_get_target_mon` -> `get_pokemon`) tried to add a seventh member (`ValueError: ... cannot add p2: Arcanine`) and the
+  battle stalled until the 300 s timeout. Fix: `battle.install_bare_name_fallback` (installed by `PolicyPlayer._create_battle`)
+  resolves an unknown identifier with no details to the single member of that side whose base species it names
+  (`Pokemon.identifies_as`); exact keys and ambiguous names are left to poke-env. The team text is unchanged.
+  Test: `tests/test_bare_names.py`.
+- ~~The opposing bot's Illusion model rewards an unbrought Zoroark~~. `BattleView._find_illusion` kept a 1/3 suspicion on
+  every active foe all game whenever an unrevealed Zoroark was on the open sheet, even after all four brought Pokémon had
+  been seen. Fix: the per-slot weight is scaled by `rules.illusion_brought_p` = (bring - r) / (team - r), with r the
+  distinct other members seen (4/6 before anything is seen in doubles, 0 once the whole bring has been seen without it),
+  and spread over the brought slots not confirmed off the field. A species shown in both slots still means 50% each.
+  Tests: `test_illusion_brought_prior`, `test_no_illusion_suspicion_once_the_whole_bring_is_seen` (tests/test_bot_rules.py).
+
+Fixed 2026-12-15 (results/2026-12-15-choice-lock-power.md):
+
+- ~~Identical-seed runs differ for teams with our own Mimikyu and Zoroark-Hisui~~. `BattleView.dmg` memoised on `id()` of
+  the two MonViews, and the temporaries built for an intact Disguise (`busted()`) and a hidden Illusion user
+  (`illusion_view()`) are freed right after use. A later temporary could reuse an id and be served the earlier Pokemon's
+  damage, which happened to the opponent's view of our Zoroark disguised as our Mimikyu. Whether ids were reused depended on
+  the process's allocation history, so a full arm replayed twice in one process differed in 22 of 1,700 games.
+  - Fix: memo entries keep both views alive, and the search's content-keyed memo keys on stat values instead of
+    `id(stats)`. The same replay now differs in 0 of 1,700 games, for both I1T3 and I2T2.
+  - Tests: `tests/test_calc_memo_ids.py`, and `test_damage_memo_matches_fresh_calcs_in_illusion_battles` /
+    `test_illusion_and_disguise_team_replays_identically` (tests/test_crn.py).
+  - Replay tool: `scripts/experiments/illusion_replay.py`.
+
+Still open:
+
+- `calc-check` (2026-12-14): one of 1978 scenarios mismatches, Whimsicott's Moonblast into Mega Meowstic in sand
+  (calc 69-82, sim 58-69). It is already present before the 2026-12-14 mechanics changes. Not yet investigated.
+
+- `IndexError: list index out of range` in poke-env's `showteam` handler (`preview_mon.identifies_as(m.nickname)` finds
+  no sheet entry for a preview Pokémon). Six occurrences in 1.2M games. It is *not* the regional-forme naming issue
+  (`identifies_as` matches Arcanine-Hisui to "Arcanine"); the cause is not identified yet. The battle stalls and is
+  replayed like the one above.
+- `KeyError: SideCondition.TAILWIND` in `side_end` (a Tailwind ending that poke-env never saw start; four occurrences).
+  Suggested fix: `conditions.pop(condition, None)` in a battle-level override.

@@ -63,7 +63,7 @@ decisions came from the user; don't reopen them:
 
 ```bash
 cd teamfinder
-.venv/bin/python -m pytest            # ~96 tests; battle tests need the Showdown server on :8000
+.venv/bin/python -m pytest            # ~96 tests (Windows: .venv/Scripts/python); battle tests need the Showdown server on :8000
 .venv/bin/python -m teamfinder search --config configs/normal_no_top10.toml --estimate
 ```
 
@@ -74,6 +74,8 @@ cd teamfinder
   one-game jobs) stall on challenge validation and workers time out. That file is
   gitignored, so a fresh checkout must be edited by hand. Restart the server after
   changing it.
+- Known issues (fixed and open, e.g. poke-env battle-parser tracebacks) are listed at the end of
+  `teamfinder/README.md`; check there before debugging them.
 - `BattlePool` replaces a stuck player pair and retries a job once, then counts it in
   `failed_jobs`. A run that reports failed jobs should be investigated, not ignored.
 - Caches: `teamfinder/data/cache/` (dex per Showdown revision, Smogon stats, SQLite
@@ -83,8 +85,9 @@ cd teamfinder
   few minutes, and do a small pipeline check first. Python's stdout to a file is
   block-buffered, so to watch a background run, use `python -u` or wait for the process
   to exit. Don't rely on line-by-line tailing.
-- The shell is macOS bash 3.2, which can't run a heredoc inside `$(...)`. Put
-  multi-line scripts in a file (e.g. `/tmp/pc/*.py`) and run them.
+- Shells differ per machine (macOS bash 3.2 can't run a heredoc inside `$(...)`; on Windows use Git Bash or
+  PowerShell, and a `/tmp` written by Python is not the shell's `/tmp`). Put multi-line scripts in a file under
+  `teamfinder/data/runs/` and run them; avoid backslash escapes inside heredoc patch scripts.
 
 ## How results must be reported
 
@@ -127,6 +130,45 @@ The user cares about statistical honesty more than headline numbers:
   59.5% [55.5, 63.4] held-out. That beats Pest Control (45.0%) and matches but doesn't
   significantly beat Sand (56.3%). The population converged to 8 species, so a future
   run could raise `prior_free_rate` or the number of immigrants.
+- 2026-12-14 (`teamfinder/results/2026-12-14-bring-robust.md`): our sim overrates teams against the real Battle Lab,
+  largely because our bot's team-preview bring differs from the lab's. Searches now play a lab-like preview
+  (`bot/labbring.py`, fitted on the real reports) in half of our games (`--lab-bring-share 0.5`, the default). This was
+  adopted because it passed a pre-registered six-team check. Finalists list members our scorer brings in under 10%.
+  Rage Fist, Glaive Rush, two-turn semi-invulnerable moves and Contrary self-drops are now modeled; they did not
+  change the lab gap.
+- 2026-12-14 (`teamfinder/results/2026-12-14-singles-bring.md`): the doubles-fitted bring model is not used in singles,
+  because there is no real singles data. Under a uniform random bring of 3, all 10 singles finalists lose 12-29 points;
+  Takeout loses the least and ranks first on the 50/50 blend. Singles defaults are unchanged (`+lab<pct>` is a no-op in
+  singles; `+lab<pct>b<beta>` sets β explicitly). 18 of the 60 finalist members are never or almost never brought.
+- 2026-12-15 (`teamfinder/results/2026-12-15-takeout-bring.md`, `2026-12-15-speed-scorer.md`): in our sim, Takeout's
+  playbook Quaquaval brings lose 11-17 points to our scorer's pick.
+  - The bring scorer has an opt-in `ko` mode (first-strike OHKOs, Moxie, pivots; `search-d1-allystay-ko`). It passed a
+    "doesn't drop" check but was reverted to opt-in, because that rule was too weak for a change that is neutral on
+    average and costs Takeout. `flat` stays the default in both formats.
+  - Fixed: the pivot bonus was given with no teammate left.
+  - The Choice-lock model is the **singles default** since a powered pre-registered test with the holder always brought:
+    +0.8 [+0.3, +1.2] (`results/2026-12-15-choice-lock-power.md`). The first, underpowered test failed
+    (`2026-12-15-choice-lock.md`). It stays off in doubles until a matching doubles test passes.
+  - Exploratory: forcing the Scarf holder in beats our scorer's own pick by 5–6 points for I1T5, I2T1 and I2T3.
+- 2026-12-16 (`teamfinder/results/2026-12-15-revenge-scorer.md`): the scorer leaves those holders out mostly through the
+  support term (Fake Out, Intimidate and Aurora Veil teammates). The holders win through revenge KOs after a faint.
+  - A general revenge-kill bring term failed validation (pooled −0.3, I1T2 and I2T5 down, I1T5 +3.9), so it stays opt-in.
+  - Doubles `choice_lock` with holders forced in failed (+0.0), so it stays off in doubles.
+  - Next candidate: singles-specific support weights (pre-register first).
+  - Fixed: teams with our own Mimikyu + Zoroark-H were not run-to-run deterministic. An `id()`-keyed damage memo served
+    freed temporaries' calcs, and the fix is in the README known issues.
 - Known bot blind spots worth fixing: contact recoil (Rocky Helmet, Rough Skin) isn't
   modeled, so Population Bomb can self-KO; Overheat is spammed despite SpA drops; a
   second consecutive Protect is sometimes chosen when it's likely to fail.
+- 2026-12-26 (`teamfinder/results/2026-12-26-singles-bot-fixes.md`, branch `feature/singles-bot-fixes`):
+  - The calc models Parental Bond (25% second hit) and Focus Sash / Sturdy in KO chances. Kept after a no-harm A/B test:
+    −0.05 [−0.31, +0.21]. `calc-check --parental-bond` compares two-hit totals.
+  - Dropping a foe's Mega belief after a whole turn without Mega Evolving failed its A/B test (−0.14 [−0.40, +0.11]), so
+    it is opt-in (`~megastay`). The opposing bot's Ground moves into an on-field Gyarados come from that belief.
+  - The search stalls were a memory leak: battle-pool runners kept every finished battle (~170 MB per 1,000 games per
+    worker). Fixed. Timeouts now write `data/runs/hangs.jsonl`, and 1-game jobs time out after 90 s.
+  - Policy `~` options (`~oldcalc`, `~nopb`, `~noendure`, `~megastay`) switch rules per player for A/B tests.
+- 2026-12-26 (`teamfinder/results/2026-12-26-doubles-calc-check.md`): the calc fix is safe in doubles. A/B +0.07
+  [−0.29, +0.43] over 6000 pairs. Sash/Sturdy changes 2.6% of doubles decisions. The real-lab MAE is unchanged
+  (blend 12.05 → 11.98 lab copy, 10.88 → 10.48 pkmn M-C). Memory is flat over 8000 doubles games. `bot_ab.py --doubles`
+  uses a saved 300-team doubles training pool.

@@ -1,0 +1,77 @@
+Takeout on the singles M-D pool (34 x 50), opponents search-d1-allystay, CRN 1 (paired by seed). Wilson 95% CI over games.
+  (a) own pick                                74.9 [72.8, 76.9]  n=1700  lineups (lead first): mimikyu charizard sneasler 823, mimikyu charizard metagross 642, charizard metagross sneasler 67, metagross charizard sneasler 67
+  (b) Quaq lead + Zard + Mimikyu              60.8 [58.4, 63.1]  n=1700  lineups (lead first): quaquaval charizard mimikyu 1700
+  (c) Quaq lead + Zard + Primarina            58.4 [56.0, 60.7]  n=1700  lineups (lead first): quaquaval charizard primarina 1700
+  (d) Zard + Mimikyu + Sneasler (own lead)    77.5 [75.4, 79.4]  n=1700  lineups (lead first): mimikyu charizard sneasler 1627, charizard mimikyu sneasler 65, sneasler charizard mimikyu 8
+
+contrasts: mean over opponents, opponent-clustered paired 95% CI (df 33)
+  b - a: -14.1 [-22.1, -6.1]  -> worse
+     largest: pkmn-f7a61beb b 20 vs a 82; pkmn-1003e14a b 32 vs a 84; pkmn-4d8a85c1 b 8 vs a 58; pkmn-edc7b5c8 b 14 vs a 60; pkmn-7629ef3f b 24 vs a 68
+  c - a: -16.5 [-25.5, -7.5]  -> worse
+     largest: pkmn-f7a61beb c 8 vs a 82; pkmn-1003e14a c 22 vs a 84; pkmn-58764517 c 28 vs a 86; pkmn-4d8a85c1 c 4 vs a 58; pkmn-31032a75 c 34 vs a 86
+  d - a:  +2.6 [+0.8, +4.4]  -> better
+     largest: pkmn-7d8927e1 d 82 vs a 68; pkmn-c272950e d 94 vs a 80; pkmn-36e9f4f0 d 76 vs a 64; pkmn-1003e14a d 74 vs a 84; pkmn-49003031 d 64 vs a 54
+  b - d: -16.7 [-23.8, -9.6]  -> worse
+     largest: pkmn-f7a61beb b 20 vs d 74; pkmn-4d8a85c1 b 8 vs d 60; pkmn-7629ef3f b 24 vs d 70; pkmn-edc7b5c8 b 14 vs d 58; pkmn-1003e14a b 32 vs d 74
+
+scorer diagnostics: 34 opponent sheets x 50 previews (means shown); own bring varies between previews of the same sheet for 31 of 34 sheets
+
+  vs pkmn-49003031 [bellibolt, floetteeternal, garchomp, gyarados, scizor, tyranitar]: (b) 86% vs (a) 54%; own brings {'charizard metagross sneasler': 48, 'charizard mimikyu sneasler': 2} value 1.692; (b) mean rank 8.9 value 1.413; (c) mean rank 14.0 value 1.228
+    primarina  matchup +0.325 off 0.609 dfn 0.406 lead +0.345 support 0.00 mega None  per foe off/dfn: bellib 0.44/0.45 floett 0.32/0.44 garcho 0.90/0.39 gyarad 0.68/0.47 scizor 0.55/0.30 tyrani 0.76/0.38
+    charizard  matchup +0.376 off 0.734 dfn 0.513 lead +0.370 support 0.00 mega 0.626  per foe off/dfn: bellib 0.53/0.45 floett 0.40/0.24 garcho 0.71/0.61 gyarad 0.77/0.72 scizor 1.10/0.21 tyrani 0.90/0.86
+    quaquaval  matchup +0.374 off 0.811 dfn 0.624 lead +0.396 support 0.00 mega None  per foe off/dfn: bellib 0.65/0.72 floett 0.57/0.96 garcho 0.91/0.67 gyarad 1.00/0.62 scizor 0.64/0.37 tyrani 1.10/0.41
+    metagross  matchup +0.405 off 0.685 dfn 0.400 lead +0.409 support 0.00 mega 0.655  per foe off/dfn: bellib 0.76/0.25 floett 0.77/0.24 garcho 0.96/0.59 gyarad 0.52/0.58 scizor 0.43/0.33 tyrani 0.68/0.41
+    mimikyu    matchup +0.596 off 0.658 dfn 0.089 lead +0.612 support 0.00 mega None  per foe off/dfn: bellib 0.49/0.00 floett 0.51/0.00 garcho 0.89/0.00 gyarad 0.85/0.54 scizor 0.43/0.00 tyrani 0.78/0.00
+    sneasler   matchup +0.540 off 0.861 dfn 0.458 lead +0.542 support 0.15 mega None  per foe off/dfn: bellib 0.61/0.33 floett 0.91/0.74 garcho 0.60/0.53 gyarad 1.02/0.49 scizor 0.93/0.36 tyrani 1.10/0.30
+
+  vs pkmn-236f0374 [baxcalibur, gholdengo, hippowdon, lucario, meowscarada, salamence]: (b) 90% vs (a) 66%; own brings {'charizard mimikyu sneasler': 22, 'charizard metagross mimikyu': 26, 'charizard metagross sneasler': 2} value 1.866; (b) mean rank 4.9 value 1.715; (c) mean rank 11.0 value 1.498
+    primarina  matchup +0.407 off 0.787 dfn 0.543 lead +0.420 support 0.00 mega None  per foe off/dfn: baxcal 0.84/0.42 gholde 0.45/0.53 hippow 0.84/0.33 lucari 0.66/0.54 meowsc 1.00/0.80 salame 0.93/0.64
+    charizard  matchup +0.590 off 0.903 dfn 0.447 lead +0.600 support 0.00 mega 0.84  per foe off/dfn: baxcal 0.68/0.70 gholde 1.02/0.46 hippow 0.96/0.08 lucari 1.00/0.36 meowsc 1.00/0.42 salame 0.75/0.66
+    quaquaval  matchup +0.371 off 0.889 dfn 0.741 lead +0.372 support 0.00 mega None  per foe off/dfn: baxcal 1.08/0.85 gholde 0.54/0.73 hippow 0.63/0.45 lucari 0.98/0.65 meowsc 1.08/0.88 salame 1.02/0.90
+    metagross  matchup +0.416 off 0.827 dfn 0.588 lead +0.414 support 0.00 mega 0.666  per foe off/dfn: baxcal 0.69/0.64 gholde 0.69/0.70 hippow 0.58/0.50 lucari 0.98/0.58 meowsc 1.00/0.62 salame 1.01/0.48
+    mimikyu    matchup +0.749 off 0.749 dfn 0.000 lead +0.748 support 0.00 mega None  per foe off/dfn: baxcal 0.85/0.00 gholde 0.87/0.00 hippow 0.66/0.00 lucari 0.37/0.00 meowsc 1.00/0.00 salame 0.74/0.00
+    sneasler   matchup +0.300 off 0.727 dfn 0.610 lead +0.300 support 0.15 mega None  per foe off/dfn: baxcal 1.06/0.82 gholde 0.60/0.74 hippow 0.47/0.07 lucari 0.89/0.76 meowsc 1.00/0.42 salame 0.34/0.86
+
+  vs pkmn-9d07dd69 [archaludon, baxcalibur, golisopod, primarina, pyroar, rillaboom]: (b) 98% vs (a) 84%; own brings {'charizard mimikyu sneasler': 50} value 1.665; (b) mean rank 5.6 value 1.493; (c) mean rank 10.7 value 1.288
+    primarina  matchup +0.242 off 0.628 dfn 0.551 lead +0.241 support 0.00 mega None  per foe off/dfn: archal 0.57/0.53 baxcal 0.86/0.40 goliso 0.44/0.53 primar 0.44/0.38 pyroar 0.96/0.53 rillab 0.51/0.94
+    charizard  matchup +0.451 off 0.825 dfn 0.534 lead +0.449 support 0.00 mega 0.701  per foe off/dfn: archal 0.76/0.54 baxcal 0.69/0.72 goliso 1.10/0.38 primar 0.92/0.83 pyroar 0.41/0.52 rillab 1.07/0.21
+    quaquaval  matchup +0.236 off 0.822 dfn 0.838 lead +0.243 support 0.00 mega None  per foe off/dfn: archal 1.02/0.81 baxcal 1.09/0.89 goliso 0.53/0.63 primar 0.46/0.89 pyroar 1.10/0.83 rillab 0.74/0.98
+    metagross  matchup +0.318 off 0.732 dfn 0.591 lead +0.321 support 0.00 mega 0.568  per foe off/dfn: archal 0.68/0.39 baxcal 0.71/0.61 goliso 0.37/0.57 primar 0.83/0.53 pyroar 0.93/0.96 rillab 0.88/0.48
+    mimikyu    matchup +0.581 off 0.581 dfn 0.000 lead +0.575 support 0.00 mega None  per foe off/dfn: archal 0.40/0.00 baxcal 0.87/0.00 goliso 0.37/0.00 primar 1.05/0.00 pyroar 0.26/0.00 rillab 0.53/0.00
+    sneasler   matchup +0.463 off 0.953 dfn 0.700 lead +0.466 support 0.15 mega None  per foe off/dfn: archal 0.98/0.65 baxcal 1.07/0.84 goliso 0.77/0.58 primar 0.98/0.79 pyroar 1.02/0.94 rillab 0.90/0.39
+
+  vs pkmn-f7a61beb [garchomp, hippowdon, metagross, skeledirge, umbreon, venusaur]: (b) 20% vs (a) 82%; own brings {'charizard mimikyu sneasler': 14, 'charizard metagross mimikyu': 27, 'charizard metagross sneasler': 9} value 1.606; (b) mean rank 7.2 value 1.434; (c) mean rank 11.3 value 1.323
+    primarina  matchup +0.381 off 0.650 dfn 0.384 lead +0.401 support 0.00 mega None  per foe off/dfn: garcho 0.90/0.38 hippow 0.84/0.32 metagr 0.42/0.62 skeled 0.89/0.24 umbreo 0.70/0.09 venusa 0.15/0.66
+    charizard  matchup +0.445 off 0.679 dfn 0.334 lead +0.462 support 0.00 mega 0.69  per foe off/dfn: garcho 0.72/0.59 hippow 0.96/0.08 metagr 1.00/0.63 skeled 0.43/0.23 umbreo 0.47/0.20 venusa 0.50/0.27
+    quaquaval  matchup +0.271 off 0.681 dfn 0.586 lead +0.280 support 0.00 mega None  per foe off/dfn: garcho 0.87/0.70 hippow 0.64/0.44 metagr 0.60/0.93 skeled 0.69/0.39 umbreo 0.92/0.27 venusa 0.37/0.78
+    metagross  matchup +0.330 off 0.705 dfn 0.536 lead +0.334 support 0.00 mega 0.58  per foe off/dfn: garcho 0.95/0.59 hippow 0.59/0.49 metagr 0.63/0.42 skeled 0.63/0.61 umbreo 0.35/0.66 venusa 1.08/0.46
+    mimikyu    matchup +0.655 off 0.655 dfn 0.000 lead +0.663 support 0.00 mega None  per foe off/dfn: garcho 0.89/0.00 hippow 0.67/0.00 metagr 0.62/0.00 skeled 0.64/0.00 umbreo 0.69/0.00 venusa 0.41/0.00
+    sneasler   matchup +0.237 off 0.514 dfn 0.395 lead +0.244 support 0.15 mega None  per foe off/dfn: garcho 0.61/0.57 hippow 0.47/0.08 metagr 0.47/0.86 skeled 0.24/0.39 umbreo 0.86/0.23 venusa 0.43/0.24
+
+  vs pkmn-1003e14a [corviknight, floetteeternal, garchomp, meowscarada, metagross, primarina]: (b) 32% vs (a) 84%; own brings {'charizard metagross mimikyu': 40, 'charizard mimikyu sneasler': 9, 'charizard metagross sneasler': 1} value 1.812; (b) mean rank 5.5 value 1.600; (c) mean rank 13.3 value 1.267
+    primarina  matchup +0.258 off 0.587 dfn 0.470 lead +0.271 support 0.00 mega None  per foe off/dfn: corvik 0.44/0.20 floett 0.33/0.42 garcho 0.90/0.39 meowsc 1.00/0.79 metagr 0.42/0.64 primar 0.43/0.38
+    charizard  matchup +0.510 off 0.849 dfn 0.484 lead +0.504 support 0.00 mega 0.759  per foe off/dfn: corvik 1.06/0.18 floett 0.41/0.25 garcho 0.71/0.67 meowsc 1.00/0.41 metagr 1.00/0.64 primar 0.91/0.75
+    quaquaval  matchup +0.130 off 0.692 dfn 0.802 lead +0.146 support 0.00 mega None  per foe off/dfn: corvik 0.54/0.49 floett 0.57/0.95 garcho 0.92/0.69 meowsc 1.06/0.85 metagr 0.60/0.93 primar 0.45/0.89
+    metagross  matchup +0.477 off 0.758 dfn 0.401 lead +0.483 support 0.00 mega 0.727  per foe off/dfn: corvik 0.36/0.15 floett 0.76/0.24 garcho 0.98/0.56 meowsc 1.00/0.55 metagr 0.64/0.44 primar 0.81/0.47
+    mimikyu    matchup +0.743 off 0.743 dfn 0.000 lead +0.749 support 0.00 mega None  per foe off/dfn: corvik 0.37/0.00 floett 0.51/0.00 garcho 0.90/0.00 meowsc 1.00/0.00 metagr 0.62/0.00 primar 1.05/0.00
+    sneasler   matchup +0.312 off 0.746 dfn 0.620 lead +0.316 support 0.15 mega None  per foe off/dfn: corvik 0.51/0.39 floett 0.90/0.75 garcho 0.62/0.56 meowsc 1.00/0.40 metagr 0.48/0.88 primar 0.96/0.75
+
+  vs pkmn-4d8a85c1 [blaziken, gholdengo, gyarados, hydreigon, mamoswine, metagross]: (b) 8% vs (a) 58%; own brings {'charizard mimikyu sneasler': 48, 'charizard metagross mimikyu': 2} value 1.678; (b) mean rank 4.2 value 1.522; (c) mean rank 11.3 value 1.318
+    primarina  matchup +0.403 off 0.753 dfn 0.501 lead +0.410 support 0.00 mega None  per foe off/dfn: blazik 1.00/0.52 gholde 0.44/0.52 gyarad 0.66/0.47 hydrei 1.00/0.22 mamosw 1.00/0.64 metagr 0.42/0.64
+    charizard  matchup +0.392 off 0.842 dfn 0.644 lead +0.394 support 0.00 mega 0.642  per foe off/dfn: blazik 0.48/0.70 gholde 1.02/0.49 gyarad 0.76/0.82 hydrei 0.79/0.53 mamosw 1.01/0.71 metagr 1.00/0.61
+    quaquaval  matchup +0.323 off 0.886 dfn 0.804 lead +0.337 support 0.00 mega None  per foe off/dfn: blazik 1.10/0.94 gholde 0.52/0.78 gyarad 0.97/0.62 hydrei 1.02/0.78 mamosw 1.10/0.79 metagr 0.60/0.93
+    metagross  matchup +0.282 off 0.781 dfn 0.713 lead +0.279 support 0.00 mega 0.532  per foe off/dfn: blazik 1.09/0.88 gholde 0.65/0.71 gyarad 0.52/0.59 hydrei 0.92/0.84 mamosw 0.85/0.84 metagr 0.64/0.42
+    mimikyu    matchup +0.762 off 0.823 dfn 0.087 lead +0.767 support 0.00 mega None  per foe off/dfn: blazik 0.63/0.00 gholde 0.85/0.00 gyarad 0.83/0.52 hydrei 1.00/0.00 mamosw 1.00/0.00 metagr 0.62/0.00
+    sneasler   matchup +0.353 off 0.847 dfn 0.706 lead +0.373 support 0.15 mega None  per foe off/dfn: blazik 0.92/0.81 gholde 0.58/0.70 gyarad 0.99/0.54 hydrei 1.02/0.72 mamosw 1.10/0.59 metagr 0.49/0.88
+  pool-wide means per member: member        matchup    off    dfn   lead  support   mega
+                             primarina       0.327  0.656  0.470  0.341    0.000    nan
+                             charizard       0.447  0.787  0.485  0.449    0.000  0.696
+                             quaquaval       0.278  0.783  0.721  0.290    0.000    nan
+                             metagross       0.388  0.769  0.543  0.394    0.000  0.638
+                             mimikyu         0.708  0.714  0.008  0.711    0.000    nan
+                             sneasler        0.307  0.706  0.571  0.313    0.150    nan
+  bring value and rank among 20 (mean over sheets), with mean parts:
+    (a) own pick                       value 1.726  rank   1.0 (sheet means 1.0-1.0)  cover=0.812 avg=0.252 mega=0.419 support=0.092 synergy=0.150 extra=0.002
+    (b) Quaq lead + Zard + Mimikyu     value 1.545  rank   5.3 (sheet means 3.2-8.9)  cover=0.808 avg=0.239 mega=0.348 support=0.000 synergy=0.150 extra=0.000
+    (c) Quaq lead + Zard + Primarina   value 1.280  rank  12.9 (sheet means 10.3-16.4)  cover=0.606 avg=0.175 mega=0.348 support=0.000 synergy=0.150 extra=0.000
+    (d) Zard + Mimikyu + Sneasler (own value 1.698  rank   1.7 (sheet means 1.0-3.3)  cover=0.806 avg=0.244 mega=0.348 support=0.150 synergy=0.150 extra=0.000

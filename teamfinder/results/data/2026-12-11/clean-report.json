@@ -1,0 +1,902 @@
+[
+ {
+  "team": "Search Mono Grass/3 Top 1 (g6-11) (39.7%)",
+  "changes": [
+   {
+    "species": "Appletun",
+    "item": [
+     "Hard Stone",
+     "Sitrus Berry"
+    ],
+    "moves": [
+     [
+      "Giga Drain",
+      "High Horsepower",
+      "Leech Seed",
+      "Pounce"
+     ],
+     [
+      "Iron Defense",
+      "High Horsepower",
+      "Leech Seed",
+      "Pounce"
+     ]
+    ],
+    "evs": [
+     [
+      32,
+      32,
+      0,
+      0,
+      2,
+      0
+     ],
+     [
+      32,
+      32,
+      0,
+      0,
+      2,
+      0
+     ]
+    ],
+    "nature": [
+     "Naive",
+     "Naive"
+    ]
+   },
+   {
+    "species": "Gourgeist-Small",
+    "item": [
+     "Expert Belt",
+     "Expert Belt"
+    ],
+    "moves": [
+     [
+      "Power Whip",
+      "Protect",
+      "Giga Drain",
+      "Brutal Swing"
+     ],
+     [
+      "Power Whip",
+      "Protect",
+      "Poltergeist",
+      "Brutal Swing"
+     ]
+    ],
+    "evs": [
+     [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+     ],
+     [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+     ]
+    ],
+    "nature": [
+     "Jolly",
+     "Jolly"
+    ]
+   }
+  ],
+  "problems_before": [
+   "Appletun: Giga Drain does not fit the set (uses an attack stat it has not invested in, or a non-STAB recoil move as the fourth attack)",
+   "Gourgeist-Small: Giga Drain does not fit the set (uses an attack stat it has not invested in, or a non-STAB recoil move as the fourth attack)",
+   "Appletun: Hard Stone holder has no damaging Rock move"
+  ],
+  "problems_after": []
+ },
+ {
+  "team": "Search Mono Grass/1 Top 1 (g8-69) (39.0%)",
+  "changes": [
+   {
+    "species": "Abomasnow",
+    "item": [
+     "Leek",
+     "Never-Melt Ice"
+    ],
+    "moves": [
+     [
+      "Facade",
+      "Ice Punch",
+      "Solar Beam",
+      "Body Slam"
+     ],
+     [
+      "Facade",
+      "Ice Punch",
+      "Solar Beam",
+      "Body Slam"
+     ]
+    ],
+    "evs": [
+     [
+      0,
+      2,
+      0,
+      0,
+      32,
+      32
+     ],
+     [
+      0,
+      2,
+      0,
+      0,
+      32,
+      32
+     ]
+    ],
+    "nature": [
+     "Hasty",
+     "Hasty"
+    ]
+   }
+  ],
+  "problems_before": [
+   "Abomasnow: Leek holder is not the species this item works for"
+  ],
+  "problems_after": []
+ },
+ {
+  "team": "Search Mono Grass/3 Top 2 (g8-88) (37.3%)",
+  "changes": [
+   {
+    "species": "Roserade",
+    "item": [
+     "Sitrus Berry",
+     "Sitrus Berry"
+    ],
+    "moves": [
+     [
+      "Petal Dance",
+      "Leaf Storm",
+      "Hyper Beam",
+      "Uproar"
+     ],
+     [
+      "Petal Dance",
+      "Leaf Storm",
+      "Sludge Bomb",
+      "Protect"
+     ]
+    ],
+    "evs": [
+     [
+      2,
+      0,
+      0,
+      32,
+      0,
+      32
+     ],
+     [
+      2,
+      0,
+      0,
+      32,
+      0,
+      32
+     ]
+    ],
+    "nature": [
+     "Timid",
+     "Timid"
+    ]
+   }
+  ],
+  "problems_before": [
+   "Roserade: Hyper Beam (recharge, lock-in or no-op move)",
+   "Roserade: Uproar (recharge, lock-in or no-op move)"
+  ],
+  "problems_after": []
+ },
+ {
+  "team": "Search Mono Grass/2 Top 4 (g8-40) (36.3%)",
+  "changes": [
+   {
+    "species": "Gourgeist",
+    "item": [
+     "Focus Sash",
+     "Focus Sash"
+    ],
+    "moves": [
+     [
+      "Protect",
+      "Power Whip",
+      "Energy Ball",
+      "Will-O-Wisp"
+     ],
+     [
+      "Protect",
+      "Power Whip",
+      "Poltergeist",
+      "Will-O-Wisp"
+     ]
+    ],
+    "evs": [
+     [
+      32,
+      32,
+      0,
+      0,
+      2,
+      0
+     ],
+     [
+      32,
+      32,
+      0,
+      0,
+      2,
+      0
+     ]
+    ],
+    "nature": [
+     "Adamant",
+     "Adamant"
+    ]
+   }
+  ],
+  "problems_before": [
+   "Gourgeist: Energy Ball does not fit the set (uses an attack stat it has not invested in, or a non-STAB recoil move as the fourth attack)"
+  ],
+  "problems_after": []
+ },
+ {
+  "team": "Search Mono Grass/3 Top 4 (g5-9) (36.0%)",
+  "changes": [
+   {
+    "species": "Decidueye",
+    "item": [
+     "Choice Specs",
+     "Life Orb"
+    ],
+    "moves": [
+     [
+      "Pluck",
+      "Air Slash",
+      "Grassy Glide",
+      "Knock Off"
+     ],
+     [
+      "Pluck",
+      "Spirit Shackle",
+      "Grassy Glide",
+      "Knock Off"
+     ]
+    ],
+    "evs": [
+     [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+     ],
+     [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+     ]
+    ],
+    "nature": [
+     "Adamant",
+     "Adamant"
+    ]
+   }
+  ],
+  "problems_before": [
+   "Decidueye: Air Slash does not fit the set (uses an attack stat it has not invested in, or a non-STAB recoil move as the fourth attack)",
+   "Decidueye: Choice Specs boosts a stat its main attacks do not use"
+  ],
+  "problems_after": []
+ },
+ {
+  "team": "Search No Species Prior/Top 5 (g7-2) (79.3%)",
+  "changes": [
+   {
+    "species": "Simisage",
+    "item": [
+     "Expert Belt",
+     "Expert Belt"
+    ],
+    "moves": [
+     [
+      "Round",
+      "Protect",
+      "Iron Tail",
+      "Gunk Shot"
+     ],
+     [
+      "Superpower",
+      "Protect",
+      "Iron Tail",
+      "Gunk Shot"
+     ]
+    ],
+    "evs": [
+     [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+     ],
+     [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+     ]
+    ],
+    "nature": [
+     "Jolly",
+     "Jolly"
+    ]
+   }
+  ],
+  "problems_before": [
+   "Simisage: Round does not fit the set (uses an attack stat it has not invested in, or a non-STAB recoil move as the fourth attack)"
+  ],
+  "problems_after": []
+ },
+ {
+  "team": "Search Singles/Island 1 Top 3 (g6-1) (19-opp held-out 74%)",
+  "changes": [
+   {
+    "species": "Zoroark-Hisui",
+    "item": [
+     "Silk Scarf",
+     "Focus Sash"
+    ],
+    "moves": [
+     [
+      "Dark Pulse",
+      "Sludge Bomb",
+      "Flamethrower",
+      "Extrasensory"
+     ],
+     [
+      "Dark Pulse",
+      "Sludge Bomb",
+      "Flamethrower",
+      "Extrasensory"
+     ]
+    ],
+    "evs": [
+     [
+      32,
+      0,
+      0,
+      32,
+      0,
+      2
+     ],
+     [
+      32,
+      0,
+      0,
+      32,
+      0,
+      2
+     ]
+    ],
+    "nature": [
+     "Bold",
+     "Bold"
+    ]
+   }
+  ],
+  "problems_before": [
+   "Zoroark-Hisui: Silk Scarf holder has no damaging Normal move"
+  ],
+  "problems_after": []
+ },
+ {
+  "team": "Search Singles/Island 1 Top 4 (g5-42) (19-opp held-out 53%)",
+  "changes": [
+   {
+    "species": "Volcarona",
+    "item": [
+     "Magnet",
+     "Sitrus Berry"
+    ],
+    "moves": [
+     [
+      "Bug Buzz",
+      "Giga Drain",
+      "Quiver Dance",
+      "Fiery Dance"
+     ],
+     [
+      "Bug Buzz",
+      "Giga Drain",
+      "Quiver Dance",
+      "Fiery Dance"
+     ]
+    ],
+    "evs": [
+     [
+      1,
+      0,
+      1,
+      32,
+      0,
+      32
+     ],
+     [
+      1,
+      0,
+      1,
+      32,
+      0,
+      32
+     ]
+    ],
+    "nature": [
+     "Modest",
+     "Modest"
+    ]
+   }
+  ],
+  "problems_before": [
+   "Volcarona: Magnet holder has no damaging Electric move"
+  ],
+  "problems_after": []
+ },
+ {
+  "team": "Search Singles/Island 2 Top 1 (g6-36) (19-opp held-out 79%)",
+  "changes": [
+   {
+    "species": "Mimikyu",
+    "item": [
+     "Life Orb",
+     "Life Orb"
+    ],
+    "moves": [
+     [
+      "Play Rough",
+      "Shadow Sneak",
+      "Wood Hammer",
+      "Shadow Claw"
+     ],
+     [
+      "Play Rough",
+      "Shadow Sneak",
+      "Swords Dance",
+      "Shadow Claw"
+     ]
+    ],
+    "evs": [
+     [
+      1,
+      32,
+      1,
+      0,
+      0,
+      32
+     ],
+     [
+      1,
+      32,
+      1,
+      0,
+      0,
+      32
+     ]
+    ],
+    "nature": [
+     "Adamant",
+     "Adamant"
+    ]
+   }
+  ],
+  "problems_before": [
+   "Mimikyu: Wood Hammer does not fit the set (uses an attack stat it has not invested in, or a non-STAB recoil move as the fourth attack)"
+  ],
+  "problems_after": []
+ },
+ {
+  "team": "Search Singles/Island 2 Top 2 (g4-22) (19-opp held-out 68%)",
+  "changes": [
+   {
+    "species": "Sneasler",
+    "item": [
+     "Mirror Herb",
+     "Mirror Herb"
+    ],
+    "moves": [
+     [
+      "Throat Chop",
+      "Shadow Ball",
+      "Low Sweep",
+      "Endure"
+     ],
+     [
+      "Throat Chop",
+      "Close Combat",
+      "Low Sweep",
+      "Endure"
+     ]
+    ],
+    "evs": [
+     [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+     ],
+     [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+     ]
+    ],
+    "nature": [
+     "Naughty",
+     "Naughty"
+    ]
+   },
+   {
+    "species": "Zoroark-Hisui",
+    "item": [
+     "Focus Band",
+     "Focus Band"
+    ],
+    "moves": [
+     [
+      "Assurance",
+      "Shadow Ball",
+      "Bitter Malice",
+      "Facade"
+     ],
+     [
+      "Assurance",
+      "Shadow Sneak",
+      "Trick",
+      "Facade"
+     ]
+    ],
+    "evs": [
+     [
+      0,
+      32,
+      0,
+      0,
+      2,
+      32
+     ],
+     [
+      0,
+      32,
+      0,
+      0,
+      2,
+      32
+     ]
+    ],
+    "nature": [
+     "Impish",
+     "Impish"
+    ]
+   }
+  ],
+  "problems_before": [
+   "Sneasler: Shadow Ball does not fit the set (uses an attack stat it has not invested in, or a non-STAB recoil move as the fourth attack)",
+   "Zoroark-Hisui: Shadow Ball does not fit the set (uses an attack stat it has not invested in, or a non-STAB recoil move as the fourth attack)",
+   "Zoroark-Hisui: Bitter Malice does not fit the set (uses an attack stat it has not invested in, or a non-STAB recoil move as the fourth attack)"
+  ],
+  "problems_after": []
+ },
+ {
+  "team": "Search Singles/Island 2 Top 3 (g6-39) (19-opp held-out 79%)",
+  "changes": [
+   {
+    "species": "Garchomp",
+    "item": [
+     "Garchompite Z",
+     "Garchompite Z"
+    ],
+    "moves": [
+     [
+      "Power Gem",
+      "Fire Blast",
+      "Earth Power",
+      "Scale Shot"
+     ],
+     [
+      "Power Gem",
+      "Fire Blast",
+      "Earth Power",
+      "Draco Meteor"
+     ]
+    ],
+    "evs": [
+     [
+      2,
+      0,
+      0,
+      32,
+      0,
+      32
+     ],
+     [
+      2,
+      0,
+      0,
+      32,
+      0,
+      32
+     ]
+    ],
+    "nature": [
+     "Timid",
+     "Timid"
+    ]
+   }
+  ],
+  "problems_before": [
+   "Garchomp: Scale Shot does not fit the set (uses an attack stat it has not invested in, or a non-STAB recoil move as the fourth attack)"
+  ],
+  "problems_after": []
+ },
+ {
+  "team": "Search Singles/Island 2 Top 4 (g6-42) (19-opp held-out 82%)",
+  "changes": [
+   {
+    "species": "Mimikyu",
+    "item": [
+     "Life Orb",
+     "Life Orb"
+    ],
+    "moves": [
+     [
+      "Play Rough",
+      "Shadow Sneak",
+      "Wood Hammer",
+      "Shadow Claw"
+     ],
+     [
+      "Play Rough",
+      "Shadow Sneak",
+      "Swords Dance",
+      "Shadow Claw"
+     ]
+    ],
+    "evs": [
+     [
+      31,
+      30,
+      5,
+      0,
+      0,
+      0
+     ],
+     [
+      31,
+      30,
+      5,
+      0,
+      0,
+      0
+     ]
+    ],
+    "nature": [
+     "Adamant",
+     "Adamant"
+    ]
+   }
+  ],
+  "problems_before": [
+   "Mimikyu: Wood Hammer does not fit the set (uses an attack stat it has not invested in, or a non-STAB recoil move as the fourth attack)"
+  ],
+  "problems_after": []
+ },
+ {
+  "team": "Search Singles/Island 2 Top 5 (g6-68) (19-opp held-out 84%)",
+  "changes": [
+   {
+    "species": "Sneasler",
+    "item": [
+     "Normal Gem",
+     "Air Balloon"
+    ],
+    "moves": [
+     [
+      "Close Combat",
+      "Dire Claw",
+      "Swords Dance",
+      "Throat Chop"
+     ],
+     [
+      "Close Combat",
+      "Dire Claw",
+      "Swords Dance",
+      "Throat Chop"
+     ]
+    ],
+    "evs": [
+     [
+      14,
+      10,
+      29,
+      0,
+      0,
+      13
+     ],
+     [
+      14,
+      10,
+      29,
+      0,
+      0,
+      13
+     ]
+    ],
+    "nature": [
+     "Adamant",
+     "Adamant"
+    ]
+   },
+   {
+    "species": "Hippowdon",
+    "item": [
+     "Metal Coat",
+     "Sitrus Berry"
+    ],
+    "moves": [
+     [
+      "Earth Power",
+      "Rock Tomb",
+      "Bite",
+      "Crunch"
+     ],
+     [
+      "Earth Power",
+      "Rock Tomb",
+      "Bite",
+      "Crunch"
+     ]
+    ],
+    "evs": [
+     [
+      32,
+      0,
+      17,
+      0,
+      17,
+      0
+     ],
+     [
+      32,
+      0,
+      17,
+      0,
+      17,
+      0
+     ]
+    ],
+    "nature": [
+     "Impish",
+     "Impish"
+    ]
+   },
+   {
+    "species": "Mimikyu",
+    "item": [
+     "Life Orb",
+     "Life Orb"
+    ],
+    "moves": [
+     [
+      "Play Rough",
+      "Shadow Sneak",
+      "Wood Hammer",
+      "Shadow Claw"
+     ],
+     [
+      "Play Rough",
+      "Shadow Sneak",
+      "Swords Dance",
+      "Shadow Claw"
+     ]
+    ],
+    "evs": [
+     [
+      31,
+      30,
+      5,
+      0,
+      0,
+      0
+     ],
+     [
+      31,
+      30,
+      5,
+      0,
+      0,
+      0
+     ]
+    ],
+    "nature": [
+     "Adamant",
+     "Adamant"
+    ]
+   },
+   {
+    "species": "Sylveon",
+    "item": [
+     "Fairy Feather",
+     "Leftovers"
+    ],
+    "moves": [
+     [
+      "Hyper Voice",
+      "Wish",
+      "Quick Attack",
+      "Mystical Fire"
+     ],
+     [
+      "Hyper Voice",
+      "Wish",
+      "Quick Attack",
+      "Mystical Fire"
+     ]
+    ],
+    "evs": [
+     [
+      1,
+      0,
+      30,
+      20,
+      0,
+      15
+     ],
+     [
+      1,
+      0,
+      30,
+      20,
+      0,
+      15
+     ]
+    ],
+    "nature": [
+     "Modest",
+     "Modest"
+    ]
+   }
+  ],
+  "problems_before": [
+   "Mimikyu: Wood Hammer does not fit the set (uses an attack stat it has not invested in, or a non-STAB recoil move as the fourth attack)",
+   "Sneasler: Normal Gem holder has no damaging Normal move",
+   "Hippowdon: Metal Coat holder has no damaging Steel move",
+   "Sylveon: Fairy Feather holder has no damaging Fairy move"
+  ],
+  "problems_after": []
+ }
+]

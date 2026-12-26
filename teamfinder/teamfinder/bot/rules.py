@@ -76,13 +76,25 @@ def low_hp_protect(hp_frac: float, danger: float, succ: float) -> float:
     return succ * LOW_HP_PROTECT * danger * (1 - hp_frac / LOW_HP * 0.5)
 
 
-def illusion_weight(displayed: Sequence[str], hidden_users: int, n_brought_left: int = 3) -> list[float]:
+def illusion_brought_p(revealed_other: int, bring: int, team: int) -> float:
+    """P(an opposing Illusion user was brought at all), given that `revealed_other` distinct *other* members of that
+    team have been seen in this battle. With a uniformly chosen bring of `bring` from `team`, that is
+    (bring - r) / (team - r): 4/6 before anything is seen in doubles, 0 once all four brought Pokemon have been seen
+    without it. A disguise never adds a species (Illusion copies a brought teammate), so distinct species are real."""
+    if revealed_other >= bring:
+        return 0.0
+    return (bring - revealed_other) / max(team - revealed_other, 1)
+
+
+def illusion_weight(displayed: Sequence[str], hidden_users: int, n_brought_left: int = 3,
+                    p_brought: float = 1.0) -> list[float]:
     """P(each active foe is really an unrevealed Illusion user), by slot.
 
     `displayed` are the active foes' species ids, `hidden_users` how many unrevealed, unfainted
-    Zoroark/Zorua the opponent's sheet lists. The disguise is one of the other brought Pokemon, so each
-    active foe is the impostor with probability ~1/n_brought_left; a species that appears in both
-    slots is certain to include one (each is then 50%)."""
+    Zoroark/Zorua the opponent's sheet lists. If it was brought, the disguise is one of the brought Pokemon not yet
+    confirmed elsewhere, so each active foe is the impostor with probability ~1/n_brought_left; that is scaled by
+    `p_brought` (see `illusion_brought_p`). A species that appears in both slots is certain to include one (each is
+    then 50%, whatever the prior)."""
     if hidden_users <= 0:
         return [0.0] * len(displayed)
     out = []
@@ -90,7 +102,7 @@ def illusion_weight(displayed: Sequence[str], hidden_users: int, n_brought_left:
         if sp and sum(1 for d in displayed if d == sp) > 1:
             out.append(0.5)
         else:
-            out.append(min(1.0, hidden_users / max(n_brought_left, 1)))
+            out.append(min(1.0, hidden_users / max(n_brought_left, 1)) * p_brought)
     return [0.0 if not sp else w for sp, w in zip(displayed, out)]
 
 
@@ -209,3 +221,23 @@ def stat_drop_reaction(ability: str, drops: dict[str, int]) -> dict[str, int]:
     if ability == "competitive":
         return {"spa": 2 * n}
     return {}
+
+
+def contrary_boosts(boosts: dict, ability: str) -> dict:
+    """Stat changes a Pokemon gives itself, as they land: reversed by Contrary, doubled by Simple."""
+    k = -1 if ability == "contrary" else 2 if ability == "simple" else 1
+    return {s: n * k for s, n in boosts.items()}
+
+
+def self_move_boosts(data: dict, ability: str = "") -> dict:
+    """The user's own stat changes from a damaging move that hits: `self.boosts` (Leaf Storm, Close Combat, Draco Meteor),
+    a sure `secondary.self.boosts` (Flame Charge, Trailblaze) or `selfBoost` (Scale Shot); Contrary reverses them."""
+    out: dict = {}
+    for src in ((data.get("self") or {}).get("boosts"), (data.get("selfBoost") or {}).get("boosts")):
+        for s, n in (src or {}).items():
+            out[s] = out.get(s, 0) + n
+    sec = data.get("secondary") or {}
+    if sec.get("chance") == 100:
+        for s, n in ((sec.get("self") or {}).get("boosts") or {}).items():
+            out[s] = out.get(s, 0) + n
+    return contrary_boosts(out, ability) if out else {}

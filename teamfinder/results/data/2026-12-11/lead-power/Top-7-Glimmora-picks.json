@@ -1,0 +1,30 @@
+{
+ "search-d1-mt": {
+  "0": "Rillaboom,Dragonite|Glimmora,Incineroar",
+  "1": "Dragonite,Incineroar|Rillaboom,Garchomp",
+  "2": "Rillaboom,Dragonite|Glimmora,Incineroar",
+  "3": "Dragonite,Incineroar|Rillaboom,Garchomp",
+  "4": "Dragonite,Incineroar|Glimmora,Garchomp",
+  "5": "Rillaboom,Dragonite|Mudsdale,Incineroar",
+  "6": "Rillaboom,Dragonite|Mudsdale,Incineroar",
+  "7": "Dragonite,Incineroar|Rillaboom,Garchomp",
+  "8": "Rillaboom,Dragonite|Garchomp,Incineroar",
+  "9": "Dragonite,Incineroar|Rillaboom,Garchomp",
+  "10": "Dragonite,Incineroar|Rillaboom,Garchomp",
+  "11": "Dragonite,Incineroar|Rillaboom,Garchomp"
+ },
+ "search-d1-mtbw": {
+  "0": "Dragonite,Incineroar|Glimmora,Garchomp",
+  "1": "Dragonite,Incineroar|Glimmora,Garchomp",
+  "2": "Rillaboom,Dragonite|Glimmora,Incineroar",
+  "3": "Dragonite,Incineroar|Rillaboom,Garchomp",
+  "4": "Dragonite,Incineroar|Glimmora,Garchomp",
+  "5": "Rillaboom,Dragonite|Mudsdale,Incineroar",
+  "6": "Rillaboom,Dragonite|Mudsdale,Garchomp",
+  "7": "Dragonite,Incineroar|Rillaboom,Garchomp",
+  "8": "Rillaboom,Dragonite|Garchomp,Incineroar",
+  "9": "Dragonite,Incineroar|Glimmora,Garchomp",
+  "10": "Rillaboom,Dragonite|Glimmora,Garchomp",
+  "11": "Dragonite,Incineroar|Mudsdale,Garchomp"
+ }
+}

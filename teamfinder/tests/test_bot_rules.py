@@ -319,6 +319,42 @@ def test_illusion_weights():
     assert rules.illusion_weight(["audino", ""], 1)[1] == 0.0                         # an empty slot is not a foe
 
 
+def test_illusion_brought_prior():
+    assert rules.illusion_brought_p(0, 4, 6) == pytest.approx(4 / 6)     # nothing seen: brought 4 of 6
+    assert rules.illusion_brought_p(2, 4, 6) == pytest.approx(0.5)
+    assert rules.illusion_brought_p(3, 4, 6) == pytest.approx(1 / 3)
+    assert rules.illusion_brought_p(4, 4, 6) == 0.0                      # the whole bring seen without it
+    w = rules.illusion_weight(["audino", "staraptor"], 1, 4, p_brought=0.5)
+    assert w == [pytest.approx(0.125), pytest.approx(0.125)]
+    assert rules.illusion_weight(["audino", "audino"], 1, 4, p_brought=0.0) == [0.5, 0.5]   # a duplicate is proof
+
+
+def _illusion_view(ctx, revealed: list[str], active: list[str]):
+    """An open-sheet doubles view: the foe's sheet has an unrevealed Zoroark plus the given revealed members."""
+    def foe(sp, rev=True, ability=""):
+        return SimpleNamespace(species=sp, fainted=False, revealed=rev, ability=ability)
+    team = {f"p2: {sp}": foe(sp) for sp in revealed}
+    team["p2: Zoroark"] = foe("Zoroark", rev=False, ability="illusion")
+    sheet = ["Audino", "Staraptor", "Snorlax", "Kangaskhan", "Maushold", "Zoroark"]
+    battle = SimpleNamespace(opponent_team=team, teampreview_opponent_team=[foe(x) for x in sheet])
+    v = BattleView(battle, ctx.dex, None, {})
+    v._opp = lambda p, slot: ("zoroark-view", p.species)
+    v._find_illusion([team[f"p2: {sp}"] for sp in active])
+    return v
+
+
+def test_no_illusion_suspicion_once_the_whole_bring_is_seen(ctx):
+    # regression (2026-12-14 no-prior run): an unbrought Zoroark kept a 1/3 suspicion on every foe all game
+    v = _illusion_view(ctx, ["Audino", "Staraptor", "Snorlax", "Kangaskhan"], ["Audino", "Staraptor"])
+    assert v.illusion_q(0) == 0.0 and v.illusion_q(1) == 0.0 and v.illusion is None
+    # turn 1, only the two leads seen: scaled by P(brought) = (4-2)/(6-2), spread over 4 unconfirmed slots
+    v = _illusion_view(ctx, ["Audino", "Staraptor"], ["Audino", "Staraptor"])
+    assert v.illusion_q(0) == pytest.approx(0.5 / 4) and v.illusion is not None
+    # three distinct seen, one of them benched: P(brought) = 1/3, 3 unconfirmed slots
+    v = _illusion_view(ctx, ["Audino", "Staraptor", "Snorlax"], ["Audino", "Staraptor"])
+    assert v.illusion_q(1) == pytest.approx((1 / 3) / 3)
+
+
 def test_possible_hidden_zoroark_changes_the_threat_estimate(ctx, policy):
     me = [mon(ctx.dex, DRAGONITE, mine=True, slot=0), mon(ctx.dex, SNEASLER, mine=True, slot=1)]
     harmless = "Farigiraf @ Sitrus Berry\nAbility: Armor Tail\nEVs: 32 HP / 32 Def / 2 SpD\nBold Nature\n- Trick Room\n- Protect"

@@ -23,6 +23,7 @@ from dataclasses import dataclass, field, replace
 from . import showdown
 from .constraints import Constraints, MemberInfo
 from .dex import Dex, to_id
+from .itemuse import matter_factor
 from .pool import PROTECT_LIKE, Candidate, CandidatePool, dex_candidate
 from .teams import PokemonSet, Team
 
@@ -30,6 +31,8 @@ LOCKED_ITEMS = {"choiceband", "choicespecs", "choicescarf", "assaultvest"}
 ALWAYS_MOVE_P = 0.9      # moves at least this common are always included
 LIFT_SMOOTHING = 0.02    # smoothing for teammate lifts P(x|m) / P(x)
 MUTATION_KINDS = ("member", "item", "move", "spread", "ability")
+TECH_KIND = "tech"          # drawn at `tech_rate`, not uniformly with the kinds above
+TECH_USAGE = 0.05           # an option used by less than this share of a species is a "tech" option
 
 
 class GenerationError(ValueError):
@@ -156,6 +159,11 @@ class TeamSampler:
     prior_free_rate: float = 0.0             # share of resampled slots/mutations that ignore usage
     max_tries: int = 60
     validate: bool = True                    # Showdown-validate before returning
+    sanity: bool = True                      # repair nonsense sets (setsanity.py) in new/changed slots
+    tech_rate: float = 0.0                   # share of mutations that draw a rare move/ability from the full legal learnset
+    species_prior: str = "usage"             # "even": every legal species equally likely (then a forme of it, equally)
+    sane_sets: bool = False                  # prior-free draws change the species only; sets keep their sensible priors
+    item_matter_bias: float = 0.0            # item mutations: slots holding rarely-mattering items are picked more, rarely-mattering replacements less (0 = off; itemuse.matter_factor)
     _legal: dict = field(default_factory=dict, repr=False)
 
     def __post_init__(self):
@@ -189,12 +197,13 @@ class TeamSampler:
         return self._until_valid(make, "neighbor")
 
     def mutate(self, team: Team, rng: random.Random, kind: str | None = None,
-               name: str | None = None) -> tuple[Team, str]:
-        """One small change: a member, an item, a move, a spread or an ability."""
+               name: str | None = None, targets: list[int] | None = None) -> tuple[Team, str]:
+        """One small change: a member, an item, a move, a spread or an ability. `targets` = slot indices to change
+        (dead slots first); the change falls back to the whole team if none of them can be mutated."""
         out: list[str] = []
 
         def make():
-            t, desc = self._mutate_once(team, rng, kind, name or team.name)
+            t, desc = self._mutate_once(team, rng, kind, name or team.name, targets)
             if t.key() == team.key():
                 raise GenerationError("mutation changed nothing")
             out.append(desc)
@@ -264,6 +273,8 @@ class TeamSampler:
         options = [c for c in self.pool if to_id(c.base_species) not in bases and (c.is_mega or not megas_only)]
         if not options:
             raise GenerationError("candidate pool too small for a full team" + (" (Megas)" if megas_only else ""))
+        if self.species_prior == "even":
+            return self._even_forme(options, rng)
         if self.prior_free_rate and rng.random() < self.prior_free_rate:
             return rng.choice(options).forme
         # P(x | team) ~ P(x) * prod_m lift(x, m), lifts smoothed: keeps strong cores (sand,
@@ -280,6 +291,13 @@ class TeamSampler:
         if not scores:   # only dex-prior candidates left
             return rng.choice(options).forme
         return _weighted(rng, scores)
+
+    @staticmethod
+    def _even_forme(options, rng: random.Random) -> str:
+        by_base: dict[str, list] = {}
+        for c in options:
+            by_base.setdefault(to_id(c.base_species), []).append(c)
+        return rng.choice(by_base[rng.choice(sorted(by_base))]).forme
 
     def _complete(self, base: Team | None, keep: list[PokemonSet], rng: random.Random, name: str) -> Team:
         """Fill a team around `keep` (sets kept verbatim)."""
@@ -298,7 +316,8 @@ class TeamSampler:
             n_megas += 1
         while len(formes) < self.size:
             if not formes:
-                f = _weighted(rng, self.pool.usage_weights())
+                f = (self._even_forme(list(self.pool), rng) if self.species_prior == "even"
+                     else _weighted(rng, self.pool.usage_weights()))
             else:
                 f = self._next_forme(formes, bases, rng)
             formes.append(f)
@@ -309,12 +328,13 @@ class TeamSampler:
         used = {to_id(s.item) for s in kept if s.item}
         new_idx = sorted(range(len(kept), len(formes)), key=lambda i: not self._candidate(formes[i]).is_mega)
         for i in new_idx:
-            pf = bool(self.prior_free_rate) and rng.random() < self.prior_free_rate
+            pf = bool(self.prior_free_rate) and not self.sane_sets and rng.random() < self.prior_free_rate
             s = sample_set(self._candidate(formes[i]), self.dex, rng, used, self.constraints, prior_free=pf)
             if s.item:
                 used.add(to_id(s.item))
             sets[i] = s
         sets = self._enforce_requirements(list(sets), set(range(len(kept))), rng)   # kept sets stay verbatim
+        sets = self._sanitize(sets, range(len(kept), len(sets)), rng)
         fmt = base.format if base else self.dex.format.id
         return Team(tuple(sets), name=name, format=fmt, folder=base.folder if base else None)
 
@@ -389,20 +409,39 @@ class TeamSampler:
         # Megas beyond what `min_megas` needs are fine; dropping below it is repaired by _complete
         return [team.sets[i] for i in keep]
 
-    def _mutate_once(self, team: Team, rng: random.Random, kind: str | None, name: str) -> tuple[Team, str]:
+    def _mutate_once(self, team: Team, rng: random.Random, kind: str | None, name: str,
+                     targets: list[int] | None = None) -> tuple[Team, str]:
+        if kind is None and self.tech_rate and rng.random() < self.tech_rate:
+            kind = TECH_KIND
         kind = kind or rng.choice(MUTATION_KINDS)
-        pf = bool(self.prior_free_rate) and rng.random() < self.prior_free_rate
+        pf = bool(self.prior_free_rate) and not self.sane_sets and rng.random() < self.prior_free_rate
         tag = " (prior-free)" if pf else ""
         build = {b.key() for b in self.constraints.build_around_sets}
+        free = [i for i in (targets or []) if team.sets[i].key() not in build]
         if kind == "member":
-            t = self._complete(team, self._choose_kept(team, rng, self.size - 1), rng, name)
-            gone = [s.species for s in team.sets if s.key() not in {x.key() for x in t.sets}]
+            if free:
+                drop = rng.choice(free)
+                kept = [x for j, x in enumerate(team.sets) if j != drop]
+            else:
+                kept = self._choose_kept(team, rng, self.size - 1)
+            t = self._complete(team, kept, rng, name)
+            if free:   # a targeted slot must actually change species: redraw a few times
+                dropped = to_id(team.sets[drop].species)
+                for _ in range(20):
+                    if all(to_id(x.species) != dropped for x in t.sets):
+                        break
+                    t = self._complete(team, kept, rng, name)
+            gone =[s.species for s in team.sets if s.key() not in {x.key() for x in t.sets}]
             new = [s.species for s in t.sets if s.key() not in {x.key() for x in team.sets}]
             return t, f"member: {', '.join(gone)} -> {', '.join(new)}{tag}"
         mutable = [i for i, s in enumerate(team.sets) if s.key() not in build]
         if not mutable:
             raise GenerationError("every member is a fixed build-around set")
-        i = rng.choice(mutable)
+        cands = [j for j in mutable if j in free] or mutable
+        if kind == "item" and self.item_matter_bias > 0:
+            i = rng.choices(cands, weights=[1.0 / matter_factor(team.sets[j].item, self.item_matter_bias) for j in cands], k=1)[0]
+        else:
+            i = rng.choice(cands)
         s = team.sets[i]
         c = self._candidate(self._forme_of_set(s))
         dex, cons = self.dex, self.constraints
@@ -415,6 +454,8 @@ class TeamSampler:
                 item = rng.choice(options)
             else:
                 dist = {x: p for x, p in c.items.items() if x and to_id(x) not in used and to_id(x) != to_id(s.item)}
+                if dist and self.item_matter_bias > 0:
+                    dist = {x: p * matter_factor(x, self.item_matter_bias) for x, p in dist.items()}
                 item = _weighted(rng, dist) if dist else rng.choice(legal_items(dex, cons))
             new = replace(s, item=item, moves=tuple(coherent_moves(list(s.moves), dex, item, c.moves or {})))
             desc = f"item: {s.species} {s.item} -> {item}{tag}"
@@ -445,6 +486,8 @@ class TeamSampler:
                 raise GenerationError("same spread")
             new = replace(s, nature=nature, evs=tuple(evs))
             desc = f"spread: {s.species} {s.nature}:{'/'.join(map(str, s.evs))} -> {nature}:{'/'.join(map(str, evs))}{tag}"
+        elif kind == TECH_KIND:
+            new, desc = self._tech_change(s, c, rng)
         elif kind == "ability":
             options = [a for a in dex.get_species(s.species)["abilities"] if to_id(a) != to_id(s.ability)]
             if not options:
@@ -454,5 +497,51 @@ class TeamSampler:
             desc = f"ability: {s.species} {s.ability} -> {ability}{tag}"
         else:
             raise ValueError(f"unknown mutation kind {kind!r}; known: {MUTATION_KINDS}")
-        return replace(team.with_set(i, new), name=name), desc
+        sets = self._sanitize(list(team.with_set(i, new).sets), [i], rng)
+        return replace(team.with_set(i, new), sets=tuple(sets), name=name), desc
+
+    def _tech_change(self, s: PokemonSet, c: Candidate, rng: random.Random) -> tuple[PokemonSet, str]:
+        """A rare move or ability from the species' full legal M-D learnset/abilities (usage below TECH_USAGE). Whether
+        the result is legal (learnset, item clause, species clause) is decided by the usual Showdown validation."""
+        from .setsanity import bad_set
+        dex, cons = self.dex, self.constraints
+        if rng.random() < 0.7 or self._info(s).is_mega:
+            required = {to_id(m) for m in cons.required_moves}
+            victims = [m for m in s.moves if to_id(m) not in required]
+            if not victims:
+                raise GenerationError("every move is required")
+            locked = to_id(s.item) in LOCKED_ITEMS
+            held = {to_id(m) for m in s.moves}
+            options = [m for m in legal_moves(dex, s.species, cons)
+                       if to_id(m) not in held and (c.moves or {}).get(m, 0.0) < TECH_USAGE
+                       and to_id(m) not in bad_set(dex) and not (locked and _is_status(dex, m))
+                       and not (to_id(m) in PROTECT_LIKE and held & PROTECT_LIKE)]
+            if not options:
+                raise GenerationError("no rare move to draw")
+            mv, out = rng.choice(options), rng.choice(victims)
+            moves = [mv if m == out else m for m in s.moves]
+            return replace(s, moves=tuple(moves)), f"tech move: {s.species} {out} -> {mv}"
+        options = [a for a in dex.get_species(s.species)["abilities"] if to_id(a) != to_id(s.ability)
+                   and not dex.abilities.get(to_id(a), {}).get("banned") and c.abilities.get(a, 0.0) < TECH_USAGE]
+        if not options:
+            raise GenerationError("no rare ability to draw")
+        ability = rng.choice(options)
+        return replace(s, ability=ability), f"tech ability: {s.species} {s.ability} -> {ability}"
+
+    def _sanitize(self, sets: list[PokemonSet], idxs, rng: random.Random) -> list[PokemonSet]:
+        """Repair moves, stat points, nature and items of the given slots (never required moves/items)."""
+        if not self.sanity:
+            return sets
+        from .setsanity import repair_items, repair_set
+        cons, dex = self.constraints, self.dex
+        pm = frozenset(to_id(m) for m in cons.required_moves)
+        pi = frozenset(to_id(i) for i in cons.required_items)
+        banned = frozenset(cons.banned_moves)
+        sets = list(sets)
+        pools = {}
+        for i in idxs:
+            c = self._candidate(self._forme_of_set(sets[i]))
+            sets[i] = repair_set(sets[i], dex, rng, c.moves, protected_moves=pm, banned_moves=banned)
+            pools[i] = {k: v for k, v in c.items.items() if k and to_id(k) not in {to_id(b) for b in cons.banned_items}}
+        return repair_items(sets, idxs, dex, pools, protected_items=pi)
 

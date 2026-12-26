@@ -1,0 +1,17 @@
+# Mono-Grass doubles (Reg M-D): all six members are Grass type in the form they battle in (Megas included) and in
+# their out-of-battle form. Types come from the Showdown dex of the pinned revision, so nothing becomes Grass through
+# terrain, weather or move effects. Rarely used Grass species have no usage data, so `include_unused` lets the search
+# reach them with neutral priors (and prior_free_rate lets it set them up without a usage prior).
+format = "doubles-md"
+
+[pool]
+include_unused = true
+
+[generation]
+seed = 21
+prior_free_rate = 0.30
+
+[constraints]
+allowed_types = ["Grass"]
+type_forme = "both"
+type_match = "any"

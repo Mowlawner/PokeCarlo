@@ -1,0 +1,82 @@
+{
+ "Search No Species Prior/Top 1 (g7-17) (91.0%)|Tyranitar": {
+  "item": "Shuca Berry",
+  "base": 0.7633333333333333,
+  "ablated": 0.7730555555555556,
+  "delta": -0.009722222222222299,
+  "se": 0.009945633032975416,
+  "games": 3600
+ },
+ "Search No Species Prior/Top 1 (g7-17) (91.0%)|Empoleon": {
+  "item": "Chople Berry",
+  "base": 0.7633333333333333,
+  "ablated": 0.7472222222222222,
+  "delta": 0.016111111111111076,
+  "se": 0.01013158878068245,
+  "games": 3600
+ },
+ "Search No Species Prior/Top 1 (g7-17) (91.0%)|Mimikyu": {
+  "item": "Life Orb",
+  "base": 0.7633333333333333,
+  "ablated": 0.7041666666666667,
+  "delta": 0.05916666666666659,
+  "se": 0.010394596990982299,
+  "games": 3600
+ },
+ "Fixtures/Sand|Excadrill": {
+  "item": "Focus Sash",
+  "base": 0.7255555555555555,
+  "ablated": 0.6841666666666667,
+  "delta": 0.04138888888888881,
+  "se": 0.010739430595382213,
+  "games": 3600
+ },
+ "Fixtures/Sand|Sinistcha": {
+  "item": "Rocky Helmet",
+  "base": 0.7255555555555555,
+  "ablated": 0.7091666666666666,
+  "delta": 0.016388888888888897,
+  "se": 0.010611497916484273,
+  "games": 3600
+ },
+ "Fixtures/Sand|Milotic": {
+  "item": "Sitrus Berry",
+  "base": 0.7255555555555555,
+  "ablated": 0.7175,
+  "delta": 0.008055555555555483,
+  "se": 0.010564858433058268,
+  "games": 3600
+ },
+ "Search Mono Grass/3 Top 1 (g6-11) (39.7%)|Meowscarada": {
+  "item": "Focus Sash",
+  "base": 0.2816666666666667,
+  "ablated": 0.26694444444444443,
+  "delta": 0.014722222222222248,
+  "se": 0.010514747098721328,
+  "games": 3600
+ },
+ "Search Mono Grass/3 Top 1 (g6-11) (39.7%)|Rillaboom": {
+  "item": "Miracle Seed",
+  "base": 0.2816666666666667,
+  "ablated": 0.29333333333333333,
+  "delta": -0.011666666666666659,
+  "se": 0.010666919846532346,
+  "games": 3600
+ },
+ "Fixtures/Pest Control|Clefable": {
+  "item": "Sitrus Berry",
+  "base": 0.6355555555555555,
+  "ablated": 0.6058333333333333,
+  "delta": 0.029722222222222205,
+  "se": 0.011431243697690751,
+  "games": 3600
+ },
+ "Fixtures/Pest Control|Empoleon": {
+  "item": "Leftovers",
+  "base": 0.6355555555555555,
+  "ablated": 0.6222222222222222,
+  "delta": 0.013333333333333308,
+  "se": 0.011385741811497378,
+  "games": 3600
+ }
+}

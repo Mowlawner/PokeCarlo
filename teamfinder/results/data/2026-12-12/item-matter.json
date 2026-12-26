@@ -1,0 +1,670 @@
+{
+ "doubles-md|Search Mono Grass/Off-meta Top 1 (g8-18) (41.0%)": {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 1 (g8-18) (41.0%)",
+  "games": 480,
+  "win": 0.319,
+  "members": [
+   {
+    "species": "Sinistcha-Masterpiece",
+    "item": "Choice Scarf",
+    "rule": "speed",
+    "brought": 128,
+    "rate": 0.1016,
+    "ci": [
+     0.0603,
+     0.166
+    ]
+   },
+   {
+    "species": "Chesnaught",
+    "item": "Sitrus Berry",
+    "rule": "activated",
+    "brought": 464,
+    "rate": 0.4784,
+    "ci": [
+     0.4334,
+     0.5239
+    ]
+   },
+   {
+    "species": "Venusaur",
+    "item": "Venusaurite",
+    "rule": "mega",
+    "brought": 480,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Rillaboom",
+    "item": "Miracle Seed",
+    "rule": "damage",
+    "brought": 480,
+    "rate": 0.0186,
+    "ci": [
+     0.0099,
+     0.0352
+    ]
+   },
+   {
+    "species": "Vileplume",
+    "item": "Big Root",
+    "rule": null,
+    "brought": 0,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Meowscarada",
+    "item": "Expert Belt",
+    "rule": "damage",
+    "brought": 368,
+    "rate": 0.0094,
+    "ci": [
+     0.0028,
+     0.0237
+    ]
+   }
+  ]
+ },
+ "doubles-md|Search Mono Grass/Off-meta Top 2 (g8-32) (36.0%)": {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 2 (g8-32) (36.0%)",
+  "games": 480,
+  "win": 0.263,
+  "members": [
+   {
+    "species": "Whimsicott",
+    "item": "Fairy Feather",
+    "rule": "damage",
+    "brought": 480,
+    "rate": 0.0672,
+    "ci": [
+     0.0476,
+     0.0926
+    ]
+   },
+   {
+    "species": "Chesnaught",
+    "item": "Sitrus Berry",
+    "rule": "activated",
+    "brought": 460,
+    "rate": 0.5435,
+    "ci": [
+     0.4978,
+     0.5885
+    ]
+   },
+   {
+    "species": "Abomasnow",
+    "item": "Focus Sash",
+    "rule": "activated",
+    "brought": 2,
+    "rate": 0.5,
+    "ci": [
+     0.0945,
+     0.9055
+    ]
+   },
+   {
+    "species": "Rillaboom",
+    "item": "Miracle Seed",
+    "rule": "damage",
+    "brought": 480,
+    "rate": 0.0326,
+    "ci": [
+     0.0206,
+     0.0535
+    ]
+   },
+   {
+    "species": "Venusaur",
+    "item": "Venusaurite",
+    "rule": "mega",
+    "brought": 480,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Appletun",
+    "item": null,
+    "rule": null,
+    "brought": 18,
+    "rate": null,
+    "ci": null
+   }
+  ]
+ },
+ "doubles-md|Search Mono Grass/Off-meta Top 3 (g8-92) (32.0%)": {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 3 (g8-92) (32.0%)",
+  "games": 480,
+  "win": 0.233,
+  "members": [
+   {
+    "species": "Sinistcha-Masterpiece",
+    "item": "Choice Scarf",
+    "rule": "speed",
+    "brought": 78,
+    "rate": 0.0769,
+    "ci": [
+     0.0357,
+     0.1578
+    ]
+   },
+   {
+    "species": "Whimsicott",
+    "item": "Fairy Feather",
+    "rule": "damage",
+    "brought": 480,
+    "rate": 0.0825,
+    "ci": [
+     0.0618,
+     0.1115
+    ]
+   },
+   {
+    "species": "Venusaur",
+    "item": "Venusaurite",
+    "rule": "mega",
+    "brought": 480,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Chesnaught",
+    "item": "Sitrus Berry",
+    "rule": "activated",
+    "brought": 402,
+    "rate": 0.5323,
+    "ci": [
+     0.4835,
+     0.5806
+    ]
+   },
+   {
+    "species": "Abomasnow",
+    "item": "Focus Sash",
+    "rule": "activated",
+    "brought": 0,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Rillaboom",
+    "item": "Miracle Seed",
+    "rule": "damage",
+    "brought": 480,
+    "rate": 0.0595,
+    "ci": [
+     0.0424,
+     0.0854
+    ]
+   }
+  ]
+ },
+ "doubles-md|Search Mono Grass/Off-meta Top 4 (g8-58) (38.0%)": {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 4 (g8-58) (38.0%)",
+  "games": 480,
+  "win": 0.367,
+  "members": [
+   {
+    "species": "Rillaboom",
+    "item": "Miracle Seed",
+    "rule": "damage",
+    "brought": 480,
+    "rate": 0.0919,
+    "ci": [
+     0.069,
+     0.1208
+    ]
+   },
+   {
+    "species": "Virizion",
+    "item": "Expert Belt",
+    "rule": "damage",
+    "brought": 336,
+    "rate": 0.0394,
+    "ci": [
+     0.0227,
+     0.0651
+    ]
+   },
+   {
+    "species": "Rotom-Mow",
+    "item": "Choice Scarf",
+    "rule": "speed",
+    "brought": 131,
+    "rate": 0.1298,
+    "ci": [
+     0.0826,
+     0.198
+    ]
+   },
+   {
+    "species": "Hydrapple",
+    "item": "Life Orb",
+    "rule": "damage",
+    "brought": 405,
+    "rate": 0.1764,
+    "ci": [
+     0.1414,
+     0.2153
+    ]
+   },
+   {
+    "species": "Venusaur",
+    "item": "Venusaurite",
+    "rule": "mega",
+    "brought": 480,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Meowscarada",
+    "item": "Focus Sash",
+    "rule": "activated",
+    "brought": 88,
+    "rate": 0.6023,
+    "ci": [
+     0.4978,
+     0.6982
+    ]
+   }
+  ]
+ },
+ "doubles-md|Search Mono Grass/Off-meta Top 5 (g5-80) (36.7%)": {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 5 (g5-80) (36.7%)",
+  "games": 480,
+  "win": 0.198,
+  "members": [
+   {
+    "species": "Tsareena",
+    "item": "Focus Sash",
+    "rule": "activated",
+    "brought": 446,
+    "rate": 0.6592,
+    "ci": [
+     0.614,
+     0.7017
+    ]
+   },
+   {
+    "species": "Sinistcha-Masterpiece",
+    "item": "Choice Scarf",
+    "rule": "speed",
+    "brought": 119,
+    "rate": 0.084,
+    "ci": [
+     0.0463,
+     0.1478
+    ]
+   },
+   {
+    "species": "Flapple",
+    "item": "Life Orb",
+    "rule": "damage",
+    "brought": 14,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.2153
+    ]
+   },
+   {
+    "species": "Meowscarada",
+    "item": "Expert Belt",
+    "rule": "damage",
+    "brought": 381,
+    "rate": 0.0397,
+    "ci": [
+     0.024,
+     0.0639
+    ]
+   },
+   {
+    "species": "Sceptile",
+    "item": "Sceptilite",
+    "rule": "mega",
+    "brought": 480,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Venusaur",
+    "item": "Venusaurite",
+    "rule": "mega",
+    "brought": 480,
+    "rate": null,
+    "ci": null
+   }
+  ]
+ },
+ "singles-md|Search Singles/Island 2 Top 1 (g6-36) (19-opp held-out 79%)": {
+  "format": "singles-md",
+  "team": "Search Singles/Island 2 Top 1 (g6-36) (19-opp held-out 79%)",
+  "games": 480,
+  "win": 0.644,
+  "members": [
+   {
+    "species": "Dragonite",
+    "item": "Dragoninite",
+    "rule": "mega",
+    "brought": 480,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Tauros-Paldea-Aqua",
+    "item": "Rocky Helmet",
+    "rule": "activated",
+    "brought": 381,
+    "rate": 0.1916,
+    "ci": [
+     0.1552,
+     0.2341
+    ]
+   },
+   {
+    "species": "Mimikyu",
+    "item": "Life Orb",
+    "rule": "damage",
+    "brought": 403,
+    "rate": 0.2224,
+    "ci": [
+     0.1854,
+     0.2665
+    ]
+   },
+   {
+    "species": "Greninja",
+    "item": "Greninjite",
+    "rule": "mega",
+    "brought": 3,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Basculegion",
+    "item": "Choice Scarf",
+    "rule": "speed",
+    "brought": 0,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Kangaskhan",
+    "item": "Silk Scarf",
+    "rule": "damage",
+    "brought": 173,
+    "rate": 0.0892,
+    "ci": [
+     0.0532,
+     0.1381
+    ]
+   }
+  ]
+ },
+ "singles-md|Search Singles/Island 2 Top 2 (g4-22) (19-opp held-out 68%)": {
+  "format": "singles-md",
+  "team": "Search Singles/Island 2 Top 2 (g4-22) (19-opp held-out 68%)",
+  "games": 480,
+  "win": 0.602,
+  "members": [
+   {
+    "species": "Volcarona",
+    "item": "Lum Berry",
+    "rule": "activated",
+    "brought": 407,
+    "rate": 0.0049,
+    "ci": [
+     0.0013,
+     0.0177
+    ]
+   },
+   {
+    "species": "Sneasler",
+    "item": "Mirror Herb",
+    "rule": "activated",
+    "brought": 46,
+    "rate": 0.087,
+    "ci": [
+     0.0343,
+     0.2032
+    ]
+   },
+   {
+    "species": "Mimikyu",
+    "item": "Bright Powder",
+    "rule": null,
+    "brought": 480,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Greninja",
+    "item": "Focus Sash",
+    "rule": "activated",
+    "brought": 26,
+    "rate": 0.5,
+    "ci": [
+     0.3206,
+     0.6794
+    ]
+   },
+   {
+    "species": "Starmie",
+    "item": "Starminite",
+    "rule": "mega",
+    "brought": 480,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Zoroark-Hisui",
+    "item": "Focus Band",
+    "rule": "activated",
+    "brought": 1,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.7935
+    ]
+   }
+  ]
+ },
+ "singles-md|Search Singles/Island 2 Top 3 (g6-39) (19-opp held-out 79%)": {
+  "format": "singles-md",
+  "team": "Search Singles/Island 2 Top 3 (g6-39) (19-opp held-out 79%)",
+  "games": 480,
+  "win": 0.627,
+  "members": [
+   {
+    "species": "Mimikyu",
+    "item": "Life Orb",
+    "rule": "damage",
+    "brought": 480,
+    "rate": 0.1681,
+    "ci": [
+     0.1379,
+     0.2049
+    ]
+   },
+   {
+    "species": "Ninetales-Alola",
+    "item": "Light Clay",
+    "rule": null,
+    "brought": 464,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Politoed",
+    "item": "Rocky Helmet",
+    "rule": "activated",
+    "brought": 0,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Archaludon",
+    "item": "Expert Belt",
+    "rule": "damage",
+    "brought": 5,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.4345
+    ]
+   },
+   {
+    "species": "Garchomp",
+    "item": "Garchompite Z",
+    "rule": "mega",
+    "brought": 480,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Basculegion",
+    "item": "Choice Scarf",
+    "rule": "speed",
+    "brought": 11,
+    "rate": 0.1818,
+    "ci": [
+     0.0514,
+     0.477
+    ]
+   }
+  ]
+ },
+ "singles-md|Search Singles/Island 2 Top 4 (g6-42) (19-opp held-out 82%)": {
+  "format": "singles-md",
+  "team": "Search Singles/Island 2 Top 4 (g6-42) (19-opp held-out 82%)",
+  "games": 480,
+  "win": 0.758,
+  "members": [
+   {
+    "species": "Primarina",
+    "item": "Sitrus Berry",
+    "rule": "activated",
+    "brought": 0,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Charizard",
+    "item": "Charizardite Y",
+    "rule": "mega",
+    "brought": 480,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Quaquaval",
+    "item": "Choice Scarf",
+    "rule": "speed",
+    "brought": 0,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Metagross",
+    "item": "Metagrossite",
+    "rule": "mega",
+    "brought": 309,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Mimikyu",
+    "item": "Life Orb",
+    "rule": "damage",
+    "brought": 354,
+    "rate": 0.2281,
+    "ci": [
+     0.1881,
+     0.2753
+    ]
+   },
+   {
+    "species": "Sneasler",
+    "item": "Air Balloon",
+    "rule": "activated",
+    "brought": 297,
+    "rate": 0.6801,
+    "ci": [
+     0.6251,
+     0.7306
+    ]
+   }
+  ]
+ },
+ "singles-md|Search Singles/Island 2 Top 5 (g6-68) (19-opp held-out 84%)": {
+  "format": "singles-md",
+  "team": "Search Singles/Island 2 Top 5 (g6-68) (19-opp held-out 84%)",
+  "games": 480,
+  "win": 0.723,
+  "members": [
+   {
+    "species": "Charizard",
+    "item": "Charizardite Y",
+    "rule": "mega",
+    "brought": 480,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Sneasler",
+    "item": "Normal Gem",
+    "rule": "activated",
+    "brought": 197,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0191
+    ]
+   },
+   {
+    "species": "Greninja",
+    "item": "Greninjite",
+    "rule": "mega",
+    "brought": 213,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Hippowdon",
+    "item": "Metal Coat",
+    "rule": "damage",
+    "brought": 0,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "species": "Mimikyu",
+    "item": "Life Orb",
+    "rule": "damage",
+    "brought": 463,
+    "rate": 0.19,
+    "ci": [
+     0.1569,
+     0.2283
+    ]
+   },
+   {
+    "species": "Sylveon",
+    "item": "Fairy Feather",
+    "rule": "damage",
+    "brought": 87,
+    "rate": 0.0682,
+    "ci": [
+     0.032,
+     0.1424
+    ]
+   }
+  ]
+ }
+}

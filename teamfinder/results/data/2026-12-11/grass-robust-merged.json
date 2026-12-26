@@ -1,0 +1,623 @@
+{
+  "commit": "24a5ac95057bdf924bebf7f54f8252c7212ad400",
+  "config": {
+    "format": "gen9championsvgc2026regmd",
+    "games": 400,
+    "crn": 1,
+    "sheets": "open",
+    "pairs": [
+      [
+        "search-d1-allystay",
+        "greedy"
+      ],
+      [
+        "search-d1-allystay",
+        "search-d1"
+      ]
+    ],
+    "by": "cell",
+    "label": "grassrobust",
+    "policy_versions": {
+      "greedy": "greedy-162275203c",
+      "search-d1": "search-d1-a2fb5da58b",
+      "search-d1-allystay": "search-d1-allystay-11ea3ca437"
+    },
+    "teams": [
+      [
+        "Search Mono Grass/3 Top 1 (g6-11) (39.7%)",
+        "0caa3cc96de3460a"
+      ],
+      [
+        "Search Mono Grass/1 Top 1 (g8-69) (39.0%)",
+        "7edee1be68890426"
+      ],
+      [
+        "Search Mono Grass/3 Top 2 (g8-88) (37.3%)",
+        "d562fd0e2f511b79"
+      ],
+      [
+        "Search Mono Grass/2 Top 4 (g8-40) (36.3%)",
+        "83fba05d0bec6024"
+      ],
+      [
+        "Search Mono Grass/3 Top 4 (g5-9) (36.0%)",
+        "a90bba0bfd57c942"
+      ]
+    ],
+    "opponents": [
+      [
+        "Charizard Tailwind",
+        "6d0eb1646a37a5c8",
+        "battle-lab"
+      ],
+      [
+        "Raichu Salamence",
+        "a8ae0c82292630ed",
+        "battle-lab"
+      ],
+      [
+        "Archaludon Rain",
+        "6f86d3a7e0cb012b",
+        "battle-lab"
+      ],
+      [
+        "Staraptor Raichu",
+        "ac1dda76c2e9dd68",
+        "battle-lab"
+      ],
+      [
+        "Volcarona Glimmora",
+        "47794f435a5c1768",
+        "battle-lab"
+      ],
+      [
+        "Sand",
+        "4aea4bfae8259505",
+        "battle-lab"
+      ],
+      [
+        "Gengar Perish",
+        "33d0c8705db5fbbd",
+        "battle-lab"
+      ],
+      [
+        "Blastoise Salamence",
+        "a8404189c1fd0d88",
+        "battle-lab"
+      ],
+      [
+        "Golisopod Raichu",
+        "aa970ebf1156107f",
+        "battle-lab"
+      ],
+      [
+        "Sun TR",
+        "3996d64fb5a76c4e",
+        "battle-lab"
+      ],
+      [
+        "Tailroom",
+        "dfd4cab10183522f",
+        "battle-lab"
+      ],
+      [
+        "Snow",
+        "208e80c4b3d94ada",
+        "battle-lab"
+      ],
+      [
+        "M-D: MD Tourney Winner",
+        "8fc12481d852292c",
+        "md"
+      ],
+      [
+        "M-D: MD Regirock Floette",
+        "98802be32b4b72bc",
+        "md"
+      ],
+      [
+        "M-D: MD Psychic Terrain",
+        "eda242ce61da07f1",
+        "md"
+      ],
+      [
+        "M-D: MD Regieleki Sylveon",
+        "2ccf9c4d442fda05",
+        "md"
+      ],
+      [
+        "M-D: MD Rain",
+        "18070e4f1d41119f",
+        "md"
+      ]
+    ]
+  },
+  "summary": {
+    "search-d1-allystay vs greedy": {
+      "Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+        "overall": 26.691666666666666,
+        "ci": [
+          0.25455155485237124,
+          0.2795713021544043
+        ],
+        "games": 4800,
+        "by_opponent": {
+          "Charizard Tailwind": 1.5,
+          "Raichu Salamence": 43.0,
+          "Archaludon Rain": 21.0,
+          "Staraptor Raichu": 80.2,
+          "Volcarona Glimmora": 4.0,
+          "Sand": 25.5,
+          "Gengar Perish": 70.0,
+          "Blastoise Salamence": 4.8,
+          "Golisopod Raichu": 8.2,
+          "Sun TR": 20.8,
+          "Tailroom": 3.5,
+          "Snow": 37.8,
+          "M-D: MD Tourney Winner": 36.5,
+          "M-D: MD Regirock Floette": 96.8,
+          "M-D: MD Psychic Terrain": 89.5,
+          "M-D: MD Regieleki Sylveon": 74.2,
+          "M-D: MD Rain": 21.2
+        },
+        "opponents": 12,
+        "groups": {
+          "battle-lab": {
+            "overall": 26.691666666666666,
+            "ci": [
+              0.25455155485237124,
+              0.2795713021544043
+            ],
+            "games": 4800,
+            "opponents": 12
+          },
+          "md": {
+            "overall": 63.64,
+            "ci": [
+              0.6151758428999464,
+              0.6573007839951134
+            ],
+            "games": 2000,
+            "opponents": 5
+          }
+        }
+      },
+      "Search Mono Grass/1 Top 1 (g8-69) (39.0%)": {
+        "overall": 19.966666666666665,
+        "ci": [
+          0.18872207418672085,
+          0.21134140833943074
+        ],
+        "games": 4800,
+        "by_opponent": {
+          "Charizard Tailwind": 1.5,
+          "Raichu Salamence": 7.2,
+          "Archaludon Rain": 14.0,
+          "Staraptor Raichu": 47.0,
+          "Volcarona Glimmora": 26.0,
+          "Sand": 7.2,
+          "Gengar Perish": 51.7,
+          "Blastoise Salamence": 18.5,
+          "Golisopod Raichu": 2.5,
+          "Sun TR": 7.2,
+          "Tailroom": 10.8,
+          "Snow": 46.0,
+          "M-D: MD Tourney Winner": 1.5,
+          "M-D: MD Regirock Floette": 93.5,
+          "M-D: MD Psychic Terrain": 70.8,
+          "M-D: MD Regieleki Sylveon": 49.0,
+          "M-D: MD Rain": 5.2
+        },
+        "opponents": 12,
+        "groups": {
+          "battle-lab": {
+            "overall": 19.966666666666665,
+            "ci": [
+              0.18872207418672085,
+              0.21134140833943074
+            ],
+            "games": 4800,
+            "opponents": 12
+          },
+          "md": {
+            "overall": 44.0,
+            "ci": [
+              0.4183804691357508,
+              0.4618495849763108
+            ],
+            "games": 2000,
+            "opponents": 5
+          }
+        }
+      },
+      "Search Mono Grass/3 Top 2 (g8-88) (37.3%)": {
+        "overall": 23.483333333333334,
+        "ci": [
+          0.223219847399814,
+          0.24720399005560922
+        ],
+        "games": 4800,
+        "by_opponent": {
+          "Charizard Tailwind": 37.2,
+          "Raichu Salamence": 13.2,
+          "Archaludon Rain": 2.0,
+          "Staraptor Raichu": 34.2,
+          "Volcarona Glimmora": 15.0,
+          "Sand": 77.0,
+          "Gengar Perish": 19.2,
+          "Blastoise Salamence": 0.0,
+          "Golisopod Raichu": 46.5,
+          "Sun TR": 0.0,
+          "Tailroom": 10.5,
+          "Snow": 27.0,
+          "M-D: MD Tourney Winner": 6.8,
+          "M-D: MD Regirock Floette": 50.7,
+          "M-D: MD Psychic Terrain": 81.0,
+          "M-D: MD Regieleki Sylveon": 19.8,
+          "M-D: MD Rain": 98.5
+        },
+        "opponents": 12,
+        "groups": {
+          "battle-lab": {
+            "overall": 23.483333333333334,
+            "ci": [
+              0.223219847399814,
+              0.24720399005560922
+            ],
+            "games": 4800,
+            "opponents": 12
+          },
+          "md": {
+            "overall": 51.36,
+            "ci": [
+              0.4915896341052006,
+              0.5353586037195854
+            ],
+            "games": 2000,
+            "opponents": 5
+          }
+        }
+      },
+      "Search Mono Grass/2 Top 4 (g8-40) (36.3%)": {
+        "overall": 22.483333333333334,
+        "ci": [
+          0.2132048318360741,
+          0.23681866602447152
+        ],
+        "games": 4800,
+        "by_opponent": {
+          "Charizard Tailwind": 9.8,
+          "Raichu Salamence": 29.2,
+          "Archaludon Rain": 13.0,
+          "Staraptor Raichu": 7.0,
+          "Volcarona Glimmora": 20.0,
+          "Sand": 36.8,
+          "Gengar Perish": 64.8,
+          "Blastoise Salamence": 2.5,
+          "Golisopod Raichu": 72.0,
+          "Sun TR": 0.5,
+          "Tailroom": 5.2,
+          "Snow": 9.0,
+          "M-D: MD Tourney Winner": 2.0,
+          "M-D: MD Regirock Floette": 84.0,
+          "M-D: MD Psychic Terrain": 95.8,
+          "M-D: MD Regieleki Sylveon": 73.2,
+          "M-D: MD Rain": 93.5
+        },
+        "opponents": 12,
+        "groups": {
+          "battle-lab": {
+            "overall": 22.483333333333334,
+            "ci": [
+              0.2132048318360741,
+              0.23681866602447152
+            ],
+            "games": 4800,
+            "opponents": 12
+          },
+          "md": {
+            "overall": 69.7,
+            "ci": [
+              0.6764972037477179,
+              0.71674745191768
+            ],
+            "games": 2000,
+            "opponents": 5
+          }
+        }
+      },
+      "Search Mono Grass/3 Top 4 (g5-9) (36.0%)": {
+        "overall": 27.8,
+        "ci": [
+          0.2656301355785767,
+          0.29097472832867627
+        ],
+        "games": 4800,
+        "by_opponent": {
+          "Charizard Tailwind": 3.2,
+          "Raichu Salamence": 43.5,
+          "Archaludon Rain": 32.2,
+          "Staraptor Raichu": 59.2,
+          "Volcarona Glimmora": 23.5,
+          "Sand": 20.2,
+          "Gengar Perish": 74.5,
+          "Blastoise Salamence": 27.8,
+          "Golisopod Raichu": 10.5,
+          "Sun TR": 15.2,
+          "Tailroom": 5.8,
+          "Snow": 18.0,
+          "M-D: MD Tourney Winner": 8.2,
+          "M-D: MD Regirock Floette": 93.8,
+          "M-D: MD Psychic Terrain": 80.2,
+          "M-D: MD Regieleki Sylveon": 68.0,
+          "M-D: MD Rain": 13.8
+        },
+        "opponents": 12,
+        "groups": {
+          "battle-lab": {
+            "overall": 27.8,
+            "ci": [
+              0.2656301355785767,
+              0.29097472832867627
+            ],
+            "games": 4800,
+            "opponents": 12
+          },
+          "md": {
+            "overall": 52.8,
+            "ci": [
+              0.5060881583554254,
+              0.5498044830589458
+            ],
+            "games": 2000,
+            "opponents": 5
+          }
+        }
+      }
+    },
+    "search-d1-allystay vs search-d1": {
+      "Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+        "overall": 20.599999999999998,
+        "ci": [
+          0.19463275623086154,
+          0.21750439666776863
+        ],
+        "games": 4800,
+        "by_opponent": {
+          "Charizard Tailwind": 12.2,
+          "Raichu Salamence": 30.2,
+          "Archaludon Rain": 11.8,
+          "Staraptor Raichu": 41.8,
+          "Volcarona Glimmora": 40.8,
+          "Sand": 16.8,
+          "Gengar Perish": 62.3,
+          "Blastoise Salamence": 2.0,
+          "Golisopod Raichu": 0.5,
+          "Sun TR": 13.2,
+          "Tailroom": 7.8,
+          "Snow": 7.8,
+          "M-D: MD Tourney Winner": 22.8,
+          "M-D: MD Regirock Floette": 90.0,
+          "M-D: MD Psychic Terrain": 40.0,
+          "M-D: MD Regieleki Sylveon": 75.8,
+          "M-D: MD Rain": 9.5
+        },
+        "opponents": 12,
+        "groups": {
+          "battle-lab": {
+            "overall": 20.599999999999998,
+            "ci": [
+              0.19463275623086154,
+              0.21750439666776863
+            ],
+            "games": 4800,
+            "opponents": 12
+          },
+          "md": {
+            "overall": 47.62,
+            "ci": [
+              0.4541787463070204,
+              0.49791327533780416
+            ],
+            "games": 2000,
+            "opponents": 5
+          }
+        }
+      },
+      "Search Mono Grass/1 Top 1 (g8-69) (39.0%)": {
+        "overall": 11.016666666666666,
+        "ci": [
+          0.10145822325835989,
+          0.11916553752509308
+        ],
+        "games": 4800,
+        "by_opponent": {
+          "Charizard Tailwind": 0.8,
+          "Raichu Salamence": 9.8,
+          "Archaludon Rain": 9.5,
+          "Staraptor Raichu": 24.8,
+          "Volcarona Glimmora": 35.0,
+          "Sand": 6.0,
+          "Gengar Perish": 15.8,
+          "Blastoise Salamence": 4.0,
+          "Golisopod Raichu": 2.0,
+          "Sun TR": 2.5,
+          "Tailroom": 6.5,
+          "Snow": 15.5,
+          "M-D: MD Tourney Winner": 0.0,
+          "M-D: MD Regirock Floette": 82.5,
+          "M-D: MD Psychic Terrain": 35.0,
+          "M-D: MD Regieleki Sylveon": 60.0,
+          "M-D: MD Rain": 6.2
+        },
+        "opponents": 12,
+        "groups": {
+          "battle-lab": {
+            "overall": 11.016666666666666,
+            "ci": [
+              0.10145822325835989,
+              0.11916553752509308
+            ],
+            "games": 4800,
+            "opponents": 12
+          },
+          "md": {
+            "overall": 36.739999999999995,
+            "ci": [
+              0.34664272893525727,
+              0.3888653072288786
+            ],
+            "games": 2000,
+            "opponents": 5
+          }
+        }
+      },
+      "Search Mono Grass/3 Top 2 (g8-88) (37.3%)": {
+        "overall": 11.233333333333334,
+        "ci": [
+          0.10386894130492623,
+          0.12175082101196615
+        ],
+        "games": 4800,
+        "by_opponent": {
+          "Charizard Tailwind": 4.8,
+          "Raichu Salamence": 12.0,
+          "Archaludon Rain": 1.2,
+          "Staraptor Raichu": 38.2,
+          "Volcarona Glimmora": 2.5,
+          "Sand": 4.2,
+          "Gengar Perish": 17.5,
+          "Blastoise Salamence": 18.2,
+          "Golisopod Raichu": 17.2,
+          "Sun TR": 0.0,
+          "Tailroom": 3.2,
+          "Snow": 15.8,
+          "M-D: MD Tourney Winner": 1.2,
+          "M-D: MD Regirock Floette": 44.8,
+          "M-D: MD Psychic Terrain": 60.8,
+          "M-D: MD Regieleki Sylveon": 12.0,
+          "M-D: MD Rain": 98.8
+        },
+        "opponents": 12,
+        "groups": {
+          "battle-lab": {
+            "overall": 11.233333333333334,
+            "ci": [
+              0.10386894130492623,
+              0.12175082101196615
+            ],
+            "games": 4800,
+            "opponents": 12
+          },
+          "md": {
+            "overall": 43.519999999999996,
+            "ci": [
+              0.41341758367696557,
+              0.4568316416111011
+            ],
+            "games": 2000,
+            "opponents": 5
+          }
+        }
+      },
+      "Search Mono Grass/2 Top 4 (g8-40) (36.3%)": {
+        "overall": 13.233333333333334,
+        "ci": [
+          0.12300012052352816,
+          0.1421713205997595
+        ],
+        "games": 4800,
+        "by_opponent": {
+          "Charizard Tailwind": 7.0,
+          "Raichu Salamence": 28.5,
+          "Archaludon Rain": 1.8,
+          "Staraptor Raichu": 1.8,
+          "Volcarona Glimmora": 24.5,
+          "Sand": 22.5,
+          "Gengar Perish": 36.5,
+          "Blastoise Salamence": 1.0,
+          "Golisopod Raichu": 28.5,
+          "Sun TR": 0.0,
+          "Tailroom": 2.2,
+          "Snow": 4.5,
+          "M-D: MD Tourney Winner": 0.5,
+          "M-D: MD Regirock Floette": 85.8,
+          "M-D: MD Psychic Terrain": 78.2,
+          "M-D: MD Regieleki Sylveon": 32.0,
+          "M-D: MD Rain": 58.5
+        },
+        "opponents": 12,
+        "groups": {
+          "battle-lab": {
+            "overall": 13.233333333333334,
+            "ci": [
+              0.12300012052352816,
+              0.1421713205997595
+            ],
+            "games": 4800,
+            "opponents": 12
+          },
+          "md": {
+            "overall": 51.0,
+            "ci": [
+              0.4880927485997684,
+              0.5318689090482213
+            ],
+            "games": 2000,
+            "opponents": 5
+          }
+        }
+      },
+      "Search Mono Grass/3 Top 4 (g5-9) (36.0%)": {
+        "overall": 16.275000000000002,
+        "ci": [
+          0.15273966587908522,
+          0.17363279402883514
+        ],
+        "games": 4800,
+        "by_opponent": {
+          "Charizard Tailwind": 1.2,
+          "Raichu Salamence": 27.0,
+          "Archaludon Rain": 12.2,
+          "Staraptor Raichu": 18.2,
+          "Volcarona Glimmora": 31.2,
+          "Sand": 1.8,
+          "Gengar Perish": 58.5,
+          "Blastoise Salamence": 21.5,
+          "Golisopod Raichu": 7.2,
+          "Sun TR": 5.2,
+          "Tailroom": 5.8,
+          "Snow": 5.5,
+          "M-D: MD Tourney Winner": 5.0,
+          "M-D: MD Regirock Floette": 88.8,
+          "M-D: MD Psychic Terrain": 44.0,
+          "M-D: MD Regieleki Sylveon": 45.2,
+          "M-D: MD Rain": 8.5
+        },
+        "opponents": 12,
+        "groups": {
+          "battle-lab": {
+            "overall": 16.275000000000002,
+            "ci": [
+              0.15273966587908522,
+              0.17363279402883514
+            ],
+            "games": 4800,
+            "opponents": 12
+          },
+          "md": {
+            "overall": 38.3,
+            "ci": [
+              0.36193847909601823,
+              0.4045101264225018
+            ],
+            "games": 2000,
+            "opponents": 5
+          }
+        }
+      }
+    }
+  },
+  "complete": true,
+  "problems": []
+}

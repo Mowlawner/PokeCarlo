@@ -1,0 +1,47 @@
+
+== I2T1-g50-13: 368 logged games, won 72.3%
+  opposing Mega Kangaskhan: 4 attacks, 1 KOs, 1 by the 2nd hit
+  our Mega Evolutions (per game): Salamence 79%
+  our Dragon Dance: {'Gyarados': 88, 'Salamence-Mega': 51}; games with one: 86 (won 59%)
+  Disguise: ours busted 345, foe's 55
+  opponents with Illusion: 4 games (won 100%); Illusion revealed: ours 0, foe 0
+  moves into an immunity: by us 40, by the foe 82; failed moves: ours 11, foe 49  (per game 0.11 / 0.22)
+
+== I2T2-g50-8: 368 logged games, won 70.4%
+  opposing Mega Kangaskhan: 5 attacks, 2 KOs, 1 by the 2nd hit
+  our Mega Evolutions (per game): Salamence 79%
+  our Dragon Dance: {'Gyarados': 119, 'Salamence-Mega': 41, 'Salamence': 1}; games with one: 110 (won 61%)
+  Disguise: ours busted 351, foe's 53
+  opponents with Illusion: 4 games (won 100%); Illusion revealed: ours 0, foe 2
+  moves into an immunity: by us 51, by the foe 83; failed moves: ours 7, foe 53  (per game 0.14 / 0.23)
+
+== I1T3-g49-17: 368 logged games, won 70.1%
+  our Mega Kangaskhan: 834 attacks, 357 KOs, 66 KOs landed by the 2nd Parental Bond hit (18% of its KOs; 1 through Sash/Sturdy)
+  opposing Mega Kangaskhan: 2 attacks, 1 KOs, 0 by the 2nd hit
+  our Mega Evolutions (per game): Kangaskhan 82%
+  Disguise: ours busted 0, foe's 57
+  opponents with Illusion: 4 games (won 25%); Illusion revealed: ours 0, foe 0
+  moves into an immunity: by us 69, by the foe 142; failed moves: ours 23, foe 30  (per game 0.19 / 0.39)
+
+== I3T1-g50-5: 368 logged games, won 65.8%
+  our Mega Kangaskhan: 295 attacks, 117 KOs, 23 KOs landed by the 2nd Parental Bond hit (20% of its KOs; 0 through Sash/Sturdy)
+  opposing Mega Kangaskhan: 3 attacks, 1 KOs, 0 by the 2nd hit
+  our Mega Evolutions (per game): Garchomp 74%, Kangaskhan 24%
+  Disguise: ours busted 354, foe's 59
+  opponents with Illusion: 4 games (won 100%); Illusion revealed: ours 0, foe 1
+  moves into an immunity: by us 51, by the foe 52; failed moves: ours 34, foe 22  (per game 0.14 / 0.14)
+
+== I4T1-g49-4: 368 logged games, won 60.9%
+  our Mega Kangaskhan: 513 attacks, 210 KOs, 38 KOs landed by the 2nd Parental Bond hit (18% of its KOs; 1 through Sash/Sturdy)
+  opposing Mega Kangaskhan: 4 attacks, 1 KOs, 0 by the 2nd hit
+  our Mega Evolutions (per game): Kangaskhan 51%, Greninja 43%
+  Disguise: ours busted 346, foe's 60
+  opponents with Illusion: 4 games (won 50%); Illusion revealed: ours 0, foe 0
+  moves into an immunity: by us 14, by the foe 14; failed moves: ours 25, foe 38  (per game 0.04 / 0.04)
+
+== Island 2 Top 4 (g6-42) (19-opp held-out 82%): 368 logged games, won 69.0%
+  opposing Mega Kangaskhan: 3 attacks, 1 KOs, 0 by the 2nd hit
+  our Mega Evolutions (per game): Charizard 65%, Metagross 28%
+  Disguise: ours busted 293, foe's 59
+  opponents with Illusion: 4 games (won 100%); Illusion revealed: ours 0, foe 0
+  moves into an immunity: by us 37, by the foe 42; failed moves: ours 20, foe 28  (per game 0.10 / 0.11)

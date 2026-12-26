@@ -1,0 +1,130 @@
+[
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 1 (g8-18) (41.0%)",
+  "species": "Rillaboom",
+  "item": "Miracle Seed",
+  "rate": 0.0186,
+  "brought": 480
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 1 (g8-18) (41.0%)",
+  "species": "Meowscarada",
+  "item": "Expert Belt",
+  "rate": 0.0094,
+  "brought": 368
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 2 (g8-32) (36.0%)",
+  "species": "Whimsicott",
+  "item": "Fairy Feather",
+  "rate": 0.0672,
+  "brought": 480
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 2 (g8-32) (36.0%)",
+  "species": "Rillaboom",
+  "item": "Miracle Seed",
+  "rate": 0.0326,
+  "brought": 480
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 3 (g8-92) (32.0%)",
+  "species": "Sinistcha-Masterpiece",
+  "item": "Choice Scarf",
+  "rate": 0.0769,
+  "brought": 78
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 3 (g8-92) (32.0%)",
+  "species": "Whimsicott",
+  "item": "Fairy Feather",
+  "rate": 0.0825,
+  "brought": 480
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 3 (g8-92) (32.0%)",
+  "species": "Rillaboom",
+  "item": "Miracle Seed",
+  "rate": 0.0595,
+  "brought": 480
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 4 (g8-58) (38.0%)",
+  "species": "Rillaboom",
+  "item": "Miracle Seed",
+  "rate": 0.0919,
+  "brought": 480
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 4 (g8-58) (38.0%)",
+  "species": "Virizion",
+  "item": "Expert Belt",
+  "rate": 0.0394,
+  "brought": 336
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 5 (g5-80) (36.7%)",
+  "species": "Sinistcha-Masterpiece",
+  "item": "Choice Scarf",
+  "rate": 0.084,
+  "brought": 119
+ },
+ {
+  "format": "doubles-md",
+  "team": "Search Mono Grass/Off-meta Top 5 (g5-80) (36.7%)",
+  "species": "Meowscarada",
+  "item": "Expert Belt",
+  "rate": 0.0397,
+  "brought": 381
+ },
+ {
+  "format": "singles-md",
+  "team": "Search Singles/Island 2 Top 1 (g6-36) (19-opp held-out 79%)",
+  "species": "Kangaskhan",
+  "item": "Silk Scarf",
+  "rate": 0.0892,
+  "brought": 173
+ },
+ {
+  "format": "singles-md",
+  "team": "Search Singles/Island 2 Top 2 (g4-22) (19-opp held-out 68%)",
+  "species": "Volcarona",
+  "item": "Lum Berry",
+  "rate": 0.0049,
+  "brought": 407
+ },
+ {
+  "format": "singles-md",
+  "team": "Search Singles/Island 2 Top 2 (g4-22) (19-opp held-out 68%)",
+  "species": "Sneasler",
+  "item": "Mirror Herb",
+  "rate": 0.087,
+  "brought": 46
+ },
+ {
+  "format": "singles-md",
+  "team": "Search Singles/Island 2 Top 5 (g6-68) (19-opp held-out 84%)",
+  "species": "Sneasler",
+  "item": "Normal Gem",
+  "rate": 0.0,
+  "brought": 197
+ },
+ {
+  "format": "singles-md",
+  "team": "Search Singles/Island 2 Top 5 (g6-68) (19-opp held-out 84%)",
+  "species": "Sylveon",
+  "item": "Fairy Feather",
+  "rate": 0.0682,
+  "brought": 87
+ }
+]

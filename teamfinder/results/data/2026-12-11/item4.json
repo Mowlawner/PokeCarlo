@@ -1,0 +1,218 @@
+{
+ "base|Golisopod Raichu|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 25.0,
+  "games": 300
+ },
+ "base|Golisopod Raichu|search-d1|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 1.0,
+  "games": 300
+ },
+ "base|Golisopod Raichu|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 88.0,
+  "games": 300
+ },
+ "base|Golisopod Raichu|search-d1|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 25.0,
+  "games": 300
+ },
+ "base|Golisopod Raichu|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 128.0,
+  "games": 300
+ },
+ "base|Golisopod Raichu|search-d1|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 18.0,
+  "games": 300
+ },
+ "base|Charizard Tailwind|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 4.0,
+  "games": 200
+ },
+ "base|Raichu Salamence|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 88.0,
+  "games": 200
+ },
+ "base|Archaludon Rain|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 43.0,
+  "games": 200
+ },
+ "base|Staraptor Raichu|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 160.0,
+  "games": 200
+ },
+ "base|Volcarona Glimmora|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 7.0,
+  "games": 200
+ },
+ "base|Sand|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 58.0,
+  "games": 200
+ },
+ "base|Gengar Perish|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 145.0,
+  "games": 200
+ },
+ "base|Blastoise Salamence|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 30.0,
+  "games": 200
+ },
+ "base|Sun TR|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 45.0,
+  "games": 200
+ },
+ "base|Tailroom|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 4.0,
+  "games": 200
+ },
+ "base|Snow|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 80.0,
+  "games": 200
+ },
+ "base|M-D: MD Tourney Winner|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 79.0,
+  "games": 200
+ },
+ "base|M-D: MD Regirock Floette|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 198.0,
+  "games": 200
+ },
+ "base|M-D: MD Psychic Terrain|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 176.0,
+  "games": 200
+ },
+ "base|M-D: MD Regieleki Sylveon|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 150.0,
+  "games": 200
+ },
+ "base|M-D: MD Rain|greedy|Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "wins": 42.0,
+  "games": 200
+ },
+ "base|Charizard Tailwind|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 1.0,
+  "games": 200
+ },
+ "base|Raichu Salamence|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 80.0,
+  "games": 200
+ },
+ "base|Archaludon Rain|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 9.0,
+  "games": 200
+ },
+ "base|Staraptor Raichu|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 99.0,
+  "games": 200
+ },
+ "base|Volcarona Glimmora|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 8.0,
+  "games": 200
+ },
+ "base|Sand|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 49.0,
+  "games": 200
+ },
+ "base|Gengar Perish|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 118.0,
+  "games": 200
+ },
+ "base|Blastoise Salamence|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 25.0,
+  "games": 200
+ },
+ "base|Sun TR|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 29.0,
+  "games": 200
+ },
+ "base|Tailroom|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 18.0,
+  "games": 200
+ },
+ "base|Snow|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 36.0,
+  "games": 200
+ },
+ "base|M-D: MD Tourney Winner|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 47.0,
+  "games": 200
+ },
+ "base|M-D: MD Regirock Floette|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 193.0,
+  "games": 200
+ },
+ "base|M-D: MD Psychic Terrain|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 127.0,
+  "games": 200
+ },
+ "base|M-D: MD Regieleki Sylveon|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 150.0,
+  "games": 200
+ },
+ "base|M-D: MD Rain|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Gourgeist-Small (fire-wisp)": {
+  "wins": 96.0,
+  "games": 200
+ },
+ "base|Charizard Tailwind|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 1.0,
+  "games": 200
+ },
+ "base|Raichu Salamence|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 70.0,
+  "games": 200
+ },
+ "base|Archaludon Rain|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 35.0,
+  "games": 200
+ },
+ "base|Staraptor Raichu|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 104.0,
+  "games": 200
+ },
+ "base|Volcarona Glimmora|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 12.0,
+  "games": 200
+ },
+ "base|Sand|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 61.0,
+  "games": 200
+ },
+ "base|Gengar Perish|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 121.0,
+  "games": 200
+ },
+ "base|Blastoise Salamence|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 36.0,
+  "games": 200
+ },
+ "base|Sun TR|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 16.0,
+  "games": 200
+ },
+ "base|Tailroom|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 10.0,
+  "games": 200
+ },
+ "base|Snow|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 55.0,
+  "games": 200
+ },
+ "base|M-D: MD Tourney Winner|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 50.0,
+  "games": 200
+ },
+ "base|M-D: MD Regirock Floette|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 193.0,
+  "games": 200
+ },
+ "base|M-D: MD Psychic Terrain|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 152.0,
+  "games": 200
+ },
+ "base|M-D: MD Regieleki Sylveon|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 148.0,
+  "games": 200
+ },
+ "base|M-D: MD Rain|greedy|Search Mono Grass Variants/3 Top 1 + Scovillain for Appletun (fire-wisp)": {
+  "wins": 81.0,
+  "games": 200
+ }
+}

@@ -1,0 +1,1421 @@
+{
+ "fetch_date": "2026-12-14",
+ "folders": {
+  "gen9championsbssregma": {
+   "ev_scale_warnings": 0,
+   "files": 12,
+   "non_team_files_skipped": [
+    "README.md"
+   ],
+   "not_6_sets": 0,
+   "parse_errors": []
+  },
+  "gen9championsbssregmb": {
+   "ev_scale_warnings": 0,
+   "files": 12,
+   "non_team_files_skipped": [
+    "README.md"
+   ],
+   "not_6_sets": 0,
+   "parse_errors": []
+  },
+  "gen9championsbssregmc": {
+   "ev_scale_warnings": 0,
+   "files": 12,
+   "non_team_files_skipped": [
+    "README.md"
+   ],
+   "not_6_sets": 0,
+   "parse_errors": []
+  },
+  "gen9championsnationaldex": {
+   "ev_scale_warnings": 0,
+   "files": 92,
+   "invalid": [
+    {
+     "file": "0418440243bf",
+     "problems": [
+      "Lucario (Lucario-Mega-Z) is tagged ND Uber, which is banned.",
+      "Ogerpon-Wellspring's move Power Whip is learned at level 54.",
+      "Pecharunt's move Recover is learned at level 72.",
+      "Pecharunt is only obtainable from an event - it needs to match its event:",
+      "Pecharunt must be at least level 88 to be from its event.",
+      "Raging Bolt is only obtainable from an event - it needs to match its event:",
+      "Raging Bolt must be at least level 75 to be from its event.",
+      "Terapagos must be at least level 85 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "056cbfb195e8",
+     "problems": [
+      "Gouging Fire is only obtainable from an event - it needs to match its event:",
+      "Gouging Fire must be at least level 75 to be from its event."
+     ]
+    },
+    {
+     "file": "05756f5f738b",
+     "problems": [
+      "Lucario (Lucario-Mega-Z) is tagged ND Uber, which is banned."
+     ]
+    },
+    {
+     "file": "087f94cbab66",
+     "problems": [
+      "Pecharunt's move Recover is learned at level 72.",
+      "Pecharunt is only obtainable from an event - it needs to match its event:",
+      "Pecharunt must be at least level 88 to be from its event.",
+      "Roaring Moon is only obtainable from events - it needs to match one of its events:",
+      "Roaring Moon must be at least level 52 to be from its event #1.",
+      "Roaring Moon must be at least level 75 to be from its event #2."
+     ]
+    },
+    {
+     "file": "096260af9d62",
+     "problems": [
+      "Gouging Fire is only obtainable from an event - it needs to match its event:",
+      "Gouging Fire must be at least level 75 to be from its event.",
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Tornadus-Therian's move Bleakwind Storm is learned at level 77.",
+      "Tyranitar must be at least level 55 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Tyranitar's move Pursuit is incompatible with a Pokemon GO origin."
+     ]
+    },
+    {
+     "file": "0ece9553c215",
+     "problems": [
+      "Terapagos must be at least level 85 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "127251fb0e86",
+     "problems": [
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Spectrier is only obtainable from events - it needs to match one of its events:",
+      "Spectrier must be at least level 75 to be from its event #1.",
+      "Spectrier must be at least level 70 to be from its event #2."
+     ]
+    },
+    {
+     "file": "15730f07fa35",
+     "problems": [
+      "Buzzwole is only obtainable from events - it needs to match one of its events:",
+      "Buzzwole must be at least level 65 to be from its event #1.",
+      "Buzzwole must be at least level 60 to be from its event #2.",
+      "Buzzwole must be at least level 70 to be from its event #3.",
+      "Buzzwole must not have moves only learnable in gen 7 to be from its event #3.",
+      "Additionally, it failed to validate as a Pokemon from Pokemon GO because:",
+      "Buzzwole's moves Roost, Toxic are incompatible with a Pokemon GO origin.",
+      "Lugia is tagged ND Uber, which is banned."
+     ]
+    },
+    {
+     "file": "18882682967f",
+     "problems": [
+      "Chien-Pao is tagged ND Uber, which is banned.",
+      "Chien-Pao has an event-exclusive move that it doesn't qualify for (only one of several ways to get the move will be listed):",
+      "Chien-Pao must be at least level 60 because it has a move only available from an event.",
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Lugia is tagged ND Uber, which is banned.",
+      "Starmie (Starmie-Mega) is tagged ND Uber, which is banned.",
+      "Terapagos must be at least level 85 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "1a8ce48cf3f2",
+     "problems": [
+      "Garchomp is level 50, but this format allows level 100 Pok\u00e9mon. (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+      "Genesect has an event-exclusive move that it doesn't qualify for (only one of several ways to get the move will be listed):",
+      "Genesect must be at least level 100 because it has a move only available from an event.",
+      "Terapagos must be at least level 85 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "1b82a6ac9335",
+     "problems": [
+      "Scovillain's ability Moody is banned.",
+      "Ting-Lu is only obtainable from events - it needs to match one of its events:",
+      "Ting-Lu must be at least level 60 to be from its event #1.",
+      "Ting-Lu must be at least level 75 to be from its event #2.",
+      "Ting-Lu must be shiny to be from its event #2."
+     ]
+    },
+    {
+     "file": "204284bf42ef",
+     "problems": [
+      "Raging Bolt is only obtainable from an event - it needs to match its event:",
+      "Raging Bolt must be at least level 75 to be from its event."
+     ]
+    },
+    {
+     "file": "207430035d4e",
+     "problems": [
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Ogerpon-Wellspring's move Power Whip is learned at level 54."
+     ]
+    },
+    {
+     "file": "21b9a4d8c5c0",
+     "problems": [
+      "Chien-Pao is tagged ND Uber, which is banned.",
+      "Chien-Pao has an event-exclusive move that it doesn't qualify for (only one of several ways to get the move will be listed):",
+      "Chien-Pao must be at least level 60 because it has a move only available from an event.",
+      "Lucario (Lucario-Mega-Z) is tagged ND Uber, which is banned.",
+      "Terapagos must be at least level 85 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "2b1137deae75",
+     "problems": [
+      "Genesect has an event-exclusive move that it doesn't qualify for (only one of several ways to get the move will be listed):",
+      "Genesect must be at least level 100 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "2bb7b807410d",
+     "problems": [
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Kingambit must be at least level 52 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Kingambit's move Knock Off is incompatible with a Pokemon GO origin.",
+      "Thundurus's IVs are not maxed out, but this format requires all IVs to be 31."
+     ]
+    },
+    {
+     "file": "37f12382ee3f",
+     "problems": [
+      "Gouging Fire is only obtainable from an event - it needs to match its event:",
+      "Gouging Fire must be at least level 75 to be from its event.",
+      "Lugia is tagged ND Uber, which is banned.",
+      "Pheromosa is tagged ND Uber, which is banned.",
+      "Raichu's IVs are not maxed out, but this format requires all IVs to be 31."
+     ]
+    },
+    {
+     "file": "3c0983ce205d",
+     "problems": [
+      "Starmie (Starmie-Mega) is tagged ND Uber, which is banned."
+     ]
+    },
+    {
+     "file": "494209965187",
+     "problems": [
+      "Chien-Pao is tagged ND Uber, which is banned.",
+      "Chien-Pao must be at least level 60 because it has a move only available from an event.",
+      "Iron Valiant's move Spirit Break is learned at level 91.",
+      "Iron Valiant is only obtainable from events - it needs to match one of its events:",
+      "Iron Valiant must be at least level 52 to be from its event #1.",
+      "Iron Valiant must be at least level 75 to be from its event #2."
+     ]
+    },
+    {
+     "file": "4a02d6a10067",
+     "problems": [
+      "Gouging Fire is only obtainable from an event - it needs to match its event:",
+      "Gouging Fire must be at least level 75 to be from its event.",
+      "Lucario (Lucario-Mega-Z) is tagged ND Uber, which is banned.",
+      "Terapagos must be at least level 85 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "4a2e790cfa57",
+     "problems": [
+      "Chien-Pao is tagged ND Uber, which is banned.",
+      "Chien-Pao must be at least level 60 because it has a move only available from an event.",
+      "Raging Bolt is only obtainable from an event - it needs to match its event:",
+      "Raging Bolt must be at least level 75 to be from its event."
+     ]
+    },
+    {
+     "file": "4cd0978d96cf",
+     "problems": [
+      "Iron Bundle is tagged ND Uber, which is banned.",
+      "Iron Bundle is only obtainable from an event - it needs to match its event:",
+      "Iron Bundle must be at least level 52 to be from its event."
+     ]
+    },
+    {
+     "file": "50faad775c1a",
+     "problems": [
+      "Chi-Yu is tagged ND Uber, which is banned.",
+      "Chi-Yu is only obtainable from events - it needs to match one of its events:",
+      "Chi-Yu must be at least level 60 to be from its event #1.",
+      "Chi-Yu must be at least level 75 to be from its event #2.",
+      "Chi-Yu must be shiny to be from its event #2.",
+      "Genesect has an event-exclusive move that it doesn't qualify for (only one of several ways to get the move will be listed):",
+      "Genesect must be at least level 100 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "56550e04aac6",
+     "problems": [
+      "Chi-Yu is tagged ND Uber, which is banned.",
+      "Chi-Yu is only obtainable from events - it needs to match one of its events:",
+      "Chi-Yu must be at least level 60 to be from its event #1.",
+      "Chi-Yu must be at least level 75 to be from its event #2.",
+      "Chi-Yu must be shiny to be from its event #2.",
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Lugia is tagged ND Uber, which is banned.",
+      "Pheromosa is tagged ND Uber, which is banned.",
+      "Starmie (Starmie-Mega) is tagged ND Uber, which is banned."
+     ]
+    },
+    {
+     "file": "5bca2995d1cc",
+     "problems": [
+      "Lucario (Lucario-Mega-Z) is tagged ND Uber, which is banned.",
+      "Lugia is tagged ND Uber, which is banned.",
+      "Spectrier is only obtainable from events - it needs to match one of its events:",
+      "Spectrier must be at least level 75 to be from its event #1.",
+      "Spectrier must be at least level 70 to be from its event #2."
+     ]
+    },
+    {
+     "file": "60e4eabd9ea4",
+     "problems": [
+      "Lucario (Lucario-Mega-Z) is tagged ND Uber, which is banned.",
+      "Ogerpon-Wellspring's move Power Whip is learned at level 54."
+     ]
+    },
+    {
+     "file": "6444209f1044",
+     "problems": [
+      "Victini must be at least level 100 because it has a move only available from an event.",
+      "Walking Wake must be at least level 75 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "64cdd53d7008",
+     "problems": [
+      "Tyranitar must be at least level 55 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Tyranitar's move Pursuit is incompatible with a Pokemon GO origin."
+     ]
+    },
+    {
+     "file": "693dd65528f5",
+     "problems": [
+      "Chi-Yu is tagged ND Uber, which is banned.",
+      "Chi-Yu is only obtainable from events - it needs to match one of its events:",
+      "Chi-Yu must be at least level 60 to be from its event #1.",
+      "Chi-Yu must be at least level 75 to be from its event #2.",
+      "Chi-Yu must be shiny to be from its event #2.",
+      "Genesect has an event-exclusive move that it doesn't qualify for (only one of several ways to get the move will be listed):",
+      "Genesect must be at least level 100 because it has a move only available from an event.",
+      "Iron Bundle is tagged ND Uber, which is banned.",
+      "Iron Bundle is only obtainable from an event - it needs to match its event:",
+      "Iron Bundle must be at least level 52 to be from its event."
+     ]
+    },
+    {
+     "file": "69f268e9fa62",
+     "problems": [
+      "Tyranitar must be at least level 55 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Tyranitar's move Pursuit is incompatible with a Pokemon GO origin."
+     ]
+    },
+    {
+     "file": "6d16e887ff00",
+     "problems": [
+      "Chien-Pao is tagged ND Uber, which is banned.",
+      "Chien-Pao must be at least level 60 because it has a move only available from an event.",
+      "Iron Valiant must be at least level 75 because it has a move only available from an event.",
+      "Lucario (Lucario-Mega-Z) is tagged ND Uber, which is banned."
+     ]
+    },
+    {
+     "file": "6dffb2d2c677",
+     "problems": [
+      "Lugia is tagged ND Uber, which is banned."
+     ]
+    },
+    {
+     "file": "7599300d86dc",
+     "problems": [
+      "Celesteela is only obtainable from events - it needs to match one of its events:",
+      "Celesteela must be at least level 65 to be from its event #1.",
+      "Celesteela must be at least level 60 to be from its event #2.",
+      "Celesteela must be at least level 70 to be from its event #3.",
+      "Celesteela must not have moves only learnable in gen 7 to be from its event #3.",
+      "Additionally, it failed to validate as a Pokemon from Pokemon GO because:",
+      "Celesteela's moves Leech Seed, Toxic are incompatible with a Pokemon GO origin.",
+      "Chi-Yu is tagged ND Uber, which is banned.",
+      "Chi-Yu is only obtainable from events - it needs to match one of its events:",
+      "Chi-Yu must be at least level 60 to be from its event #1.",
+      "Chi-Yu must be at least level 75 to be from its event #2.",
+      "Chi-Yu must be shiny to be from its event #2.",
+      "Pheromosa is tagged ND Uber, which is banned.",
+      "Ting-Lu is only obtainable from events - it needs to match one of its events:",
+      "Ting-Lu must be at least level 60 to be from its event #1.",
+      "Ting-Lu must be at least level 75 to be from its event #2.",
+      "Ting-Lu must be shiny to be from its event #2."
+     ]
+    },
+    {
+     "file": "75bf25c49ab8",
+     "problems": [
+      "Chi-Yu is tagged ND Uber, which is banned.",
+      "Chi-Yu is only obtainable from events - it needs to match one of its events:",
+      "Chi-Yu must be at least level 60 to be from its event #1.",
+      "Chi-Yu must be at least level 75 to be from its event #2.",
+      "Chi-Yu must be shiny to be from its event #2."
+     ]
+    },
+    {
+     "file": "84b65df98ee4",
+     "problems": [
+      "Kingambit must be at least level 52 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Kingambit's moves Knock Off, Pursuit are incompatible with a Pokemon GO origin.",
+      "Lucario (Lucario-Mega-Z) is tagged ND Uber, which is banned.",
+      "Pecharunt's move Recover is learned at level 72.",
+      "Pecharunt is only obtainable from an event - it needs to match its event:",
+      "Pecharunt must be at least level 88 to be from its event."
+     ]
+    },
+    {
+     "file": "85576b30f2ad",
+     "problems": [
+      "Starmie (Starmie-Mega) is tagged ND Uber, which is banned.",
+      "Starmie's IVs are not maxed out, but this format requires all IVs to be 31.",
+      "Tapu Lele's IVs are not maxed out, but this format requires all IVs to be 31.",
+      "Tapu Lele is only obtainable from events - it needs to match one of its events:",
+      "Tapu Lele must be at least level 60 to be from its event #1.",
+      "Tapu Lele must be at least level 60 to be from its event #2.",
+      "Tapu Lele must be shiny to be from its event #2.",
+      "Tapu Lele must be at least level 70 to be from its event #3.",
+      "Tapu Lele must not have moves only learnable in gen 7 to be from its event #3.",
+      "Additionally, it failed to validate as a Pokemon from Pokemon GO because:",
+      "Tapu Lele must have odd non-Speed IVs to be from Pokemon GO.",
+      "Tapu Lele's moves Hidden Power Fire, Moonblast are incompatible with a Pokemon GO origin."
+     ]
+    },
+    {
+     "file": "86190d3320a7",
+     "problems": [
+      "Iron Valiant must be at least level 75 because it has a move only available from an event.",
+      "Raichu's IVs are not maxed out, but this format requires all IVs to be 31.",
+      "Terapagos must be at least level 85 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "88fa0ea988cd",
+     "problems": [
+      "Alomomola is level 50, but this format allows level 100 Pok\u00e9mon. (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+      "Delphox is level 50, but this format allows level 100 Pok\u00e9mon. (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Moltres is level 50, but this format allows level 100 Pok\u00e9mon. (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+     ]
+    },
+    {
+     "file": "8a4dc5c4666a",
+     "problems": [
+      "Kingambit must be at least level 52 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Kingambit's moves Knock Off, Pursuit are incompatible with a Pokemon GO origin.",
+      "Terapagos must be at least level 85 because it has a move only available from an event.",
+      "Walking Wake must be at least level 75 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "8cfc1e73f2a4",
+     "problems": [
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Ogerpon-Wellspring's move Power Whip is learned at level 54."
+     ]
+    },
+    {
+     "file": "91f472a39ab5",
+     "problems": [
+      "Iron Valiant must be at least level 75 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "946bfb5e725e",
+     "problems": [
+      "Spectrier is only obtainable from events - it needs to match one of its events:",
+      "Spectrier must be at least level 75 to be from its event #1.",
+      "Spectrier must be at least level 70 to be from its event #2."
+     ]
+    },
+    {
+     "file": "98e4ffdd6b27",
+     "problems": [
+      "Genesect must be at least level 100 because it has a move only available from an event.",
+      "Terapagos must be at least level 85 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "9b6daec861b1",
+     "problems": [
+      "Lucario (Lucario-Mega-Z) is tagged ND Uber, which is banned.",
+      "Lucario's IVs are not maxed out, but this format requires all IVs to be 31.",
+      "Ribombee's IVs are not maxed out, but this format requires all IVs to be 31.",
+      "Spectrier is only obtainable from events - it needs to match one of its events:",
+      "Spectrier must be at least level 75 to be from its event #1.",
+      "Spectrier must be at least level 70 to be from its event #2."
+     ]
+    },
+    {
+     "file": "a2c70ffb59c2",
+     "problems": [
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Ogerpon-Wellspring's move Power Whip is learned at level 54.",
+      "Tapu Lele is only obtainable from events - it needs to match one of its events:",
+      "Tapu Lele must be at least level 60 to be from its event #1.",
+      "Tapu Lele must not be shiny to be from its event #1.",
+      "Tapu Lele must be at least level 60 to be from its event #2.",
+      "Tapu Lele must be at least level 70 to be from its event #3.",
+      "Tapu Lele must not have moves only learnable in gen 7 to be from its event #3.",
+      "Additionally, it failed to validate as a Pokemon from Pokemon GO because:",
+      "Tapu Lele's move Moonblast is incompatible with a Pokemon GO origin."
+     ]
+    },
+    {
+     "file": "a494d0960e55",
+     "problems": [
+      "Iron Bundle is tagged ND Uber, which is banned.",
+      "Iron Bundle is only obtainable from an event - it needs to match its event:",
+      "Iron Bundle must be at least level 52 to be from its event.",
+      "Iron Valiant is only obtainable from events - it needs to match one of its events:",
+      "Iron Valiant must be at least level 52 to be from its event #1.",
+      "Iron Valiant must be at least level 75 to be from its event #2.",
+      "Lugia is tagged ND Uber, which is banned."
+     ]
+    },
+    {
+     "file": "a5cfd457a5d7",
+     "problems": [
+      "Deoxys's IVs are not maxed out, but this format requires all IVs to be 31.",
+      "Tapu Fini is only obtainable from events - it needs to match one of its events:",
+      "Tapu Fini must be at least level 60 to be from its event #1.",
+      "Tapu Fini must not be shiny to be from its event #1.",
+      "Tapu Fini must be at least level 60 to be from its event #2.",
+      "Tapu Fini must be at least level 70 to be from its event #3.",
+      "Tapu Fini must not have moves only learnable in gen 7 to be from its event #3.",
+      "Additionally, it failed to validate as a Pokemon from Pokemon GO because:",
+      "Tapu Fini's moves Moonblast, Nature's Madness are incompatible with a Pokemon GO origin."
+     ]
+    },
+    {
+     "file": "a5d6d8d52113",
+     "problems": [
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Walking Wake must be at least level 75 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "a61bae976d8d",
+     "problems": [
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Kingambit must be at least level 52 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Kingambit's move Knock Off is incompatible with a Pokemon GO origin.",
+      "Raging Bolt is only obtainable from an event - it needs to match its event:",
+      "Raging Bolt must be at least level 75 to be from its event."
+     ]
+    },
+    {
+     "file": "a7ed1933d795",
+     "problems": [
+      "Raging Bolt is only obtainable from an event - it needs to match its event:",
+      "Raging Bolt must be at least level 75 to be from its event."
+     ]
+    },
+    {
+     "file": "aede7cfce08f",
+     "problems": [
+      "Raging Bolt is only obtainable from an event - it needs to match its event:",
+      "Raging Bolt must be at least level 75 to be from its event.",
+      "Starmie (Starmie-Mega) is tagged ND Uber, which is banned."
+     ]
+    },
+    {
+     "file": "b1876f4a5802",
+     "problems": [
+      "Terapagos must be at least level 85 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "b2834170bec2",
+     "problems": [
+      "Dragapult must be at least level 60 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Shiny Dragapult is not obtainable from Pokemon GO.",
+      "Tapu Lele is only obtainable from events - it needs to match one of its events:",
+      "Tapu Lele must be at least level 60 to be from its event #1.",
+      "Tapu Lele must be at least level 60 to be from its event #2.",
+      "Tapu Lele must be shiny to be from its event #2.",
+      "Tapu Lele must be at least level 70 to be from its event #3.",
+      "Tapu Lele must not have moves only learnable in gen 7 to be from its event #3.",
+      "Additionally, it failed to validate as a Pokemon from Pokemon GO because:",
+      "Tapu Lele's move Moonblast is incompatible with a Pokemon GO origin."
+     ]
+    },
+    {
+     "file": "b518e0333d72",
+     "problems": [
+      "Deoxys's IVs are not maxed out, but this format requires all IVs to be 31.",
+      "Tapu Fini is only obtainable from events - it needs to match one of its events:",
+      "Tapu Fini must be at least level 60 to be from its event #1.",
+      "Tapu Fini must be at least level 60 to be from its event #2.",
+      "Tapu Fini must be shiny to be from its event #2.",
+      "Tapu Fini must be at least level 70 to be from its event #3.",
+      "Tapu Fini must not have moves only learnable in gen 7 to be from its event #3.",
+      "Additionally, it failed to validate as a Pokemon from Pokemon GO because:",
+      "Tapu Fini's moves Moonblast, Nature's Madness are incompatible with a Pokemon GO origin."
+     ]
+    },
+    {
+     "file": "bb3243ad5e48",
+     "problems": [
+      "Enamorus's move Healing Wish is learned at level 60."
+     ]
+    },
+    {
+     "file": "bc562d0fafe8",
+     "problems": [
+      "Lucario (Lucario-Mega-Z) is tagged ND Uber, which is banned.",
+      "Ursaluna-Bloodmoon must be at least level 70 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "bfc93ba32baa",
+     "problems": [
+      "Iron Crown must be at least level 75 because it has a move only available from an event.",
+      "Terapagos must be at least level 85 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "c5b5a77a42c4",
+     "problems": [
+      "Chi-Yu is tagged ND Uber, which is banned.",
+      "Chi-Yu is only obtainable from events - it needs to match one of its events:",
+      "Chi-Yu must be at least level 60 to be from its event #1.",
+      "Chi-Yu must be at least level 75 to be from its event #2.",
+      "Chi-Yu must be shiny to be from its event #2.",
+      "Kingambit must be at least level 52 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Kingambit's moves Knock Off, Pursuit are incompatible with a Pokemon GO origin.",
+      "Terapagos must be at least level 85 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "cee980177184",
+     "problems": [
+      "Genesect has an event-exclusive move that it doesn't qualify for (only one of several ways to get the move will be listed):",
+      "Genesect must be at least level 100 because it has a move only available from an event.",
+      "Lugia is tagged ND Uber, which is banned.",
+      "Tyranitar must be at least level 55 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Tyranitar's move Pursuit is incompatible with a Pokemon GO origin."
+     ]
+    },
+    {
+     "file": "cf1917f84486",
+     "problems": [
+      "Roaring Moon is only obtainable from events - it needs to match one of its events:",
+      "Roaring Moon must be at least level 52 to be from its event #1.",
+      "Roaring Moon must be at least level 75 to be from its event #2.",
+      "Walking Wake must be at least level 75 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "cfe0bc5765b1",
+     "problems": [
+      "Dragapult must be at least level 60 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Shiny Dragapult is not obtainable from Pokemon GO.",
+      "Genesect must be at least level 100 because it has a move only available from an event.",
+      "Terapagos must be at least level 85 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "d2cf18505481",
+     "problems": [
+      "Iron Valiant must be at least level 75 because it has a move only available from an event.",
+      "Landorus's IVs are not maxed out, but this format requires all IVs to be 31.",
+      "Tapu Koko's IVs are not maxed out, but this format requires all IVs to be 31.",
+      "Tapu Koko is only obtainable from events - it needs to match one of its events:",
+      "Tapu Koko must be at least level 60 to be from its event #1.",
+      "Tapu Koko must be at least level 60 to be from its event #2.",
+      "Tapu Koko must be shiny to be from its event #2.",
+      "Tapu Koko must be at least level 60 to be from its event #3.",
+      "Tapu Koko must be shiny to be from its event #3.",
+      "Tapu Koko must be at least level 70 to be from its event #4.",
+      "Tapu Koko must not have moves only learnable in gen 7 to be from its event #4.",
+      "Additionally, it failed to validate as a Pokemon from Pokemon GO because:",
+      "Tapu Koko must have odd non-Speed IVs to be from Pokemon GO.",
+      "Tapu Koko's move Hidden Power Fire is incompatible with a Pokemon GO origin.",
+      "Tyranitar must be at least level 55 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Tyranitar's move Pursuit is incompatible with a Pokemon GO origin.",
+      "Volcanion is only obtainable from events - it needs to match one of its events:",
+      "Volcanion must be at least level 70 to be from its event #1.",
+      "Volcanion must be at least level 70 to be from its event #2.",
+      "Volcanion must be at least level 60 to be from its event #3."
+     ]
+    },
+    {
+     "file": "d6a5abdccf16",
+     "problems": [
+      "Pecharunt's move Recover is learned at level 72.",
+      "Pecharunt is only obtainable from an event - it needs to match its event:",
+      "Pecharunt must be at least level 88 to be from its event."
+     ]
+    },
+    {
+     "file": "d6acbd903ad7",
+     "problems": [
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Walking Wake must be at least level 75 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "daf54df68cfa",
+     "problems": [
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Kingambit must be at least level 52 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Kingambit's move Knock Off is incompatible with a Pokemon GO origin."
+     ]
+    },
+    {
+     "file": "db78bb5d4a2a",
+     "problems": [
+      "Pheromosa is tagged ND Uber, which is banned.",
+      "Pheromosa is only obtainable from events - it needs to match one of its events:",
+      "Pheromosa must be at least level 60 to be from its event #1.",
+      "Pheromosa must be at least level 60 to be from its event #2.",
+      "Pheromosa must be at least level 70 to be from its event #3.",
+      "Pheromosa must not have moves only learnable in gen 7 to be from its event #3.",
+      "Additionally, it failed to validate as a Pokemon from Pokemon GO because:",
+      "Pheromosa's move Roost is incompatible with a Pokemon GO origin."
+     ]
+    },
+    {
+     "file": "dc26aef6795a",
+     "problems": [
+      "Chien-Pao is tagged ND Uber, which is banned.",
+      "Chien-Pao must be at least level 60 because it has a move only available from an event.",
+      "Chi-Yu is tagged ND Uber, which is banned.",
+      "Chi-Yu is only obtainable from events - it needs to match one of its events:",
+      "Chi-Yu must be at least level 60 to be from its event #1.",
+      "Chi-Yu must be at least level 75 to be from its event #2.",
+      "Chi-Yu must be shiny to be from its event #2.",
+      "Genesect must be at least level 100 because it has a move only available from an event.",
+      "Spectrier is only obtainable from events - it needs to match one of its events:",
+      "Spectrier must be at least level 75 to be from its event #1.",
+      "Spectrier must be at least level 70 to be from its event #2.",
+      "Starmie (Starmie-Mega) is tagged ND Uber, which is banned."
+     ]
+    },
+    {
+     "file": "dd5e239832fb",
+     "problems": [
+      "Raichu's IVs are not maxed out, but this format requires all IVs to be 31.",
+      "Ting-Lu is only obtainable from events - it needs to match one of its events:",
+      "Ting-Lu must be at least level 60 to be from its event #1.",
+      "Ting-Lu must be at least level 75 to be from its event #2.",
+      "Ting-Lu must be shiny to be from its event #2."
+     ]
+    },
+    {
+     "file": "de99b0b03f15",
+     "problems": [
+      "Tyranitar must be at least level 55 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Tyranitar's move Pursuit is incompatible with a Pokemon GO origin."
+     ]
+    },
+    {
+     "file": "dfc806163e76",
+     "problems": [
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Kingambit must be at least level 52 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Kingambit's moves Knock Off, Pursuit are incompatible with a Pokemon GO origin."
+     ]
+    },
+    {
+     "file": "e272fa183696",
+     "problems": [
+      "Iron Treads is level 50, but this format allows level 100 Pok\u00e9mon. (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+      "Lucario (Lucario-Mega-Z) is tagged ND Uber, which is banned."
+     ]
+    },
+    {
+     "file": "e49bad085c62",
+     "problems": [
+      "Tapu Lele is only obtainable from events - it needs to match one of its events:",
+      "Tapu Lele must be at least level 60 to be from its event #1.",
+      "Tapu Lele must be at least level 60 to be from its event #2.",
+      "Tapu Lele must be shiny to be from its event #2.",
+      "Tapu Lele must be at least level 70 to be from its event #3.",
+      "Tapu Lele must not have moves only learnable in gen 7 to be from its event #3.",
+      "Additionally, it failed to validate as a Pokemon from Pokemon GO because:",
+      "Tapu Lele's move Moonblast is incompatible with a Pokemon GO origin."
+     ]
+    },
+    {
+     "file": "e52c0f172b6e",
+     "problems": [
+      "Kingambit must be at least level 52 to be evolved.",
+      "It failed to validate as a Pokemon from Pokemon GO because:",
+      "Kingambit's moves Knock Off, Pursuit are incompatible with a Pokemon GO origin.",
+      "Ursaluna-Bloodmoon must be at least level 70 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "e78e902b3443",
+     "problems": [
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Lucario (Lucario-Mega-Z) is tagged ND Uber, which is banned.",
+      "Lugia is tagged ND Uber, which is banned."
+     ]
+    },
+    {
+     "file": "e7960eba6499",
+     "problems": [
+      "Scovillain's ability Moody is banned.",
+      "Spectrier is only obtainable from events - it needs to match one of its events:",
+      "Spectrier must be at least level 75 to be from its event #1.",
+      "Spectrier must be at least level 70 to be from its event #2."
+     ]
+    },
+    {
+     "file": "e7b5dc7ee674",
+     "problems": [
+      "Iron Valiant must be at least level 75 because it has a move only available from an event.",
+      "Tapu Koko's IVs are not maxed out, but this format requires all IVs to be 31.",
+      "Tapu Koko is only obtainable from events - it needs to match one of its events:",
+      "Tapu Koko must be at least level 60 to be from its event #1.",
+      "Tapu Koko must be at least level 60 to be from its event #2.",
+      "Tapu Koko must be shiny to be from its event #2.",
+      "Tapu Koko must be at least level 60 to be from its event #3.",
+      "Tapu Koko must be shiny to be from its event #3.",
+      "Tapu Koko must be at least level 70 to be from its event #4.",
+      "Tapu Koko must not have moves only learnable in gen 7 to be from its event #4.",
+      "Additionally, it failed to validate as a Pokemon from Pokemon GO because:",
+      "Tapu Koko must have odd non-Speed IVs to be from Pokemon GO.",
+      "Tapu Koko's move Hidden Power Ice is incompatible with a Pokemon GO origin."
+     ]
+    },
+    {
+     "file": "e8ad9b49ff0f",
+     "problems": [
+      "Lugia is tagged ND Uber, which is banned."
+     ]
+    },
+    {
+     "file": "eb66b53d5a77",
+     "problems": [
+      "Baxcalibur (Baxcalibur-Mega) is tagged ND Uber, which is banned.",
+      "Ting-Lu is only obtainable from events - it needs to match one of its events:",
+      "Ting-Lu must be at least level 60 to be from its event #1.",
+      "Ting-Lu must be at least level 75 to be from its event #2.",
+      "Ting-Lu must be shiny to be from its event #2."
+     ]
+    },
+    {
+     "file": "f16bdd4ee72b",
+     "problems": [
+      "Lugia is tagged ND Uber, which is banned.",
+      "Pheromosa is tagged ND Uber, which is banned.",
+      "Ting-Lu is only obtainable from events - it needs to match one of its events:",
+      "Ting-Lu must be at least level 60 to be from its event #1.",
+      "Ting-Lu must be at least level 75 to be from its event #2.",
+      "Ting-Lu must be shiny to be from its event #2."
+     ]
+    },
+    {
+     "file": "f37e2a8437e0",
+     "problems": [
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Walking Wake must be at least level 75 because it has a move only available from an event."
+     ]
+    },
+    {
+     "file": "f6b31f52ad2f",
+     "problems": [
+      "Great Tusk's move Headlong Rush is learned at level 91."
+     ]
+    },
+    {
+     "file": "f739a589844c",
+     "problems": [
+      "Iron Bundle is tagged ND Uber, which is banned.",
+      "Iron Bundle is only obtainable from an event - it needs to match its event:",
+      "Iron Bundle must be at least level 52 to be from its event.",
+      "Iron Valiant is only obtainable from events - it needs to match one of its events:",
+      "Iron Valiant must be at least level 52 to be from its event #1.",
+      "Iron Valiant must be at least level 75 to be from its event #2.",
+      "Lugia is tagged ND Uber, which is banned."
+     ]
+    },
+    {
+     "file": "fa1649551a30",
+     "problems": [
+      "Genesect has an event-exclusive move that it doesn't qualify for (only one of several ways to get the move will be listed):",
+      "Genesect must be at least level 100 because it has a move only available from an event.",
+      "Great Tusk's move Headlong Rush is learned at level 91.",
+      "Lugia is tagged ND Uber, which is banned."
+     ]
+    },
+    {
+     "file": "fe6704eafe6e",
+     "problems": [
+      "Lugia is tagged ND Uber, which is banned."
+     ]
+    },
+    {
+     "file": "ffb7a273bbb0",
+     "problems": [
+      "Chi-Yu is tagged ND Uber, which is banned.",
+      "Chi-Yu's move Memento is learned at level 70.",
+      "Chi-Yu is only obtainable from events - it needs to match one of its events:",
+      "Chi-Yu must be at least level 60 to be from its event #1.",
+      "Chi-Yu must be at least level 75 to be from its event #2.",
+      "Chi-Yu must be shiny to be from its event #2.",
+      "Floette-Eternal is only obtainable from an event - it needs to match its event:",
+      "Floette-Eternal must be at least level 72 to be from its event.",
+      "Genesect has an event-exclusive move that it doesn't qualify for (only one of several ways to get the move will be listed):",
+      "Genesect must be at least level 100 because it has a move only available from an event.",
+      "Ogerpon-Wellspring's move Power Whip is learned at level 54."
+     ]
+    }
+   ],
+   "non_team_files_skipped": [
+    "README.md"
+   ],
+   "not_6_sets": 0,
+   "parse_errors": [],
+   "top_problems": [
+    [
+     "<mon> has a move only available from an event.",
+     44
+    ],
+    [
+     "<mon> is tagged ND Uber, which is banned.",
+     37
+    ],
+    [
+     "<mon> is only obtainable from events - it needs to match one of its events:",
+     36
+    ],
+    [
+     "<mon> is only obtainable from an event - it needs to match its event:",
+     19
+    ],
+    [
+     "<mon> is learned at level 91.",
+     19
+    ],
+    [
+     "It failed to validate as a Pokemon from Pokemon GO because:",
+     16
+    ],
+    [
+     "<mon> is incompatible with a Pokemon GO origin.",
+     15
+    ],
+    [
+     "Lucario (Lucario-Mega-Z) is tagged ND Uber, which is banned.",
+     12
+    ]
+   ],
+   "valid": 7,
+   "validated_against": "gen9championsnationaldex"
+  },
+  "gen9championsou": {
+   "ev_scale_warnings": 0,
+   "files": 169,
+   "invalid": [
+    {
+     "file": "025a095fea58",
+     "problems": [
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "19ad2aed887b",
+     "problems": [
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "1e78ae6920af",
+     "problems": [
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "1f8b9e452b26",
+     "problems": [
+      "Raichu (Raichu-Mega-Y) is tagged Uber, which is banned.",
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "37dbf1651d1a",
+     "problems": [
+      "Gholdengo is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "43438bf0ea23",
+     "problems": [
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "53c66a479c58",
+     "problems": [
+      "Raichu (Raichu-Mega-Y) is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "5fbc3c37ae69",
+     "problems": [
+      "Raichu (Raichu-Mega-Y) is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "655e6e1a24d7",
+     "problems": [
+      "You are limited to 1 of each item by Item Clause.",
+      "(You have more than 1 Sitrus Berry)"
+     ]
+    },
+    {
+     "file": "6d348ad4c1b6",
+     "problems": [
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "768ec363a722",
+     "problems": [
+      "Grimmsnarl's item Light Clay is banned.",
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "7d121e35171f",
+     "problems": [
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "8d63f1bd77e2",
+     "problems": [
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "9581375698f6",
+     "problems": [
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "967fd492a58d",
+     "problems": [
+      "Raichu (Raichu-Mega-Y) is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "ad90397976f0",
+     "problems": [
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "b2ee47f10a8a",
+     "problems": [
+      "Blaziken (Blaziken-Mega) is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "ba98ac3f2744",
+     "problems": [
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "caafced883e7",
+     "problems": [
+      "Scovillain's ability Moody is banned."
+     ]
+    },
+    {
+     "file": "cf1fc4da1ef5",
+     "problems": [
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "d39aa112943c",
+     "problems": [
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "dafeebef7da4",
+     "problems": [
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "ec1fc75c18b1",
+     "problems": [
+      "Sneasler is tagged Uber, which is banned."
+     ]
+    },
+    {
+     "file": "feef90a1fa7b",
+     "problems": [
+      "Blaziken (Blaziken-Mega) is tagged Uber, which is banned.",
+      "Gholdengo is tagged Uber, which is banned.",
+      "Grimmsnarl's item Light Clay is banned."
+     ]
+    }
+   ],
+   "non_team_files_skipped": [
+    "README.md"
+   ],
+   "not_6_sets": 0,
+   "parse_errors": [],
+   "top_problems": [
+    [
+     "<mon> is tagged Uber, which is banned.",
+     18
+    ],
+    [
+     "Raichu (Raichu-Mega-Y) is tagged Uber, which is banned.",
+     4
+    ],
+    [
+     "<mon> is banned.",
+     3
+    ],
+    [
+     "Blaziken (Blaziken-Mega) is tagged Uber, which is banned.",
+     2
+    ],
+    [
+     "You are limited to 1 of each item by Item Clause.",
+     1
+    ],
+    [
+     "(You have more than 1 Sitrus Berry)",
+     1
+    ]
+   ],
+   "valid": 145,
+   "validated_against": "gen9championsou"
+  },
+  "gen9championsuu": {
+   "ev_scale_warnings": 0,
+   "files": 71,
+   "invalid": [
+    {
+     "file": "22db6f834d3f",
+     "problems": [
+      "Gardevoir (Gardevoir-Mega) is tagged UUBL, which is banned."
+     ]
+    },
+    {
+     "file": "29db3d4016ae",
+     "problems": [
+      "Forretress's item Light Clay is banned by [Gen 9 Champions] OU.",
+      "Medicham (Medicham-Mega) is tagged UUBL, which is banned.",
+      "Polteageist is tagged UUBL, which is banned."
+     ]
+    },
+    {
+     "file": "53493ebf8b9f",
+     "problems": [
+      "Froslass (Froslass-Mega) is tagged UUBL, which is banned."
+     ]
+    },
+    {
+     "file": "588f1ed39205",
+     "problems": [
+      "Froslass (Froslass-Mega) is tagged UUBL, which is banned."
+     ]
+    },
+    {
+     "file": "7b4a77038327",
+     "problems": [
+      "Scovillain's ability Moody is banned by [Gen 9 Champions] OU."
+     ]
+    },
+    {
+     "file": "82c3dc0e8a77",
+     "problems": [
+      "Sylveon's move Yawn is banned by Sleep Moves Clause."
+     ]
+    },
+    {
+     "file": "830f87d24f32",
+     "problems": [
+      "Froslass (Froslass-Mega) is tagged UUBL, which is banned.",
+      "Maushold's item King's Rock is banned by [Gen 9 Champions] OU.",
+      "Polteageist (Polteageist-Antique) is tagged UUBL, which is banned."
+     ]
+    },
+    {
+     "file": "9e4b9b7959da",
+     "problems": [
+      "Polteageist is tagged UUBL, which is banned."
+     ]
+    },
+    {
+     "file": "a4a06ef4f58a",
+     "problems": [
+      "Gardevoir (Gardevoir-Mega) is tagged UUBL, which is banned."
+     ]
+    },
+    {
+     "file": "bee5fc89d2a9",
+     "problems": [
+      "Gardevoir (Gardevoir-Mega) is tagged UUBL, which is banned."
+     ]
+    },
+    {
+     "file": "c50bc1b71e57",
+     "problems": [
+      "Polteageist is tagged UUBL, which is banned."
+     ]
+    },
+    {
+     "file": "cd78f0ffdb91",
+     "problems": [
+      "Medicham (Medicham-Mega) is tagged UUBL, which is banned.",
+      "Ninetales's item Light Clay is banned by [Gen 9 Champions] OU.",
+      "Polteageist is tagged UUBL, which is banned."
+     ]
+    },
+    {
+     "file": "d11ca9f899ea",
+     "problems": [
+      "Polteageist is tagged UUBL, which is banned."
+     ]
+    },
+    {
+     "file": "d519587f310e",
+     "problems": [
+      "Medicham (Medicham-Mega) is tagged UUBL, which is banned."
+     ]
+    },
+    {
+     "file": "e047bd6d5cbc",
+     "problems": [
+      "Medicham (Medicham-Mega) is tagged UUBL, which is banned."
+     ]
+    },
+    {
+     "file": "e2d62295672f",
+     "problems": [
+      "Torkoal's ability Drought is banned."
+     ]
+    },
+    {
+     "file": "ef2816fa7d4f",
+     "problems": [
+      "Froslass (Froslass-Mega) is tagged UUBL, which is banned."
+     ]
+    }
+   ],
+   "non_team_files_skipped": [
+    "README.md"
+   ],
+   "not_6_sets": 0,
+   "parse_errors": [],
+   "top_problems": [
+    [
+     "<mon> is tagged UUBL, which is banned.",
+     5
+    ],
+    [
+     "<mon> is banned by [Gen 9 Champions] OU.",
+     4
+    ],
+    [
+     "Medicham (Medicham-Mega) is tagged UUBL, which is banned.",
+     4
+    ],
+    [
+     "Froslass (Froslass-Mega) is tagged UUBL, which is banned.",
+     4
+    ],
+    [
+     "Gardevoir (Gardevoir-Mega) is tagged UUBL, which is banned.",
+     3
+    ],
+    [
+     "<mon> is banned by Sleep Moves Clause.",
+     1
+    ],
+    [
+     "Polteageist (Polteageist-Antique) is tagged UUBL, which is banned.",
+     1
+    ],
+    [
+     "<mon> is banned.",
+     1
+    ]
+   ],
+   "valid": 54,
+   "validated_against": "gen9championsuu"
+  },
+  "gen9championsvgc2026regma": {
+   "ev_scale_warnings": 0,
+   "files": 993,
+   "non_team_files_skipped": [
+    "README.md"
+   ],
+   "not_6_sets": 0,
+   "parse_errors": []
+  },
+  "gen9championsvgc2026regmb": {
+   "ev_scale_warnings": 0,
+   "files": 786,
+   "non_team_files_skipped": [
+    "README.md"
+   ],
+   "not_6_sets": 0,
+   "parse_errors": []
+  },
+  "gen9championsvgc2026regmc": {
+   "ev_scale_warnings": 0,
+   "files": 768,
+   "non_team_files_skipped": [
+    "README.md"
+   ],
+   "not_6_sets": 0,
+   "parse_errors": []
+  },
+  "gen9championsvgc2026regmd": {
+   "ev_scale_warnings": 0,
+   "files": 240,
+   "non_team_files_skipped": [
+    "README.md"
+   ],
+   "not_6_sets": 0,
+   "parse_errors": []
+  }
+ },
+ "pools": {
+  "doubles-mc": {
+   "failure_count": 0,
+   "failures": [],
+   "folders_present": [
+    "gen9championsvgc2026regma",
+    "gen9championsvgc2026regmb",
+    "gen9championsvgc2026regmc"
+   ],
+   "per_folder": {
+    "gen9championsvgc2026regma": {
+     "duplicate_of_earlier": 1,
+     "new_unique": 992,
+     "valid": 993
+    },
+    "gen9championsvgc2026regmb": {
+     "duplicate_of_earlier": 5,
+     "new_unique": 781,
+     "valid": 786
+    },
+    "gen9championsvgc2026regmc": {
+     "duplicate_of_earlier": 0,
+     "new_unique": 768,
+     "valid": 768
+    }
+   },
+   "target": "gen9championsvgc2026regmc",
+   "unique_valid": 2541
+  },
+  "doubles-md": {
+   "failure_count": 0,
+   "failures": [],
+   "folders_present": [
+    "gen9championsvgc2026regma",
+    "gen9championsvgc2026regmb",
+    "gen9championsvgc2026regmc",
+    "gen9championsvgc2026regmd"
+   ],
+   "per_folder": {
+    "gen9championsvgc2026regma": {
+     "duplicate_of_earlier": 1,
+     "new_unique": 992,
+     "valid": 993
+    },
+    "gen9championsvgc2026regmb": {
+     "duplicate_of_earlier": 5,
+     "new_unique": 781,
+     "valid": 786
+    },
+    "gen9championsvgc2026regmc": {
+     "duplicate_of_earlier": 0,
+     "new_unique": 768,
+     "valid": 768
+    },
+    "gen9championsvgc2026regmd": {
+     "duplicate_of_earlier": 2,
+     "new_unique": 238,
+     "valid": 240
+    }
+   },
+   "target": "gen9championsvgc2026regmd",
+   "unique_valid": 2779
+  },
+  "singles-md": {
+   "failure_count": 1,
+   "failures": [
+    {
+     "file": "6ddbd7f7bceb",
+     "folder": "gen9championsbssregma",
+     "problems": [
+      "Archaludon can't learn Mirror Coat."
+     ]
+    }
+   ],
+   "folders_present": [
+    "gen9championsbssregma",
+    "gen9championsbssregmb",
+    "gen9championsbssregmc"
+   ],
+   "per_folder": {
+    "gen9championsbssregma": {
+     "duplicate_of_earlier": 0,
+     "new_unique": 11,
+     "valid": 11
+    },
+    "gen9championsbssregmb": {
+     "duplicate_of_earlier": 1,
+     "new_unique": 11,
+     "valid": 12
+    },
+    "gen9championsbssregmc": {
+     "duplicate_of_earlier": 0,
+     "new_unique": 12,
+     "valid": 12
+    }
+   },
+   "target": "gen9championsbssregmd",
+   "unique_valid": 34
+  }
+ },
+ "source": {
+  "commit": "505a835ee5b64f20ac28ef12a2775d6c43e5da8d",
+  "commit_date": "2026-12-14T11:32:01+00:00",
+  "repo": "https://github.com/pkmn/teams"
+ },
+ "unpooled_folders": [
+  "gen9championsnationaldex",
+  "gen9championsou",
+  "gen9championsuu"
+ ]
+}

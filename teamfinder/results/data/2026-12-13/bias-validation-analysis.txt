@@ -1,0 +1,16 @@
+
+primary: mean re-scored rate of the 5 finalists
+  mono     off  25.2  bias  26.8  diff +1.61 [-3.81,+7.04]  per seed [8.3, -5.6, 5.9, 0.0, -2.2, 3.2]
+  noprior  off  58.3  bias  57.2  diff -1.10 [-8.76,+6.56]  per seed [-3.8, 3.7, -11.7, -6.3, 6.7, 4.8]
+  pooled   diff +0.25 [-3.68,+4.19] (n=12)
+
+secondary: finalist ranked first by held-out
+  mono     off  27.2  bias  28.5  diff +1.30 [-7.20,+9.79]  per seed [-0.6, -10.3, 13.3, 3.6, -3.6, 5.3]
+  noprior  off  61.2  bias  59.8  diff -1.39 [-10.07,+7.30]  per seed [-2.8, -0.3, -9.4, -10.6, 11.7, 3.1]
+  pooled   diff -0.05 [-5.08,+4.99] (n=12)
+
+item diversity of the finalists (non-Mega-stone items)
+  off   distinct/search 8.7, distinct overall 39, entropy 3.07 nats, top-3 share 34.1%, slots with matter-rate <10%: 8.2%  top [('lifeorb', 37), ('choicescarf', 28), ('focussash', 26), ('leftovers', 26), ('sitrusberry', 24), ('rockyhelmet', 13)]
+  bias  distinct/search 8.5, distinct overall 37, entropy 3.03 nats, top-3 share 34.2%, slots with matter-rate <10%: 6.4%  top [('focussash', 34), ('leftovers', 32), ('sitrusberry', 30), ('whiteherb', 23), ('choicescarf', 23), ('lifeorb', 22)]
+  distinct items per search, bias minus off: -0.17 [-1.81,+1.48]; entropy -1.1% vs off; top-3 share +0.1 points
+  COLLAPSE FLAG: none

@@ -111,12 +111,25 @@ class MatchupStat:
         return self.wins / self.games if self.games else 0.0
 
 
+SLOW_FLOOR = 20.0     # a matchup is "slow" above this many seconds ...
+SLOW_FACTOR = 10.0    # ... and above this multiple of the median matchup time so far (needs SLOW_MIN_HISTORY earlier ones)
+SLOW_MIN_HISTORY = 5
+
+
+def is_slow_matchup(seconds: float, history: list[float]) -> bool:
+    """True when a matchup took far longer than the others of the same arm (a stalled game, a hung player, a loaded machine)."""
+    if seconds < SLOW_FLOOR or len(history) < SLOW_MIN_HISTORY:
+        return False
+    return seconds > SLOW_FACTOR * sorted(history)[len(history) // 2]
+
+
 @dataclass
 class EvalResult:
     team: Team
     matchups: list[MatchupStat] = field(default_factory=list)
     seconds: float = 0.0
     new_games: int = 0
+    slow: list[tuple[str, float]] = field(default_factory=list)     # (opponent name, seconds) of matchups that is_slow_matchup flagged
 
     @property
     def wins(self) -> float:
@@ -152,7 +165,10 @@ class Evaluator:
     def __init__(self, spec: FormatSpec, ctx: PolicyContext, opponents: OpponentPool, *,
                  policy: str = "greedy", opponent_policy: str | None = None, games_per_opponent: int = 2,
                  concurrency: int = 10, cache: ResultCache | None = None, seed: int = 0,
-                 sheets: str = "open", seconds_per_game: float = 5.0, crn: int | None = None):
+                 sheets: str = "open", seconds_per_game: float = 5.0, crn: int | None = None,
+                 announce=None, crn_shared: bool = False):
+        self.crn_shared = crn_shared  # crn seeds from (crn, opponent, k) only: different teams of ours get the same seeds
+        self.announce = announce     # callable(room id, our team, their team) for every battle as it starts
         self.crn = crn      # common random numbers: game k of a matchup gets the same dice under every policy
         self.sheets = sheets
         self.seconds_per_game = seconds_per_game      # slow policies (MCTS) need a longer per-matchup timeout
@@ -169,7 +185,7 @@ class Evaluator:
         if sheets != "open":
             self.policy_id += f"/{sheets}"
         if crn is not None:
-            self.policy_id += f"/crn{crn}"
+            self.policy_id += f"/crn{crn}" + ("s" if crn_shared else "")
         self._runner: MatchRunner | None = None
 
     async def _get_runner(self) -> MatchRunner:
@@ -178,7 +194,12 @@ class Evaluator:
                                        make_policy(self.policy, self.ctx, self.seed),
                                        make_policy(self.opponent_policy, self.ctx, self.seed + 1),
                                        concurrency=self.concurrency, sheets=self.sheets)
+            self._runner.announce = self.announce
         return self._runner
+
+    def usernames(self) -> dict:
+        """Showdown username -> {"id", "policy", "members"} for every name the bots used."""
+        return dict(self._runner.names) if self._runner is not None else {}
 
     async def evaluate(self, team: Team) -> EvalResult:
         runner = await self._get_runner()
@@ -186,15 +207,23 @@ class Evaluator:
         th = team_hash(team)
         res = EvalResult(team)
         t0 = time.perf_counter()
+        times: list[float] = []
         for opp in self.opponents.teams:
             oh = team_hash(opp)
             w, l, t = self.cache.get(self.spec.sim_format, self.policy_id, th, oh)
             need = self.games - (w + l + t)
             if need > 0:
+                t1 = time.perf_counter()
                 m = await runner.play(team, opp, need, timeout=60 + self.seconds_per_game * need,
-                                      crn=self.crn, first_game=w + l + t)
+                                      crn=self.crn, first_game=w + l + t, crn_shared=self.crn_shared)
                 self.cache.add(self.spec.sim_format, self.policy_id, th, oh, m.wins_a, m.wins_b, m.ties)
                 res.new_games += len(m.games)
+                dt = time.perf_counter() - t1
+                if is_slow_matchup(dt, times):
+                    res.slow.append((opp.name, dt))
+                    import logging
+                    logging.getLogger(__name__).warning("slow matchup: %s took %.0fs (median %.1fs); check the battle log", opp.name, dt, sorted(times)[len(times) // 2])
+                times.append(dt)
                 w, l, t = w + m.wins_a, l + m.wins_b, t + m.ties
             res.matchups.append(MatchupStat(opp, w + 0.5 * t, w + l + t))
         res.seconds = time.perf_counter() - t0

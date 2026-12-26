@@ -31,10 +31,11 @@ from poke_env.battle import Field, SideCondition, Weather
 from poke_env.battle import DoubleBattle
 from poke_env.player import DoubleBattleOrder
 
-from ..calc import effective_priority, priority_blocked
+from ..calc import SEMI_INVULNERABLE, effective_priority, priority_blocked
 from ..dex import to_id
 from . import rules
-from .greedy import (HEAL_FRAC, KO_BONUS, PROTECT_MOVES, REDIRECT, SPREAD_ALL, SPREAD_FOES, SINGLE_TARGET,
+from .rules import self_move_boosts
+from .greedy import (TWO_TURN_DELAY, HEAL_FRAC, KO_BONUS, PROTECT_MOVES, REDIRECT, SPREAD_ALL, SPREAD_FOES, SINGLE_TARGET,
                      UNREDIRECTABLE_ABILITIES, UNREDIRECTABLE_MOVES, WEATHER_SETTERS, GreedyPolicy, Option,
                      _accuracy)
 from .state import BattleView, MonView
@@ -195,6 +196,7 @@ class SearchStats:
 
 class SearchPolicy(GreedyPolicy):
     name = "search"
+    TOTAL = [0.0, 0]        # class-wide [seconds, decisions] spent choosing moves (cost reporting across instances)
 
     def __init__(self, dex, prior, *, seed=None, top_ours: int = 5, top_theirs: int = 5, depth: int = 2,
                  gamma: float = 0.6, mode: str = "expected", reply_temp: float = 0.25, budget: float = 2.0,
@@ -210,11 +212,13 @@ class SearchPolicy(GreedyPolicy):
         self._calc_memo: dict = {}
         self.history: list | None = None         # set to [] to keep every search (debugging)
         self.last: dict | None = None            # details of the latest search, for tests and logs
+        self.last_mega: dict | None = None       # mega_compare: best Mega line vs best plain line of the latest search
 
     # ------------------------------------------------------------------ policy
     def _choose_doubles(self, battle, view):
         t0 = time.perf_counter()
         self.stats.decisions += 1
+        self.last_mega = None
         try:
             if any(battle.force_switch) or sum(1 for m in view.me if m) == 0:
                 raise _Skip
@@ -230,6 +234,8 @@ class SearchPolicy(GreedyPolicy):
             self.failures += 1
             order = super()._choose_doubles(battle, view)
         self.stats.seconds += time.perf_counter() - t0
+        SearchPolicy.TOTAL[0] += time.perf_counter() - t0
+        SearchPolicy.TOTAL[1] += 1
         return order
 
     # ------------------------------------------------------------------ search
@@ -237,11 +243,18 @@ class SearchPolicy(GreedyPolicy):
         """The pruned joint actions of both sides at the root, shared by the search and MCTS policies."""
         self._calc_memo = {}                       # per decision: stats dicts are rebuilt every turn
         view.shared_cache = self._calc_memo
+        self._cmp_ok = False
         scored, per_slot, weights, threats, probs = self._joint_scored(battle, view)
         if len(scored) < 2:
             raise _Skip
         ranked = sorted(scored, key=lambda x: -x[0])
         top_a = ranked[:self.top_ours]
+        if self.mega_compare and self._cmp_ok:          # the best line with the Mega and the best without it are both searched
+            for want in (True, False):
+                if not any((a.mega or b.mega) == want for _, (a, b) in top_a):
+                    extra = next((x for x in ranked if (x[1][0].mega or x[1][1].mega) == want), None)
+                    if extra is not None:
+                        top_a.append(extra)
         for slot in (0, 1):                        # keep the best line that switches each slot, so a switch the scorer
             if not any(ab[slot].kind == "switch" for _, ab in top_a):   # undervalues (a predicted-hit pivot) still gets searched
                 extra = next((x for x in ranked if x[1][slot].kind == "switch"), None)
@@ -287,9 +300,19 @@ class SearchPolicy(GreedyPolicy):
             else:
                 values.append(sum(x * o for x, o in zip(w, outcomes)))
         order_idx = sorted(range(len(top_a)), key=lambda i: -values[i])
+        full_idx = list(order_idx)
+        self.last_mega = None
+        if self.mega_compare and self._cmp_ok:
+            mega_i = [i for i in order_idx if top_a[i][1][0].mega or top_a[i][1][1].mega]
+            wait_i = [i for i in order_idx if i not in mega_i]
+            if mega_i and wait_i:       # Mega only when its best line scores better (ties and near-ties go to the Mega)
+                vm, vw = values[mega_i[0]], values[wait_i[0]]
+                wait = vw > vm + self.mega_margin
+                order_idx = wait_i if wait else mega_i
+                self.last_mega = {"mega": vm, "wait": vw, "waited": wait}
         pick = self._pick([(values[i], top_a[i][1]) for i in order_idx])
         best_v, (a, b) = pick
-        self.last = {"ours": [(values[i], top_a[i][0], top_a[i][1]) for i in order_idx],
+        self.last = {"ours": [(values[i], top_a[i][0], top_a[i][1]) for i in (full_idx if self.mega_compare else order_idx)],
                      "replies": [(x, v, ab) for x, (v, ab) in zip(w, top_b)], "rows": rows, "st0": st0}
         if self.history is not None:
             self.history.append(self.last)
@@ -397,6 +420,7 @@ class SearchPolicy(GreedyPolicy):
         alive = {k: 1.0 if m else 0.0 for k, m in cur.items()}
         boosts = {k: dict(m.calc.boosts) if m else {} for k, m in cur.items()}
         prot = {k: 0.0 for k in cur}
+        popped = {k: 0.0 for k in cur}      # P(Disguise already popped this turn), for intact-Disguise Mimikyu
         helped = {k: False for k in cur}
         redirect: dict[str, tuple[int, float] | None] = {"a": None, "b": None}
         stalled = set()
@@ -526,6 +550,10 @@ class SearchPolicy(GreedyPolicy):
             cat = data["category"]
             target = o.order.move_target if hasattr(o.order, "move_target") else 0
             mc = m.calc
+            striking = bool(mc.invuln)          # the second turn of a two-turn move: it attacks now
+            if mc.invuln or mc.glaive_rush:     # both end when the Pokemon moves
+                cur[key] = m = replace(m, calc=replace(mc, invuln="", glaive_rush=False))
+                mc = m.calc
             if mid in PROTECT_MOVES or data.get("stallingMove"):
                 p_ok = pa * (1 / 3) ** getattr(m.poke, "protect_counter", 0)
                 prot[key] = p_ok if rng is None else float(rng.random() < p_ok)
@@ -535,6 +563,8 @@ class SearchPolicy(GreedyPolicy):
                 self._status_effect(s, V, cur, hp, mx, boosts, helped, redirect, key, m, o, data, pa, refresh)
                 if mid == "partingshot":
                     t = (side_y, target - 1) if target > 0 else next(((side_y, j) for j in (0, 1) if cur[(side_y, j)]), None)
+                    if self.ally_cost and target < 0:             # aimed at the partner: its stats drop, not a foe's
+                        t = (side_x, 1 - slot_x)
                     if t is not None and cur.get(t) is not None:
                         drops = {"atk": -1, "spa": -1}
                         for stat, n in {**drops, **rules.stat_drop_reaction(cur[t].calc.ability, drops)}.items():
@@ -569,7 +599,11 @@ class SearchPolicy(GreedyPolicy):
                     weighted = [(t, 1 - rd[1]), ((side_y, rd[0]), rd[1])]
                     if rng is not None:
                         weighted = [(rng.choices([w[0] for w in weighted], weights=[w[1] for w in weighted])[0], 1.0)]
+            charge = mid in SEMI_INVULNERABLE and not striking and mc.item != "powerherb"
+            if charge:      # charge turn: the hit lands next turn (expected, discounted); the user is out of reach meanwhile
+                weighted = [(t, wt * TWO_TURN_DELAY) for t, wt in weighted]
             acc = _accuracy(data, mc, V)
+            landed = 0.0
             for t, wt in weighted:
                 tm = cur[t]
                 if tm is None or alive[t] < 0.03 or wt <= 0:
@@ -577,11 +611,22 @@ class SearchPolicy(GreedyPolicy):
                 side_abilities = [x.calc.ability for kk, x in cur.items() if x is not None and kk[0] == t[0]]
                 if priority_blocked(data, mc, tm.calc, side_abilities, V.field_against(tm)):
                     continue
-                res = V.dmg(m, tm, mid, spread=spread, helping=helped[key])
-                if not res.rolls or res.disguised:
+                disg = tm.disguise_up
+                res = V.dmg(m, tm.busted() if (disg and popped[t] >= 0.5) else tm, mid, spread=spread, helping=helped[key])
+                if not res.rolls:
                     continue
                 p_prot = 0.0 if mid == "feint" else prot[t]
                 before = max(hp[t], 1.0)
+                if res.disguised:       # the first hit only pops Disguise (1/8 HP); later hits this turn land in full
+                    n = res.expected_hits if res.expected_hits > 1 else 1.0
+                    bres = V.dmg(m, tm.busted(), mid, spread=spread, helping=helped[key]) if n > 1 else None
+                    chip = max(1.0, mx[t] / 8) + (bres.mean * (n - 1) / n if bres is not None and bres.rolls else 0.0)
+                    eff = pa * acc * wt * (1 - p_prot) if rng is None else (
+                        1.0 if (pa > 0.5 and rng.random() < acc * wt * (1 - p_prot)) else 0.0)
+                    popped[t] = popped[t] + (1 - popped[t]) * eff
+                    dmg = min(before, chip) * eff
+                    hp[t] -= dmg
+                    continue
                 if rng is None:
                     eff = pa * acc * wt * (1 - p_prot)
                     dmg = min(before, res.mean) * eff
@@ -591,13 +636,30 @@ class SearchPolicy(GreedyPolicy):
                     dmg = min(before, rng.choice(res.rolls) * res.expected_hits) * eff
                     pko = 1.0 if (eff and dmg >= before - 1e-9) else 0.0
                 hp[t] -= dmg
+                if res.pb_popped:       # Parental Bond: hit 1 popped Disguise, hit 2 landed
+                    popped[t] = popped[t] + (1 - popped[t]) * eff
+                landed = max(landed, eff)
                 if (mid == "fakeout" and tm.calc.ability not in ("innerfocus", "shielddust", "steadfast")
                         and tm.calc.item != "covertcloak"):
                     flinch[t] = max(flinch[t], eff)
                 alive[t] *= 1 - pko
                 if data.get("drain"):
                     hp[key] = min(mx[key], hp[key] + dmg * data["drain"][0] / data["drain"][1])
-            r += sign * (min(o.misc, 0.0) if mid == "fakeout" else o.misc)   # extras the scorer prices; the flinch is simulated
+            if pa >= 0.5 and (charge or mid == "glaiverush"):
+                cur[key] = replace(cur[key], calc=replace(cur[key].calc, invuln=SEMI_INVULNERABLE[mid] if charge else "",
+                                                          glaive_rush=(mid == "glaiverush")))
+            # a Contrary user's own stat changes from its attack (Leaf Storm: +2 SpA). Other users keep the scorer's flat cost for
+            # self-lowering attacks (simulating those drops for everyone would be a separate change to the bot)
+            self_boosts = self_move_boosts(data, mc.ability) if mc.ability == "contrary" else {}
+            if self_boosts and landed >= 0.5:
+                for stat, n in self_boosts.items():
+                    bump(key, stat, n)
+                refresh(key)
+            misc = o.misc - o.sim_dup
+            extra = min(misc, 0.0) if mid == "fakeout" else misc
+            if o.beatup_ally:                    # the hits land only if the partner does not Protect
+                extra *= 1 - prot.get((side_x, 1 - slot_x), 0.0)
+            r += sign * extra   # extras the scorer prices; the flinch is simulated
             if data.get("selfSwitch") is True:
                 pivot(key, pa)
 
@@ -691,7 +753,7 @@ class SearchPolicy(GreedyPolicy):
         elif mid in HEAL_FRAC:
             hp[key] = min(mx[key], hp[key] + HEAL_FRAC[mid] * mx[key] * pa)
         elif data.get("boosts") and data.get("target") == "self":
-            for stat, n in data["boosts"].items():
+            for stat, n in rules.contrary_boosts(data["boosts"], m.calc.ability).items():
                 old = boosts[key].get(stat, 0)
                 boosts[key][stat] = max(-6, min(6, old + n))
             refresh(key)

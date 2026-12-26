@@ -1,0 +1,422 @@
+{
+ "Search No Species Prior/Top 1 (g7-17) (91.0%)": {
+  "games": 480,
+  "win": 0.752,
+  "members": [
+   {
+    "species": "Tyranitar",
+    "item": "Shuca Berry",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 4,
+    "rate": 0.008
+   },
+   {
+    "species": "Mimikyu",
+    "item": "Life Orb",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 428,
+    "rate": 0.892
+   },
+   {
+    "species": "Zoroark-Hisui",
+    "item": "Choice Scarf",
+    "observable": false,
+    "games": 480,
+    "brought": 81,
+    "fired": null,
+    "rate": null
+   },
+   {
+    "species": "Mamoswine",
+    "item": "Leftovers",
+    "observable": true,
+    "games": 480,
+    "brought": 13,
+    "fired": 2,
+    "rate": 0.154
+   },
+   {
+    "species": "Empoleon",
+    "item": "Chople Berry",
+    "observable": true,
+    "games": 480,
+    "brought": 386,
+    "fired": 27,
+    "rate": 0.07
+   },
+   {
+    "species": "Charizard",
+    "item": "Charizardite Y",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 431,
+    "rate": 0.898
+   }
+  ]
+ },
+ "Search No Species Prior/Top 2 (g8-79) (84.7%)": {
+  "games": 480,
+  "win": 0.721,
+  "members": [
+   {
+    "species": "Tyranitar",
+    "item": "Shuca Berry",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 13,
+    "rate": 0.027
+   },
+   {
+    "species": "Mimikyu",
+    "item": "Life Orb",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 416,
+    "rate": 0.867
+   },
+   {
+    "species": "Zoroark-Hisui",
+    "item": "Choice Scarf",
+    "observable": false,
+    "games": 480,
+    "brought": 78,
+    "fired": null,
+    "rate": null
+   },
+   {
+    "species": "Mamoswine",
+    "item": "Leftovers",
+    "observable": true,
+    "games": 480,
+    "brought": 13,
+    "fired": 3,
+    "rate": 0.231
+   },
+   {
+    "species": "Empoleon",
+    "item": "Chople Berry",
+    "observable": true,
+    "games": 480,
+    "brought": 389,
+    "fired": 36,
+    "rate": 0.093
+   },
+   {
+    "species": "Charizard",
+    "item": "Charizardite Y",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 424,
+    "rate": 0.883
+   }
+  ]
+ },
+ "Search No Species Prior/Top 3 (g8-4) (85.7%)": {
+  "games": 480,
+  "win": 0.769,
+  "members": [
+   {
+    "species": "Tyranitar",
+    "item": "Shuca Berry",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 4,
+    "rate": 0.008
+   },
+   {
+    "species": "Mimikyu",
+    "item": "Life Orb",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 413,
+    "rate": 0.86
+   },
+   {
+    "species": "Zoroark-Hisui",
+    "item": "Choice Scarf",
+    "observable": false,
+    "games": 480,
+    "brought": 79,
+    "fired": null,
+    "rate": null
+   },
+   {
+    "species": "Mamoswine",
+    "item": "Leftovers",
+    "observable": true,
+    "games": 480,
+    "brought": 13,
+    "fired": 1,
+    "rate": 0.077
+   },
+   {
+    "species": "Empoleon",
+    "item": "Chople Berry",
+    "observable": true,
+    "games": 480,
+    "brought": 388,
+    "fired": 18,
+    "rate": 0.046
+   },
+   {
+    "species": "Charizard",
+    "item": "Charizardite Y",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 427,
+    "rate": 0.89
+   }
+  ]
+ },
+ "Fixtures/Sand": {
+  "games": 480,
+  "win": 0.771,
+  "members": [
+   {
+    "species": "Tyranitar",
+    "item": "Tyranitarite",
+    "observable": true,
+    "games": 480,
+    "brought": 473,
+    "fired": 52,
+    "rate": 0.11
+   },
+   {
+    "species": "Excadrill",
+    "item": "Focus Sash",
+    "observable": true,
+    "games": 480,
+    "brought": 399,
+    "fired": 96,
+    "rate": 0.241
+   },
+   {
+    "species": "Milotic",
+    "item": "Sitrus Berry",
+    "observable": true,
+    "games": 480,
+    "brought": 128,
+    "fired": 87,
+    "rate": 0.68
+   },
+   {
+    "species": "Sinistcha",
+    "item": "Rocky Helmet",
+    "observable": true,
+    "games": 480,
+    "brought": 435,
+    "fired": 189,
+    "rate": 0.434
+   },
+   {
+    "species": "Staraptor",
+    "item": "Staraptite",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 428,
+    "rate": 0.892
+   },
+   {
+    "species": "Gholdengo",
+    "item": "Life Orb",
+    "observable": true,
+    "games": 480,
+    "brought": 5,
+    "fired": 2,
+    "rate": 0.4
+   }
+  ]
+ },
+ "Fixtures/Pest Control": {
+  "games": 480,
+  "win": 0.608,
+  "members": [
+   {
+    "species": "Pinsir",
+    "item": "Pinsirite",
+    "observable": true,
+    "games": 480,
+    "brought": 146,
+    "fired": 0,
+    "rate": 0.0
+   },
+   {
+    "species": "Tsareena",
+    "item": "Wide Lens",
+    "observable": false,
+    "games": 480,
+    "brought": 449,
+    "fired": null,
+    "rate": null
+   },
+   {
+    "species": "Clefable",
+    "item": "Sitrus Berry",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 258,
+    "rate": 0.537
+   },
+   {
+    "species": "Beedrill",
+    "item": "Beedrillite",
+    "observable": true,
+    "games": 480,
+    "brought": 180,
+    "fired": 7,
+    "rate": 0.039
+   },
+   {
+    "species": "Empoleon",
+    "item": "Leftovers",
+    "observable": true,
+    "games": 480,
+    "brought": 185,
+    "fired": 126,
+    "rate": 0.681
+   },
+   {
+    "species": "Dragonite",
+    "item": "Dragoninite",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 466,
+    "rate": 0.971
+   }
+  ]
+ },
+ "Search Mono Grass/3 Top 1 (g6-11) (39.7%)": {
+  "games": 480,
+  "win": 0.3,
+  "members": [
+   {
+    "species": "Appletun",
+    "item": "Hard Stone",
+    "observable": true,
+    "games": 480,
+    "brought": 47,
+    "fired": 0,
+    "rate": 0.0
+   },
+   {
+    "species": "Meowscarada",
+    "item": "Focus Sash",
+    "observable": true,
+    "games": 480,
+    "brought": 431,
+    "fired": 115,
+    "rate": 0.267
+   },
+   {
+    "species": "Rillaboom",
+    "item": "Miracle Seed",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 259,
+    "rate": 0.54
+   },
+   {
+    "species": "Chesnaught",
+    "item": "Chesnaughtite",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 22,
+    "rate": 0.046
+   },
+   {
+    "species": "Gourgeist-Small",
+    "item": "Expert Belt",
+    "observable": true,
+    "games": 480,
+    "brought": 2,
+    "fired": 0,
+    "rate": 0.0
+   },
+   {
+    "species": "Venusaur",
+    "item": "Venusaurite",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 458,
+    "rate": 0.954
+   }
+  ]
+ },
+ "Search Mono Grass/Off-meta Top 1 (g8-18) (41.0%)": {
+  "games": 480,
+  "win": 0.281,
+  "members": [
+   {
+    "species": "Sinistcha-Masterpiece",
+    "item": "Choice Scarf",
+    "observable": true,
+    "games": 480,
+    "brought": 119,
+    "fired": 84,
+    "rate": 0.706
+   },
+   {
+    "species": "Chesnaught",
+    "item": "Sitrus Berry",
+    "observable": true,
+    "games": 480,
+    "brought": 461,
+    "fired": 242,
+    "rate": 0.525
+   },
+   {
+    "species": "Venusaur",
+    "item": "Venusaurite",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 480,
+    "rate": 1.0
+   },
+   {
+    "species": "Rillaboom",
+    "item": "Miracle Seed",
+    "observable": true,
+    "games": 480,
+    "brought": 480,
+    "fired": 208,
+    "rate": 0.433
+   },
+   {
+    "species": "Vileplume",
+    "item": "Big Root",
+    "observable": false,
+    "games": 480,
+    "brought": 0,
+    "fired": null,
+    "rate": null
+   },
+   {
+    "species": "Meowscarada",
+    "item": "Expert Belt",
+    "observable": true,
+    "games": 480,
+    "brought": 380,
+    "fired": 115,
+    "rate": 0.303
+   }
+  ]
+ }
+}

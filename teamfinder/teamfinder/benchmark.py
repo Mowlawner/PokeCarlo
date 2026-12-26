@@ -155,7 +155,7 @@ def lab_reference(team_name: str, path: Path = LAB_JSON) -> dict | None:
         return None
     refs = json.loads(path.read_text(encoding="utf-8"))
     for key, ref in refs.items():       # "Search/Top 1 (reconstructed)" matches the lab's "Search/Top 1"
-        if team_name == key or team_name.startswith(key + " ("):
+        if team_name == key or team_name.startswith(key + " (") or team_name in ref.get("names", ()):
             return ref
     return None
 

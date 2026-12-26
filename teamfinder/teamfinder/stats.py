@@ -111,7 +111,7 @@ class UsageStats:
         if not path.exists():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(_fetch(source.url))
-        stats = cls.from_chaos(source, json.loads(path.read_text()))
+        stats = cls.from_chaos(source, json.loads(path.read_text(encoding="utf-8")))
         stats.provenance = {
             "source": "smogon", "format": source.format, "month": source.month, "cutoff": source.cutoff,
             "url": source.url,
@@ -168,3 +168,12 @@ def load_usage(spec, *, client=None, dex=None) -> UsageStats:
     if client is None and dex is None:
         _load_cache[key] = stats
     return stats
+
+
+def load_rank_stats(spec, constraints, *, client=None, dex=None):
+    """The stats that rank species for `exclude_top_n`: the hybrid Pikalytics source (Pikalytics' own Reg M-D usage,
+    Smogon M-C only for species it doesn't cover) when constraints.exclude_rank == "pikalytics", else None (use the
+    pool's own stats). Formats without Pikalytics data fall back to the pool's stats."""
+    if not constraints.exclude_top_n or constraints.exclude_rank != "pikalytics" or not spec.pikalytics_format:
+        return None
+    return load_usage(spec.with_stats(source="hybrid"), client=client, dex=dex)

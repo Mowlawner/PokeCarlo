@@ -11,10 +11,10 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass, field, replace
 
-from poke_env.battle import AbstractBattle, Field, SideCondition, Status, Weather
+from poke_env.battle import AbstractBattle, DoubleBattle, Effect, Field, SideCondition, Status, Weather
 from poke_env.battle.pokemon import Pokemon
 
-from ..calc import CalcField, CalcMon, DamageResult, boosted, mon_from_set, total_damage
+from ..calc import SEMI_INVULNERABLE, CalcField, CalcMon, DamageResult, boosted, mon_from_set, total_damage
 from ..dex import Dex, to_id
 from ..pool import CandidatePool
 from ..teams import PokemonSet
@@ -31,6 +31,9 @@ SCREENS = {SideCondition.REFLECT: "reflect", SideCondition.LIGHT_SCREEN: "lights
 WEATHER_SPEED = {"swiftswim": ("raindance", "primordialsea"), "chlorophyll": ("sunnyday", "desolateland"),
                  "sandrush": ("sandstorm",), "slushrush": ("snowscape",)}
 AURAS = {"fairyaura", "darkaura", "aurabreak"}
+MEGA_STAY = False         # singles: drop the Mega belief of a foe that stayed a whole turn without Mega Evolving (fix 2).
+#                           Off: its pre-registered validation was -0.14 [-0.40, +0.11] (results/2026-12-26-singles-bot-fixes.md);
+#                           opt in per player with the `~megastay` policy option
 
 
 _MEGA_INDEX: dict[int, dict[str, list[dict]]] = {}
@@ -45,6 +48,72 @@ def _megas_by_base(dex: Dex) -> dict[str, list[dict]]:
                 idx.setdefault(sp["baseSpecies"], []).append(sp)
         _MEGA_INDEX[id(dex)] = idx
     return idx
+
+
+def _ident(raw: str) -> str:
+    """'p1a: Annihilape' -> 'p1: Annihilape' (the key poke-env uses for battle.team / battle.opponent_team)."""
+    side, _, name = raw.partition(": ")
+    return f"{side[:2]}: {name}"
+
+
+class HitCounter:
+    """Times each Pokemon has been hit by a move since it came in, for Rage Fist (base power 50 + 50 per hit, max 350).
+
+    Showdown adds one per damaging hit of another Pokemon's move (each hit of a multi-hit move), and the Champions mod
+    clears the count with the other volatiles when the Pokemon leaves the field. Fed the battle's split messages in order:
+    a `-damage` with no `[from]` after a `move` line is a hit from that move."""
+
+    def __init__(self):
+        self.hits: dict[str, int] = {}
+        self._src: str | None = None
+        self.turn = 0                       # the latest |turn| number
+        self.entered: dict[str, int] = {}   # ident -> turn number when it came in (switch / drag)
+
+    def feed(self, msg: list[str]) -> None:
+        if len(msg) < 3:
+            return
+        kind = msg[1]
+        if kind == "move":
+            self._src = _ident(msg[2])
+        elif kind == "turn" or kind == "upkeep":
+            self._src = None
+            if kind == "turn" and msg[2].isdigit():
+                self.turn = int(msg[2])
+        elif kind in ("switch", "drag", "replace"):
+            self.hits.pop(_ident(msg[2]), None)
+            if kind != "replace":           # Illusion ending is not an entry
+                self.entered[_ident(msg[2])] = self.turn
+        elif kind == "faint":
+            self.hits.pop(_ident(msg[2]), None)
+        elif kind == "-damage" and self._src and not any(x.startswith("[from]") for x in msg[4:]):
+            tgt = _ident(msg[2])
+            if tgt != self._src:
+                self.hits[tgt] = self.hits.get(tgt, 0) + 1
+
+    def had_full_turn(self, battle, p) -> bool:
+        """True if `p` has been on the field through at least one whole turn (it chose an action in it): it came in
+        before turn N started and we are now deciding turn N+1 or later."""
+        for team in (battle.team, battle.opponent_team):
+            for k, v in team.items():
+                if v is p:
+                    t = self.entered.get(_ident(k))
+                    return t is not None and battle.turn >= t + 2
+        return False
+
+    def of(self, battle, p) -> int:
+        for team in (battle.team, battle.opponent_team):
+            for k, v in team.items():
+                if v is p:
+                    return self.hits.get(k, 0)
+        return 0
+
+
+def charging(p) -> str:
+    """The semi-invulnerable condition of a Pokemon in the middle of a two-turn move (it strikes this turn), else ''."""
+    mv = getattr(p, "preparing_move", None)
+    if mv is None or not getattr(p, "preparing", False):
+        return ""
+    return SEMI_INVULNERABLE.get(getattr(mv, "id", ""), "")
 
 
 class SetGuesser:
@@ -178,6 +247,14 @@ class MonView:
     def as_calc(self, mega: bool) -> CalcMon:
         return self.mega_calc if (mega and self.mega_calc) else self.calc
 
+    @property
+    def disguise_up(self) -> bool:
+        return self.calc.species == "Mimikyu" and self.calc.ability == "disguise"
+
+    def busted(self) -> "MonView":
+        """The same Pokemon once its Disguise is gone (the form later hits are calculated against)."""
+        return replace(self, calc=replace(self.calc, species="Mimikyu-Busted"))
+
 
 @dataclass
 class BattleView:
@@ -225,17 +302,27 @@ class BattleView:
 
     def _find_illusion(self, opp_actives) -> None:
         """An opposing Zoroark/Zorua (Illusion, visible on the open team sheet) that has never been seen
-        as itself may be any displayed foe: poke-env reports the disguise as the active Pokemon."""
-        from .rules import ILLUSION_USERS, illusion_weight
+        as itself may be any displayed foe: poke-env reports the disguise as the active Pokemon.
+        The suspicion is scaled by the chance it was brought at all, given the distinct other members seen so far,
+        and drops to 0 once the whole bring has been seen without it."""
+        from .rules import ILLUSION_USERS, illusion_brought_p, illusion_weight
         hidden = [p for p in self.battle.opponent_team.values()
                   if to_id(p.species) in ILLUSION_USERS and not p.fainted and not p.revealed
                   and to_id(p.ability or "") == "illusion"]
         hidden += [p for p in self._unseen_preview() if to_id(p.species) in ILLUSION_USERS]   # closed sheets
         if not hidden or not isinstance(opp_actives, list):
             return
-        self.illusion = self._opp(hidden[0], None)
         shown = [to_id(p.species) if p and not p.fainted else "" for p in opp_actives]
-        self._illusion_q = illusion_weight(shown, len(hidden)) + [0.0] * (2 - len(shown))
+        seen = {to_id(p.species) for p in self.battle.opponent_team.values()
+                if p.revealed and to_id(p.species) not in ILLUSION_USERS}
+        seen |= {sp for sp in shown if sp and sp not in ILLUSION_USERS}
+        fmt = self.dex.format
+        team = len(getattr(self.battle, "teampreview_opponent_team", None) or ()) or fmt.team_size
+        p_brought = illusion_brought_p(len(seen), fmt.picked_team_size, team)
+        n_left = fmt.picked_team_size - len(seen - set(shown))     # brought slots not confirmed off the field
+        self._illusion_q = illusion_weight(shown, len(hidden), n_left, p_brought) + [0.0] * (2 - len(shown))
+        if any(self._illusion_q):
+            self.illusion = self._opp(hidden[0], None)
 
     def illusion_q(self, slot: int) -> float:
         return self._illusion_q[slot] if self.illusion is not None and slot < len(self._illusion_q) else 0.0
@@ -272,6 +359,12 @@ class BattleView:
             c.item = ""
         if p.ability and not c.species.endswith(("-Mega", "-Mega-X", "-Mega-Y", "-Mega-Z")):
             c.ability = to_id(p.ability)
+        counter = getattr(self.battle, "_tf_hits", None)
+        if counter is not None and getattr(p, "active", False):
+            c.times_hit = counter.of(self.battle, p)
+        effects = getattr(p, "effects", {}) or {}
+        c.glaive_rush = Effect.GLAIVE_RUSH in effects
+        c.invuln = charging(p)
         return c
 
     def _own(self, p: Pokemon, slot: int | None, can_mega: bool) -> MonView:
@@ -294,19 +387,31 @@ class BattleView:
         team_species = self.dex.out_of_battle(forme)
         known_moves = tuple(sorted(to_id(m) for m in p.moves))
         item = p.item if p.item not in (None, "unknown_item", "") else None
+        is_mega = self.dex.get_species(forme)["isMega"]
+        no_mega = bool(getattr(self.battle, "opponent_used_mega_evolve", False)) or (
+            not is_mega and self._stayed_without_mega(p))
         sheet = self.guesser.guess(forme, species=team_species, nature=getattr(p, "_nature", None),
                                    item=item, ability=p.ability if p.ability else None, moves=known_moves,
                                    key=(getattr(self.battle, "battle_tag", None), to_id(team_species)),
-                                   mega_used=bool(getattr(self.battle, "opponent_used_mega_evolve", False)))
-        is_mega = self.dex.get_species(forme)["isMega"]
+                                   mega_used=no_mega)
         calc = self._live(mon_from_set(self.dex, sheet, mega=is_mega), p, False)
         mega_calc = None
-        if not is_mega and not self.battle.opponent_used_mega_evolve and sheet.mega_forme(self.dex):
+        if not is_mega and not no_mega and sheet.mega_forme(self.dex):
             mega_calc = self._live(mon_from_set(self.dex, sheet, mega=True), p, False)
         mv = known_moves or tuple(to_id(m) for m in sheet.moves)
         view = MonView(p, False, slot, sheet, calc, mega_calc, mv, p.current_hp_fraction)
         self._speeds(view, mine=False)
         return view
+
+    def _stayed_without_mega(self, p: Pokemon) -> bool:
+        """Singles: a foe that spent a whole turn on the field without Mega Evolving (while its side still could) is taken
+        not to hold its stone, so it is no longer scored as its Mega forme (2026-12-26 fix: Ground moves into an on-field
+        Gyarados believed to become Mega Gyarados). Opt-in: MEGA_STAY or the `~megastay` policy option."""
+        from ..calc import rules_off, rules_on
+        if not (MEGA_STAY or "megastay" in rules_on()) or "megastay" in rules_off() or isinstance(self.battle, DoubleBattle):
+            return False
+        counter = getattr(self.battle, "_tf_hits", None)
+        return bool(counter is not None and getattr(p, "active", False) and counter.had_full_turn(self.battle, p))
 
     def _fallback_set(self, p: Pokemon) -> PokemonSet:
         return PokemonSet(species=self.dex.out_of_battle(self._forme_of(p)), moves=tuple(p.moves),
@@ -395,8 +500,11 @@ class BattleView:
             spread: bool = False, helping: bool = False) -> DamageResult:
         if self.shared_cache is not None:
             return self._dmg_shared(atk, dfn, move, atk_mega, dfn_mega, spread, helping)
+        # keyed on the two MonViews' identity; each entry keeps both views alive, so a freed temporary (busted(),
+        # illusion_view()) can't hand its id, and with it this entry, to a different Pokemon (tests/test_calc_memo_ids.py)
         key = (id(atk), id(dfn), move, atk_mega, dfn_mega, spread, helping)
-        hit = self._dmg_cache.get(key)
+        entry = self._dmg_cache.get(key)
+        hit = entry[0] if entry is not None else None
         if hit is None:
             if move not in self.dex.moves:
                 hit = DamageResult([], "???")
@@ -406,7 +514,7 @@ class BattleView:
                     attacker = replace(attacker, helping_hand=True)
                 hit = total_damage(self.dex, attacker, dfn.as_calc(dfn_mega), move,
                                    self.field_against(dfn), spread=spread)
-            self._dmg_cache[key] = hit
+            self._dmg_cache[key] = (hit, atk, dfn)
         return hit
 
     def _dmg_shared(self, atk, dfn, move, atk_mega, dfn_mega, spread, helping) -> DamageResult:
@@ -429,8 +537,8 @@ class BattleView:
 
 
 def _calc_key(c: CalcMon) -> tuple:
-    return (id(c.stats), c.species, c.hp, tuple(sorted(c.boosts.items())), c.status, c.item, c.ability,
-            c.helping_hand, c.fainted_allies, c.flash_fire, c.can_mega)
+    return (tuple(sorted(c.stats.items())), tuple(sorted(c.attack_stats.items())) if c.attack_stats else None, c.species, c.hp, tuple(sorted(c.boosts.items())), c.status, c.item, c.ability,
+            c.helping_hand, c.fainted_allies, c.flash_fire, c.can_mega, c.times_hit, c.glaive_rush, c.invuln)
 
 
 def perish_counter(p: Pokemon) -> int | None:
