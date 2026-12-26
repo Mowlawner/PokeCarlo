@@ -1,0 +1,45 @@
+== eval Sat Dec 26 00:00:04 EST 2026
+data/runs/noprior/finalists/I1T1-g50-25.txt                   60.8%  3680 games  84s
+data/runs/noprior/finalists/I1T2-g46-25.txt                   63.9%  3680 games  89s
+data/runs/noprior/finalists/I1T3-g49-17.txt                   68.5%  3680 games  95s
+data/runs/noprior/finalists/I2T1-g50-13.txt                   70.8%  3680 games  93s
+data/runs/noprior/finalists/I2T2-g50-8.txt                    70.4%  3680 games  94s
+data/runs/noprior/finalists/I2T3-g48-18.txt                   68.3%  3680 games  97s
+data/runs/noprior/finalists/I3T1-g50-5.txt                    66.6%  3680 games  103s
+data/runs/noprior/finalists/I3T2-g50-17.txt                   64.9%  3680 games  89s
+data/runs/noprior/finalists/I3T3-g48-8.txt                    66.3%  3680 games  106s
+data/runs/noprior/finalists/I4T1-g49-4.txt                    63.1%  3680 games  88s
+slow matchup: md-held-067 took 24s (median 0.5s); check the battle log
+data/runs/noprior/finalists/I4T2-g50-8.txt                    65.8%  3680 games  111s
+data/runs/noprior/finalists/I4T3-g48-12.txt                   66.2%  3680 games  87s
+== eval-random Sat Dec 26 00:20:01 EST 2026
+User Singles/The Last in Line                                 37.3%  3680 games  80s
+Search Singles/Island 2 Top 4 (g6-42) (19-opp held-out 82%)   62.0%  3680 games  91s
+data/runs/noprior/finalists/I1T1-g50-25.txt                   44.9%  3680 games  86s
+data/runs/noprior/finalists/I1T2-g46-25.txt                   49.2%  3680 games  90s
+data/runs/noprior/finalists/I1T3-g49-17.txt                   54.2%  3680 games  92s
+data/runs/noprior/finalists/I2T1-g50-13.txt                   56.3%  3680 games  93s
+data/runs/noprior/finalists/I2T2-g50-8.txt                    56.7%  3680 games  98s
+data/runs/noprior/finalists/I2T3-g48-18.txt                   55.1%  3680 games  85s
+data/runs/noprior/finalists/I3T1-g50-5.txt                    55.6%  3680 games  110s
+data/runs/noprior/finalists/I3T2-g50-17.txt                   53.2%  3680 games  88s
+slow matchup: md-held-096 took 23s (median 0.5s); check the battle log
+data/runs/noprior/finalists/I3T3-g48-8.txt                    54.5%  3680 games  112s
+data/runs/noprior/finalists/I4T1-g49-4.txt                    50.8%  3680 games  86s
+slow matchup: pkmn-c6da38aa took 39s (median 0.5s); check the battle log
+data/runs/noprior/finalists/I4T2-g50-8.txt                    51.0%  3680 games  124s
+data/runs/noprior/finalists/I4T3-g48-12.txt                   51.4%  3680 games  86s
+== h2h Sat Dec 26 00:43:11 EST 2026
+I1T1-g50-25.txt                                              vs The Last in Line: 75.5% [69.1, 80.9] (200 games)
+I1T2-g46-25.txt                                              vs The Last in Line: 63.5% [56.6, 69.9] (200 games)
+I1T3-g49-17.txt                                              vs The Last in Line: 86.0% [80.5, 90.1] (200 games)
+I2T1-g50-13.txt                                              vs The Last in Line: 89.0% [83.9, 92.6] (200 games)
+I2T2-g50-8.txt                                               vs The Last in Line: 93.5% [89.2, 96.2] (200 games)
+I2T3-g48-18.txt                                              vs The Last in Line: 89.0% [83.9, 92.6] (200 games)
+I3T1-g50-5.txt                                               vs The Last in Line: 78.0% [71.8, 83.2] (200 games)
+I3T2-g50-17.txt                                              vs The Last in Line: 63.0% [56.1, 69.4] (200 games)
+I3T3-g48-8.txt                                               vs The Last in Line: 63.5% [56.6, 69.9] (200 games)
+I4T1-g49-4.txt                                               vs The Last in Line: 67.5% [60.7, 73.6] (200 games)
+I4T2-g50-8.txt                                               vs The Last in Line: 70.0% [63.3, 75.9] (200 games)
+I4T3-g48-12.txt                                              vs The Last in Line: 72.0% [65.4, 77.8] (200 games)
+== done Sat Dec 26 00:44:09 EST 2026

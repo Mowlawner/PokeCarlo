@@ -5949,3 +5949,189 @@ Modest Nature
 - Leaf Storm
 - Thunderbolt
 - Trick
+
+=== [gen9championsbssregmd] Search Singles MD Noprior/I2T1 Salamence-Mimikyu-Gyarados (held-out 70.8%) ===
+
+Gyarados @ Focus Sash
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Power Whip
+- Dragon Dance
+- Waterfall
+- Ice Fang
+
+Kingambit @ Rocky Helmet
+Ability: Supreme Overlord
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Iron Head
+- Swords Dance
+- Kowtow Cleave
+- Sucker Punch
+
+Mimikyu @ Expert Belt
+Ability: Disguise
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Will-O-Wisp
+- Play Rough
+- Drain Punch
+- Shadow Claw
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Roost
+- Double-Edge
+- Dragon Dance
+- Earthquake
+
+Grapploct @ Assault Vest
+Ability: Technician
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Brutal Swing
+- Storm Throw
+- Mach Punch
+- Ice Punch
+
+Heatran @ Sitrus Berry
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Flamethrower
+- Flame Charge
+- Heavy Slam
+- Heat Wave
+
+=== [gen9championsbssregmd] Search Singles MD Noprior/I2T2 Salamence-Mimikyu-Gyarados (held-out 70.4%) ===
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Roost
+- Double-Edge
+- Dragon Dance
+- Earthquake
+
+Mimikyu @ Expert Belt
+Ability: Disguise
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Will-O-Wisp
+- Play Rough
+- Drain Punch
+- Shadow Claw
+
+Cobalion @ Leftovers
+Ability: Justified
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Stone Edge
+- Body Press
+- Iron Head
+- Iron Defense
+
+Grapploct @ Assault Vest
+Ability: Technician
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Brutal Swing
+- Storm Throw
+- Mach Punch
+- Ice Punch
+
+Kingambit @ Rocky Helmet
+Ability: Supreme Overlord
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Iron Head
+- Thief
+- Swords Dance
+- Sucker Punch
+
+Gyarados @ Focus Sash
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Power Whip
+- Dragon Dance
+- Waterfall
+- Ice Fang
+
+=== [gen9championsbssregmd] Search Singles MD Noprior/I1T3 Kangaskhan-Gyarados (held-out 68.5%) ===
+
+Dragapult @ Assault Vest
+Ability: Cursed Body
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- U-turn
+- Draco Meteor
+- Fire Blast
+- Hex
+
+Gyarados @ Expert Belt
+Ability: Intimidate
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Outrage
+- Dragon Rush
+- Power Whip
+- Aqua Tail
+
+Toxicroak @ Sitrus Berry
+Ability: Dry Skin
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Close Combat
+- Poison Jab
+- Swords Dance
+- Sucker Punch
+
+Kangaskhan @ Kangaskhanite
+Ability: Scrappy
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Body Slam
+- Sucker Punch
+- Fake Out
+- Earthquake
+
+Tyrantrum @ Focus Sash
+Ability: Rock Head
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Outrage
+- Assurance
+- Head Smash
+- Earthquake
+
+Golisopod @ Rocky Helmet
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- First Impression
+- U-turn
+- Leech Life
+- Liquidation
