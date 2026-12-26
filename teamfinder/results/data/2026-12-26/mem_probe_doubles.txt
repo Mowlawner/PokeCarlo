@@ -1,0 +1,8 @@
+after 1000 games: rss 221 MB, battles kept 12, games 1000, failed jobs 0, 118s
+after 2000 games: rss 217 MB, battles kept 12, games 1000, failed jobs 0, 114s
+after 3000 games: rss 230 MB, battles kept 12, games 1000, failed jobs 0, 114s
+after 4000 games: rss 232 MB, battles kept 12, games 1000, failed jobs 0, 112s
+after 5000 games: rss 236 MB, battles kept 12, games 1000, failed jobs 0, 112s
+after 6000 games: rss 241 MB, battles kept 12, games 1000, failed jobs 0, 114s
+after 7000 games: rss 243 MB, battles kept 12, games 1000, failed jobs 0, 112s
+after 8000 games: rss 246 MB, battles kept 12, games 1000, failed jobs 0, 111s

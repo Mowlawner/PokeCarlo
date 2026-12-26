@@ -1,0 +1,1011 @@
+{
+ "games": 1000,
+ "failed_jobs": 0,
+ "decisions": 18883,
+ "changed": {
+  "endure": 488,
+  "pb": 5
+ },
+ "games_changed": {
+  "endure": 248,
+  "pb": 4
+ },
+ "examples": {
+  "endure": [
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024523",
+    "turn": 4,
+    "played": "/choose move partingshot 2, move dualwingbeat 2",
+    "without_endure": "/choose move flareblitz 2, move dualwingbeat 2",
+    "mine": [
+     "incineroar",
+     "aerodactyl"
+    ],
+    "foes": [
+     "gholdengo",
+     "staraptor"
+    ],
+    "foe_items": [
+     "choicescarf",
+     "staraptite"
+    ],
+    "foe_hp": [
+     1.0,
+     0.52
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024525",
+    "turn": 4,
+    "played": "/choose move lowkick 1, switch Sneasler",
+    "without_endure": "/choose move kowtowcleave 2, move earthquake",
+    "mine": [
+     "kingambit",
+     "garchomp"
+    ],
+    "foes": [
+     "farigiraf",
+     "politoed"
+    ],
+    "foe_items": [
+     null,
+     "mysticwater"
+    ],
+    "foe_hp": [
+     0.17,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024530",
+    "turn": 2,
+    "played": "/choose move psychic 2, move armorcannon 1",
+    "without_endure": "/choose move psychic 1, move protect",
+    "mine": [
+     "indeedeef",
+     "armarouge"
+    ],
+    "foes": [
+     "basculegion",
+     "floetteeternal"
+    ],
+    "foe_items": [
+     "mysticwater",
+     "floettite"
+    ],
+    "foe_hp": [
+     0.27,
+     0.19
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024532",
+    "turn": 4,
+    "played": "/choose move expandingforce 2, move protect",
+    "without_endure": "/choose move armorcannon 2, move protect",
+    "mine": [
+     "armarouge",
+     "feraligatrmega"
+    ],
+    "foes": [
+     "absol",
+     "raichu"
+    ],
+    "foe_items": [
+     "absolitez",
+     "raichunitey"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024533",
+    "turn": 1,
+    "played": "/choose move psychic 2, move trickroom",
+    "without_endure": "/choose move followme, move trickroom",
+    "mine": [
+     "indeedeef",
+     "hatterene"
+    ],
+    "foes": [
+     "scovillain",
+     "gengar"
+    ],
+    "foe_items": [
+     "scovillainite",
+     "focussash"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024534",
+    "turn": 2,
+    "played": "/choose move woodhammer 2, move protect",
+    "without_endure": "/choose move grassyglide -2, move protect",
+    "mine": [
+     "rillaboom",
+     "froslassmega"
+    ],
+    "foes": [
+     "farigiraf",
+     "camerupt"
+    ],
+    "foe_items": [
+     "sitrusberry",
+     "cameruptite"
+    ],
+    "foe_hp": [
+     0.64,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024535",
+    "turn": 2,
+    "played": "/choose move heatwave, move thunderbolt 1",
+    "without_endure": "/choose move heatwave, move dracometeor 1",
+    "mine": [
+     "volcarona",
+     "drampa"
+    ],
+    "foes": [
+     "basculegion",
+     "scovillain"
+    ],
+    "foe_items": [
+     "focussash",
+     "scovillainite"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024535",
+    "turn": 2,
+    "played": "/choose move wavecrash 1, move overheat 1",
+    "without_endure": "/choose move wavecrash 1, move ragepowder",
+    "mine": [
+     "basculegion",
+     "scovillainmega"
+    ],
+    "foes": [
+     "volcarona",
+     "drampa"
+    ],
+    "foe_items": [
+     "focussash",
+     "lifeorb"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024536",
+    "turn": 4,
+    "played": "/choose move rockslide, move trickroom",
+    "without_endure": "/choose move highhorsepower 1, move ragepowder",
+    "mine": [
+     "excadrill",
+     "sinistcha"
+    ],
+    "foes": [
+     "incineroar",
+     "gengar"
+    ],
+    "foe_items": [
+     "chopleberry",
+     "gengarite"
+    ],
+    "foe_hp": [
+     0.32,
+     0.32
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024537",
+    "turn": 3,
+    "played": "/choose move rockslide, move closecombat 1",
+    "without_endure": "/choose move highhorsepower 1, move bravebird 2",
+    "mine": [
+     "excadrill",
+     "staraptormega"
+    ],
+    "foes": [
+     "incineroar",
+     "staraptor"
+    ],
+    "foe_items": [
+     "rockyhelmet",
+     "staraptite"
+    ],
+    "foe_hp": [
+     0.66,
+     0.13
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024537",
+    "turn": 3,
+    "played": "/choose move flareblitz 1, move bravebird 2",
+    "without_endure": "/choose move flareblitz 2, move closecombat 1",
+    "mine": [
+     "incineroar",
+     "staraptormega"
+    ],
+    "foes": [
+     "excadrill",
+     "staraptor"
+    ],
+    "foe_items": [
+     "focussash",
+     "staraptite"
+    ],
+    "foe_hp": [
+     1.0,
+     0.44
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024537",
+    "turn": 4,
+    "played": "/choose move ironhead 2, move protect",
+    "without_endure": "/choose move highhorsepower 1, move protect",
+    "mine": [
+     "excadrill",
+     "tyranitar"
+    ],
+    "foes": [
+     "excadrill",
+     "tyranitar"
+    ],
+    "foe_items": [
+     "focussash",
+     "tyranitarite"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024537",
+    "turn": 5,
+    "played": "/choose move rockslide, move lowkick 2",
+    "without_endure": "/choose move ironhead 1, move lowkick 2",
+    "mine": [
+     "excadrill",
+     "tyranitar"
+    ],
+    "foes": [
+     "excadrill",
+     "tyranitar"
+    ],
+    "foe_items": [
+     null,
+     "tyranitarite"
+    ],
+    "foe_hp": [
+     0.01,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024537",
+    "turn": 5,
+    "played": "/choose move highhorsepower 2, move rockslide",
+    "without_endure": "/choose move highhorsepower 1, move lowkick 2",
+    "mine": [
+     "excadrill",
+     "tyranitar"
+    ],
+    "foes": [
+     "excadrill",
+     "tyranitar"
+    ],
+    "foe_items": [
+     "focussash",
+     "tyranitarite"
+    ],
+    "foe_hp": [
+     1.0,
+     0.22
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024539",
+    "turn": 4,
+    "played": "/choose move headsmash 1, move protect",
+    "without_endure": "/choose move headsmash 1, switch Froslass",
+    "mine": [
+     "arcaninehisui",
+     "hatterene"
+    ],
+    "foes": [
+     "salamence",
+     "whimsicott"
+    ],
+    "foe_items": [
+     "salamencite",
+     "focussash"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024541",
+    "turn": 5,
+    "played": "/choose move bravebird 2, move zapcannon 2",
+    "without_endure": "/choose move bravebird 1, move zapcannon 2",
+    "mine": [
+     "staraptor",
+     "raichumegay"
+    ],
+    "foes": [
+     "raichu",
+     "pelipper"
+    ],
+    "foe_items": [
+     "raichunitey",
+     "focussash"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024541",
+    "turn": 5,
+    "played": "/choose move zapcannon 1, move protect",
+    "without_endure": "/choose move focusblast 1, move protect",
+    "mine": [
+     "raichumegay",
+     "pelipper"
+    ],
+    "foes": [
+     "staraptor",
+     "raichu"
+    ],
+    "foe_items": [
+     "staraptite",
+     "raichunitey"
+    ],
+    "foe_hp": [
+     0.31,
+     0.76
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024541",
+    "turn": 6,
+    "played": "/choose move headsmash 1, move zapcannon 2",
+    "without_endure": "/choose move protect, move zapcannon 2",
+    "mine": [
+     "arcaninehisui",
+     "raichumegay"
+    ],
+    "foes": [
+     "raichu",
+     "pelipper"
+    ],
+    "foe_items": [
+     "raichunitey",
+     "focussash"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024541",
+    "turn": 6,
+    "played": "/choose move focusblast 1, move hurricane 1",
+    "without_endure": "/choose move focusblast 1, move protect",
+    "mine": [
+     "raichumegay",
+     "pelipper"
+    ],
+    "foes": [
+     "arcaninehisui",
+     "raichu"
+    ],
+    "foe_items": [
+     "focussash",
+     "raichunitey"
+    ],
+    "foe_hp": [
+     1.0,
+     0.83
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024546",
+    "turn": 3,
+    "played": "/choose move rockslide, pass",
+    "without_endure": "/choose move protect, pass",
+    "mine": [
+     "lycanroc",
+     null
+    ],
+    "foes": [
+     "sneasler",
+     "charizard"
+    ],
+    "foe_items": [
+     null,
+     "charizarditey"
+    ],
+    "foe_hp": [
+     0.07,
+     0.28
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024546",
+    "turn": 4,
+    "played": "/choose move earthquake, move solarbeam 1",
+    "without_endure": "/choose move earthquake, move protect",
+    "mine": [
+     "garchomp",
+     "charizardmegay"
+    ],
+    "foes": [
+     "lycanroc",
+     null
+    ],
+    "foe_items": [
+     "focussash",
+     null
+    ],
+    "foe_hp": [
+     1.0,
+     null
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024546",
+    "turn": 4,
+    "played": "/choose move rockslide, pass",
+    "without_endure": "/choose move protect, pass",
+    "mine": [
+     "lycanroc",
+     null
+    ],
+    "foes": [
+     "garchomp",
+     "charizard"
+    ],
+    "foe_items": [
+     "lifeorb",
+     "charizarditey"
+    ],
+    "foe_hp": [
+     1.0,
+     0.22
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024548",
+    "turn": 3,
+    "played": "/choose move closecombat 1, move psychic 2",
+    "without_endure": "/choose move stormthrow 1, move followme",
+    "mine": [
+     "annihilape",
+     "indeedeef"
+    ],
+    "foes": [
+     "tyranitar",
+     "staraptor"
+    ],
+    "foe_items": [
+     "tyranitarite",
+     "staraptite"
+    ],
+    "foe_hp": [
+     1.0,
+     0.83
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024548",
+    "turn": 4,
+    "played": "/choose move aurasphere 1, move liquidation mega 1",
+    "without_endure": "/choose move aurasphere 1, move liquidation mega 2",
+    "mine": [
+     "armarouge",
+     "feraligatr"
+    ],
+    "foes": [
+     "tyranitar",
+     "excadrill"
+    ],
+    "foe_items": [
+     "tyranitarite",
+     "focussash"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024548",
+    "turn": 5,
+    "played": "/choose move armorcannon 2, move liquidation 2",
+    "without_endure": "/choose move armorcannon 1, move liquidation 2",
+    "mine": [
+     "armarouge",
+     "feraligatrmega"
+    ],
+    "foes": [
+     null,
+     "excadrill"
+    ],
+    "foe_items": [
+     null,
+     "focussash"
+    ],
+    "foe_hp": [
+     null,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024550",
+    "turn": 1,
+    "played": "/choose move overheat mega 2, move ironhead 2",
+    "without_endure": "/choose switch Basculegion, move kowtowcleave 2",
+    "mine": [
+     "scovillain",
+     "kingambit"
+    ],
+    "foes": [
+     "golisopod",
+     "pawmot"
+    ],
+    "foe_items": [
+     "golisopite",
+     "focussash"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024551",
+    "turn": 4,
+    "played": "/choose move hypervoice, switch Venusaur",
+    "without_endure": "/choose move moonblast 2, move psychic 1",
+    "mine": [
+     "sylveon",
+     "farigiraf"
+    ],
+    "foes": [
+     "torkoal",
+     "grimmsnarl"
+    ],
+    "foe_items": [
+     null,
+     "lightclay"
+    ],
+    "foe_hp": [
+     0.14,
+     0.2
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024553",
+    "turn": 1,
+    "played": "/choose move fakeout 1, move dragonpulse mega 1",
+    "without_endure": "/choose move fakeout 1, move heatwave mega",
+    "mine": [
+     "incineroar",
+     "dragonite"
+    ],
+    "foes": [
+     "glimmora",
+     "whimsicott"
+    ],
+    "foe_items": [
+     "glimmoranite",
+     "focussash"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024553",
+    "turn": 2,
+    "played": "/choose move powergem 1, move moonblast 2",
+    "without_endure": "/choose move powergem 1, move protect",
+    "mine": [
+     "glimmoramega",
+     "whimsicott"
+    ],
+    "foes": [
+     "incineroar",
+     "dragonite"
+    ],
+    "foe_items": [
+     "sitrusberry",
+     "dragoninite"
+    ],
+    "foe_hp": [
+     1.0,
+     0.67
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024553",
+    "turn": 2,
+    "played": "/choose move flareblitz 2, move heatwave",
+    "without_endure": "/choose switch Floette, move tailwind",
+    "mine": [
+     "incineroar",
+     "dragonitemega"
+    ],
+    "foes": [
+     "glimmora",
+     "whimsicott"
+    ],
+    "foe_items": [
+     "glimmoranite",
+     "focussash"
+    ],
+    "foe_hp": [
+     0.64,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024554",
+    "turn": 3,
+    "played": "/choose move protect, move psychic 1",
+    "without_endure": "/choose move heatwave, move psychic 1",
+    "mine": [
+     "charizard",
+     "delphoxmega"
+    ],
+    "foes": [
+     "sneasler",
+     "delphox"
+    ],
+    "foe_items": [
+     "whiteherb",
+     "delphoxite"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024554",
+    "turn": 6,
+    "played": "/choose move heatwave, move moonblast 1",
+    "without_endure": "/choose move protect, move protect",
+    "mine": [
+     "charizard",
+     "whimsicott"
+    ],
+    "foes": [
+     "basculegion",
+     "delphox"
+    ],
+    "foe_items": [
+     "focussash",
+     "delphoxite"
+    ],
+    "foe_hp": [
+     0.2,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024557",
+    "turn": 3,
+    "played": "/choose move lightofruin 1, move fakeout 2",
+    "without_endure": "/choose move protect, move fakeout 2",
+    "mine": [
+     "floettemega",
+     "rillaboom"
+    ],
+    "foes": [
+     "rillaboom",
+     "arcaninehisui"
+    ],
+    "foe_items": [
+     "miracleseed",
+     "focussash"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024557",
+    "turn": 3,
+    "played": "/choose move fakeout 1, move flareblitz 2",
+    "without_endure": "/choose move fakeout 2, move extremespeed 1",
+    "mine": [
+     "rillaboom",
+     "arcaninehisui"
+    ],
+    "foes": [
+     "floetteeternal",
+     "rillaboom"
+    ],
+    "foe_items": [
+     "floettite",
+     "lifeorb"
+    ],
+    "foe_hp": [
+     0.22,
+     0.63
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024558",
+    "turn": 2,
+    "played": "/choose move zapcannon 2, switch Wyrdeer",
+    "without_endure": "/choose move focusblast 1, move protect",
+    "mine": [
+     "raichumegay",
+     "staraptor"
+    ],
+    "foes": [
+     "arcaninehisui",
+     "milotic"
+    ],
+    "foe_items": [
+     "focussash",
+     "sitrusberry"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024558",
+    "turn": 3,
+    "played": "/choose move protect, move muddywater",
+    "without_endure": "/choose move flareblitz 1, move scald 2",
+    "mine": [
+     "arcaninehisui",
+     "milotic"
+    ],
+    "foes": [
+     "staraptor",
+     "wyrdeer"
+    ],
+    "foe_items": [
+     "staraptite",
+     "leftovers"
+    ],
+    "foe_hp": [
+     0.36,
+     0.75
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024558",
+    "turn": 4,
+    "played": "/choose move protect, move earthpower 1",
+    "without_endure": "/choose move closecombat 1, move earthpower 1",
+    "mine": [
+     "staraptor",
+     "wyrdeer"
+    ],
+    "foes": [
+     "arcaninehisui",
+     "raichu"
+    ],
+    "foe_items": [
+     "focussash",
+     "raichunitey"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024558",
+    "turn": 5,
+    "played": "/choose move closecombat 1, move earthpower 1",
+    "without_endure": "/choose move closecombat 2, move earthpower 1",
+    "mine": [
+     "staraptor",
+     "wyrdeer"
+    ],
+    "foes": [
+     "arcaninehisui",
+     "raichu"
+    ],
+    "foe_items": [
+     "focussash",
+     "raichunitey"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024561",
+    "turn": 1,
+    "played": "/choose move closecombat mega 2, move highhorsepower 2",
+    "without_endure": "/choose move bravebird mega 2, move knockoff 2",
+    "mine": [
+     "staraptor",
+     "tyranitar"
+    ],
+    "foes": [
+     "oranguru",
+     "blaziken"
+    ],
+    "foe_items": [
+     "colburberry",
+     "blazikenite"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024561",
+    "turn": 2,
+    "played": "/choose move protect, move highhorsepower 2",
+    "without_endure": "/choose move bravebird 2, move highhorsepower 2",
+    "mine": [
+     "staraptormega",
+     "tyranitar"
+    ],
+    "foes": [
+     "oranguru",
+     "blaziken"
+    ],
+    "foe_items": [
+     "colburberry",
+     "blazikenite"
+    ],
+    "foe_hp": [
+     0.93,
+     0.94
+    ]
+   }
+  ],
+  "pb": [
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024691",
+    "turn": 2,
+    "played": "/choose move helpinghand -2, move doubleedge 1",
+    "without_pb": "/choose move psychic 1, move protect",
+    "mine": [
+     "indeedeef",
+     "kangaskhanmega"
+    ],
+    "foes": [
+     "garchomp",
+     "farigiraf"
+    ],
+    "foe_items": [
+     "lifeorb",
+     "sitrusberry"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024701",
+    "turn": 3,
+    "played": "/choose move ragepowder, move waterspout",
+    "without_pb": "/choose move matchagotcha, move waterspout",
+    "mine": [
+     "sinistcha",
+     "blastoisemega"
+    ],
+    "foes": [
+     "kangaskhan",
+     "indeedeef"
+    ],
+    "foe_items": [
+     "kangaskhanite",
+     "rockyhelmet"
+    ],
+    "foe_hp": [
+     0.51,
+     0.48
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024701",
+    "turn": 3,
+    "played": "/choose move doubleedge 2, move helpinghand -1",
+    "without_pb": "/choose move doubleedge 2, move psychic 2",
+    "mine": [
+     "kangaskhanmega",
+     "indeedeef"
+    ],
+    "foes": [
+     "sinistcha",
+     "blastoise"
+    ],
+    "foe_items": [
+     "sitrusberry",
+     "blastoisinite"
+    ],
+    "foe_hp": [
+     1.0,
+     0.86
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3024975",
+    "turn": 1,
+    "played": "/choose move helpinghand -2, move doubleedge mega 2",
+    "without_pb": "/choose move psychic 2, move doubleedge mega 2",
+    "mine": [
+     "indeedeef",
+     "kangaskhan"
+    ],
+    "foes": [
+     "basculegion",
+     "rillaboom"
+    ],
+    "foe_items": [
+     "focussash",
+     "miracleseed"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "battle": "battle-gen9championsvgc2026regmd-3025160",
+    "turn": 1,
+    "played": "/choose switch Farigiraf, move closecombat mega 1",
+    "without_pb": "/choose switch Farigiraf, move flareblitz mega 2",
+    "mine": [
+     "sinistcha",
+     "blaziken"
+    ],
+    "foes": [
+     "kangaskhan",
+     "golurk"
+    ],
+    "foe_items": [
+     "kangaskhanite",
+     "softsand"
+    ],
+    "foe_hp": [
+     1.0,
+     1.0
+    ]
+   }
+  ],
+  "control": []
+ },
+ "wall": 372.4955067904666
+}

@@ -168,3 +168,7 @@ The user cares about statistical honesty more than headline numbers:
   - The search stalls were a memory leak: battle-pool runners kept every finished battle (~170 MB per 1,000 games per
     worker). Fixed. Timeouts now write `data/runs/hangs.jsonl`, and 1-game jobs time out after 90 s.
   - Policy `~` options (`~oldcalc`, `~nopb`, `~noendure`, `~megastay`) switch rules per player for A/B tests.
+- 2026-12-26 (`teamfinder/results/2026-12-26-doubles-calc-check.md`): the calc fix is safe in doubles. A/B +0.07
+  [−0.29, +0.43] over 6000 pairs. Sash/Sturdy changes 2.6% of doubles decisions. The real-lab MAE is unchanged
+  (blend 12.05 → 11.98 lab copy, 10.88 → 10.48 pkmn M-C). Memory is flat over 8000 doubles games. `bot_ab.py --doubles`
+  uses a saved 300-team doubles training pool.
