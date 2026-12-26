@@ -7,8 +7,13 @@ NEW pilots Y. X is player A in both runs, so the seeds are identical. Per pair t
 (X won in run 1) + (Y won in run 2), out of 2; the estimate is the mean over pairs of score/2 - 0.5 (in points: the
 new bot's win rate minus 50%) with a t CI over pairs.
 
-  bot_ab.py run NAME NEW OLD PAIRS [SEED]    # resumable: finished chunks are kept in data/runs/bot_ab/NAME.json
-  bot_ab.py report NAME [--subset kanga|immune]
+  bot_ab.py run NAME NEW OLD PAIRS [SEED] [--doubles]   # resumable: finished chunks are kept in data/runs/bot_ab/NAME.json
+  bot_ab.py report NAME [--subset kanga]
+
+--doubles (2026-12-26 doubles calc check, benchmarks/preregistered/doubles_calc_check_protocol.md): Reg M-D doubles
+(doubles-md) with a 300-team doubles training pool drawn from the usage prior, OpponentPool.sample(seed 20261226), the
+same generator as the doubles search's training stream (never the held-out seed 9001). Saved to
+data/runs/bot_ab/doubles_train_pool.json on first use so every run reads the same teams.
 
 Workers 2, nice 19 (run the script under nice). Policies: battle.make_policy names, e.g.
   fix 1: NEW = search-d1-allystay, OLD = search-d1-allystay~oldcalc
@@ -39,15 +44,39 @@ def pairs_for(n: int, seed: int) -> list[tuple[int, int]]:
     return out
 
 
-def run(name: str, new: str, old: str, n_pairs: int, seed: int = 0):
+DOUBLES_POOL = DIR / "doubles_train_pool.json"
+DOUBLES_POOL_SEED = 20261226
+
+
+def doubles_pool() -> list:
+    """300 legal Reg M-D doubles teams from the usage prior (the doubles search's training-stream generator)."""
+    from teamfinder.teams import parse_team
+    spec = get_format("doubles-md")
+    if not DOUBLES_POOL.exists():
+        from teamfinder import battle
+        from teamfinder.evaluate import OpponentPool
+        ctx = battle.policy_context(spec)
+        pool = OpponentPool.sample(ctx, 300, seed=DOUBLES_POOL_SEED, format_id=spec.sim_format)
+        DIR.mkdir(parents=True, exist_ok=True)
+        DOUBLES_POOL.write_text(json.dumps([{"name": t.name, "team": t.to_showdown()} for t in pool.teams]))
+    return [parse_team(e["team"], name=e["name"], format=spec.sim_format, scale="sp")
+            for e in json.loads(DOUBLES_POOL.read_text())]
+
+
+def load_teams(doubles: bool) -> list:
+    return doubles_pool() if doubles else mdusage.load_pool("train")
+
+
+def run(name: str, new: str, old: str, n_pairs: int, seed: int = 0, doubles: bool = False):
     showdown.ensure_server(); DIR.mkdir(parents=True, exist_ok=True)
     out = DIR / f"{name}.json"
     state = json.loads(out.read_text()) if out.exists() else {"new": new, "old": old, "pairs": n_pairs, "seed": seed,
-                                                                "results": {}}
-    assert (state["new"], state["old"], state["pairs"], state["seed"]) == (new, old, n_pairs, seed), "different run in this file"
-    teams = mdusage.load_pool("train")
+                                                                "doubles": doubles, "results": {}}
+    assert (state["new"], state["old"], state["pairs"], state["seed"], state.get("doubles", False)) == \
+        (new, old, n_pairs, seed, doubles), "different run in this file"
+    teams = load_teams(doubles)
     pairs = pairs_for(n_pairs, seed)
-    spec = get_format("singles-md")
+    spec = get_format("doubles-md" if doubles else "singles-md")
     t0 = time.perf_counter()
     # one pool per orientation (2 worker processes at a time), all chunks through it; each chunk is saved
     for run_i, (pa, pb) in enumerate(((new, old), (old, new))):
@@ -106,7 +135,7 @@ def summary(ds: list[float]) -> tuple[float, float, float, int]:
 
 def report(name: str, subset: str | None = None):
     state = json.loads((DIR / f"{name}.json").read_text())
-    teams = mdusage.load_pool("train")
+    teams = load_teams(state.get("doubles", False))
     keep = None
     if subset == "kanga":
         has = {i for i, t in enumerate(teams) if any(to_id(s.species) == "kangaskhan" and to_id(s.item or "") == "kangaskhanite"
@@ -122,7 +151,9 @@ def report(name: str, subset: str | None = None):
 
 if __name__ == "__main__":
     if sys.argv[1] == "run":
-        run(sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]), int(sys.argv[6]) if len(sys.argv) > 6 else 0)
+        dbl = "--doubles" in sys.argv
+        a = [x for x in sys.argv if x != "--doubles"]
+        run(a[2], a[3], a[4], int(a[5]), int(a[6]) if len(a) > 6 else 0, doubles=dbl)
     else:
         sub = sys.argv[sys.argv.index("--subset") + 1] if "--subset" in sys.argv else None
         report(sys.argv[2], sub)
