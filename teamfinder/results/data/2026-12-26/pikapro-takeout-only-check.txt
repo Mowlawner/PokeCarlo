@@ -1,0 +1,1 @@
+episodes inspected: 2968; distinct teams in the learner seat: 1 (must be 1); that team is Takeout: True; distinct opponent-seat teams: 305; Takeout mirrors: 201 (0.068)

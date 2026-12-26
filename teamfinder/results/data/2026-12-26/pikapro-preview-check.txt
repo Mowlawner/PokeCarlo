@@ -1,0 +1,5 @@
+preview legal actions per env: 120 | first-action kinds: {'team': 304}
+304 opponents: 10 distinct greedy preview choices; modal choice share 0.286; mean entropy 0.281 nats (max 4.79)
+greedy preview choices (describe: share of opponents): [('team 641', 0.286), ('team 451', 0.243), ('team 215', 0.237), ('team 125', 0.122), ('team 541', 0.056), ('team 245', 0.02), ('team 342', 0.013), ('team 413', 0.013), ('team 134', 0.007), ('team 345', 0.003)]
+mean probability of the five most likely preview choices: [('team 641', 0.286), ('team 451', 0.236), ('team 215', 0.235), ('team 125', 0.118), ('team 541', 0.058)]
+mean probability of the greedy choice per env: 0.9037909507751465

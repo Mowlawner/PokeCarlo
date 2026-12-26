@@ -53,9 +53,10 @@ def move_stats(log: list, our_side: str) -> dict:
     return out
 
 
-async def run_direction(args, team_name: str, mode: str, n: int, tag: str) -> dict:
-    """mode = 'net_challenges' | 'bot_challenges'."""
-    team_text = (TEAM_DIR / f"{team_name}.txt").read_text(encoding="utf-8")
+async def run_direction(args, team_name: str, mode: str, n: int, tag: str, bot_team_name: str | None = None) -> dict:
+    """mode = 'net_challenges' | 'bot_challenges'. team_name is the net's team; the bot plays bot_team_name (default: the same team)."""
+    bot_team_name = bot_team_name or team_name
+    team_text = (TEAM_DIR / f"{bot_team_name}.txt").read_text(encoding="utf-8")
     team = parse_team(team_text) if not hasattr(team_text, "sets") else team_text
     spec = get_format("singles-md"); ctx = battle.policy_context(spec)
     dex = Dex.load(FORMAT)
@@ -69,7 +70,8 @@ async def run_direction(args, team_name: str, mode: str, n: int, tag: str) -> di
                        accept_open_team_sheet=False, log_level=40)
     bot.tracking.log = {}
     net_mode = "challenge" if mode == "net_challenges" else "accept"
-    out_file = Path(args.out).resolve().with_suffix(f".{team_name}.{mode}.net.json")
+    pair = team_name if bot_team_name == team_name else f"{team_name}-vs-{bot_team_name}"
+    out_file = Path(args.out).resolve().with_suffix(f".{pair}.{mode}.net.json")
     out_file.with_suffix(".ready").unlink(missing_ok=True)
     cmd = [str(PY_NET), "-I", str(Path(__file__).with_name("bridge_net.py")), "--checkpoint", str(Path(args.checkpoint).resolve()), "--team", str(TEAM_DIR / f"{team_name}.txt"),
            "--user", net_name, "--mode", net_mode, "--opponent", bot_name, "--games", str(n), "--concurrent", str(args.concurrent), "--out", str(out_file)]
@@ -113,7 +115,7 @@ async def run_direction(args, team_name: str, mode: str, n: int, tag: str) -> di
         games.append({"room": tag_, "bot_won": bool(b.won), "bot_lost": bool(b.lost), "turns": b.turn, "bot_side": side,
                       "moves": move_stats(lg, side), "errors": list(bot.tracking.errors.get(tag_, [])),
                       "brought": list(bot.tracking.brought.get(tag_, ()))})
-    return {"team": team_name, "mode": mode, "n_asked": n, "bot_games": games, "net": net, "net_rc": rc, "seconds": time.perf_counter() - t0}
+    return {"team": team_name, "bot_team": bot_team_name, "mode": mode, "n_asked": n, "bot_games": games, "net": net, "net_rc": rc, "seconds": time.perf_counter() - t0}
 
 
 async def main():
