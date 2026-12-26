@@ -1,0 +1,9 @@
+games per group: {'HO': 400, 'TRAINED': 1000, 'I1T2': 200, 'POOL': 400, 'REAL': 136}
+TRAINED (our five)           teams    5  mean team win rate  60.5%  95% CI (teams resampled) [42.4, 78.5]  not above 50
+UNSEEN (HO+REAL+I1T2)        teams  135  mean team win rate  13.7%  95% CI (teams resampled) [9.6, 18.1]  not above 50
+  generated held-out (HO)    teams  100  mean team win rate  12.2%  95% CI (teams resampled) [8.0, 17.0]  not above 50
+  real pkmn (REAL)           teams   34  mean team win rate  18.4%  95% CI (teams resampled) [8.8, 28.7]  not above 50
+  I1T2 (1 team)               games 200  0.0% Wilson [0.0, 1.9] (games, not teams)
+DIAGNOSTIC pool teams (POOL) teams  100  mean team win rate  32.2%  95% CI (teams resampled) [25.5, 39.2]  not above 50
+POOL - HO difference: +20.0 points, 95% CI [+12.0, +28.0]
+per team (trained / I1T2): {'I1T1': '58/200', 'I1T2': '0/200', 'I1T5': '105/200', 'I2T3': '185/200', 'Takeout': '132/200', 'TheLastInLine': '125/200'}

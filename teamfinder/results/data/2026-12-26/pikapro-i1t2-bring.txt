@@ -1,0 +1,13 @@
+
+NET (200 games): species | brought % (win % when brought) | led % (win % when led)
+  primarina      100.0% (  0.0% win, n=200) | led   0.0% (  0.0% win, n=  0)
+  delphox        100.0% (  0.0% win, n=200) | led 100.0% (  0.0% win, n=200)
+  archaludon     100.0% (  0.0% win, n=200) | led   0.0% (  0.0% win, n=  0)
+
+BOT (200 games): species | brought % (win % when brought) | led % (win % when led)
+  mimikyu        100.0% (100.0% win, n=200) | led 100.0% (100.0% win, n=200)
+  metagross      100.0% (100.0% win, n=200) | led   0.0% (  0.0% win, n=  0)
+  archaludon      38.0% (100.0% win, n= 76) | led   0.0% (  0.0% win, n=  0)
+  primarina       31.5% (100.0% win, n= 63) | led   0.0% (  0.0% win, n=  0)
+  garchomp        21.0% (100.0% win, n= 42) | led   0.0% (  0.0% win, n=  0)
+  delphox          9.5% (100.0% win, n= 19) | led   0.0% (  0.0% win, n=  0)
