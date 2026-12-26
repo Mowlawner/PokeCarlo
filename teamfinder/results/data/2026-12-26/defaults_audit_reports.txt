@@ -1,0 +1,7 @@
+hazards: NEW search-d1-allystay vs OLD search-d1-allystay~nohazards: new win rate - 50% = -0.25 [-0.56, +0.06] points over 6000 pairs (12000 games); pairs dropped for a failed job: 0
+beatup: NEW search-d1-allystay vs OLD search-d1-allystay~nobeatup: new win rate - 50% = -3.68 [-4.59, -2.78] points over 1200 pairs (12000 games); pairs dropped for a failed job: 0
+  Beat Up Top 3 (35.3% held-out)                               on - off -6.33 [-10.20, -2.46] over 300 opponents
+  Beat Up Top 1 (34.0% held-out)                               on - off -3.47 [-6.84, -0.10] over 300 opponents
+  Beat Up Top 5 (32.0% held-out)                               on - off -1.60 [-5.24, +2.04] over 300 opponents
+  pkmn-126cd1c6                                                on - off -18.07 [-21.40, -14.73] over 300 opponents
+  all Beat Up teams: on - off -7.37 [-9.18, -5.56]

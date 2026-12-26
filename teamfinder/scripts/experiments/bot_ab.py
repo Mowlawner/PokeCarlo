@@ -186,11 +186,8 @@ def report(name: str, subset: str | None = None):
     m, lo, hi, n = summary(scores(state, keep))
     dropped = sum(1 for r in _rows(state) if sum(r[2]) == 0 or sum(r[3]) == 0)
     print(f"{name}{' [' + subset + ']' if subset else ''}: NEW {state['new']} vs OLD {state['old']}: "
-          f"new win rate - 50% = {m:+.2f} [{lo:+.2f}, {hi:+.2f}] points over {n} pairs ({2 * n} games); "
+          f"new win rate - 50% = {m:+.2f} [{lo:+.2f}, {hi:+.2f}] points over {n} pairs ({2 * n * state.get('games', 1)} games); "
           f"pairs dropped for a failed job: {dropped}")
-    g = state.get("games", 1)
-    if g > 1:
-        print(f"  ({g} games per pair: {2 * n * g} games in all)")
     if state.get("mode") == "beatup":       # per Beat Up team: its win rate with the combo on minus off (= 2 x the share)
         for x in sorted({r[0] for r in _rows(state)}):
             d = [2 * v for v in scores(state, lambda xx, yy, x=x: xx == x)]

@@ -552,9 +552,13 @@ These defaults are on without a test showing they help. Each is kept until a tes
   Not tested yet.
 - **Beat Up partner combo** (doubles bot): Beat Up aimed at a Justified partner is valued by the Attack it gives, and
   the bring and lead scorers add a combo bonus (`results/2026-12-11-beatup.md` shows that it fires). `~nobeatup` switches
-  it off. On/off A/B: `results/2026-12-26-defaults-audit.md`.
+  it off. On/off A/B (`results/2026-12-26-defaults-audit.md`, 4 teams, descriptive): Beat Up teams' win rate is
+  −7.4 [−9.2, −5.6] points with the combo on vs off. The worst case is −18 with a Mega Absol-Z partner, whose Mega
+  ability is not Justified. Switching it off is recommended but pending a decision.
 - **Singles hazard terms** (`bot/hazards.py`): setter and remover values, entry cost in switch decisions, and a hazard
-  weight in the lead scorer. `~nohazards` switches them off. On/off A/B: `results/2026-12-26-defaults-audit.md`. The
+  weight in the lead scorer. `~nohazards` switches them off. On/off A/B (`results/2026-12-26-defaults-audit.md`):
+  −0.25 [−0.56, +0.06] points over 6000 singles pairs. That isn't harm by the rule, so they stay on, but there's no sign
+  of a gain either. The
   audited `full` model on the unmerged `feature/singles-hazards` branch is not on master.
 - **`greedy-mt` as the search pilot** (`SearchConfig.policy`): ally-stay pricing plus timed Mega, adopted on "no worse
   within noise" (`results/2026-12-10-allystay.md`, `results/2026-12-11-mega-timing.md`: +0.7 points mean, ±2.7 per team),
