@@ -30,7 +30,7 @@ poke-env share it. Bot time is the wall time inside `choose_move` / `teampreview
 - A single concurrency-1 run gave 2.1x, but it was the first run after the server started and included warm-up; the repeats are 1.7x.
 - The bound is wall / bot time. If you count CPU across a saturated 12-core machine instead (bot / (bot + messaging + Showdown)), it is about 2.4x,
   but we do not saturate the machine at 2 workers, and the real gain would be lower than the bound because the compat layer has its own cost.
-  pikapro's own benchmark gives 359 poke-env battles/s in-process on an M4 Pro with simple players, which says the driver is not the limit either.
+  pikapro's own docs give 359 poke-env battles/s in-process on an M4 Pro with simple players; I did not run that benchmark here.
 
 ## Step 2-4: skipped by the rule (bound under 2x)
 What I can say without running them:
@@ -67,7 +67,7 @@ Win rates on the four training teams with fresh battle seeds (1,000 games each, 
 | `random` | 58.1% [55.0, 61.1] | **95.6% [94.1, 96.7]** |
 | `simple_heuristics` | 16.2% [14.0, 18.6] | **63.3% [60.3, 66.2]** |
 
-For scale, `simple_heuristics` beats `random` 91.0% [89.1, 92.6] on these teams. During the first (heuristics) half the training win rate rose from 15% to 75% in the first 6 minutes and then 79% → 82% over the next 20.
+For scale, `simple_heuristics` beats `random` 91.0% [89.1, 92.6] on these teams. During the first (heuristics) half the training win rate rose from 15% to 75% in the first 6.5 minutes, then 79% at 12 minutes and 82% at 18 minutes (the phase ran to 22.5 minutes).
 In self-play the win rate sits at 50-52% by construction and tells us nothing about strength.
 The CPU column used 2 torch threads next to 10 env threads, so a CPU run with all cores would be faster than 178 games/s, but not 30x.
 
