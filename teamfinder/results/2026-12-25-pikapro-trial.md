@@ -86,3 +86,88 @@ not the simulator. The GPU peaks at about 1.2 GiB for this model.
 ## Files
 - `scripts/experiments/pikapro_profile.py` (step 1); `scripts/pikapro/train_bss.py`, `gpu_check.py`, `teams_singles.txt` (step 5; the teams are exports of four teams in `my_teams.txt`, which stays the only team file).
 - Data: `results/data/2026-12-25/` (both training reports with the full log, the GPU console log, one of the eight profile outputs).
+
+---
+
+# Follow-up (2026-12-25/26): bridge, baseline against our bot, real-run plan, smoke test
+
+Branch `feature/pikapro-trial`; pikapro stays RL-training only, no defaults changed, `feature/singles-md-noprior` only read with `git show`.
+
+## 1. Bridge: the net plays our bot on a local Showdown server
+
+`scripts/pikapro/bridge_net.py` (pikapro venv: `pikapro.showdown` `SessionHandler`, with a checking subclass) and `bridge_run.py` (our venv: poke-env 0.17 `PolicyPlayer`
+with `search-d1-allystay`, bring 3, open team sheets off) talk through one pinned Showdown (`59d1ddf`). Both directions are used (net challenges = net is p1; bot challenges =
+bot is p1), so sides swap. Checks:
+
+- **Same observations as in training (offline).** `obs_parity.py` plays random games in a `VecEnv(record=True)` with the training options, replays the recorded choices through
+  `pikapro.Battle`, feeds each side's Showdown channel text (`|request|` plus log lines) to a `ChannelSession` (the object `SessionHandler` uses) and compares at every decision.
+  6 teams x 40 games: **8,794 decisions, 0 observation mismatches (max abs diff 0.0), 0 mask mismatches, 0 unknown lines.**
+- **Same legal moves as the server (live).** At every decision the handler translates each action of the net's mask into a choice and compares the set with the legal choices in the
+  server's own `|request|`: 0 mismatches over all baseline games below. Obs shape/finite checks: 0 problems.
+- **Invalid choices, fallbacks, timeouts, forfeits, unfinished games:** 0 / 0 / 0 / 0 / 0 in all 1,200 baseline games (plus the smoke tests); 0 errors on our bot's side.
+- Bugs found and fixed on the way (all in the harness, not the net): the checker itself consumed the decision (`ChannelSession.choice()` consumes it), the bot challenged
+  before the net had logged in (ready file), a dead net process hung the run (watcher), and the offline replay fed requests late.
+- Speed: about 12 s per 100 games per direction with 4 concurrent battles, so 1,200 games take about 2.5 minutes.
+
+## 2. Baseline: the 45-minute checkpoint against our bot, same team both sides
+
+100 games per direction per team = 200 per team (sides swapped), seed 20261225. Net win rate, Wilson 95%:
+
+| team | games | net wins | net win rate [95% CI] |
+|---|---|---|---|
+| Takeout (trained on) | 200 | 46 | 23.0% [17.7, 29.3] |
+| I1T5 (trained on) | 200 | 147 | 73.5% [67.0, 79.1] |
+| I2T3 (trained on) | 200 | 167 | 83.5% [77.7, 88.0] |
+| I1T1 (trained on) | 200 | 153 | 76.5% [70.2, 81.8] |
+| **training teams pooled** | 800 | 513 | **64.1% [60.7, 67.4]** |
+| I1T2 (never seen) | 200 | 10 | 5.0% [2.7, 9.0] |
+| The Last in Line (never seen) | 200 | 46 | 23.0% [17.7, 29.3] |
+| **unseen teams pooled** | 400 | 56 | **14.0% [10.9, 17.7]** |
+| all pooled | 1200 | 569 | 47.4% [44.6, 50.2] |
+
+This is a measurement, not pass/fail. Reading it: on three of the four teams it trained on, the net beats our bot clearly (the bot is a depth-1 search with our own bring model, in the
+mirror); on Takeout it loses by a lot, and it is far below 50% on both unseen teams, so the 45-minute net memorized four teams rather than learned to pilot teams in general (the
+trial note already warned about this). The pooled "all" row mixes the two regimes and should not be quoted as one number.
+pikapro accepted all six teams (I2T1, which it rejected earlier because Greninja cannot learn Flip Turn there, was not used).
+Trick and Shed Tail: only The Last in Line carries them. The net used Trick 49 times in 200 games and it failed 25 times (51%); Shed Tail 0 times. Our bot used neither, in any team (0 uses).
+
+## 3. The real run: protocol
+
+Committed before training: `results/2026-12-25-pikapro-real-run-protocol.md` (teams, opponents, hourly evaluation, early stop, final test, success criterion).
+All 300 pool teams validate in pikapro `championsbss` (**0 rejected**); the 184 held-out teams are never touched by the training script.
+
+## 4. Smoke test (15 minutes, `scripts/pikapro/train_real.py`)
+
+Full setup (400-team pool incl. our five teams x20, 90% self-play against the current net and three past checkpoints, 10% `simple_heuristics`, evaluation vs heuristics, anchor, previous
+evaluation, and our bot through the bridge) run for 9 minutes with one evaluation, **stopped at the wall-clock cap, then resumed from `state.pt`** (`RESUMED ... update 352, train 7.5 min, evals 1`,
+the past-checkpoint pool restored, optimizer state restored) and run to 15 minutes with a second evaluation. A Ctrl+C or a `STOP` file also saves before exiting; a hard kill loses at most 10 updates.
+Smoke numbers (not results: 15 minutes, tiny bot samples of 120 games): vs heuristics 23% then 27%, vs our bot 11% then 20%, 0 bridge problems.
+A separate sanity check of the evaluation code (different seeds, 300 games) gave the same ballpark, so the identical 162-438 counts of two evaluation rows were a coincidence.
+
+**Re-estimate.** Training ran about 46 updates per minute, about 1,900 games per update, i.e. **about 1,500 games/s, not the trial's 5,300**: the per-step inference now runs the learner plus
+up to four opponent nets on the GPU in small batches (time per 10 updates: inference 9-10 s, learning 3.5 s, battles 1 s). So the real run is **inference-bound**; batching the opponent nets
+or a larger batch is the obvious speedup but I did not change it before the protocol was fixed.
+- 8 hours of training is about 22,000 updates and about 40 million games (the trial's 45 minutes were 14 million, in a simpler setup). Each hourly evaluation costs about 3 minutes (the bot part 300 games, about 2 minutes).
+- Disk: about 115 MB per hour of checkpoints in `pool/` (2.1 MB per 50 updates), 2.1 MB per evaluation, 6.4 MB `state.pt`; **about 1 GB for 8 hours**, plus under 100 MB of evaluation logs.
+- Wall-clock cap in the protocol: **8 hours** (`--hours 8`), earliest early stop at evaluation 5.
+
+## 5. Hand-over
+
+The long run was **not started.** Run this in your own PowerShell terminal, from the repo root (it starts and stops its own Showdown server on port 8000 for the bot evaluations if none is listening):
+
+```powershell
+New-Item -ItemType Directory -Force vendor\pikapro\work\real | Out-Null
+vendor\pikapro\venv\Scripts\python.exe -I -u teamfinder\scripts\pikapro\train_real.py --out vendor\pikapro\work\real --hours 8 2>&1 | Tee-Object -Append vendor\pikapro\work\real\train.log
+```
+
+- **Stop:** Ctrl+C in that terminal (it saves first), or from another terminal `New-Item vendor\pikapro\work\real\STOP`; it finishes the current update and saves.
+- **Resume:** run the same command again; it resumes from `vendor\pikapro\work\real\state.pt` (add `--fresh` only if you want to start over). The `--hours` cap is cumulative across resumes: raise it to continue after the cap.
+- **Watch:** `Get-Content vendor\pikapro\work\real\train.log -Tail 20 -Wait`; evaluations are in `vendor\pikapro\work\real\evals\` (`eval_NN.json`, `bot_NN.json`); `STOPPED.txt` says why it stopped.
+- **Sleep settings:** this machine is on the Balanced plan with sleep and display-off already **0 (never) on AC power**, so nothing needs changing as long as it stays plugged in (on battery it would sleep after 10 minutes).
+  Windows Update can still restart the machine; that is what the resume is for. I changed no system setting.
+- **Final test** after it stops (needs the server; start one with `node pokemon-showdown start --no-security 8000` in `vendor/pokemon-showdown` if the run did not leave one up):
+  `export_heldout.py` (reads the held-out list for the first time), then `bridge_run.py --checkpoint ...\final.pt --team Takeout,I1T5,I2T3,I1T1,I1T2,TheLastInLine --games 100 --seed <new>` and the same with `--team HO_000,...,HO_099 --games 2`;
+  `analyze_bridge.py` prints the Wilson tables and Trick/Shed Tail counts (`HO_*` teams count as unseen; pass the training-team list as its second argument).
+
+## Files
+`scripts/pikapro/`: `bridge_net.py`, `bridge_run.py`, `obs_parity.py`, `analyze_bridge.py`, `agent_net.py`, `export_teams.py`, `export_heldout.py` (final test only), `train_real.py`.
