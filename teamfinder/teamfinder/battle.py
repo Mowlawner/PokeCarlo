@@ -23,6 +23,7 @@ from poke_env.concurrency import POKE_LOOP, handle_threaded_coroutines
 from poke_env.player import BattleOrder, Player
 
 from . import names, showdown
+from .calc import calc_rules
 from .dex import Dex, to_id
 from .teams import Team
 
@@ -188,7 +189,33 @@ def _is_float(x: str) -> bool:
         return False
 
 
+CALC_RULE_OPTS = {"nopb": "pb", "noendure": "endure"}     # `~` options that switch a calc rule off for one player
+BOT_OPTS = {"oldcalc": ("nopb", "noendure")}                # shorthands
+
+
 def make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Policy:
+    """`<policy>~<opt>~...`: per-player options (`~nopb`, `~noendure`, `~oldcalc` = both: the calc rules before
+    2026-12-26), applied around each of this player's decisions."""
+    base, *opts = name.split("~")
+    if opts:
+        flat = [o2 for o in opts for o2 in BOT_OPTS.get(o, (o,))]
+        bad = [o for o in flat if o not in CALC_RULE_OPTS and o not in BEHAVIOUR_OPTS]
+        if bad:
+            raise KeyError(f"unknown policy option(s) {bad} in {name!r}")
+        policy = _make_policy(base, ctx, seed)
+        policy.calc_off = frozenset(CALC_RULE_OPTS[o] for o in flat if o in CALC_RULE_OPTS)
+        for o in flat:
+            if o in BEHAVIOUR_OPTS:
+                BEHAVIOUR_OPTS[o](policy)
+        policy.label = name
+        return policy
+    return _make_policy(name, ctx, seed)
+
+
+BEHAVIOUR_OPTS: dict = {}       # option -> function(policy) that changes its play (filled by bot modules)
+
+
+def _make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Policy:
     """`<policy>+lab<pct>` plays the lab-like team preview (bot/labbring.py) in pct% of battles, e.g. `search-d1-allystay+lab50`;
     `+lab<pct>b<beta>` sets β explicitly (`b0` = uniform random bring). Singles ignore `+lab<pct>` without an explicit β."""
     base, _, suffix = name.partition("+lab")
@@ -322,14 +349,16 @@ class PolicyPlayer(Player):
         raise RuntimeError(f"could not rename to {name!r}")
 
     def choose_move(self, battle: AbstractBattle):
-        return self.policy.choose_move(battle)
+        with calc_rules(getattr(self.policy, "calc_off", None)):
+            return self.policy.choose_move(battle)
 
     def teampreview(self, battle: AbstractBattle):
         # Showdown sends the preview request twice in these formats (the open-team-sheet
         # flow); decide once per battle and resend the same choice.
         tag = battle.battle_tag
         if tag not in self.tracking.preview:
-            cmd = self.policy.teampreview(battle, self.bring)
+            with calc_rules(getattr(self.policy, "calc_off", None)):
+                cmd = self.policy.teampreview(battle, self.bring)
             mons = list(battle.team.values())
             slots = [int(ch) for ch in cmd.split()[-1] if ch.isdigit()]
             self.tracking.preview[tag] = cmd

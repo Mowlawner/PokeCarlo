@@ -636,6 +636,8 @@ class SearchPolicy(GreedyPolicy):
                     dmg = min(before, rng.choice(res.rolls) * res.expected_hits) * eff
                     pko = 1.0 if (eff and dmg >= before - 1e-9) else 0.0
                 hp[t] -= dmg
+                if res.pb_popped:       # Parental Bond: hit 1 popped Disguise, hit 2 landed
+                    popped[t] = popped[t] + (1 - popped[t]) * eff
                 landed = max(landed, eff)
                 if (mid == "fakeout" and tm.calc.ability not in ("innerfocus", "shielddust", "steadfast")
                         and tm.calc.item != "covertcloak"):

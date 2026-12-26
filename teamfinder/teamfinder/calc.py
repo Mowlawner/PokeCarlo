@@ -11,7 +11,9 @@ Mechanics it does not model are listed in `UNMODELED_*` and surfaced via
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import contextlib
+import contextvars
+from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -178,6 +180,9 @@ class DamageResult:
     expected_hits: float = 1.0
     unmodeled: tuple[str, ...] = ()
     disguised: bool = False         # intact Disguise: the hit deals 0 (rolls are the formula's value)
+    pb: tuple[list[int], list[int]] | None = None   # Parental Bond: (hit-1 rolls, hit-2 rolls); `rolls` hold their sums
+    pb_popped: bool = False         # Parental Bond into an intact Disguise: hit 1 popped it, `rolls` = chip + hit 2
+    endure_hp: int = 0              # Focus Sash / Sturdy: from this HP (the target's max) a single hit leaves it at 1 HP
 
     @property
     def min(self) -> int:
@@ -192,10 +197,62 @@ class DamageResult:
         return sum(self.rolls) / len(self.rolls) * self.expected_hits if self.rolls else 0.0
 
     def ko_chance(self, hp: int) -> float:
-        """P(this attack alone KOs from `hp`), treating hits as identical rolls."""
+        """P(this attack alone KOs from `hp`), treating hits as identical rolls. Parental Bond hits roll independently
+        (16 x 16); Focus Sash / Sturdy at full HP leave the target at 1 HP after its first hit (`MODEL_ENDURE`)."""
         if not self.rolls or hp <= 0:
             return 1.0 if hp <= 0 else 0.0
+        endure = _endure_on() and self.endure_hp > 0 and hp >= self.endure_hp
+        if self.pb is not None:
+            r1s, r2s = self.pb
+            n = 0
+            for r1 in r1s:
+                left = (1 if r1 >= hp else hp - r1) if endure else hp - r1
+                n += sum(r2 >= left for r2 in r2s)
+            return n / (len(r1s) * len(r2s))
+        if endure and self.hits <= 1:
+            return 0.0
         return sum(r * self.hits >= hp for r in self.rolls) / len(self.rolls)
+
+
+# --- Parental Bond / endurance (2026-12-26 rules correction; flags for the A/B validation) ------------------------
+MODEL_PARENTAL_BOND = True      # Mega Kangaskhan's second hit (Champions: 25% power, Showdown data/mods/champions/scripts.ts)
+MODEL_ENDURE = True             # Focus Sash / Sturdy in KO chances
+
+# Per-player overrides: a policy named `<policy>~nopb~noendure` plays with the pre-2026-12-26 rules (battle.make_policy);
+# PolicyPlayer sets this around each decision, so two bots with different rules can share one process.
+_RULES: contextvars.ContextVar[frozenset | None] = contextvars.ContextVar("calc_rules_off", default=None)
+
+
+def rules_off() -> frozenset:
+    return _RULES.get() or frozenset()
+
+
+@contextlib.contextmanager
+def calc_rules(off: frozenset | None):
+    """Within the block, the rules named in `off` ("pb", "endure") are switched off."""
+    token = _RULES.set(frozenset(off) if off else None)
+    try:
+        yield
+    finally:
+        _RULES.reset(token)
+
+
+def _pb_on() -> bool:
+    return MODEL_PARENTAL_BOND and "pb" not in rules_off()
+
+
+def _endure_on() -> bool:
+    return MODEL_ENDURE and "endure" not in rules_off()
+
+
+def parental_bond_applies(mv: dict, attacker_ability: str, spread: bool = False) -> bool:
+    """Showdown's parentalbond.onPrepareHit: damaging, not already multi-hit, not flagged noparentalbond / charge /
+    futuremove, not OHKO, and not a spread hit (a move hitting more than one target in doubles)."""
+    if not _pb_on() or attacker_ability != "parentalbond" or mv.get("category") == "Status":
+        return False
+    fl = mv.get("flags") or {}
+    return not (mv.get("multihit") or fl.get("noparentalbond") or fl.get("charge") or fl.get("futuremove")
+                or mv.get("ohko") or spread or mv.get("isZ") or mv.get("isMax"))
 
 
 # --- helpers -------------------------------------------------------------------------------
@@ -269,7 +326,43 @@ def type_mod(dex: "Dex", move_type: str, defender_types, move_id: str, attacker_
 # --- main entry point ------------------------------------------------------------------------
 
 def damage(dex: "Dex", attacker: CalcMon, defender: CalcMon, move_id: str, f: CalcField,
-           *, spread: bool = False, crit: bool = False) -> DamageResult:
+           *, spread: bool = False, crit: bool = False, _pb_hit: int = 0) -> DamageResult:
+    """Damage rolls of one use of `move_id`. With Parental Bond the result covers both hits (`_pb_hit` is internal:
+    2 = the 25%-power second hit alone)."""
+    res = _damage(dex, attacker, defender, move_id, f, spread=spread, crit=crit, _pb_hit=_pb_hit)
+    if _pb_hit or not res.rolls:
+        return res
+    if (defender.item == "focussash" or (defender.ability == "sturdy" and not (
+            attacker.ability in MOLD_BREAKERS or dex.moves[move_id].get("ignoreAbility")))) \
+            and defender.cur_hp >= defender.max_hp:
+        res.endure_hp = defender.max_hp
+    mv = dex.moves[move_id]
+    if not parental_bond_applies(mv, attacker.ability, spread and f.doubles):
+        return res
+    # the target as the second hit finds it: Disguise popped, no longer at full HP (Multiscale, Sash), a resist berry or
+    # a Knock Off-able item gone
+    d2 = replace(defender, hp=max(1, defender.cur_hp - (0 if res.disguised else min(res.rolls))) if defender.cur_hp > 1 else 1,
+                 times_hit=defender.times_hit + 1)
+    if res.disguised:
+        d2 = replace(d2, species="Mimikyu-Busted", hp=max(1, defender.cur_hp - max(1, defender.max_hp // 8)))
+    if d2.cur_hp >= d2.max_hp:
+        d2 = replace(d2, hp=d2.max_hp - 1)
+    if RESIST_BERRIES.get(defender.item) == res.move_type or (move_id == "knockoff" and not _is_unremovable(defender)):
+        d2 = replace(d2, item="")
+    second = _damage(dex, attacker, d2, move_id, f, spread=spread, crit=crit, _pb_hit=2)
+    if res.disguised:
+        chip = max(1, defender.max_hp // 8)
+        rolls = [chip + r for r in second.rolls] if second.rolls else [chip]
+        return DamageResult(rolls, res.move_type, 1, 1.0, res.unmodeled, False, None, True, 0)
+    if not second.rolls:
+        return res
+    rolls = [a + b for a, b in zip(res.rolls, second.rolls)]
+    return DamageResult(rolls, res.move_type, 1, 1.0, res.unmodeled, False, (list(res.rolls), list(second.rolls)), False,
+                        res.endure_hp)
+
+
+def _damage(dex: "Dex", attacker: CalcMon, defender: CalcMon, move_id: str, f: CalcField,
+            *, spread: bool = False, crit: bool = False, _pb_hit: int = 0) -> DamageResult:
     mv = dex.moves[move_id]
     unmodeled: list[str] = []
     if move_id in UNMODELED_MOVES:
@@ -573,6 +666,8 @@ def damage(dex: "Dex", attacker: CalcMon, defender: CalcMon, move_id: str, f: Ca
     base += 2
     if spread and f.doubles:
         base = modify(base, 0.75)
+    elif _pb_hit == 2:
+        base = modify(base, 0.25)       # Parental Bond second hit (Champions / gen 7+)
     w_mod = 1.0
     if move_id == "hydrosteam" and a_weather == "sunnyday":
         w_mod = 1.5

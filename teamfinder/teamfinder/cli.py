@@ -984,10 +984,11 @@ def cmd_calc_check(a) -> int:
     spec = _spec(a)
     pool = CandidatePool.build(load_usage(spec), Dex.load(spec.sim_format))
     t0 = time.perf_counter()
-    rep = run_check(pool, n=a.n, seed=a.seed)
+    rep = run_check(pool, n=a.n, seed=a.seed, parental_bond=a.parental_bond)
     print(f"{spec.sim_format}: {rep.exact}/{rep.n} scenarios match Showdown roll-for-roll ({rep.rate:.2%}); "
           f"stat mismatches {rep.stats_mismatch}; errors {len(rep.errors)}; "
-          f"skipped as unmodeled {sum(rep.unmodeled.values())} ({time.perf_counter() - t0:.1f}s)")
+          f"skipped as unmodeled {sum(rep.unmodeled.values())}; Parental Bond two-hit totals {rep.parental_bond} "
+          f"({time.perf_counter() - t0:.1f}s)")
     if rep.unmodeled:
         print("  unmodeled:", ", ".join(f"{k} x{v}" for k, v in rep.unmodeled.most_common()))
     for sc, mine, theirs in rep.mismatches[: a.show]:
@@ -1246,6 +1247,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("-n", type=int, default=2000)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--show", type=int, default=10)
+    p.add_argument("--parental-bond", action="store_true", help="only Parental Bond Mega attackers (two-hit totals)")
     p.set_defaults(fn=cmd_calc_check)
 
     p = sub.add_parser("calc", help="damage rolls between two sets in the team file")
