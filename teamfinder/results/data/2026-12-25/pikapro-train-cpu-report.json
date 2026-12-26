@@ -1,0 +1,100 @@
+{
+ "args": {
+  "device": "cpu",
+  "minutes": 4.0,
+  "envs": 1024,
+  "steps": 64,
+  "refresh": 10,
+  "threads": 10,
+  "lr": 0.0003,
+  "eval_episodes": 100,
+  "seed": 4660000,
+  "out": "work/run_cpu",
+  "hidden": 256
+ },
+ "obs_size": 1688,
+ "n_actions": 135,
+ "eval_before": {
+  "random": {
+   "win_rate": 0.605,
+   "wilson": [
+    0.5358822087449843,
+    0.6701601300121683
+   ],
+   "w-l-t": [
+    121,
+    79,
+    0
+   ],
+   "errors": 0,
+   "turn_limit": 0
+  },
+  "simple_heuristics": {
+   "win_rate": 0.15,
+   "wilson": [
+    0.10713526587627298,
+    0.2060569382665517
+   ],
+   "w-l-t": [
+    30,
+    170,
+    0
+   ],
+   "errors": 0,
+   "turn_limit": 0
+  }
+ },
+ "baseline_simple_vs_random": 0.91,
+ "updates": 10,
+ "episodes": 44811,
+ "env_steps": 655360,
+ "elapsed": 251.66080290009268,
+ "games_per_s": 178.06110241883638,
+ "env_steps_per_s": 2604.1401459732792,
+ "time_split": {
+  "env_step_cpu_battles": 1.5105538999196142,
+  "policy_inference": 41.55316839669831,
+  "learning_update": 208.00256399973296,
+  "other": 0.5945166037417948
+ },
+ "log": [
+  {
+   "update": 10,
+   "elapsed": 251.6607689000666,
+   "phase": "self-play",
+   "episodes": 44811,
+   "win_rate": 0.2848407757023945,
+   "loss": 0.2151036560535431
+  }
+ ],
+ "eval_after": {
+  "random": {
+   "win_rate": 0.87,
+   "wilson": [
+    0.8163353692726989,
+    0.9097185863477437
+   ],
+   "w-l-t": [
+    174,
+    26,
+    0
+   ],
+   "errors": 0,
+   "turn_limit": 0
+  },
+  "simple_heuristics": {
+   "win_rate": 0.44,
+   "wilson": [
+    0.3729770042058236,
+    0.509284516504375
+   ],
+   "w-l-t": [
+    88,
+    112,
+    0
+   ],
+   "errors": 0,
+   "turn_limit": 0
+  }
+ }
+}

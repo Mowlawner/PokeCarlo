@@ -1,0 +1,5 @@
+concurrency 2: 160 games, wall 14.5s = 11.07 games/s (90 ms/game wall)
+  per game: python CPU 69 ms | of which bot decisions 54 ms (23 calls) | poke-env/messaging (rest of python) 15 ms | Showdown server CPU 401 ms
+  shares of python CPU: bot 78%, messaging 22%
+  upper bound if simulator + messaging were free: wall/(bot time) = 1.68x  (python is one thread: bot time is serial)
+  (bot time / wall = 0.60; python CPU / wall = 0.76; server CPU / wall = 4.44 cores)

@@ -1,0 +1,369 @@
+obs 1688, actions 135, params 533128, device cuda
+[before] vs random             0.581 [0.550, 0.611] (581-419-0)
+[before] vs simple_heuristics  0.162 [0.140, 0.186] (162-838-0)
+simple_heuristics vs random on these teams: 0.910 [0.891, 0.926] (910-90-0)
+update    10 heuristics eps  52393 win 0.149 loss +0.354     12s | 4474 games/s
+update    20 heuristics eps  54241 win 0.318 loss +0.239     22s | 4956 games/s
+update    30 heuristics eps  55016 win 0.439 loss +0.183     31s | 5161 games/s
+update    40 heuristics eps  55493 win 0.497 loss -0.100     41s | 5268 games/s
+update    50 heuristics eps  55207 win 0.532 loss +0.082     51s | 5335 games/s
+update    60 heuristics eps  55751 win 0.570 loss +0.601     61s | 5392 games/s
+update    70 heuristics eps  56311 win 0.601 loss +0.221     71s | 5439 games/s
+update    80 heuristics eps  56656 win 0.618 loss +0.156     81s | 5478 games/s
+update    90 heuristics eps  56703 win 0.630 loss +2.059     90s | 5505 games/s
+update   100 heuristics eps  56815 win 0.635 loss +0.215    100s | 5528 games/s
+update   110 heuristics eps  57039 win 0.643 loss -0.367    110s | 5543 games/s
+update   120 heuristics eps  57015 win 0.651 loss +0.029    120s | 5565 games/s
+update   130 heuristics eps  57066 win 0.651 loss +0.056    130s | 5581 games/s
+update   140 heuristics eps  57056 win 0.655 loss +0.398    140s | 5593 games/s
+update   150 heuristics eps  56971 win 0.661 loss +0.112    150s | 5605 games/s
+update   160 heuristics eps  57065 win 0.665 loss -0.336    160s | 5611 games/s
+update   170 heuristics eps  57034 win 0.671 loss +0.256    170s | 5619 games/s
+update   180 heuristics eps  57018 win 0.676 loss +0.197    180s | 5625 games/s
+update   190 heuristics eps  57012 win 0.678 loss +0.190    190s | 5626 games/s
+update   200 heuristics eps  57005 win 0.680 loss -0.519    200s | 5623 games/s
+update   210 heuristics eps  56976 win 0.685 loss +0.189    210s | 5617 games/s
+update   220 heuristics eps  56992 win 0.687 loss +0.338    221s | 5612 games/s
+update   230 heuristics eps  56920 win 0.690 loss +0.223    231s | 5610 games/s
+update   240 heuristics eps  56897 win 0.689 loss +0.013    241s | 5609 games/s
+update   250 heuristics eps  56897 win 0.691 loss +0.033    251s | 5605 games/s
+update   260 heuristics eps  56916 win 0.697 loss +0.519    262s | 5601 games/s
+update   270 heuristics eps  56401 win 0.694 loss +0.189    272s | 5600 games/s
+update   280 heuristics eps  56692 win 0.703 loss +0.189    282s | 5596 games/s
+update   290 heuristics eps  56541 win 0.710 loss +0.000    292s | 5600 games/s
+update   300 heuristics eps  56377 win 0.722 loss +0.188    301s | 5629 games/s
+update   310 heuristics eps  56415 win 0.729 loss +0.019    309s | 5660 games/s
+update   320 heuristics eps  56452 win 0.729 loss +0.104    317s | 5690 games/s
+update   330 heuristics eps  56500 win 0.730 loss +0.444    326s | 5718 games/s
+update   340 heuristics eps  56357 win 0.731 loss +0.090    334s | 5745 games/s
+update   350 heuristics eps  56664 win 0.737 loss +0.444    342s | 5772 games/s
+update   360 heuristics eps  56750 win 0.740 loss +0.182    350s | 5797 games/s
+update   370 heuristics eps  56754 win 0.744 loss +0.176    359s | 5822 games/s
+update   380 heuristics eps  56673 win 0.738 loss +0.019    367s | 5845 games/s
+update   390 heuristics eps  56596 win 0.738 loss +0.080    375s | 5868 games/s
+update   400 heuristics eps  56646 win 0.743 loss -0.485    384s | 5888 games/s
+update   410 heuristics eps  56756 win 0.753 loss +0.243    392s | 5910 games/s
+update   420 heuristics eps  56909 win 0.753 loss +0.006    400s | 5927 games/s
+update   430 heuristics eps  57013 win 0.756 loss -0.092    408s | 5948 games/s
+update   440 heuristics eps  56933 win 0.752 loss +0.276    417s | 5966 games/s
+update   450 heuristics eps  57154 win 0.754 loss -0.159    425s | 5984 games/s
+update   460 heuristics eps  57031 win 0.759 loss -0.186    433s | 6002 games/s
+update   470 heuristics eps  57035 win 0.760 loss +0.172    442s | 6018 games/s
+update   480 heuristics eps  56977 win 0.766 loss +0.034    450s | 6034 games/s
+update   490 heuristics eps  57078 win 0.766 loss +0.639    458s | 6050 games/s
+update   500 heuristics eps  56807 win 0.765 loss -0.386    466s | 6064 games/s
+update   510 heuristics eps  56795 win 0.765 loss +0.371    475s | 6078 games/s
+update   520 heuristics eps  56905 win 0.775 loss +0.007    483s | 6092 games/s
+update   530 heuristics eps  56725 win 0.776 loss +0.484    491s | 6104 games/s
+update   540 heuristics eps  56783 win 0.782 loss +0.210    499s | 6117 games/s
+update   550 heuristics eps  56952 win 0.782 loss -0.111    508s | 6129 games/s
+update   560 heuristics eps  57051 win 0.787 loss -0.110    516s | 6140 games/s
+update   570 heuristics eps  56991 win 0.784 loss +0.032    524s | 6152 games/s
+update   580 heuristics eps  56795 win 0.780 loss +0.068    533s | 6163 games/s
+update   590 heuristics eps  56894 win 0.782 loss +0.058    541s | 6172 games/s
+update   600 heuristics eps  56784 win 0.786 loss +0.004    552s | 6157 games/s
+update   610 heuristics eps  56830 win 0.783 loss -0.243    561s | 6161 games/s
+update   620 heuristics eps  56922 win 0.786 loss +0.084    569s | 6172 games/s
+update   630 heuristics eps  56925 win 0.793 loss +0.018    577s | 6182 games/s
+update   640 heuristics eps  56996 win 0.788 loss +0.161    585s | 6191 games/s
+update   650 heuristics eps  57090 win 0.792 loss +0.158    594s | 6201 games/s
+update   660 heuristics eps  57182 win 0.792 loss +0.397    602s | 6210 games/s
+update   670 heuristics eps  57161 win 0.792 loss -0.432    610s | 6219 games/s
+update   680 heuristics eps  57099 win 0.791 loss +0.101    619s | 6228 games/s
+update   690 heuristics eps  57271 win 0.793 loss -0.109    627s | 6238 games/s
+update   700 heuristics eps  57386 win 0.796 loss -0.233    635s | 6247 games/s
+update   710 heuristics eps  57316 win 0.796 loss +0.319    643s | 6256 games/s
+update   720 heuristics eps  57426 win 0.788 loss +0.163    652s | 6263 games/s
+update   730 heuristics eps  57424 win 0.792 loss -0.434    660s | 6272 games/s
+update   740 heuristics eps  57330 win 0.789 loss +0.004    668s | 6281 games/s
+update   750 heuristics eps  57229 win 0.787 loss +0.216    676s | 6289 games/s
+update   760 heuristics eps  57229 win 0.789 loss -0.016    685s | 6296 games/s
+update   770 heuristics eps  57223 win 0.797 loss +0.151    693s | 6304 games/s
+update   780 heuristics eps  57412 win 0.793 loss -0.139    701s | 6312 games/s
+update   790 heuristics eps  57289 win 0.797 loss +0.006    710s | 6318 games/s
+update   800 heuristics eps  57223 win 0.799 loss -0.332    718s | 6326 games/s
+update   810 heuristics eps  57166 win 0.792 loss +0.157    726s | 6331 games/s
+update   820 heuristics eps  57293 win 0.797 loss +0.448    734s | 6339 games/s
+update   830 heuristics eps  57419 win 0.799 loss -0.264    743s | 6346 games/s
+update   840 heuristics eps  57454 win 0.798 loss +0.167    751s | 6352 games/s
+update   850 heuristics eps  57527 win 0.802 loss +0.150    759s | 6360 games/s
+update   860 heuristics eps  57414 win 0.799 loss +0.053    767s | 6365 games/s
+update   870 heuristics eps  57524 win 0.797 loss +0.150    776s | 6372 games/s
+update   880 heuristics eps  57567 win 0.800 loss +0.038    784s | 6378 games/s
+update   890 heuristics eps  57493 win 0.800 loss +0.022    792s | 6384 games/s
+update   900 heuristics eps  57515 win 0.805 loss -0.026    801s | 6389 games/s
+update   910 heuristics eps  57572 win 0.803 loss -0.309    809s | 6394 games/s
+update   920 heuristics eps  57313 win 0.801 loss +0.284    817s | 6399 games/s
+update   930 heuristics eps  57143 win 0.798 loss -0.069    826s | 6404 games/s
+update   940 heuristics eps  57423 win 0.804 loss +0.152    834s | 6410 games/s
+update   950 heuristics eps  57566 win 0.809 loss +0.125    842s | 6415 games/s
+update   960 heuristics eps  57276 win 0.803 loss +0.099    850s | 6420 games/s
+update   970 heuristics eps  57104 win 0.798 loss +0.201    859s | 6424 games/s
+update   980 heuristics eps  57701 win 0.804 loss +0.816    867s | 6430 games/s
+update   990 heuristics eps  57686 win 0.804 loss +0.150    875s | 6434 games/s
+update  1000 heuristics eps  57795 win 0.806 loss +0.152    884s | 6438 games/s
+update  1010 heuristics eps  57846 win 0.806 loss +0.147    892s | 6444 games/s
+update  1020 heuristics eps  57841 win 0.806 loss -0.209    900s | 6448 games/s
+update  1030 heuristics eps  57816 win 0.806 loss +0.090    909s | 6453 games/s
+update  1040 heuristics eps  57773 win 0.809 loss +3.006    917s | 6458 games/s
+update  1050 heuristics eps  57730 win 0.803 loss +0.181    925s | 6463 games/s
+update  1060 heuristics eps  57549 win 0.805 loss +0.039    933s | 6467 games/s
+update  1070 heuristics eps  57686 win 0.802 loss +0.152    942s | 6472 games/s
+update  1080 heuristics eps  57508 win 0.805 loss +0.197    950s | 6476 games/s
+update  1090 heuristics eps  57358 win 0.807 loss +0.006    958s | 6481 games/s
+update  1100 heuristics eps  57434 win 0.809 loss -0.369    966s | 6484 games/s
+update  1110 heuristics eps  57387 win 0.811 loss +0.132    975s | 6488 games/s
+update  1120 heuristics eps  57453 win 0.810 loss +0.769    983s | 6491 games/s
+update  1130 heuristics eps  57328 win 0.809 loss +0.156    991s | 6495 games/s
+update  1140 heuristics eps  57353 win 0.809 loss +0.037    999s | 6499 games/s
+update  1150 heuristics eps  57398 win 0.806 loss +0.147   1008s | 6502 games/s
+update  1160 heuristics eps  57550 win 0.810 loss +0.147   1016s | 6507 games/s
+update  1170 heuristics eps  57573 win 0.815 loss +0.740   1024s | 6510 games/s
+update  1180 heuristics eps  57754 win 0.812 loss -0.097   1032s | 6514 games/s
+update  1190 heuristics eps  57689 win 0.816 loss -0.622   1041s | 6518 games/s
+update  1200 heuristics eps  57623 win 0.815 loss -0.034   1049s | 6522 games/s
+update  1210 heuristics eps  57621 win 0.817 loss +0.008   1057s | 6525 games/s
+update  1220 heuristics eps  57670 win 0.816 loss +0.148   1066s | 6528 games/s
+update  1230 heuristics eps  57516 win 0.820 loss +0.133   1074s | 6532 games/s
+update  1240 heuristics eps  57603 win 0.815 loss +0.316   1082s | 6535 games/s
+update  1250 heuristics eps  57680 win 0.816 loss +0.152   1090s | 6539 games/s
+update  1260 heuristics eps  57836 win 0.818 loss +0.231   1099s | 6542 games/s
+update  1270 heuristics eps  57769 win 0.816 loss +0.871   1107s | 6546 games/s
+update  1280 heuristics eps  57749 win 0.819 loss -0.150   1115s | 6549 games/s
+update  1290 heuristics eps  57841 win 0.820 loss +1.751   1123s | 6552 games/s
+update  1300 heuristics eps  57812 win 0.816 loss +0.143   1132s | 6555 games/s
+update  1310 heuristics eps  57876 win 0.818 loss +0.336   1140s | 6559 games/s
+update  1320 heuristics eps  57828 win 0.814 loss +0.541   1148s | 6562 games/s
+update  1330 heuristics eps  57761 win 0.817 loss +0.092   1156s | 6565 games/s
+update  1340 heuristics eps  57857 win 0.820 loss -0.127   1165s | 6568 games/s
+update  1350 heuristics eps  57886 win 0.817 loss -0.071   1173s | 6571 games/s
+update  1360 heuristics eps  57768 win 0.815 loss +0.019   1181s | 6574 games/s
+update  1370 heuristics eps  57943 win 0.816 loss +0.034   1190s | 6576 games/s
+update  1380 heuristics eps  57810 win 0.818 loss -0.014   1198s | 6579 games/s
+update  1390 heuristics eps  57868 win 0.820 loss -0.029   1206s | 6582 games/s
+update  1400 heuristics eps  57899 win 0.817 loss +0.014   1214s | 6585 games/s
+update  1410 heuristics eps  57775 win 0.817 loss +0.142   1223s | 6587 games/s
+update  1420 heuristics eps  57856 win 0.822 loss +0.110   1231s | 6590 games/s
+update  1430 heuristics eps  57945 win 0.820 loss +0.145   1239s | 6593 games/s
+update  1440 heuristics eps  57805 win 0.818 loss +0.004   1248s | 6596 games/s
+update  1450 heuristics eps  57858 win 0.819 loss -0.038   1256s | 6598 games/s
+update  1460 heuristics eps  57858 win 0.819 loss +0.143   1264s | 6601 games/s
+update  1470 heuristics eps  57950 win 0.820 loss +0.040   1272s | 6603 games/s
+update  1480 heuristics eps  57776 win 0.819 loss +0.019   1281s | 6605 games/s
+update  1490 heuristics eps  57922 win 0.824 loss -0.476   1289s | 6608 games/s
+update  1500 heuristics eps  57967 win 0.825 loss +0.000   1297s | 6611 games/s
+update  1510 heuristics eps  57929 win 0.822 loss +0.147   1306s | 6612 games/s
+update  1520 heuristics eps  57949 win 0.824 loss -0.141   1314s | 6615 games/s
+update  1530 heuristics eps  57926 win 0.825 loss -0.167   1322s | 6617 games/s
+update  1540 heuristics eps  57986 win 0.827 loss +0.053   1330s | 6620 games/s
+update  1550 heuristics eps  58154 win 0.826 loss +0.141   1339s | 6622 games/s
+update  1560 heuristics eps  58109 win 0.826 loss +0.010   1347s | 6625 games/s
+update  1570 self-play  eps  51335 win 0.669 loss +0.635   1357s | 6616 games/s
+update  1580 self-play  eps  44585 win 0.570 loss +0.159   1367s | 6598 games/s
+update  1590 self-play  eps  43311 win 0.550 loss +0.306   1378s | 6579 games/s
+update  1600 self-play  eps  42458 win 0.541 loss +0.093   1388s | 6560 games/s
+update  1610 self-play  eps  41869 win 0.522 loss +0.186   1399s | 6540 games/s
+update  1620 self-play  eps  42351 win 0.520 loss +0.187   1409s | 6522 games/s
+update  1630 self-play  eps  42228 win 0.534 loss +0.178   1420s | 6503 games/s
+update  1640 self-play  eps  42155 win 0.516 loss +0.624   1430s | 6485 games/s
+update  1650 self-play  eps  42116 win 0.505 loss -0.318   1441s | 6467 games/s
+update  1660 self-play  eps  42016 win 0.510 loss +0.085   1451s | 6449 games/s
+update  1670 self-play  eps  42340 win 0.513 loss +0.190   1462s | 6431 games/s
+update  1680 self-play  eps  42344 win 0.499 loss +0.102   1472s | 6414 games/s
+update  1690 self-play  eps  41642 win 0.521 loss +0.015   1483s | 6396 games/s
+update  1700 self-play  eps  42184 win 0.530 loss +0.199   1493s | 6379 games/s
+update  1710 self-play  eps  42596 win 0.549 loss +0.940   1504s | 6362 games/s
+update  1720 self-play  eps  42205 win 0.558 loss +0.636   1514s | 6347 games/s
+update  1730 self-play  eps  42025 win 0.530 loss +0.182   1525s | 6330 games/s
+update  1740 self-play  eps  41931 win 0.516 loss +0.605   1535s | 6314 games/s
+update  1750 self-play  eps  42072 win 0.508 loss +0.164   1546s | 6298 games/s
+update  1760 self-play  eps  42183 win 0.513 loss +0.654   1556s | 6283 games/s
+update  1770 self-play  eps  42604 win 0.545 loss +0.605   1567s | 6268 games/s
+update  1780 self-play  eps  42853 win 0.539 loss +0.092   1577s | 6254 games/s
+update  1790 self-play  eps  43170 win 0.562 loss +0.352   1588s | 6240 games/s
+update  1800 self-play  eps  43342 win 0.531 loss +0.002   1598s | 6226 games/s
+update  1810 self-play  eps  43434 win 0.505 loss +0.136   1609s | 6212 games/s
+update  1820 self-play  eps  43377 win 0.507 loss +0.228   1619s | 6199 games/s
+update  1830 self-play  eps  43500 win 0.514 loss +0.172   1630s | 6185 games/s
+update  1840 self-play  eps  42956 win 0.510 loss +0.753   1640s | 6172 games/s
+update  1850 self-play  eps  42731 win 0.501 loss +0.555   1651s | 6158 games/s
+update  1860 self-play  eps  42593 win 0.497 loss +0.198   1661s | 6145 games/s
+update  1870 self-play  eps  42739 win 0.500 loss +0.194   1672s | 6131 games/s
+update  1880 self-play  eps  43062 win 0.499 loss +0.175   1683s | 6119 games/s
+update  1890 self-play  eps  43134 win 0.504 loss +0.003   1693s | 6106 games/s
+update  1900 self-play  eps  43195 win 0.505 loss +0.187   1704s | 6094 games/s
+update  1910 self-play  eps  43119 win 0.494 loss +0.135   1714s | 6081 games/s
+update  1920 self-play  eps  43311 win 0.501 loss -0.033   1725s | 6069 games/s
+update  1930 self-play  eps  43371 win 0.508 loss +0.081   1735s | 6058 games/s
+update  1940 self-play  eps  43804 win 0.508 loss +0.171   1746s | 6046 games/s
+update  1950 self-play  eps  44823 win 0.509 loss +0.193   1756s | 6036 games/s
+update  1960 self-play  eps  45006 win 0.510 loss -0.375   1767s | 6025 games/s
+update  1970 self-play  eps  44576 win 0.506 loss +2.133   1777s | 6014 games/s
+update  1980 self-play  eps  44403 win 0.507 loss +0.195   1788s | 6004 games/s
+update  1990 self-play  eps  43821 win 0.509 loss +0.196   1798s | 5993 games/s
+update  2000 self-play  eps  43710 win 0.503 loss +0.157   1809s | 5982 games/s
+update  2010 self-play  eps  43610 win 0.501 loss +2.018   1820s | 5972 games/s
+update  2020 self-play  eps  43691 win 0.500 loss +0.186   1830s | 5961 games/s
+update  2030 self-play  eps  43519 win 0.501 loss +2.688   1841s | 5950 games/s
+update  2040 self-play  eps  43627 win 0.502 loss +0.010   1851s | 5940 games/s
+update  2050 self-play  eps  43582 win 0.502 loss +0.014   1862s | 5930 games/s
+update  2060 self-play  eps  43578 win 0.500 loss +0.381   1872s | 5920 games/s
+update  2070 self-play  eps  43390 win 0.504 loss +0.115   1883s | 5910 games/s
+update  2080 self-play  eps  42958 win 0.501 loss +0.185   1893s | 5900 games/s
+update  2090 self-play  eps  42957 win 0.505 loss +0.420   1904s | 5890 games/s
+update  2100 self-play  eps  43301 win 0.503 loss +0.074   1914s | 5880 games/s
+update  2110 self-play  eps  43167 win 0.496 loss +0.191   1925s | 5870 games/s
+update  2120 self-play  eps  43090 win 0.497 loss +0.194   1936s | 5860 games/s
+update  2130 self-play  eps  42992 win 0.496 loss +0.183   1946s | 5851 games/s
+update  2140 self-play  eps  41831 win 0.503 loss +1.794   1957s | 5841 games/s
+update  2150 self-play  eps  39254 win 0.505 loss +0.441   1967s | 5829 games/s
+update  2160 self-play  eps  38833 win 0.505 loss +0.003   1978s | 5818 games/s
+update  2170 self-play  eps  41917 win 0.512 loss -0.497   1988s | 5808 games/s
+update  2180 self-play  eps  43125 win 0.496 loss +0.189   1999s | 5799 games/s
+update  2190 self-play  eps  43146 win 0.506 loss +0.192   2009s | 5790 games/s
+update  2200 self-play  eps  43040 win 0.508 loss +0.108   2020s | 5781 games/s
+update  2210 self-play  eps  42794 win 0.510 loss +0.197   2030s | 5773 games/s
+update  2220 self-play  eps  42926 win 0.500 loss +0.284   2041s | 5763 games/s
+update  2230 self-play  eps  43076 win 0.505 loss -0.242   2052s | 5753 games/s
+update  2240 self-play  eps  42487 win 0.519 loss +0.192   2062s | 5745 games/s
+update  2250 self-play  eps  42064 win 0.514 loss +0.207   2073s | 5736 games/s
+update  2260 self-play  eps  42222 win 0.506 loss -0.567   2084s | 5726 games/s
+update  2270 self-play  eps  42573 win 0.526 loss +0.031   2095s | 5717 games/s
+update  2280 self-play  eps  42778 win 0.521 loss +0.105   2105s | 5708 games/s
+update  2290 self-play  eps  42385 win 0.518 loss -0.073   2116s | 5700 games/s
+update  2300 self-play  eps  42372 win 0.504 loss +0.187   2126s | 5692 games/s
+update  2310 self-play  eps  42060 win 0.503 loss +0.062   2137s | 5684 games/s
+update  2320 self-play  eps  42113 win 0.499 loss -0.490   2147s | 5675 games/s
+update  2330 self-play  eps  42074 win 0.502 loss +1.101   2158s | 5667 games/s
+update  2340 self-play  eps  42389 win 0.502 loss +0.323   2168s | 5659 games/s
+update  2350 self-play  eps  42565 win 0.506 loss +0.281   2179s | 5652 games/s
+update  2360 self-play  eps  42614 win 0.510 loss +0.129   2189s | 5644 games/s
+update  2370 self-play  eps  42025 win 0.509 loss -0.568   2200s | 5636 games/s
+update  2380 self-play  eps  40818 win 0.516 loss -0.017   2210s | 5627 games/s
+update  2390 self-play  eps  39425 win 0.510 loss +0.207   2221s | 5618 games/s
+update  2400 self-play  eps  39143 win 0.503 loss +0.129   2232s | 5609 games/s
+update  2410 self-play  eps  38949 win 0.519 loss +0.407   2242s | 5600 games/s
+update  2420 self-play  eps  38931 win 0.524 loss +0.241   2253s | 5591 games/s
+update  2430 self-play  eps  38804 win 0.510 loss +0.118   2263s | 5582 games/s
+update  2440 self-play  eps  38798 win 0.515 loss +0.227   2274s | 5573 games/s
+update  2450 self-play  eps  38596 win 0.513 loss +0.138   2285s | 5564 games/s
+update  2460 self-play  eps  38648 win 0.513 loss +0.211   2295s | 5555 games/s
+update  2470 self-play  eps  38732 win 0.506 loss -0.148   2306s | 5546 games/s
+update  2480 self-play  eps  38094 win 0.517 loss +0.001   2316s | 5537 games/s
+update  2490 self-play  eps  37997 win 0.522 loss +0.153   2327s | 5528 games/s
+update  2500 self-play  eps  37810 win 0.513 loss +0.025   2338s | 5520 games/s
+update  2510 self-play  eps  38142 win 0.519 loss +0.351   2348s | 5511 games/s
+update  2520 self-play  eps  38322 win 0.532 loss +0.040   2359s | 5503 games/s
+update  2530 self-play  eps  38815 win 0.528 loss +0.145   2369s | 5495 games/s
+update  2540 self-play  eps  38741 win 0.509 loss +0.582   2380s | 5486 games/s
+update  2550 self-play  eps  38750 win 0.510 loss +0.060   2391s | 5478 games/s
+update  2560 self-play  eps  38601 win 0.540 loss +0.514   2401s | 5470 games/s
+update  2570 self-play  eps  38707 win 0.537 loss +0.141   2412s | 5462 games/s
+update  2580 self-play  eps  38574 win 0.518 loss +0.668   2422s | 5454 games/s
+update  2590 self-play  eps  38861 win 0.538 loss +0.186   2433s | 5447 games/s
+update  2600 self-play  eps  40575 win 0.525 loss +0.170   2443s | 5440 games/s
+update  2610 self-play  eps  41015 win 0.518 loss +0.280   2454s | 5433 games/s
+update  2620 self-play  eps  40930 win 0.532 loss +0.521   2464s | 5426 games/s
+update  2630 self-play  eps  40971 win 0.526 loss +0.210   2475s | 5420 games/s
+update  2640 self-play  eps  41547 win 0.534 loss +0.117   2485s | 5414 games/s
+update  2650 self-play  eps  41850 win 0.522 loss +2.389   2496s | 5408 games/s
+update  2660 self-play  eps  42301 win 0.524 loss +0.369   2506s | 5402 games/s
+update  2670 self-play  eps  42596 win 0.521 loss +1.025   2517s | 5396 games/s
+update  2680 self-play  eps  44811 win 0.514 loss +0.112   2527s | 5392 games/s
+update  2690 self-play  eps  45842 win 0.511 loss +0.229   2538s | 5387 games/s
+update  2700 self-play  eps  46073 win 0.520 loss +0.245   2548s | 5383 games/s
+update  2710 self-play  eps  45026 win 0.517 loss +0.373   2559s | 5379 games/s
+update  2720 self-play  eps  44668 win 0.503 loss +0.086   2569s | 5374 games/s
+update  2730 self-play  eps  44720 win 0.504 loss +0.108   2580s | 5370 games/s
+update  2740 self-play  eps  44919 win 0.504 loss +0.045   2591s | 5365 games/s
+update  2750 self-play  eps  44998 win 0.512 loss -0.409   2601s | 5361 games/s
+update  2760 self-play  eps  45256 win 0.511 loss +0.249   2612s | 5356 games/s
+update  2770 self-play  eps  45225 win 0.509 loss +0.307   2622s | 5352 games/s
+update  2780 self-play  eps  45438 win 0.506 loss -0.325   2633s | 5348 games/s
+update  2790 self-play  eps  45747 win 0.511 loss +1.405   2643s | 5344 games/s
+update  2800 self-play  eps  45699 win 0.510 loss +0.850   2654s | 5340 games/s
+update  2810 self-play  eps  45508 win 0.510 loss +0.076   2664s | 5336 games/s
+update  2820 self-play  eps  44960 win 0.514 loss +0.196   2675s | 5332 games/s
+update  2830 self-play  eps  45408 win 0.515 loss -0.327   2685s | 5328 games/s
+update  2840 self-play  eps  45776 win 0.503 loss +0.202   2696s | 5324 games/s
+[after] vs random             0.956 [0.941, 0.967] (956-44-0)
+[after] vs simple_heuristics  0.633 [0.603, 0.662] (633-367-0)
+{
+ "obs_size": 1688,
+ "n_actions": 135,
+ "eval_before": {
+  "random": {
+   "win_rate": 0.581,
+   "wilson": [
+    0.5501660560097688,
+    0.6112139864192359
+   ],
+   "w-l-t": [
+    581,
+    419,
+    0
+   ],
+   "errors": 0,
+   "turn_limit": 0
+  },
+  "simple_heuristics": {
+   "win_rate": 0.162,
+   "wilson": [
+    0.14046373996425415,
+    0.18612324348014586
+   ],
+   "w-l-t": [
+    162,
+    838,
+    0
+   ],
+   "errors": 0,
+   "turn_limit": 0
+  }
+ },
+ "baseline_simple_vs_random": 0.91,
+ "updates": 2844,
+ "episodes": 14370755,
+ "env_steps": 186384384,
+ "elapsed": 2700.0369842001237,
+ "games_per_s": 5322.428946008414,
+ "env_steps_per_s": 69030.30776640109,
+ "time_split": {
+  "env_step_cpu_battles": 408.2280358306598,
+  "policy_inference": 1117.4025746379048,
+  "learning_update": 1014.209498393815,
+  "other": 160.19687533774413
+ },
+ "gpu_mem_peak_allocated_mib": 970.57421875,
+ "gpu_mem_peak_reserved_mib": 1190.0,
+ "eval_after": {
+  "random": {
+   "win_rate": 0.956,
+   "wilson": [
+    0.9414479081796453,
+    0.9670619603095666
+   ],
+   "w-l-t": [
+    956,
+    44,
+    0
+   ],
+   "errors": 0,
+   "turn_limit": 0
+  },
+  "simple_heuristics": {
+   "win_rate": 0.633,
+   "wilson": [
+    0.6026700618124939,
+    0.6623119831635261
+   ],
+   "w-l-t": [
+    633,
+    367,
+    0
+   ],
+   "errors": 0,
+   "turn_limit": 0
+  }
+ }
+}

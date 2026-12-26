@@ -1,0 +1,2366 @@
+{
+ "args": {
+  "device": "cuda",
+  "minutes": 45.0,
+  "envs": 1024,
+  "steps": 64,
+  "refresh": 10,
+  "threads": 10,
+  "lr": 0.0003,
+  "eval_episodes": 500,
+  "seed": 4660000,
+  "out": "work/run_gpu",
+  "hidden": 256
+ },
+ "obs_size": 1688,
+ "n_actions": 135,
+ "eval_before": {
+  "random": {
+   "win_rate": 0.581,
+   "wilson": [
+    0.5501660560097688,
+    0.6112139864192359
+   ],
+   "w-l-t": [
+    581,
+    419,
+    0
+   ],
+   "errors": 0,
+   "turn_limit": 0
+  },
+  "simple_heuristics": {
+   "win_rate": 0.162,
+   "wilson": [
+    0.14046373996425415,
+    0.18612324348014586
+   ],
+   "w-l-t": [
+    162,
+    838,
+    0
+   ],
+   "errors": 0,
+   "turn_limit": 0
+  }
+ },
+ "baseline_simple_vs_random": 0.91,
+ "updates": 2844,
+ "episodes": 14370755,
+ "env_steps": 186384384,
+ "elapsed": 2700.0369842001237,
+ "games_per_s": 5322.428946008414,
+ "env_steps_per_s": 69030.30776640109,
+ "time_split": {
+  "env_step_cpu_battles": 408.2280358306598,
+  "policy_inference": 1117.4025746379048,
+  "learning_update": 1014.209498393815,
+  "other": 160.19687533774413
+ },
+ "log": [
+  {
+   "update": 10,
+   "elapsed": 11.710301300045103,
+   "phase": "heuristics",
+   "episodes": 52393,
+   "win_rate": 0.14940927223102324,
+   "loss": 0.3541940152645111
+  },
+  {
+   "update": 20,
+   "elapsed": 21.514873099979013,
+   "phase": "heuristics",
+   "episodes": 54241,
+   "win_rate": 0.3175273317232352,
+   "loss": 0.2393544614315033
+  },
+  {
+   "update": 30,
+   "elapsed": 31.321670700097457,
+   "phase": "heuristics",
+   "episodes": 55016,
+   "win_rate": 0.43947215355532937,
+   "loss": 0.1827191859483719
+  },
+  {
+   "update": 40,
+   "elapsed": 41.222865500021726,
+   "phase": "heuristics",
+   "episodes": 55493,
+   "win_rate": 0.4970356621555872,
+   "loss": -0.09988362342119217
+  },
+  {
+   "update": 50,
+   "elapsed": 51.052150200121105,
+   "phase": "heuristics",
+   "episodes": 55207,
+   "win_rate": 0.532160776713098,
+   "loss": 0.08241744339466095
+  },
+  {
+   "update": 60,
+   "elapsed": 60.853334800107405,
+   "phase": "heuristics",
+   "episodes": 55751,
+   "win_rate": 0.5698373123352047,
+   "loss": 0.6007297039031982
+  },
+  {
+   "update": 70,
+   "elapsed": 70.67883460014127,
+   "phase": "heuristics",
+   "episodes": 56311,
+   "win_rate": 0.6012857168226456,
+   "loss": 0.22133879363536835
+  },
+  {
+   "update": 80,
+   "elapsed": 80.52031740010716,
+   "phase": "heuristics",
+   "episodes": 56656,
+   "win_rate": 0.6177986444507201,
+   "loss": 0.1562715619802475
+  },
+  {
+   "update": 90,
+   "elapsed": 90.42779380013235,
+   "phase": "heuristics",
+   "episodes": 56703,
+   "win_rate": 0.6302135689469693,
+   "loss": 2.0587587356567383
+  },
+  {
+   "update": 100,
+   "elapsed": 100.31820470001549,
+   "phase": "heuristics",
+   "episodes": 56815,
+   "win_rate": 0.6348147496259791,
+   "loss": 0.2151748239994049
+  },
+  {
+   "update": 110,
+   "elapsed": 110.34832140011713,
+   "phase": "heuristics",
+   "episodes": 57039,
+   "win_rate": 0.6434018829222111,
+   "loss": -0.3667316734790802
+  },
+  {
+   "update": 120,
+   "elapsed": 120.160183200147,
+   "phase": "heuristics",
+   "episodes": 57015,
+   "win_rate": 0.650951503990178,
+   "loss": 0.028552329167723656
+  },
+  {
+   "update": 130,
+   "elapsed": 130.03829660010524,
+   "phase": "heuristics",
+   "episodes": 57066,
+   "win_rate": 0.6507202186941436,
+   "loss": 0.05642102286219597
+  },
+  {
+   "update": 140,
+   "elapsed": 139.94414829998277,
+   "phase": "heuristics",
+   "episodes": 57056,
+   "win_rate": 0.6553736679753225,
+   "loss": 0.3984762728214264
+  },
+  {
+   "update": 150,
+   "elapsed": 149.8074034000747,
+   "phase": "heuristics",
+   "episodes": 56971,
+   "win_rate": 0.6611082831616085,
+   "loss": 0.1118532121181488
+  },
+  {
+   "update": 160,
+   "elapsed": 159.83951369998977,
+   "phase": "heuristics",
+   "episodes": 57065,
+   "win_rate": 0.6650836765092438,
+   "loss": -0.3364698886871338
+  },
+  {
+   "update": 170,
+   "elapsed": 169.76258650003,
+   "phase": "heuristics",
+   "episodes": 57034,
+   "win_rate": 0.6708103938001894,
+   "loss": 0.25638628005981445
+  },
+  {
+   "update": 180,
+   "elapsed": 179.7163079001475,
+   "phase": "heuristics",
+   "episodes": 57018,
+   "win_rate": 0.676330281665439,
+   "loss": 0.19702349603176117
+  },
+  {
+   "update": 190,
+   "elapsed": 189.80900290003046,
+   "phase": "heuristics",
+   "episodes": 57012,
+   "win_rate": 0.6783133375429734,
+   "loss": 0.1904185712337494
+  },
+  {
+   "update": 200,
+   "elapsed": 200.04930040007457,
+   "phase": "heuristics",
+   "episodes": 57005,
+   "win_rate": 0.6796421366546794,
+   "loss": -0.5190086960792542
+  },
+  {
+   "update": 210,
+   "elapsed": 210.41103730001487,
+   "phase": "heuristics",
+   "episodes": 56976,
+   "win_rate": 0.6851656837966863,
+   "loss": 0.1892777383327484
+  },
+  {
+   "update": 220,
+   "elapsed": 220.76664300006814,
+   "phase": "heuristics",
+   "episodes": 56992,
+   "win_rate": 0.686692869174621,
+   "loss": 0.33818063139915466
+  },
+  {
+   "update": 230,
+   "elapsed": 230.97550550010055,
+   "phase": "heuristics",
+   "episodes": 56920,
+   "win_rate": 0.6898453970484891,
+   "loss": 0.22290639579296112
+  },
+  {
+   "update": 240,
+   "elapsed": 241.13728450005874,
+   "phase": "heuristics",
+   "episodes": 56897,
+   "win_rate": 0.6888412394326591,
+   "loss": 0.012602795846760273
+  },
+  {
+   "update": 250,
+   "elapsed": 251.4950089000631,
+   "phase": "heuristics",
+   "episodes": 56897,
+   "win_rate": 0.6908272843910926,
+   "loss": 0.03283626213669777
+  },
+  {
+   "update": 260,
+   "elapsed": 261.8291428000666,
+   "phase": "heuristics",
+   "episodes": 56916,
+   "win_rate": 0.6970799072317099,
+   "loss": 0.5187012553215027
+  },
+  {
+   "update": 270,
+   "elapsed": 271.9220845999662,
+   "phase": "heuristics",
+   "episodes": 56401,
+   "win_rate": 0.6942962004219784,
+   "loss": 0.18902839720249176
+  },
+  {
+   "update": 280,
+   "elapsed": 282.2737430999987,
+   "phase": "heuristics",
+   "episodes": 56692,
+   "win_rate": 0.7031679954843717,
+   "loss": 0.18855303525924683
+  },
+  {
+   "update": 290,
+   "elapsed": 292.1655921000056,
+   "phase": "heuristics",
+   "episodes": 56541,
+   "win_rate": 0.7095912700518208,
+   "loss": 5.275430157780647e-05
+  },
+  {
+   "update": 300,
+   "elapsed": 300.6697194001172,
+   "phase": "heuristics",
+   "episodes": 56377,
+   "win_rate": 0.7224754775883783,
+   "loss": 0.18750576674938202
+  },
+  {
+   "update": 310,
+   "elapsed": 309.0112446001731,
+   "phase": "heuristics",
+   "episodes": 56415,
+   "win_rate": 0.7288132588850483,
+   "loss": 0.019264014437794685
+  },
+  {
+   "update": 320,
+   "elapsed": 317.28012270014733,
+   "phase": "heuristics",
+   "episodes": 56452,
+   "win_rate": 0.7294869978034436,
+   "loss": 0.10356362164020538
+  },
+  {
+   "update": 330,
+   "elapsed": 325.6184188001789,
+   "phase": "heuristics",
+   "episodes": 56500,
+   "win_rate": 0.7295044247787611,
+   "loss": 0.44432830810546875
+  },
+  {
+   "update": 340,
+   "elapsed": 333.89173869998194,
+   "phase": "heuristics",
+   "episodes": 56357,
+   "win_rate": 0.7313554660468088,
+   "loss": 0.09022540599107742
+  },
+  {
+   "update": 350,
+   "elapsed": 342.1619669999927,
+   "phase": "heuristics",
+   "episodes": 56664,
+   "win_rate": 0.7370817450232953,
+   "loss": 0.4436270296573639
+  },
+  {
+   "update": 360,
+   "elapsed": 350.47286600014195,
+   "phase": "heuristics",
+   "episodes": 56750,
+   "win_rate": 0.7402114537444934,
+   "loss": 0.18177703022956848
+  },
+  {
+   "update": 370,
+   "elapsed": 358.72017830004916,
+   "phase": "heuristics",
+   "episodes": 56754,
+   "win_rate": 0.7435246854847235,
+   "loss": 0.17587557435035706
+  },
+  {
+   "update": 380,
+   "elapsed": 366.97974710003473,
+   "phase": "heuristics",
+   "episodes": 56673,
+   "win_rate": 0.7381116228186262,
+   "loss": 0.018985209986567497
+  },
+  {
+   "update": 390,
+   "elapsed": 375.17448849999346,
+   "phase": "heuristics",
+   "episodes": 56596,
+   "win_rate": 0.7377553183970599,
+   "loss": 0.08009248226881027
+  },
+  {
+   "update": 400,
+   "elapsed": 383.5133915001061,
+   "phase": "heuristics",
+   "episodes": 56646,
+   "win_rate": 0.7427179324224129,
+   "loss": -0.4851926565170288
+  },
+  {
+   "update": 410,
+   "elapsed": 391.74222080013715,
+   "phase": "heuristics",
+   "episodes": 56756,
+   "win_rate": 0.7529952780322785,
+   "loss": 0.24308958649635315
+  },
+  {
+   "update": 420,
+   "elapsed": 400.16040499997325,
+   "phase": "heuristics",
+   "episodes": 56909,
+   "win_rate": 0.7525523203711189,
+   "loss": 0.006098046898841858
+  },
+  {
+   "update": 430,
+   "elapsed": 408.35921810008585,
+   "phase": "heuristics",
+   "episodes": 57013,
+   "win_rate": 0.7555820602318769,
+   "loss": -0.0918574258685112
+  },
+  {
+   "update": 440,
+   "elapsed": 416.69203809998,
+   "phase": "heuristics",
+   "episodes": 56933,
+   "win_rate": 0.7521823898266383,
+   "loss": 0.2760147154331207
+  },
+  {
+   "update": 450,
+   "elapsed": 424.9726166999899,
+   "phase": "heuristics",
+   "episodes": 57154,
+   "win_rate": 0.7535255625153096,
+   "loss": -0.1594403088092804
+  },
+  {
+   "update": 460,
+   "elapsed": 433.1774953000713,
+   "phase": "heuristics",
+   "episodes": 57031,
+   "win_rate": 0.7591134646069682,
+   "loss": -0.18640723824501038
+  },
+  {
+   "update": 470,
+   "elapsed": 441.52625910006464,
+   "phase": "heuristics",
+   "episodes": 57035,
+   "win_rate": 0.7595862189883404,
+   "loss": 0.17248430848121643
+  },
+  {
+   "update": 480,
+   "elapsed": 449.76796300010756,
+   "phase": "heuristics",
+   "episodes": 56977,
+   "win_rate": 0.7662039068396019,
+   "loss": 0.03447343781590462
+  },
+  {
+   "update": 490,
+   "elapsed": 458.0219650999643,
+   "phase": "heuristics",
+   "episodes": 57078,
+   "win_rate": 0.7663898524825677,
+   "loss": 0.6388653516769409
+  },
+  {
+   "update": 500,
+   "elapsed": 466.33195490017533,
+   "phase": "heuristics",
+   "episodes": 56807,
+   "win_rate": 0.7650465611632369,
+   "loss": -0.38631778955459595
+  },
+  {
+   "update": 510,
+   "elapsed": 474.5958873000927,
+   "phase": "heuristics",
+   "episodes": 56795,
+   "win_rate": 0.765014525926578,
+   "loss": 0.37116584181785583
+  },
+  {
+   "update": 520,
+   "elapsed": 482.89264420000836,
+   "phase": "heuristics",
+   "episodes": 56905,
+   "win_rate": 0.7753800193304631,
+   "loss": 0.007045174017548561
+  },
+  {
+   "update": 530,
+   "elapsed": 491.23699760017917,
+   "phase": "heuristics",
+   "episodes": 56725,
+   "win_rate": 0.7757073600705157,
+   "loss": 0.484205037355423
+  },
+  {
+   "update": 540,
+   "elapsed": 499.43609139998443,
+   "phase": "heuristics",
+   "episodes": 56783,
+   "win_rate": 0.7815367275416938,
+   "loss": 0.20956635475158691
+  },
+  {
+   "update": 550,
+   "elapsed": 507.7413842000533,
+   "phase": "heuristics",
+   "episodes": 56952,
+   "win_rate": 0.7817109144542773,
+   "loss": -0.1107628270983696
+  },
+  {
+   "update": 560,
+   "elapsed": 516.1835869001225,
+   "phase": "heuristics",
+   "episodes": 57051,
+   "win_rate": 0.7873306339941456,
+   "loss": -0.10996977984905243
+  },
+  {
+   "update": 570,
+   "elapsed": 524.4320438001305,
+   "phase": "heuristics",
+   "episodes": 56991,
+   "win_rate": 0.7841939955431559,
+   "loss": 0.03244568035006523
+  },
+  {
+   "update": 580,
+   "elapsed": 532.7197354000527,
+   "phase": "heuristics",
+   "episodes": 56795,
+   "win_rate": 0.7796637027907386,
+   "loss": 0.06757048517465591
+  },
+  {
+   "update": 590,
+   "elapsed": 541.1336511999834,
+   "phase": "heuristics",
+   "episodes": 56894,
+   "win_rate": 0.7816289942700461,
+   "loss": 0.05839093402028084
+  },
+  {
+   "update": 600,
+   "elapsed": 551.6401037999894,
+   "phase": "heuristics",
+   "episodes": 56784,
+   "win_rate": 0.7855205691744154,
+   "loss": 0.004055850673466921
+  },
+  {
+   "update": 610,
+   "elapsed": 560.5463805000763,
+   "phase": "heuristics",
+   "episodes": 56830,
+   "win_rate": 0.7831251099771248,
+   "loss": -0.24251122772693634
+  },
+  {
+   "update": 620,
+   "elapsed": 568.7869084000122,
+   "phase": "heuristics",
+   "episodes": 56922,
+   "win_rate": 0.7855135097150486,
+   "loss": 0.08417832106351852
+  },
+  {
+   "update": 630,
+   "elapsed": 577.0742560999934,
+   "phase": "heuristics",
+   "episodes": 56925,
+   "win_rate": 0.7926218708827405,
+   "loss": 0.018297666683793068
+  },
+  {
+   "update": 640,
+   "elapsed": 585.441656100098,
+   "phase": "heuristics",
+   "episodes": 56996,
+   "win_rate": 0.7884588392167872,
+   "loss": 0.1606115996837616
+  },
+  {
+   "update": 650,
+   "elapsed": 593.6963061999995,
+   "phase": "heuristics",
+   "episodes": 57090,
+   "win_rate": 0.791907514450867,
+   "loss": 0.15795142948627472
+  },
+  {
+   "update": 660,
+   "elapsed": 602.049666200066,
+   "phase": "heuristics",
+   "episodes": 57182,
+   "win_rate": 0.7919450176629009,
+   "loss": 0.3967503309249878
+  },
+  {
+   "update": 670,
+   "elapsed": 610.3107636000495,
+   "phase": "heuristics",
+   "episodes": 57161,
+   "win_rate": 0.7919735483983835,
+   "loss": -0.4319615066051483
+  },
+  {
+   "update": 680,
+   "elapsed": 618.6159596999642,
+   "phase": "heuristics",
+   "episodes": 57099,
+   "win_rate": 0.7911872362037864,
+   "loss": 0.10086606442928314
+  },
+  {
+   "update": 690,
+   "elapsed": 626.8127389000729,
+   "phase": "heuristics",
+   "episodes": 57271,
+   "win_rate": 0.7929493111697019,
+   "loss": -0.10917381942272186
+  },
+  {
+   "update": 700,
+   "elapsed": 635.0879333999474,
+   "phase": "heuristics",
+   "episodes": 57386,
+   "win_rate": 0.795612170215732,
+   "loss": -0.23280180990695953
+  },
+  {
+   "update": 710,
+   "elapsed": 643.3226572000422,
+   "phase": "heuristics",
+   "episodes": 57316,
+   "win_rate": 0.796496615255775,
+   "loss": 0.3192325234413147
+  },
+  {
+   "update": 720,
+   "elapsed": 651.7603689001407,
+   "phase": "heuristics",
+   "episodes": 57426,
+   "win_rate": 0.7883188799498485,
+   "loss": 0.1626254767179489
+  },
+  {
+   "update": 730,
+   "elapsed": 659.9981807000004,
+   "phase": "heuristics",
+   "episodes": 57424,
+   "win_rate": 0.7924561159097242,
+   "loss": -0.43441852927207947
+  },
+  {
+   "update": 740,
+   "elapsed": 668.2408829999622,
+   "phase": "heuristics",
+   "episodes": 57330,
+   "win_rate": 0.7893249607535322,
+   "loss": 0.0036742270458489656
+  },
+  {
+   "update": 750,
+   "elapsed": 676.4640397001058,
+   "phase": "heuristics",
+   "episodes": 57229,
+   "win_rate": 0.7869436823987839,
+   "loss": 0.2164972424507141
+  },
+  {
+   "update": 760,
+   "elapsed": 684.7658669999801,
+   "phase": "heuristics",
+   "episodes": 57229,
+   "win_rate": 0.7894773628754652,
+   "loss": -0.015691831707954407
+  },
+  {
+   "update": 770,
+   "elapsed": 693.0111775000114,
+   "phase": "heuristics",
+   "episodes": 57223,
+   "win_rate": 0.7966726665851144,
+   "loss": 0.15053096413612366
+  },
+  {
+   "update": 780,
+   "elapsed": 701.233404800063,
+   "phase": "heuristics",
+   "episodes": 57412,
+   "win_rate": 0.793353305929074,
+   "loss": -0.13898228108882904
+  },
+  {
+   "update": 790,
+   "elapsed": 709.569133900106,
+   "phase": "heuristics",
+   "episodes": 57289,
+   "win_rate": 0.7965054373439927,
+   "loss": 0.006057118996977806
+  },
+  {
+   "update": 800,
+   "elapsed": 717.7847182000987,
+   "phase": "heuristics",
+   "episodes": 57223,
+   "win_rate": 0.7989095293850375,
+   "loss": -0.3316725790500641
+  },
+  {
+   "update": 810,
+   "elapsed": 726.1995256999508,
+   "phase": "heuristics",
+   "episodes": 57166,
+   "win_rate": 0.79188678585173,
+   "loss": 0.15696200728416443
+  },
+  {
+   "update": 820,
+   "elapsed": 734.3991535999812,
+   "phase": "heuristics",
+   "episodes": 57293,
+   "win_rate": 0.7972876267606863,
+   "loss": 0.44776248931884766
+  },
+  {
+   "update": 830,
+   "elapsed": 742.6420012000017,
+   "phase": "heuristics",
+   "episodes": 57419,
+   "win_rate": 0.7985161706055487,
+   "loss": -0.26436129212379456
+  },
+  {
+   "update": 840,
+   "elapsed": 750.899375700159,
+   "phase": "heuristics",
+   "episodes": 57454,
+   "win_rate": 0.7981341595015142,
+   "loss": 0.16735462844371796
+  },
+  {
+   "update": 850,
+   "elapsed": 759.0742713001091,
+   "phase": "heuristics",
+   "episodes": 57527,
+   "win_rate": 0.8015019034540303,
+   "loss": 0.14991270005702972
+  },
+  {
+   "update": 860,
+   "elapsed": 767.4154290000442,
+   "phase": "heuristics",
+   "episodes": 57414,
+   "win_rate": 0.7992649876336781,
+   "loss": 0.0534401461482048
+  },
+  {
+   "update": 870,
+   "elapsed": 775.6413610000163,
+   "phase": "heuristics",
+   "episodes": 57524,
+   "win_rate": 0.7971803073499757,
+   "loss": 0.15032947063446045
+  },
+  {
+   "update": 880,
+   "elapsed": 783.9069769000635,
+   "phase": "heuristics",
+   "episodes": 57567,
+   "win_rate": 0.800093803741727,
+   "loss": 0.03843482956290245
+  },
+  {
+   "update": 890,
+   "elapsed": 792.1871056000236,
+   "phase": "heuristics",
+   "episodes": 57493,
+   "win_rate": 0.800236550536587,
+   "loss": 0.021932777017354965
+  },
+  {
+   "update": 900,
+   "elapsed": 800.5567132001743,
+   "phase": "heuristics",
+   "episodes": 57515,
+   "win_rate": 0.8053377379813962,
+   "loss": -0.0256472397595644
+  },
+  {
+   "update": 910,
+   "elapsed": 808.9242830001749,
+   "phase": "heuristics",
+   "episodes": 57572,
+   "win_rate": 0.8033592718682693,
+   "loss": -0.30851981043815613
+  },
+  {
+   "update": 920,
+   "elapsed": 817.2769889000338,
+   "phase": "heuristics",
+   "episodes": 57313,
+   "win_rate": 0.8006037024758781,
+   "loss": 0.2835032641887665
+  },
+  {
+   "update": 930,
+   "elapsed": 825.5582402001601,
+   "phase": "heuristics",
+   "episodes": 57143,
+   "win_rate": 0.7980330049174877,
+   "loss": -0.06919091194868088
+  },
+  {
+   "update": 940,
+   "elapsed": 833.8033541000914,
+   "phase": "heuristics",
+   "episodes": 57423,
+   "win_rate": 0.8042944464761507,
+   "loss": 0.15179410576820374
+  },
+  {
+   "update": 950,
+   "elapsed": 842.0975383000914,
+   "phase": "heuristics",
+   "episodes": 57566,
+   "win_rate": 0.8087933849841921,
+   "loss": 0.12452510744333267
+  },
+  {
+   "update": 960,
+   "elapsed": 850.3542460000608,
+   "phase": "heuristics",
+   "episodes": 57276,
+   "win_rate": 0.8029366575878204,
+   "loss": 0.09903259575366974
+  },
+  {
+   "update": 970,
+   "elapsed": 858.6823481000029,
+   "phase": "heuristics",
+   "episodes": 57104,
+   "win_rate": 0.7982277949005324,
+   "loss": 0.20088770985603333
+  },
+  {
+   "update": 980,
+   "elapsed": 866.9437504999805,
+   "phase": "heuristics",
+   "episodes": 57701,
+   "win_rate": 0.8044401310202596,
+   "loss": 0.816016435623169
+  },
+  {
+   "update": 990,
+   "elapsed": 875.3715880999807,
+   "phase": "heuristics",
+   "episodes": 57686,
+   "win_rate": 0.8042505980653885,
+   "loss": 0.14999616146087646
+  },
+  {
+   "update": 1000,
+   "elapsed": 883.6854227001313,
+   "phase": "heuristics",
+   "episodes": 57795,
+   "win_rate": 0.8055714162124751,
+   "loss": 0.15193890035152435
+  },
+  {
+   "update": 1010,
+   "elapsed": 891.9514411001,
+   "phase": "heuristics",
+   "episodes": 57846,
+   "win_rate": 0.8056391107423158,
+   "loss": 0.14714573323726654
+  },
+  {
+   "update": 1020,
+   "elapsed": 900.315278199967,
+   "phase": "heuristics",
+   "episodes": 57841,
+   "win_rate": 0.8060545287944537,
+   "loss": -0.2091953009366989
+  },
+  {
+   "update": 1030,
+   "elapsed": 908.5599299999885,
+   "phase": "heuristics",
+   "episodes": 57816,
+   "win_rate": 0.8057112218071122,
+   "loss": 0.08956638723611832
+  },
+  {
+   "update": 1040,
+   "elapsed": 916.8090641000308,
+   "phase": "heuristics",
+   "episodes": 57773,
+   "win_rate": 0.8088726567773874,
+   "loss": 3.0058236122131348
+  },
+  {
+   "update": 1050,
+   "elapsed": 924.9943911000155,
+   "phase": "heuristics",
+   "episodes": 57730,
+   "win_rate": 0.8025463363935562,
+   "loss": 0.18115505576133728
+  },
+  {
+   "update": 1060,
+   "elapsed": 933.364538300084,
+   "phase": "heuristics",
+   "episodes": 57549,
+   "win_rate": 0.8054527446176302,
+   "loss": 0.03920125216245651
+  },
+  {
+   "update": 1070,
+   "elapsed": 941.5455746001098,
+   "phase": "heuristics",
+   "episodes": 57686,
+   "win_rate": 0.8021183649412336,
+   "loss": 0.15179741382598877
+  },
+  {
+   "update": 1080,
+   "elapsed": 949.8020931000356,
+   "phase": "heuristics",
+   "episodes": 57508,
+   "win_rate": 0.8047228211727064,
+   "loss": 0.1965969204902649
+  },
+  {
+   "update": 1090,
+   "elapsed": 958.0409962001722,
+   "phase": "heuristics",
+   "episodes": 57358,
+   "win_rate": 0.8073677603821612,
+   "loss": 0.0063155945390462875
+  },
+  {
+   "update": 1100,
+   "elapsed": 966.3876450001262,
+   "phase": "heuristics",
+   "episodes": 57434,
+   "win_rate": 0.8092593237455166,
+   "loss": -0.368685781955719
+  },
+  {
+   "update": 1110,
+   "elapsed": 974.6681252999697,
+   "phase": "heuristics",
+   "episodes": 57387,
+   "win_rate": 0.8106017042187255,
+   "loss": 0.13232053816318512
+  },
+  {
+   "update": 1120,
+   "elapsed": 983.0027722001541,
+   "phase": "heuristics",
+   "episodes": 57453,
+   "win_rate": 0.8096008911632117,
+   "loss": 0.7694776654243469
+  },
+  {
+   "update": 1130,
+   "elapsed": 991.2242497000843,
+   "phase": "heuristics",
+   "episodes": 57328,
+   "win_rate": 0.8089240859614848,
+   "loss": 0.15550541877746582
+  },
+  {
+   "update": 1140,
+   "elapsed": 999.4805849001277,
+   "phase": "heuristics",
+   "episodes": 57353,
+   "win_rate": 0.8090073753770509,
+   "loss": 0.036524660885334015
+  },
+  {
+   "update": 1150,
+   "elapsed": 1007.7890715000685,
+   "phase": "heuristics",
+   "episodes": 57398,
+   "win_rate": 0.8064392487543119,
+   "loss": 0.14716596901416779
+  },
+  {
+   "update": 1160,
+   "elapsed": 1015.9306864000391,
+   "phase": "heuristics",
+   "episodes": 57550,
+   "win_rate": 0.8100781928757602,
+   "loss": 0.14651669561862946
+  },
+  {
+   "update": 1170,
+   "elapsed": 1024.2389885999728,
+   "phase": "heuristics",
+   "episodes": 57573,
+   "win_rate": 0.8151216716169037,
+   "loss": 0.7398832440376282
+  },
+  {
+   "update": 1180,
+   "elapsed": 1032.4666601000354,
+   "phase": "heuristics",
+   "episodes": 57754,
+   "win_rate": 0.8118398725629393,
+   "loss": -0.09733636677265167
+  },
+  {
+   "update": 1190,
+   "elapsed": 1040.726075500017,
+   "phase": "heuristics",
+   "episodes": 57689,
+   "win_rate": 0.8155627589315121,
+   "loss": -0.6219533681869507
+  },
+  {
+   "update": 1200,
+   "elapsed": 1048.9766306001693,
+   "phase": "heuristics",
+   "episodes": 57623,
+   "win_rate": 0.8149523627718098,
+   "loss": -0.03372075408697128
+  },
+  {
+   "update": 1210,
+   "elapsed": 1057.3453993001021,
+   "phase": "heuristics",
+   "episodes": 57621,
+   "win_rate": 0.8170285139098592,
+   "loss": 0.007748490199446678
+  },
+  {
+   "update": 1220,
+   "elapsed": 1065.615662700031,
+   "phase": "heuristics",
+   "episodes": 57670,
+   "win_rate": 0.8156407144095718,
+   "loss": 0.1479802131652832
+  },
+  {
+   "update": 1230,
+   "elapsed": 1073.8041811001021,
+   "phase": "heuristics",
+   "episodes": 57516,
+   "win_rate": 0.819876208359413,
+   "loss": 0.13259245455265045
+  },
+  {
+   "update": 1240,
+   "elapsed": 1082.0511044999585,
+   "phase": "heuristics",
+   "episodes": 57603,
+   "win_rate": 0.8147839522247106,
+   "loss": 0.31550291180610657
+  },
+  {
+   "update": 1250,
+   "elapsed": 1090.3092796001583,
+   "phase": "heuristics",
+   "episodes": 57680,
+   "win_rate": 0.8155339805825242,
+   "loss": 0.15214255452156067
+  },
+  {
+   "update": 1260,
+   "elapsed": 1098.5976681001484,
+   "phase": "heuristics",
+   "episodes": 57836,
+   "win_rate": 0.817691403278235,
+   "loss": 0.23060238361358643
+  },
+  {
+   "update": 1270,
+   "elapsed": 1106.830343700014,
+   "phase": "heuristics",
+   "episodes": 57769,
+   "win_rate": 0.8164586542955564,
+   "loss": 0.8713786602020264
+  },
+  {
+   "update": 1280,
+   "elapsed": 1115.1118585001677,
+   "phase": "heuristics",
+   "episodes": 57749,
+   "win_rate": 0.818923271398639,
+   "loss": -0.15021485090255737
+  },
+  {
+   "update": 1290,
+   "elapsed": 1123.3652419000864,
+   "phase": "heuristics",
+   "episodes": 57841,
+   "win_rate": 0.8204042115454435,
+   "loss": 1.751194715499878
+  },
+  {
+   "update": 1300,
+   "elapsed": 1131.6389371000696,
+   "phase": "heuristics",
+   "episodes": 57812,
+   "win_rate": 0.8159724624645402,
+   "loss": 0.1427699476480484
+  },
+  {
+   "update": 1310,
+   "elapsed": 1139.89230590011,
+   "phase": "heuristics",
+   "episodes": 57876,
+   "win_rate": 0.8176618978505771,
+   "loss": 0.33643582463264465
+  },
+  {
+   "update": 1320,
+   "elapsed": 1148.2129286001436,
+   "phase": "heuristics",
+   "episodes": 57828,
+   "win_rate": 0.8143632842221761,
+   "loss": 0.5405727624893188
+  },
+  {
+   "update": 1330,
+   "elapsed": 1156.4277668001596,
+   "phase": "heuristics",
+   "episodes": 57761,
+   "win_rate": 0.8168833642076834,
+   "loss": 0.09168326109647751
+  },
+  {
+   "update": 1340,
+   "elapsed": 1164.6956796001177,
+   "phase": "heuristics",
+   "episodes": 57857,
+   "win_rate": 0.8198835058851998,
+   "loss": -0.12669408321380615
+  },
+  {
+   "update": 1350,
+   "elapsed": 1172.9965788000263,
+   "phase": "heuristics",
+   "episodes": 57886,
+   "win_rate": 0.816656877310576,
+   "loss": -0.07122036814689636
+  },
+  {
+   "update": 1360,
+   "elapsed": 1181.2971348001156,
+   "phase": "heuristics",
+   "episodes": 57768,
+   "win_rate": 0.8154687716382772,
+   "loss": 0.01946254074573517
+  },
+  {
+   "update": 1370,
+   "elapsed": 1189.745898900088,
+   "phase": "heuristics",
+   "episodes": 57943,
+   "win_rate": 0.8156636694682705,
+   "loss": 0.034464478492736816
+  },
+  {
+   "update": 1380,
+   "elapsed": 1197.965789400041,
+   "phase": "heuristics",
+   "episodes": 57810,
+   "win_rate": 0.8182494378135271,
+   "loss": -0.013759441673755646
+  },
+  {
+   "update": 1390,
+   "elapsed": 1206.225222100038,
+   "phase": "heuristics",
+   "episodes": 57868,
+   "win_rate": 0.8200732702011474,
+   "loss": -0.029413750395178795
+  },
+  {
+   "update": 1400,
+   "elapsed": 1214.4324835001025,
+   "phase": "heuristics",
+   "episodes": 57899,
+   "win_rate": 0.8173543584517867,
+   "loss": 0.013662781566381454
+  },
+  {
+   "update": 1410,
+   "elapsed": 1222.7312715000007,
+   "phase": "heuristics",
+   "episodes": 57775,
+   "win_rate": 0.8168585028126352,
+   "loss": 0.14240318536758423
+  },
+  {
+   "update": 1420,
+   "elapsed": 1231.0276576001197,
+   "phase": "heuristics",
+   "episodes": 57856,
+   "win_rate": 0.8221100663716814,
+   "loss": 0.11044269055128098
+  },
+  {
+   "update": 1430,
+   "elapsed": 1239.2556039001793,
+   "phase": "heuristics",
+   "episodes": 57945,
+   "win_rate": 0.8197773750970748,
+   "loss": 0.1453791707754135
+  },
+  {
+   "update": 1440,
+   "elapsed": 1247.5265409999993,
+   "phase": "heuristics",
+   "episodes": 57805,
+   "win_rate": 0.8177320301012023,
+   "loss": 0.004056115169078112
+  },
+  {
+   "update": 1450,
+   "elapsed": 1255.747105800081,
+   "phase": "heuristics",
+   "episodes": 57858,
+   "win_rate": 0.8192125548757302,
+   "loss": -0.03761367127299309
+  },
+  {
+   "update": 1460,
+   "elapsed": 1264.1063944001216,
+   "phase": "heuristics",
+   "episodes": 57858,
+   "win_rate": 0.8193681081267932,
+   "loss": 0.1425122320652008
+  },
+  {
+   "update": 1470,
+   "elapsed": 1272.4314522000495,
+   "phase": "heuristics",
+   "episodes": 57950,
+   "win_rate": 0.8202070750647109,
+   "loss": 0.04019879177212715
+  },
+  {
+   "update": 1480,
+   "elapsed": 1280.7193285000976,
+   "phase": "heuristics",
+   "episodes": 57776,
+   "win_rate": 0.8194059817225146,
+   "loss": 0.01860465668141842
+  },
+  {
+   "update": 1490,
+   "elapsed": 1288.9561396001372,
+   "phase": "heuristics",
+   "episodes": 57922,
+   "win_rate": 0.8244535754980836,
+   "loss": -0.4757876992225647
+  },
+  {
+   "update": 1500,
+   "elapsed": 1297.2358163001481,
+   "phase": "heuristics",
+   "episodes": 57967,
+   "win_rate": 0.8247106112098262,
+   "loss": 5.3067349654156715e-05
+  },
+  {
+   "update": 1510,
+   "elapsed": 1305.721563700121,
+   "phase": "heuristics",
+   "episodes": 57929,
+   "win_rate": 0.8219371989849643,
+   "loss": 0.14655175805091858
+  },
+  {
+   "update": 1520,
+   "elapsed": 1313.9404551000334,
+   "phase": "heuristics",
+   "episodes": 57949,
+   "win_rate": 0.8244145714335018,
+   "loss": -0.1411457657814026
+  },
+  {
+   "update": 1530,
+   "elapsed": 1322.1776529001072,
+   "phase": "heuristics",
+   "episodes": 57926,
+   "win_rate": 0.8253633946759659,
+   "loss": -0.1668122261762619
+  },
+  {
+   "update": 1540,
+   "elapsed": 1330.4310592000838,
+   "phase": "heuristics",
+   "episodes": 57986,
+   "win_rate": 0.827199668885593,
+   "loss": 0.05301143229007721
+  },
+  {
+   "update": 1550,
+   "elapsed": 1338.723497300176,
+   "phase": "heuristics",
+   "episodes": 58154,
+   "win_rate": 0.8257385562472057,
+   "loss": 0.14124083518981934
+  },
+  {
+   "update": 1560,
+   "elapsed": 1346.9306836000178,
+   "phase": "heuristics",
+   "episodes": 58109,
+   "win_rate": 0.8261026691218227,
+   "loss": 0.00980395544320345
+  },
+  {
+   "update": 1570,
+   "elapsed": 1356.558212300064,
+   "phase": "self-play",
+   "episodes": 51335,
+   "win_rate": 0.6685692022986267,
+   "loss": 0.6352113485336304
+  },
+  {
+   "update": 1580,
+   "elapsed": 1367.0573225000408,
+   "phase": "self-play",
+   "episodes": 44585,
+   "win_rate": 0.5699674778512953,
+   "loss": 0.15882256627082825
+  },
+  {
+   "update": 1590,
+   "elapsed": 1377.511418200098,
+   "phase": "self-play",
+   "episodes": 43311,
+   "win_rate": 0.5501373784950705,
+   "loss": 0.3064393103122711
+  },
+  {
+   "update": 1600,
+   "elapsed": 1388.0416564999614,
+   "phase": "self-play",
+   "episodes": 42458,
+   "win_rate": 0.5410052286965943,
+   "loss": 0.0932261124253273
+  },
+  {
+   "update": 1610,
+   "elapsed": 1398.6244834000245,
+   "phase": "self-play",
+   "episodes": 41869,
+   "win_rate": 0.5219135876185245,
+   "loss": 0.18573114275932312
+  },
+  {
+   "update": 1620,
+   "elapsed": 1409.0551080000587,
+   "phase": "self-play",
+   "episodes": 42351,
+   "win_rate": 0.5198460484994452,
+   "loss": 0.18693222105503082
+  },
+  {
+   "update": 1630,
+   "elapsed": 1419.5262788000982,
+   "phase": "self-play",
+   "episodes": 42228,
+   "win_rate": 0.5335796154210476,
+   "loss": 0.17776842415332794
+  },
+  {
+   "update": 1640,
+   "elapsed": 1430.1311089999508,
+   "phase": "self-play",
+   "episodes": 42155,
+   "win_rate": 0.5162851381805242,
+   "loss": 0.6241509318351746
+  },
+  {
+   "update": 1650,
+   "elapsed": 1440.620697000064,
+   "phase": "self-play",
+   "episodes": 42116,
+   "win_rate": 0.5046775572229082,
+   "loss": -0.3176654279232025
+  },
+  {
+   "update": 1660,
+   "elapsed": 1451.0664205001667,
+   "phase": "self-play",
+   "episodes": 42016,
+   "win_rate": 0.5098057882711348,
+   "loss": 0.08456747233867645
+  },
+  {
+   "update": 1670,
+   "elapsed": 1461.6783354999498,
+   "phase": "self-play",
+   "episodes": 42340,
+   "win_rate": 0.5128719886632026,
+   "loss": 0.18965621292591095
+  },
+  {
+   "update": 1680,
+   "elapsed": 1472.1238266001455,
+   "phase": "self-play",
+   "episodes": 42344,
+   "win_rate": 0.4986066502928396,
+   "loss": 0.1021614596247673
+  },
+  {
+   "update": 1690,
+   "elapsed": 1482.9116522001568,
+   "phase": "self-play",
+   "episodes": 41642,
+   "win_rate": 0.5207242687671101,
+   "loss": 0.015204867348074913
+  },
+  {
+   "update": 1700,
+   "elapsed": 1493.4796345001087,
+   "phase": "self-play",
+   "episodes": 42184,
+   "win_rate": 0.5301773184145647,
+   "loss": 0.1992308348417282
+  },
+  {
+   "update": 1710,
+   "elapsed": 1504.0032895000186,
+   "phase": "self-play",
+   "episodes": 42596,
+   "win_rate": 0.5493238801765424,
+   "loss": 0.9397751092910767
+  },
+  {
+   "update": 1720,
+   "elapsed": 1514.4116418000776,
+   "phase": "self-play",
+   "episodes": 42205,
+   "win_rate": 0.5576353512616988,
+   "loss": 0.635762631893158
+  },
+  {
+   "update": 1730,
+   "elapsed": 1524.9290228001773,
+   "phase": "self-play",
+   "episodes": 42025,
+   "win_rate": 0.530232004759072,
+   "loss": 0.18225012719631195
+  },
+  {
+   "update": 1740,
+   "elapsed": 1535.450360200135,
+   "phase": "self-play",
+   "episodes": 41931,
+   "win_rate": 0.5163244377668074,
+   "loss": 0.605485737323761
+  },
+  {
+   "update": 1750,
+   "elapsed": 1545.9969160000328,
+   "phase": "self-play",
+   "episodes": 42072,
+   "win_rate": 0.5077723901882487,
+   "loss": 0.16401240229606628
+  },
+  {
+   "update": 1760,
+   "elapsed": 1556.4144523001742,
+   "phase": "self-play",
+   "episodes": 42183,
+   "win_rate": 0.5134058744043809,
+   "loss": 0.6543395519256592
+  },
+  {
+   "update": 1770,
+   "elapsed": 1566.9171148999594,
+   "phase": "self-play",
+   "episodes": 42604,
+   "win_rate": 0.5450427189935217,
+   "loss": 0.605182409286499
+  },
+  {
+   "update": 1780,
+   "elapsed": 1577.3827116000466,
+   "phase": "self-play",
+   "episodes": 42853,
+   "win_rate": 0.5393087998506523,
+   "loss": 0.0919344574213028
+  },
+  {
+   "update": 1790,
+   "elapsed": 1587.8977479001042,
+   "phase": "self-play",
+   "episodes": 43170,
+   "win_rate": 0.5618021774380356,
+   "loss": 0.3524513244628906
+  },
+  {
+   "update": 1800,
+   "elapsed": 1598.39796270011,
+   "phase": "self-play",
+   "episodes": 43342,
+   "win_rate": 0.5313321950994416,
+   "loss": 0.002226561773568392
+  },
+  {
+   "update": 1810,
+   "elapsed": 1609.0526268000249,
+   "phase": "self-play",
+   "episodes": 43434,
+   "win_rate": 0.5054565547727586,
+   "loss": 0.1358049213886261
+  },
+  {
+   "update": 1820,
+   "elapsed": 1619.4578593999613,
+   "phase": "self-play",
+   "episodes": 43377,
+   "win_rate": 0.5066740438481223,
+   "loss": 0.2280261069536209
+  },
+  {
+   "update": 1830,
+   "elapsed": 1629.945390400011,
+   "phase": "self-play",
+   "episodes": 43500,
+   "win_rate": 0.5141379310344828,
+   "loss": 0.17243896424770355
+  },
+  {
+   "update": 1840,
+   "elapsed": 1640.385160200065,
+   "phase": "self-play",
+   "episodes": 42956,
+   "win_rate": 0.5098705652295372,
+   "loss": 0.7531887888908386
+  },
+  {
+   "update": 1850,
+   "elapsed": 1650.9724241001531,
+   "phase": "self-play",
+   "episodes": 42731,
+   "win_rate": 0.5011350073716974,
+   "loss": 0.5545490384101868
+  },
+  {
+   "update": 1860,
+   "elapsed": 1661.425549400039,
+   "phase": "self-play",
+   "episodes": 42593,
+   "win_rate": 0.49717089662620617,
+   "loss": 0.19830626249313354
+  },
+  {
+   "update": 1870,
+   "elapsed": 1672.1787328000646,
+   "phase": "self-play",
+   "episodes": 42739,
+   "win_rate": 0.5001520859168441,
+   "loss": 0.19369684159755707
+  },
+  {
+   "update": 1880,
+   "elapsed": 1682.6934020000044,
+   "phase": "self-play",
+   "episodes": 43062,
+   "win_rate": 0.4989317727927175,
+   "loss": 0.17462466657161713
+  },
+  {
+   "update": 1890,
+   "elapsed": 1693.2110689000692,
+   "phase": "self-play",
+   "episodes": 43134,
+   "win_rate": 0.5042889599851625,
+   "loss": 0.003424372524023056
+  },
+  {
+   "update": 1900,
+   "elapsed": 1703.6898952999618,
+   "phase": "self-play",
+   "episodes": 43195,
+   "win_rate": 0.5045954392869545,
+   "loss": 0.18660390377044678
+  },
+  {
+   "update": 1910,
+   "elapsed": 1714.3094747001305,
+   "phase": "self-play",
+   "episodes": 43119,
+   "win_rate": 0.49426007096639535,
+   "loss": 0.1349225491285324
+  },
+  {
+   "update": 1920,
+   "elapsed": 1724.8241582999472,
+   "phase": "self-play",
+   "episodes": 43311,
+   "win_rate": 0.5007734755604811,
+   "loss": -0.032710906118154526
+  },
+  {
+   "update": 1930,
+   "elapsed": 1735.3057279000059,
+   "phase": "self-play",
+   "episodes": 43371,
+   "win_rate": 0.5081506075488229,
+   "loss": 0.0811648741364479
+  },
+  {
+   "update": 1940,
+   "elapsed": 1745.8550677001476,
+   "phase": "self-play",
+   "episodes": 43804,
+   "win_rate": 0.5078303351292119,
+   "loss": 0.17113357782363892
+  },
+  {
+   "update": 1950,
+   "elapsed": 1756.335979100084,
+   "phase": "self-play",
+   "episodes": 44823,
+   "win_rate": 0.5093367244495014,
+   "loss": 0.192602276802063
+  },
+  {
+   "update": 1960,
+   "elapsed": 1766.8068805001676,
+   "phase": "self-play",
+   "episodes": 45006,
+   "win_rate": 0.509932009065458,
+   "loss": -0.37537670135498047
+  },
+  {
+   "update": 1970,
+   "elapsed": 1777.4487988001201,
+   "phase": "self-play",
+   "episodes": 44576,
+   "win_rate": 0.5055410983488873,
+   "loss": 2.132627248764038
+  },
+  {
+   "update": 1980,
+   "elapsed": 1788.0603531999514,
+   "phase": "self-play",
+   "episodes": 44403,
+   "win_rate": 0.5074657117762313,
+   "loss": 0.19452160596847534
+  },
+  {
+   "update": 1990,
+   "elapsed": 1798.4986813999712,
+   "phase": "self-play",
+   "episodes": 43821,
+   "win_rate": 0.508819972159467,
+   "loss": 0.19627311825752258
+  },
+  {
+   "update": 2000,
+   "elapsed": 1809.0208360999823,
+   "phase": "self-play",
+   "episodes": 43710,
+   "win_rate": 0.5034774651109586,
+   "loss": 0.15719106793403625
+  },
+  {
+   "update": 2010,
+   "elapsed": 1819.5514483000152,
+   "phase": "self-play",
+   "episodes": 43610,
+   "win_rate": 0.5008484292593441,
+   "loss": 2.0175936222076416
+  },
+  {
+   "update": 2020,
+   "elapsed": 1830.086342100054,
+   "phase": "self-play",
+   "episodes": 43691,
+   "win_rate": 0.500011444004486,
+   "loss": 0.1856459677219391
+  },
+  {
+   "update": 2030,
+   "elapsed": 1840.6947421999648,
+   "phase": "self-play",
+   "episodes": 43519,
+   "win_rate": 0.5009765849399113,
+   "loss": 2.6876060962677
+  },
+  {
+   "update": 2040,
+   "elapsed": 1851.190025900025,
+   "phase": "self-play",
+   "episodes": 43627,
+   "win_rate": 0.5017764228574049,
+   "loss": 0.010289393365383148
+  },
+  {
+   "update": 2050,
+   "elapsed": 1861.7969450999517,
+   "phase": "self-play",
+   "episodes": 43582,
+   "win_rate": 0.502179798999587,
+   "loss": 0.014261869713664055
+  },
+  {
+   "update": 2060,
+   "elapsed": 1872.2704264000058,
+   "phase": "self-play",
+   "episodes": 43578,
+   "win_rate": 0.499977052641241,
+   "loss": 0.38066428899765015
+  },
+  {
+   "update": 2070,
+   "elapsed": 1882.846242000116,
+   "phase": "self-play",
+   "episodes": 43390,
+   "win_rate": 0.5040331873703618,
+   "loss": 0.11504977941513062
+  },
+  {
+   "update": 2080,
+   "elapsed": 1893.376267499989,
+   "phase": "self-play",
+   "episodes": 42958,
+   "win_rate": 0.5008845849434331,
+   "loss": 0.18502284586429596
+  },
+  {
+   "update": 2090,
+   "elapsed": 1903.8704191001598,
+   "phase": "self-play",
+   "episodes": 42957,
+   "win_rate": 0.504876969993249,
+   "loss": 0.42035627365112305
+  },
+  {
+   "update": 2100,
+   "elapsed": 1914.4423573999666,
+   "phase": "self-play",
+   "episodes": 43301,
+   "win_rate": 0.5028521281263713,
+   "loss": 0.07437221705913544
+  },
+  {
+   "update": 2110,
+   "elapsed": 1925.0682322999928,
+   "phase": "self-play",
+   "episodes": 43167,
+   "win_rate": 0.49579539926332616,
+   "loss": 0.19144947826862335
+  },
+  {
+   "update": 2120,
+   "elapsed": 1935.5131034001242,
+   "phase": "self-play",
+   "episodes": 43090,
+   "win_rate": 0.4974007890461824,
+   "loss": 0.1939651370048523
+  },
+  {
+   "update": 2130,
+   "elapsed": 1946.0568009000272,
+   "phase": "self-play",
+   "episodes": 42992,
+   "win_rate": 0.49625511723111276,
+   "loss": 0.18295086920261383
+  },
+  {
+   "update": 2140,
+   "elapsed": 1956.5478676001076,
+   "phase": "self-play",
+   "episodes": 41831,
+   "win_rate": 0.5025698644545911,
+   "loss": 1.794429063796997
+  },
+  {
+   "update": 2150,
+   "elapsed": 1967.090743900044,
+   "phase": "self-play",
+   "episodes": 39254,
+   "win_rate": 0.505324298160697,
+   "loss": 0.44070613384246826
+  },
+  {
+   "update": 2160,
+   "elapsed": 1977.5987574001774,
+   "phase": "self-play",
+   "episodes": 38833,
+   "win_rate": 0.5049313728014833,
+   "loss": 0.002976427087560296
+  },
+  {
+   "update": 2170,
+   "elapsed": 1988.1520084000658,
+   "phase": "self-play",
+   "episodes": 41917,
+   "win_rate": 0.5124651096213947,
+   "loss": -0.49659204483032227
+  },
+  {
+   "update": 2180,
+   "elapsed": 1998.659996100003,
+   "phase": "self-play",
+   "episodes": 43125,
+   "win_rate": 0.49572173913043477,
+   "loss": 0.18917617201805115
+  },
+  {
+   "update": 2190,
+   "elapsed": 2009.2204666000325,
+   "phase": "self-play",
+   "episodes": 43146,
+   "win_rate": 0.506002873962824,
+   "loss": 0.192111998796463
+  },
+  {
+   "update": 2200,
+   "elapsed": 2019.720490799984,
+   "phase": "self-play",
+   "episodes": 43040,
+   "win_rate": 0.5083410780669145,
+   "loss": 0.10814846307039261
+  },
+  {
+   "update": 2210,
+   "elapsed": 2030.2149380999617,
+   "phase": "self-play",
+   "episodes": 42794,
+   "win_rate": 0.509604150114502,
+   "loss": 0.19653484225273132
+  },
+  {
+   "update": 2220,
+   "elapsed": 2040.981138100149,
+   "phase": "self-play",
+   "episodes": 42926,
+   "win_rate": 0.5003494385686996,
+   "loss": 0.2839791774749756
+  },
+  {
+   "update": 2230,
+   "elapsed": 2051.977509899996,
+   "phase": "self-play",
+   "episodes": 43076,
+   "win_rate": 0.5047590305506546,
+   "loss": -0.24187785387039185
+  },
+  {
+   "update": 2240,
+   "elapsed": 2062.48498259997,
+   "phase": "self-play",
+   "episodes": 42487,
+   "win_rate": 0.518676300986184,
+   "loss": 0.1924745887517929
+  },
+  {
+   "update": 2250,
+   "elapsed": 2073.0004037001636,
+   "phase": "self-play",
+   "episodes": 42064,
+   "win_rate": 0.5137409661468239,
+   "loss": 0.20662575960159302
+  },
+  {
+   "update": 2260,
+   "elapsed": 2084.009287400171,
+   "phase": "self-play",
+   "episodes": 42222,
+   "win_rate": 0.5062289801525272,
+   "loss": -0.5670657753944397
+  },
+  {
+   "update": 2270,
+   "elapsed": 2094.648676499957,
+   "phase": "self-play",
+   "episodes": 42573,
+   "win_rate": 0.526272520141874,
+   "loss": 0.03135364502668381
+  },
+  {
+   "update": 2280,
+   "elapsed": 2105.249484400032,
+   "phase": "self-play",
+   "episodes": 42778,
+   "win_rate": 0.5212258637617467,
+   "loss": 0.10478964447975159
+  },
+  {
+   "update": 2290,
+   "elapsed": 2115.7204497000203,
+   "phase": "self-play",
+   "episodes": 42385,
+   "win_rate": 0.517588769611891,
+   "loss": -0.07282836735248566
+  },
+  {
+   "update": 2300,
+   "elapsed": 2126.1520738999825,
+   "phase": "self-play",
+   "episodes": 42372,
+   "win_rate": 0.5038704805059945,
+   "loss": 0.1873486489057541
+  },
+  {
+   "update": 2310,
+   "elapsed": 2136.7586370999925,
+   "phase": "self-play",
+   "episodes": 42060,
+   "win_rate": 0.5032097004279601,
+   "loss": 0.06168704479932785
+  },
+  {
+   "update": 2320,
+   "elapsed": 2147.3179816999473,
+   "phase": "self-play",
+   "episodes": 42113,
+   "win_rate": 0.49913328425901743,
+   "loss": -0.4896312952041626
+  },
+  {
+   "update": 2330,
+   "elapsed": 2157.76357239997,
+   "phase": "self-play",
+   "episodes": 42074,
+   "win_rate": 0.5018063412083472,
+   "loss": 1.1006393432617188
+  },
+  {
+   "update": 2340,
+   "elapsed": 2168.2773060000036,
+   "phase": "self-play",
+   "episodes": 42389,
+   "win_rate": 0.5024180801623063,
+   "loss": 0.3232887089252472
+  },
+  {
+   "update": 2350,
+   "elapsed": 2178.814336200012,
+   "phase": "self-play",
+   "episodes": 42565,
+   "win_rate": 0.5062845060495712,
+   "loss": 0.2806234359741211
+  },
+  {
+   "update": 2360,
+   "elapsed": 2189.290139200166,
+   "phase": "self-play",
+   "episodes": 42614,
+   "win_rate": 0.5095273853663116,
+   "loss": 0.12937024235725403
+  },
+  {
+   "update": 2370,
+   "elapsed": 2199.9214411999565,
+   "phase": "self-play",
+   "episodes": 42025,
+   "win_rate": 0.5093158834027365,
+   "loss": -0.5677270889282227
+  },
+  {
+   "update": 2380,
+   "elapsed": 2210.4666838000994,
+   "phase": "self-play",
+   "episodes": 40818,
+   "win_rate": 0.515556862168651,
+   "loss": -0.017033539712429047
+  },
+  {
+   "update": 2390,
+   "elapsed": 2220.9999023999553,
+   "phase": "self-play",
+   "episodes": 39425,
+   "win_rate": 0.5099302473050095,
+   "loss": 0.20669394731521606
+  },
+  {
+   "update": 2400,
+   "elapsed": 2231.587162000127,
+   "phase": "self-play",
+   "episodes": 39143,
+   "win_rate": 0.5031040032700611,
+   "loss": 0.12945465743541718
+  },
+  {
+   "update": 2410,
+   "elapsed": 2242.2513070001733,
+   "phase": "self-play",
+   "episodes": 38949,
+   "win_rate": 0.5189606921872192,
+   "loss": 0.40700504183769226
+  },
+  {
+   "update": 2420,
+   "elapsed": 2252.8283848001156,
+   "phase": "self-play",
+   "episodes": 38931,
+   "win_rate": 0.5241838123860163,
+   "loss": 0.24146783351898193
+  },
+  {
+   "update": 2430,
+   "elapsed": 2263.3803838000167,
+   "phase": "self-play",
+   "episodes": 38804,
+   "win_rate": 0.5101020513349139,
+   "loss": 0.11831817030906677
+  },
+  {
+   "update": 2440,
+   "elapsed": 2273.94805789995,
+   "phase": "self-play",
+   "episodes": 38798,
+   "win_rate": 0.5146914789422136,
+   "loss": 0.2270798683166504
+  },
+  {
+   "update": 2450,
+   "elapsed": 2284.555373399984,
+   "phase": "self-play",
+   "episodes": 38596,
+   "win_rate": 0.5126437972846927,
+   "loss": 0.13831591606140137
+  },
+  {
+   "update": 2460,
+   "elapsed": 2295.1925908999983,
+   "phase": "self-play",
+   "episodes": 38648,
+   "win_rate": 0.512730283585179,
+   "loss": 0.2113579660654068
+  },
+  {
+   "update": 2470,
+   "elapsed": 2305.834698700113,
+   "phase": "self-play",
+   "episodes": 38732,
+   "win_rate": 0.5060415160590725,
+   "loss": -0.1483423262834549
+  },
+  {
+   "update": 2480,
+   "elapsed": 2316.442611100152,
+   "phase": "self-play",
+   "episodes": 38094,
+   "win_rate": 0.5170105528429674,
+   "loss": 0.0008017520885914564
+  },
+  {
+   "update": 2490,
+   "elapsed": 2327.075886799954,
+   "phase": "self-play",
+   "episodes": 37997,
+   "win_rate": 0.5220412137800353,
+   "loss": 0.15322451293468475
+  },
+  {
+   "update": 2500,
+   "elapsed": 2337.639862500131,
+   "phase": "self-play",
+   "episodes": 37810,
+   "win_rate": 0.5132769108701402,
+   "loss": 0.02473827823996544
+  },
+  {
+   "update": 2510,
+   "elapsed": 2348.20581840002,
+   "phase": "self-play",
+   "episodes": 38142,
+   "win_rate": 0.5190603534161816,
+   "loss": 0.3505326807498932
+  },
+  {
+   "update": 2520,
+   "elapsed": 2358.796939200023,
+   "phase": "self-play",
+   "episodes": 38322,
+   "win_rate": 0.5315484578049162,
+   "loss": 0.03989328444004059
+  },
+  {
+   "update": 2530,
+   "elapsed": 2369.2343268000986,
+   "phase": "self-play",
+   "episodes": 38815,
+   "win_rate": 0.5283009145948732,
+   "loss": 0.14475975930690765
+  },
+  {
+   "update": 2540,
+   "elapsed": 2379.8519666001666,
+   "phase": "self-play",
+   "episodes": 38741,
+   "win_rate": 0.5088923879094499,
+   "loss": 0.5817075371742249
+  },
+  {
+   "update": 2550,
+   "elapsed": 2390.58731610002,
+   "phase": "self-play",
+   "episodes": 38750,
+   "win_rate": 0.5095741935483871,
+   "loss": 0.06042143702507019
+  },
+  {
+   "update": 2560,
+   "elapsed": 2401.2346401000395,
+   "phase": "self-play",
+   "episodes": 38601,
+   "win_rate": 0.5401155410481594,
+   "loss": 0.5143836140632629
+  },
+  {
+   "update": 2570,
+   "elapsed": 2411.7183437000494,
+   "phase": "self-play",
+   "episodes": 38707,
+   "win_rate": 0.5369829746557471,
+   "loss": 0.14083509147167206
+  },
+  {
+   "update": 2580,
+   "elapsed": 2422.292428200133,
+   "phase": "self-play",
+   "episodes": 38574,
+   "win_rate": 0.5177580753875668,
+   "loss": 0.6680976748466492
+  },
+  {
+   "update": 2590,
+   "elapsed": 2432.8227679999545,
+   "phase": "self-play",
+   "episodes": 38861,
+   "win_rate": 0.5384318468387329,
+   "loss": 0.1858280897140503
+  },
+  {
+   "update": 2600,
+   "elapsed": 2443.3070785000455,
+   "phase": "self-play",
+   "episodes": 40575,
+   "win_rate": 0.5248798521256932,
+   "loss": 0.16957736015319824
+  },
+  {
+   "update": 2610,
+   "elapsed": 2453.874693199992,
+   "phase": "self-play",
+   "episodes": 41015,
+   "win_rate": 0.518298183591369,
+   "loss": 0.28029268980026245
+  },
+  {
+   "update": 2620,
+   "elapsed": 2464.40698780003,
+   "phase": "self-play",
+   "episodes": 40930,
+   "win_rate": 0.5323479110676765,
+   "loss": 0.5214633941650391
+  },
+  {
+   "update": 2630,
+   "elapsed": 2474.847814900102,
+   "phase": "self-play",
+   "episodes": 40971,
+   "win_rate": 0.5263234971077103,
+   "loss": 0.2095254510641098
+  },
+  {
+   "update": 2640,
+   "elapsed": 2485.3581197999883,
+   "phase": "self-play",
+   "episodes": 41547,
+   "win_rate": 0.5339495029725371,
+   "loss": 0.11682209372520447
+  },
+  {
+   "update": 2650,
+   "elapsed": 2495.8871023000684,
+   "phase": "self-play",
+   "episodes": 41850,
+   "win_rate": 0.5216009557945042,
+   "loss": 2.3886141777038574
+  },
+  {
+   "update": 2660,
+   "elapsed": 2506.4058380001225,
+   "phase": "self-play",
+   "episodes": 42301,
+   "win_rate": 0.5238883241530933,
+   "loss": 0.3693643808364868
+  },
+  {
+   "update": 2670,
+   "elapsed": 2516.948531500064,
+   "phase": "self-play",
+   "episodes": 42596,
+   "win_rate": 0.5209878861864964,
+   "loss": 1.024609923362732
+  },
+  {
+   "update": 2680,
+   "elapsed": 2527.4984971000813,
+   "phase": "self-play",
+   "episodes": 44811,
+   "win_rate": 0.5139139943317489,
+   "loss": 0.11155775189399719
+  },
+  {
+   "update": 2690,
+   "elapsed": 2537.9891858000774,
+   "phase": "self-play",
+   "episodes": 45842,
+   "win_rate": 0.5114741939705947,
+   "loss": 0.22859983146190643
+  },
+  {
+   "update": 2700,
+   "elapsed": 2548.4167776000686,
+   "phase": "self-play",
+   "episodes": 46073,
+   "win_rate": 0.5200876869316086,
+   "loss": 0.24513523280620575
+  },
+  {
+   "update": 2710,
+   "elapsed": 2558.9461108001415,
+   "phase": "self-play",
+   "episodes": 45026,
+   "win_rate": 0.5172789055212544,
+   "loss": 0.37274911999702454
+  },
+  {
+   "update": 2720,
+   "elapsed": 2569.4736081000883,
+   "phase": "self-play",
+   "episodes": 44668,
+   "win_rate": 0.5029999104504344,
+   "loss": 0.08627453446388245
+  },
+  {
+   "update": 2730,
+   "elapsed": 2579.944499900099,
+   "phase": "self-play",
+   "episodes": 44720,
+   "win_rate": 0.5036225402504473,
+   "loss": 0.10837952047586441
+  },
+  {
+   "update": 2740,
+   "elapsed": 2590.51159140002,
+   "phase": "self-play",
+   "episodes": 44919,
+   "win_rate": 0.5039070326587858,
+   "loss": 0.0445333831012249
+  },
+  {
+   "update": 2750,
+   "elapsed": 2600.9821736000013,
+   "phase": "self-play",
+   "episodes": 44998,
+   "win_rate": 0.5115560691586293,
+   "loss": -0.40906891226768494
+  },
+  {
+   "update": 2760,
+   "elapsed": 2611.6151736001484,
+   "phase": "self-play",
+   "episodes": 45256,
+   "win_rate": 0.5108714866537034,
+   "loss": 0.24920684099197388
+  },
+  {
+   "update": 2770,
+   "elapsed": 2622.133920900058,
+   "phase": "self-play",
+   "episodes": 45225,
+   "win_rate": 0.5092316196793809,
+   "loss": 0.3069446086883545
+  },
+  {
+   "update": 2780,
+   "elapsed": 2632.5563189999666,
+   "phase": "self-play",
+   "episodes": 45438,
+   "win_rate": 0.5055240107399094,
+   "loss": -0.32533717155456543
+  },
+  {
+   "update": 2790,
+   "elapsed": 2643.02467110008,
+   "phase": "self-play",
+   "episodes": 45747,
+   "win_rate": 0.5111154829824907,
+   "loss": 1.4050240516662598
+  },
+  {
+   "update": 2800,
+   "elapsed": 2653.514359700028,
+   "phase": "self-play",
+   "episodes": 45699,
+   "win_rate": 0.5103175124182149,
+   "loss": 0.8497142791748047
+  },
+  {
+   "update": 2810,
+   "elapsed": 2664.028888200177,
+   "phase": "self-play",
+   "episodes": 45508,
+   "win_rate": 0.5103718027599543,
+   "loss": 0.07645930349826813
+  },
+  {
+   "update": 2820,
+   "elapsed": 2674.637414300116,
+   "phase": "self-play",
+   "episodes": 44960,
+   "win_rate": 0.5138122775800712,
+   "loss": 0.19609636068344116
+  },
+  {
+   "update": 2830,
+   "elapsed": 2685.343190500047,
+   "phase": "self-play",
+   "episodes": 45408,
+   "win_rate": 0.5150193798449613,
+   "loss": -0.32724863290786743
+  },
+  {
+   "update": 2840,
+   "elapsed": 2695.8128502001055,
+   "phase": "self-play",
+   "episodes": 45776,
+   "win_rate": 0.502686997553303,
+   "loss": 0.20153725147247314
+  }
+ ],
+ "gpu_mem_peak_allocated_mib": 970.57421875,
+ "gpu_mem_peak_reserved_mib": 1190.0,
+ "eval_after": {
+  "random": {
+   "win_rate": 0.956,
+   "wilson": [
+    0.9414479081796453,
+    0.9670619603095666
+   ],
+   "w-l-t": [
+    956,
+    44,
+    0
+   ],
+   "errors": 0,
+   "turn_limit": 0
+  },
+  "simple_heuristics": {
+   "win_rate": 0.633,
+   "wilson": [
+    0.6026700618124939,
+    0.6623119831635261
+   ],
+   "w-l-t": [
+    633,
+    367,
+    0
+   ],
+   "errors": 0,
+   "turn_limit": 0
+  }
+ }
+}
