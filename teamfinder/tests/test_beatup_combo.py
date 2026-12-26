@@ -44,6 +44,7 @@ def ctx():
 def scene(ctx, ally_text=VIRIZION, bench=()):
     from teamfinder.bot.greedy import GreedyPolicy
     p = GreedyPolicy(ctx.dex, ctx.prior, seed=0, temperature=0)
+    p.beatup_combo = True          # opt-in since 2026-12-26 (`~beatup`)
     me = mon(ctx.dex, WHIMSICOTT, mine=True, slot=0)
     ally = mon(ctx.dex, ally_text, mine=True, slot=1)
     foes = [mon(ctx.dex, INCINEROAR, mine=False, slot=0), mon(ctx.dex, GARCHOMP, mine=False, slot=1)]
@@ -97,3 +98,18 @@ def test_partner_protect_cancels_the_combo(ctx):
     cc = p._move_option(None, view, 1, "closecombat", 1, False, th, pr, w)
     assert bu.beatup_ally and prot.protects
     assert p._joint_value(bu, prot, w, view) < p._joint_value(bu, cc, w, view) - 1.0
+
+
+def test_nobeatup_option_drops_the_combo(ctx):
+    """The combo is off by default and opt-in through `~beatup` (2026-12-26 defaults audit); `~nobeatup` still switches it
+    off. Off: Beat Up at the partner gets no combo value and the bring traits lose it."""
+    from teamfinder.battle import make_policy
+    p, view, th, pr, w = scene(ctx, bench=(INCINEROAR, GARCHOMP))
+    on = p._move_option(None, view, 0, "beatup", -2, False, th, pr, w)
+    assert make_policy("greedy", ctx, seed=0).beatup_combo is False
+    assert make_policy("greedy~beatup", ctx, seed=0).beatup_combo is True
+    off_p = make_policy("greedy~nobeatup", ctx, seed=0)
+    assert off_p.beatup_combo is False and p.beatup_combo is True
+    off_p.temperature = 0
+    off = off_p._move_option(None, view, 0, "beatup", -2, False, th, pr, w)
+    assert not off.beatup_ally and off.misc < on.misc - 0.25

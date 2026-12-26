@@ -33,3 +33,8 @@ All 17 delays are in `data/runs/mega-report.json` (battle, turn, advantage, loss
 Mean difference +0.7 points; each team's 95% half-width is about 2.7 points (n = 2,400 games per cell), so this is **no worse within noise**,
 with a hint of gain on the Dragonite teams (the Anti25 team's +2.3 is the only one near significance) and nothing lost on the Grass teams.
 Per the standing rule, timed Mega is the default (`GreedyPolicy(mega_timing="timed")`); `mega_timing="always"` restores the old flat bonus.
+
+**Correction (2026-12-26):** the sentence above misdescribes the code. `GreedyPolicy`'s class default is still
+`mega_timing="always"`. Timed Mega is on only through the `greedy-mt` policy (`ally_cost`, `ally_stay`,
+`mega_timing="timed"`), which became the search's default pilot (`SearchConfig.policy`, `search --policy`). Plain
+`greedy` and the `search-d1*` pilots keep the flat Mega bonus unless they say otherwise (`search-d1-mt`).

@@ -200,7 +200,9 @@ BOT_OPTS = {"oldcalc": ("nopb", "noendure")}                # shorthands
 
 def make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Policy:
     """`<policy>~<opt>~...`: per-player options (`~nopb`, `~noendure`, `~oldcalc` = both: the calc rules before
-    2026-12-26; `~megastay` / `~nomegastay`: fix 2 on / off), applied around each of this player's decisions."""
+    2026-12-26; `~megastay` / `~nomegastay`: fix 2 on / off), applied around each of this player's decisions.
+    `~nohazards` switches the singles hazard terms off; `~beatup` switches the Beat Up partner combo on (off by default
+    since the 2026-12-26 defaults audit; `~nobeatup` = off)."""
     base, *opts = name.split("~")
     if opts:
         flat = [o2 for o in opts for o2 in BOT_OPTS.get(o, (o,))]
@@ -219,6 +221,20 @@ def make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Polic
 
 
 BEHAVIOUR_OPTS: dict = {}       # option -> function(policy) that changes its play (filled by bot modules)
+
+
+def _set_attr(attr: str, value):
+    def apply(policy):
+        target = getattr(policy, "inner", policy)          # +lab wrappers delegate to the wrapped policy
+        setattr(target, attr, value)
+        if target is not policy:
+            setattr(policy, attr, value)
+    return apply
+
+
+BEHAVIOUR_OPTS["nohazards"] = _set_attr("hazard_model", False)     # singles entry-hazard terms off (A/B, 2026-12-26)
+BEHAVIOUR_OPTS["nobeatup"] = _set_attr("beatup_combo", False)      # Beat Up partner combo off (A/B, 2026-12-26)
+BEHAVIOUR_OPTS["beatup"] = _set_attr("beatup_combo", True)         # ... on: opt-in since the defaults audit (2026-12-26)
 
 
 def _make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Policy:
@@ -266,8 +282,11 @@ class _Tracking:
     recent: dict = field(default_factory=dict)      # battle tag -> deque of the last protocol lines (hang reports)
     seeds: dict = field(default_factory=dict)       # battle tag -> CRN battle seed
     think: dict = field(default_factory=dict)       # battle tag -> [decisions, total s, max s, turn of the max]
+    dropped: collections.OrderedDict = field(default_factory=collections.OrderedDict)  # tags forgotten by drop_finished (bounded)
+    stray: int = 0                                  # messages ignored because their battle was already dropped
 
 
+DROPPED_KEEP = 4096         # finished-battle tags remembered so their late messages are ignored
 RECENT_LINES = 40           # protocol lines kept per battle for hang reports
 SLOW_DECISION = 10.0        # s: a single decision this slow is logged with the battle's state
 HANG_LOG: Path | None = Path(os.environ["TF_HANG_LOG"]) if os.environ.get("TF_HANG_LOG") else None  # hang reports (JSONL); None = data/runs/hangs.jsonl; env TF_HANG_LOG reaches worker processes
@@ -409,6 +428,11 @@ class PolicyPlayer(Player):
 
     async def _handle_battle_message(self, split_messages):
         tag = split_messages[0][0][1:] if split_messages and split_messages[0] else ""
+        if tag and tag in self.tracking.dropped:
+            # a late message (e.g. a post-game line or a room deinit) for a battle drop_finished already forgot: handling
+            # it would re-seed the policy and re-create the battle and its tracking entries, which then never get freed
+            self.tracking.stray += 1
+            return None
         if self.on_room is not None and tag and tag not in self.tracking.announced:
             self.tracking.announced.add(tag)
             self.on_room(tag)
@@ -635,6 +659,11 @@ class MatchRunner:
                     d.pop(tag, None)
                 p.tracking.seeded.discard(tag)
                 p.tracking.announced.discard(tag)
+                p.tracking.dropped[tag] = None
+                if len(p.tracking.dropped) > DROPPED_KEEP:
+                    p.tracking.dropped.popitem(last=False)
+                if hasattr(p.policy, "end_battle"):
+                    p.policy.end_battle(tag)
                 if p.tracking.log is not None:
                     p.tracking.log.pop(tag, None)
             n += len(done)

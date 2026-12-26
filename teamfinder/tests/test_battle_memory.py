@@ -40,3 +40,26 @@ def test_standalone_runner_keeps_battles():
         return r
     r = asyncio.run(go())
     assert len(r.player_a._battles) == 2
+
+
+@needs_server
+def test_late_messages_for_dropped_battles_are_ignored_and_policy_state_freed():
+    """A late message for a battle drop_finished already forgot must not re-seed the policy or re-create the battle, and
+    the policy's per-battle generators are freed (they grew one entry per game before 2026-12-26)."""
+    spec = get_format("singles-md")
+    opps = mdusage.load_pool("train")
+    pool = BattlePool(spec, policy="greedy", pairs=1, concurrency=2)
+
+    async def go():
+        for k in range(3):
+            await pool.run([Job(opps[k], opps[k + 1], 2, crn=5)])
+        r = pool.runners[0]
+        r.drop_finished()
+        p = r.player_a
+        assert p.tracking.dropped and not p._battles
+        assert len(p.policy._battle_rngs) == 0 and not p.policy.preview
+        tag = next(iter(p.tracking.dropped))
+        await p._handle_battle_message([[">" + tag], ["", "deinit"]])
+        assert tag not in p.tracking.seeded and tag not in p._battles and tag not in p.policy._battle_rngs
+        assert p.tracking.stray == 1
+    asyncio.run(go())

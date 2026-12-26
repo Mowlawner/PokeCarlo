@@ -172,3 +172,12 @@ The user cares about statistical honesty more than headline numbers:
   [−0.29, +0.43] over 6000 pairs. Sash/Sturdy changes 2.6% of doubles decisions. The real-lab MAE is unchanged
   (blend 12.05 → 11.98 lab copy, 10.88 → 10.48 pkmn M-C). Memory is flat over 8000 doubles games. `bot_ab.py --doubles`
   uses a saved 300-team doubles training pool.
+- 2026-12-26 (`teamfinder/results/2026-12-26-defaults-audit.md`, branch `feature/defaults-audit`): master is 924ddc4
+  (PR #36). The defaults without a gain test are listed in the teamfinder README.
+  - Singles hazard terms on vs off: −0.25 [−0.56, +0.06], so they stay on.
+  - Beat Up combo on vs off: −7.4 [−9.2, −5.6] on the only 4 such teams (descriptive). It is **off by default** since
+    then (user decision), opt-in `~beatup`.
+  - Stray-message leak fixed: late messages for battles `drop_finished` forgot are ignored, and the policy's per-battle
+    generators are freed (`end_battle`). No fixed-seed result changed.
+  - `--tech-rate` needs paired full searches.
+  - The repo auto-deletes head branches on merge. Re-push them if they must be kept.

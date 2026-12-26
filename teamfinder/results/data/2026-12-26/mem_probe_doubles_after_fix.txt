@@ -1,0 +1,8 @@
+after 1000 games: rss 196 MB, battles kept 12, games 1000, failed jobs 0, policy battle rngs 0, stray messages ignored 6, 121s
+after 2000 games: rss 204 MB, battles kept 12, games 1000, failed jobs 0, policy battle rngs 0, stray messages ignored 25, 119s
+after 3000 games: rss 145 MB, battles kept 12, games 1000, failed jobs 0, policy battle rngs 0, stray messages ignored 55, 126s
+after 4000 games: rss 220 MB, battles kept 12, games 1000, failed jobs 0, policy battle rngs 0, stray messages ignored 95, 373s
+after 5000 games: rss 154 MB, battles kept 12, games 1000, failed jobs 0, policy battle rngs 0, stray messages ignored 152, 218s
+after 6000 games: rss 229 MB, battles kept 12, games 1000, failed jobs 0, policy battle rngs 0, stray messages ignored 179, 288s
+after 7000 games: rss 156 MB, battles kept 12, games 1000, failed jobs 0, policy battle rngs 0, stray messages ignored 200, 408s
+after 8000 games: rss 149 MB, battles kept 12, games 1000, failed jobs 0, policy battle rngs 0, stray messages ignored 219, 152s
