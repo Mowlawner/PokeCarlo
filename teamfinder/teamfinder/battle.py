@@ -194,20 +194,22 @@ def _is_float(x: str) -> bool:
 
 CALC_RULE_OPTS = {"nopb": "pb", "noendure": "endure",     # `~` options that switch a rule off for one player
                   "nomegastay": "megastay"}
+RULE_ON_OPTS = {"megastay": "megastay"}                     # `~` options that switch an opt-in rule on
 BOT_OPTS = {"oldcalc": ("nopb", "noendure")}                # shorthands
 
 
 def make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Policy:
     """`<policy>~<opt>~...`: per-player options (`~nopb`, `~noendure`, `~oldcalc` = both: the calc rules before
-    2026-12-26), applied around each of this player's decisions."""
+    2026-12-26; `~megastay` / `~nomegastay`: fix 2 on / off), applied around each of this player's decisions."""
     base, *opts = name.split("~")
     if opts:
         flat = [o2 for o in opts for o2 in BOT_OPTS.get(o, (o,))]
-        bad = [o for o in flat if o not in CALC_RULE_OPTS and o not in BEHAVIOUR_OPTS]
+        bad = [o for o in flat if o not in CALC_RULE_OPTS and o not in RULE_ON_OPTS and o not in BEHAVIOUR_OPTS]
         if bad:
             raise KeyError(f"unknown policy option(s) {bad} in {name!r}")
         policy = _make_policy(base, ctx, seed)
         policy.calc_off = frozenset(CALC_RULE_OPTS[o] for o in flat if o in CALC_RULE_OPTS)
+        policy.calc_on = frozenset(RULE_ON_OPTS[o] for o in flat if o in RULE_ON_OPTS)
         for o in flat:
             if o in BEHAVIOUR_OPTS:
                 BEHAVIOUR_OPTS[o](policy)
@@ -362,7 +364,7 @@ class PolicyPlayer(Player):
 
     def choose_move(self, battle: AbstractBattle):
         t0 = time.perf_counter()
-        with calc_rules(getattr(self.policy, "calc_off", None)):
+        with calc_rules(getattr(self.policy, "calc_off", None), getattr(self.policy, "calc_on", None)):
             order = self.policy.choose_move(battle)
         dt = time.perf_counter() - t0
         st = self.tracking.think.setdefault(battle.battle_tag, [0, 0.0, 0.0, 0])
@@ -394,7 +396,7 @@ class PolicyPlayer(Player):
         # flow); decide once per battle and resend the same choice.
         tag = battle.battle_tag
         if tag not in self.tracking.preview:
-            with calc_rules(getattr(self.policy, "calc_off", None)):
+            with calc_rules(getattr(self.policy, "calc_off", None), getattr(self.policy, "calc_on", None)):
                 cmd = self.policy.teampreview(battle, self.bring)
             mons = list(battle.team.values())
             slots = [int(ch) for ch in cmd.split()[-1] if ch.isdigit()]

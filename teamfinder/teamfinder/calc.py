@@ -221,19 +221,27 @@ MODEL_ENDURE = True             # Focus Sash / Sturdy in KO chances
 # Per-player overrides: a policy named `<policy>~nopb~noendure` plays with the pre-2026-12-26 rules (battle.make_policy);
 # PolicyPlayer sets this around each decision, so two bots with different rules can share one process.
 _RULES: contextvars.ContextVar[frozenset | None] = contextvars.ContextVar("calc_rules_off", default=None)
+_RULES_ON: contextvars.ContextVar[frozenset | None] = contextvars.ContextVar("calc_rules_on", default=None)
 
 
 def rules_off() -> frozenset:
     return _RULES.get() or frozenset()
 
 
+def rules_on() -> frozenset:
+    return _RULES_ON.get() or frozenset()
+
+
 @contextlib.contextmanager
-def calc_rules(off: frozenset | None):
-    """Within the block, the rules named in `off` ("pb", "endure") are switched off."""
+def calc_rules(off: frozenset | None, on: frozenset | None = None):
+    """Within the block, the rules named in `off` ("pb", "endure", "megastay") are switched off and those in `on`
+    (opt-in behaviour such as "megastay") switched on."""
     token = _RULES.set(frozenset(off) if off else None)
+    token_on = _RULES_ON.set(frozenset(on) if on else None)
     try:
         yield
     finally:
+        _RULES_ON.reset(token_on)
         _RULES.reset(token)
 
 

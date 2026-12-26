@@ -31,7 +31,9 @@ SCREENS = {SideCondition.REFLECT: "reflect", SideCondition.LIGHT_SCREEN: "lights
 WEATHER_SPEED = {"swiftswim": ("raindance", "primordialsea"), "chlorophyll": ("sunnyday", "desolateland"),
                  "sandrush": ("sandstorm",), "slushrush": ("snowscape",)}
 AURAS = {"fairyaura", "darkaura", "aurabreak"}
-MEGA_STAY = True          # singles: drop the Mega belief of a foe that stayed a whole turn without Mega Evolving (fix 2)
+MEGA_STAY = False         # singles: drop the Mega belief of a foe that stayed a whole turn without Mega Evolving (fix 2).
+#                           Off: its pre-registered validation was -0.14 [-0.40, +0.11] (results/2026-12-26-singles-bot-fixes.md);
+#                           opt in per player with the `~megastay` policy option
 
 
 _MEGA_INDEX: dict[int, dict[str, list[dict]]] = {}
@@ -404,9 +406,9 @@ class BattleView:
     def _stayed_without_mega(self, p: Pokemon) -> bool:
         """Singles: a foe that spent a whole turn on the field without Mega Evolving (while its side still could) is taken
         not to hold its stone, so it is no longer scored as its Mega forme (2026-12-26 fix: Ground moves into an on-field
-        Gyarados believed to become Mega Gyarados). Off with the `~nomegastay` policy option or MEGA_STAY = False."""
-        from ..calc import rules_off
-        if not MEGA_STAY or "megastay" in rules_off() or isinstance(self.battle, DoubleBattle):
+        Gyarados believed to become Mega Gyarados). Opt-in: MEGA_STAY or the `~megastay` policy option."""
+        from ..calc import rules_off, rules_on
+        if not (MEGA_STAY or "megastay" in rules_on()) or "megastay" in rules_off() or isinstance(self.battle, DoubleBattle):
             return False
         counter = getattr(self.battle, "_tf_hits", None)
         return bool(counter is not None and getattr(p, "active", False) and counter.had_full_turn(self.battle, p))
