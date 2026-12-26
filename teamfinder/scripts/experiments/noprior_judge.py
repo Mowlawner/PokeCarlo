@@ -26,7 +26,7 @@ from teamfinder.teams import TeamFile, parse_team                               
 from md_opponents import heldout_all                                            # noqa: E402
 
 DIR = Path(os.environ.get("NOPRIOR_JUDGE_DIR", "data/runs/noprior/judge"))   # separate dir = separate cache (bot changes)
-PILOT = "search-d1-allystay"
+PILOT = os.environ.get("NOPRIOR_JUDGE_PILOT", "search-d1-allystay")   # both sides
 RANDOM = "search-d1-allystay+lab100b0"       # uniform random bring of 3 and lead; opponents keep PILOT
 M_FINALISTS = 12                             # Bonferroni divisor fixed by the protocol
 T975 = {33: 2.035, 183: 1.973}
