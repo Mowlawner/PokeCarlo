@@ -177,6 +177,11 @@ POLICIES = {
     "greedy-labopp": _lab_variant("GreedyLabOpp", ("opp",), base="greedy"),
     "search-d1-allystay-labopp": _lab_variant("SearchAllyLabOpp", ("opp",), depth=1, ally_cost=True, ally_stay=True),
     "search-d1-allystay-labours": _lab_variant("SearchAllyLabOurs", ("ours",), depth=1, ally_cost=True, ally_stay=True),
+    # the search pilot replaying the Reg M-D lab's lineups (benchmarks/lab_lineups_md.json; diagnostics only, 2026-12-26)
+    "greedy-mt-labmd-ours": _lab_variant("GreedyMtLabMdOurs", ("ours",), base="greedy", table="md", ally_cost=True,
+                                         ally_stay=True, mega_timing="timed"),
+    "greedy-mt-labmd-opp": _lab_variant("GreedyMtLabMdOpp", ("opp",), base="greedy", table="md", ally_cost=True,
+                                        ally_stay=True, mega_timing="timed"),
     "search-d1-mode": _search_variant(depth=1, belief="mode"),
     "search-pos": _search_variant(depth=1, leaf="position"),
     "search-minimax": _search_variant(mode="minimax"),

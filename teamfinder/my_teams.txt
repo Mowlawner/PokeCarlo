@@ -6135,3 +6135,65 @@ Adamant Nature
 - U-turn
 - Leech Life
 - Liquidation
+
+=== [gen9championsvgc2026regmd] User/Clean Break ===
+
+Cat Burglar (Sneasler) @ Psychic Seed
+Ability: Unburden
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Throat Chop
+- Protect
+
+Inside Man (Indeedee) @ Choice Scarf
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpA
+Timid Nature
+- Expanding Force
+- Hyper Voice
+- Shadow Ball
+- Dazzling Gleam
+
+Fall Guy (Clefable) @ Leftovers
+Ability: Unaware
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Follow Me
+- Moonblast
+- Life Dew
+- Protect
+
+Deadbolt (Grapploct) @ Sitrus Berry
+Ability: Technician
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Octolock
+- Topsy-Turvy
+- Protect
+- Storm Throw
+
+Blowtorch (Heatran) @ Heatranite
+Ability: Flash Fire
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Heat Wave
+- Earth Power
+- Flash Cannon
+- Protect
+
+Money Wash (Rotom-Wash) @ Rindo Berry
+Ability: Levitate
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Electroweb

@@ -18,6 +18,7 @@ from ..dex import to_id
 from .greedy import PreviewInfo
 
 TABLE = Path(__file__).resolve().parents[2] / "benchmarks" / "lab_lineups.json"
+TABLE_MD = TABLE.with_name("lab_lineups_md.json")      # the Reg M-D lab reports (2026-12-26, scripts/labmd/lineups.py)
 
 
 def _base(name: str) -> str:
@@ -61,6 +62,7 @@ def load_table(path: str = str(TABLE)) -> list[dict]:
 class LabLineupMixin:
     """Mix in before a GreedyPolicy subclass: `class X(LabLineupMixin, SearchPolicy)`."""
     lab_roles: tuple[str, ...] = ("opp", "ours")      # which sides of the table this policy replays
+    lab_table: str = str(TABLE)
 
     def _preview_choice(self, battle, bring):
         base = super()._preview_choice(battle, bring)
@@ -72,7 +74,7 @@ class LabLineupMixin:
                 own.append(p.species)
                 pos.append(i)
         foe = list(dict.fromkeys(p.species for p in battle.teampreview_opponent_team))
-        for e in load_table():
+        for e in load_table(self.lab_table):
             if e["role"] not in self.lab_roles or _match(e["own"], own) is None or _match(e["foe"], foe) is None:
                 continue
             sol = e["solutions"][self.rng.randrange(len(e["solutions"]))]
@@ -91,13 +93,14 @@ class LabLineupMixin:
         return base
 
 
-def _make(cls_name, roles, base="search", **kw):
-    """`base="greedy"` replays the lineups on the plain greedy bot (to isolate lineups from pilot strength)."""
+def _make(cls_name, roles, base="search", table=None, **kw):
+    """`base="greedy"` replays the lineups on the plain greedy bot (to isolate lineups from pilot strength); `table` picks
+    another lineup table (default benchmarks/lab_lineups.json)."""
     if base == "greedy":
         from .greedy import GreedyPolicy as Base
     else:
         from .search import SearchPolicy as Base
-    cls = type(cls_name, (LabLineupMixin, Base), {"lab_roles": roles})
+    cls = type(cls_name, (LabLineupMixin, Base), {"lab_roles": roles, "lab_table": str(TABLE_MD if table == "md" else table or TABLE)})
 
     def make(ctx, seed=None):
         return cls(ctx.dex, ctx.prior, seed=seed, **kw)
