@@ -1,0 +1,97 @@
+
+### cryogonal vs Camerupt Trick Room: sim 83.5% (200 games, blend) | real 13-87
+  our team: per Pokemon  brought sim/real   KOs per 100 sim/real
+     Milotic               84 / 100      168 /  79
+     Baxcalibur            60 / 100       31 /  24
+     Annihilape            83 /  67      106 /   2
+     Slowbro-Galar         25 /  66       16 /  36
+     Cryogonal             23 /  34        9 /  23
+     Ceruledge             55 /  33       18 /  12
+     moves (uses per 100 battles) sim / real:
+       Protect 180/310; Muddy Water 70/278; Close Combat 242/38; Scald 146/92; Ice Beam 47/115; Bitter Blade 71/61; Phantom Force 51/74; Drain Punch 14/103; High Horsepower 49/52; Rapid Spin 10/87; Icicle Spear 48/47; Hydro Pump 28/66; Glaive Rush 24/60; Ice Shard 8/14; Swords Dance 13/7; Recover 7/12
+  opponent: per Pokemon  brought sim/real   KOs per 100 sim/real
+     Primarina              7 / 100       12 / 279
+     Rillaboom              2 / 100        2 /  33
+     Camerupt              98 /  67       42 /   8
+     Incineroar           100 /  66       40 /  30
+     Farigiraf             94 /  34       30 /  13
+     Raichu               100 /  33        6 /  17
+     moves (uses per 100 battles) sim / real:
+       Moonblast 15/401; Protect 214/161; Hyper Voice 14/339; Fake Out 245/67; Psychic Noise 156/90; Wood Hammer 4/113; Throat Chop 36/48; Zap Cannon 36/30; Earth Power 57/6; Calm Mind 0/59; Trick Room 49/9; Flare Blitz 34/23; Heat Wave 32/10; Grassy Glide 0/18; Focus Blast 12/6; Helping Hand 12/0
+
+### cryogonal vs Grimmsnarl Dual Weather: sim 86.5% (200 games, blend) | real 16-84
+  our team: per Pokemon  brought sim/real   KOs per 100 sim/real
+     Milotic               85 / 100      199 /  63
+     Baxcalibur            58 / 100       30 /  54
+     Annihilape            84 /  67        4 /   3
+     Cryogonal             24 /  67       10 /   6
+     Slowbro-Galar         28 /  33       12 /   9
+     Ceruledge             88 /  33      104 /   3
+     moves (uses per 100 battles) sim / real:
+       Protect 156/417; Muddy Water 208/273; Phantom Force 351/0; Scald 176/157; Bitter Blade 234/43; Glaive Rush 35/142; High Horsepower 52/109; Close Combat 12/103; Ice Beam 63/51; Rapid Spin 16/68; Icicle Spear 43/35; Hydro Pump 40/32; Shadow Sneak 36/23; Ice Shard 30/19; Recover 12/27; Drain Punch 23/15
+  opponent: per Pokemon  brought sim/real   KOs per 100 sim/real
+     Golisopod            100 / 100       48 / 164
+     Archaludon             0 / 100        0 / 130
+     Grimmsnarl            98 /  67       16 /  16
+     Politoed             100 /  67       48 /  29
+     Charizard             98 /  66       12 /  30
+     moves (uses per 100 battles) sim / real:
+       Protect 371/243; Weather Ball 368/65; Electro Shot 0/293; Leech Life 72/191; Iron Head 90/162; Spirit Break 184/33; Hurricane 171/26; Ice Beam 90/79; Heat Wave 53/95; Dragon Pulse 0/139; Reflect 88/35; Sucker Punch 26/87; Light Screen 50/44; Parting Shot 64/0; Flash Cannon 0/43; Haze 8/5
+
+### cryogonal vs Regidrago Sun Offense: sim 74.0% (200 games, blend) | real 20-80
+  our team: per Pokemon  brought sim/real   KOs per 100 sim/real
+     Milotic               74 / 100      151 /  63
+     Baxcalibur            74 / 100       28 /  41
+     Ceruledge             85 /  67      108 /  31
+     Cryogonal             32 /  66        7 /  15
+     Slowbro-Galar         27 /  34       20 /  16
+     Annihilape            79 /  33        7 /   1
+     moves (uses per 100 battles) sim / real:
+       Protect 152/329; Bitter Blade 272/96; Muddy Water 166/118; Phantom Force 221/26; Ice Beam 104/131; Scald 60/26; Ice Shard 33/47; Icicle Spear 36/43; Glaive Rush 14/58; Shadow Sneak 46/24; High Horsepower 40/19; Hydro Pump 40/19; Close Combat 14/26; Drain Punch 18/9; Rapid Spin 4/16; Swords Dance 6/10
+  opponent: per Pokemon  brought sim/real   KOs per 100 sim/real
+     Indeedee-Female       96 / 100       36 /  51
+     Metagross            100 /  67       84 /  62
+     Whimsicott            80 /  67       24 /  14
+     Charizard             90 /  66       23 / 127
+     Regidrago             16 /  66       34 /  52
+     Sneasler               0 /  34        0 /  33
+     moves (uses per 100 battles) sim / real:
+       Protect 240/194; Psychic 205/162; Follow Me 214/61; Heat Wave 84/181; Psychic Fangs 142/110; Moonblast 148/73; Dragon Energy 42/123; Solar Beam 72/37; Tailwind 59/50; Draco Meteor 12/88; Iron Head 68/19; Helping Hand 68/5; Stomping Tantrum 34/28; Close Combat 0/49; Rock Tomb 0/23; Weather Ball 14/7
+
+### cryogonal vs Dondozo Psychic Terrain: sim 59.0% (200 games, blend) | real 2-98
+  our team: per Pokemon  brought sim/real   KOs per 100 sim/real
+     Milotic               84 / 100      182 /  30
+     Slowbro-Galar         26 / 100       12 /  18
+     Baxcalibur            90 /  67       47 /  35
+     Annihilape            85 /  67       10 /   3
+     Cryogonal             28 /  66        8 /   5
+     moves (uses per 100 battles) sim / real:
+       Protect 244/334; Muddy Water 245/212; Scald 240/71; Phantom Force 236/38; Ice Beam 106/103; Glaive Rush 54/90; High Horsepower 132/0; Drain Punch 18/90; Rapid Spin 9/97; Bitter Blade 88/0; Hydro Pump 43/31; Close Combat 12/59; Icicle Spear 33/26; Thunder Punch 6/25; Shadow Sneak 25/0; Recover 8/11
+  opponent: per Pokemon  brought sim/real   KOs per 100 sim/real
+     Dondozo               67 / 100       79 / 192
+     Indeedee-Female      100 / 100       22 /  16
+     Primarina             29 /  67       42 / 128
+     Tatsugiri              4 /  67        6 /  30
+     Beedrill             100 /  66       37 /  30
+     moves (uses per 100 battles) sim / real:
+       Protect 326/83; Wave Crash 231/109; Earthquake 90/210; Dazzling Gleam 54/194; Order Up 152/82; Psychic 93/125; Follow Me 149/17; Hyper Voice 38/108; Poison Jab 83/39; Energy Ball 34/56; Expanding Force 74/0; U-turn 54/13; Helping Hand 38/13; Draco Meteor 5/40; Trick Room 40/0; Drill Run 26/14
+
+### cryogonal vs Froslass Aurora Veil: sim 59.0% (200 games, blend) | real 24-76
+  our team: per Pokemon  brought sim/real   KOs per 100 sim/real
+     Milotic               80 / 100      118 /  92
+     Annihilape            88 / 100        3 /  35
+     Ceruledge             70 /  51       45 /  25
+     Cryogonal             32 /  51       28 /  13
+     Baxcalibur            75 /  49       88 /  31
+     Slowbro-Galar         31 /  49       15 /  22
+     moves (uses per 100 battles) sim / real:
+       Protect 242/308; Phantom Force 314/168; Muddy Water 46/258; Scald 68/96; Ice Beam 98/65; High Horsepower 103/32; Bitter Blade 46/71; Icicle Spear 68/39; Rapid Spin 12/91; Ice Shard 64/31; Shadow Sneak 46/34; Thunder Punch 4/53; Drain Punch 8/47; Close Combat 2/51; Recover 22/24; Hydro Pump 10/30
+  opponent: per Pokemon  brought sim/real   KOs per 100 sim/real
+     Primarina             98 / 100      142 / 220
+     Sneasler               2 / 100        0 /  37
+     Garchomp             100 /  67       20 /  30
+     Regieleki             95 /  66       58 /  31
+     Heatran                2 /  34        2 /  13
+     Froslass             100 /  33       14 /  23
+     moves (uses per 100 battles) sim / real:
+       Moonblast 359/333; Protect 384/264; Hyper Voice 164/245; Thunderbolt 168/44; Close Combat 0/182; Shadow Ball 68/48; Earthquake 77/30; Aqua Jet 37/57; Blizzard 38/46; Electroweb 32/51; Aurora Veil 62/20; Dragon Claw 20/54; Volt Switch 34/15; Rock Slide 23/24; Acrobatics 2/31; Heat Wave 2/24

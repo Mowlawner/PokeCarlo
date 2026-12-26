@@ -181,3 +181,11 @@ The user cares about statistical honesty more than headline numbers:
     generators are freed (`end_battle`). No fixed-seed result changed.
   - `--tech-rate` needs paired full searches.
   - The repo auto-deletes head branches on merge. Re-push them if they must be kept.
+- 2026-12-26 (`teamfinder/results/2026-12-26-lab-md-gap.md`, branch `feature/lab-md-gap`): the sim misranks the three
+  teams run in the new Reg M-D lab. It puts Cryogonal first; the lab puts it last at 26.2%.
+  - Over the 36 cells, blend vs real gives MAE 27.9 and Pearson +0.15.
+  - Forcing both sides to the lab's real lineups gives MAE 18.1 and Pearson +0.45.
+  - Our bring scorer predicts the lab's lineups barely better than random. Two blind spots: opposing weather setters add
+    up in the synergy term, and the Commander pair has no value.
+  - The rest of the miss is piloting.
+  - Lab copy `benchmarks/battle_lab_md.json` is for evaluation only. The lineup table is `benchmarks/lab_lineups_md.json`.

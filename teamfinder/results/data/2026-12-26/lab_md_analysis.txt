@@ -1,0 +1,42 @@
+== 2. Reproduce: team win rates (lab copy, 12 x 200 per arm; blend = (own + labbring)/2)
+team                       real    own  labbr  blend forced  fboth
+Dec 11        41.3 [38.6,44.1]   66.0   56.2   61.1   45.5   51.6
+Clean Break   34.8 [32.2,37.6]   46.3   42.3   44.3   42.1   34.1
+Cryogonal     26.2 [23.8,28.7]   79.7   47.2   63.4   59.0   47.4
+real order ['dec11', 'cleanbreak', 'cryogonal'] | sim order ['cryogonal', 'dec11', 'cleanbreak'] | order OK: False
+  gap Dec 11 - Clean Break: real +6.5, sim +16.8 [+4.1, +29.4], within 10: False
+  gap Clean Break - Cryogonal: real +8.7, sim -19.1 [-30.1, -8.1], within 10: False
+  gap Dec 11 - Cryogonal: real +15.2, sim -2.3 [-11.0, +6.3], within 10: False
+MAIN TEST: FAIL
+
+36 cells (blend vs real): MAE 27.9, bias +22.2, Pearson +0.15, Spearman +0.09
+   own        MAE 37.0, bias +29.9, Pearson -0.01, Spearman -0.00
+   labbring   MAE 19.9, bias +14.4, Pearson +0.36, Spearman +0.26
+   forced     MAE 23.7, bias +14.8, Pearson +0.17, Spearman +0.10
+   forcedboth MAE 18.1, bias +10.2, Pearson +0.45, Spearman +0.41
+
+per cell (blend - real), worst first:
+   Cryogonal    Camerupt Trick Room          sim  83.5 real  13.0   +70.5
+   Cryogonal    Grimmsnarl Dual Weather      sim  81.0 real  16.0   +65.0
+   Cryogonal    Regidrago Sun Offense        sim  74.0 real  20.0   +54.0
+   Cryogonal    Dondozo Psychic Terrain      sim  54.8 real   2.0   +52.8
+   Dec 11       Regidrago Sun Offense        sim  76.0 real  24.0   +52.0
+   Dec 11       Sylveon Tailwind             sim  62.5 real  17.0   +45.5
+   Clean Break  Swampert Rain Tailroom       sim  57.2 real  17.0   +40.2
+   Cryogonal    Sylveon Tailwind             sim  56.5 real  17.0   +39.5
+   Clean Break  Cobalion Snow Setup          sim  66.8 real  29.0   +37.8
+   Dec 11       Dondozo Psychic Terrain      sim  55.0 real  18.0   +37.0
+   Dec 11       Swampert Rain Tailroom       sim  67.0 real  31.0   +36.0
+   Dec 11       Tyranitar Sand Rush          sim  54.5 real  19.0   +35.5
+
+== 3. Split the miss (points; 95% CI)
+Cryogonal: held-out blend 70.4 [67.0, 73.8] -> real 26.2: miss +44.3
+   tougher opponents (held-out - lab copy)            +7.0 [-0.9, +14.9]
+   bring choice, ours (blend - forced)                +4.5 [-2.3, +11.2]
+   bring choice, opponents' (forced - forced both)   +11.6 [-1.8, +25.0]
+   what's left (forced both - real)                  +21.2 [+10.4, +32.1]
+Dec 11: held-out blend 69.6 [66.2, 73.0] -> real 41.3: miss +28.2
+   tougher opponents (held-out - lab copy)            +8.5 [-1.0, +18.0]
+   bring choice, ours (blend - forced)               +15.6 [+6.3, +24.9]
+   bring choice, opponents' (forced - forced both)    -6.1 [-22.5, +10.3]
+   what's left (forced both - real)                  +10.2 [-2.1, +22.6]

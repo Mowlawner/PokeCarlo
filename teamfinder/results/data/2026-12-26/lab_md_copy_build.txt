@@ -1,0 +1,108 @@
+
+## 1. Regidrago Sun Offense (LpZ (placed #1)) - same-roster team (1 candidates; best move match); validator: ok
+   report moves missing from the copy: []
+   Charizard          @ Charizardite Y   Blaze            matched  gen9championsvgc2026regmd/8bda513470aa  [Heat Wave, Protect, Solar Beam, Weather Ball]
+   Metagross          @ Metagrossite     Clear Body       matched  gen9championsvgc2026regmd/8bda513470aa  [Iron Head, Protect, Psychic Fangs, Stomping Tantrum]
+   Regidrago          @ Life Orb         Dragon's Maw     matched  gen9championsvgc2026regmd/8bda513470aa  [Draco Meteor, Dragon Energy, Earth Power, Protect]
+   Sneasler           @ Psychic Seed     Unburden         matched  gen9championsvgc2026regmd/8bda513470aa  [Close Combat, Dire Claw, Protect, Rock Tomb]
+   Indeedee-F         @ Rocky Helmet     Psychic Surge    matched  gen9championsvgc2026regmd/8bda513470aa  [Follow Me, Helping Hand, Protect, Psychic]
+   Whimsicott         @ Focus Sash       Prankster        matched  gen9championsvgc2026regmd/8bda513470aa  [Encore, Moonblast, Protect, Tailwind]
+
+## 2. Gardevoir Psychic Terrain (AdityaKS (placed #1)) - per-member sets (no same-roster team); validator: ok
+   report moves missing from the copy: []
+   Regidrago          @ Life Orb         Dragon's Maw     guessed  gen9championsvgc2026regmd/dacbc85a664a  [Draco Meteor, Dragon Energy, Earth Power, Protect]
+   Indeedee-F         @ Rocky Helmet     Psychic Surge    guessed  gen9championsvgc2026regmc/2f63f86bfd37  [Follow Me, Helping Hand, Protect, Psychic]
+   Gardevoir          @ Gardevoirite     Trace            guessed  gen9championsvgc2026regmd/e65c36d90fa4  [Expanding Force, Hyper Voice, Protect, Calm Mind*]
+   Talonflame         @ Sharp Beak       Gale Wings       guessed  gen9championsvgc2026regmd/dacbc85a664a  [Dual Wingbeat, Flare Blitz, Protect, Tailwind]
+   Terrakion          @ Choice Band      Justified        guessed  gen9championsvgc2026regmd/fc7be8cae712  [Close Combat, High Horsepower, Poison Jab*, Rock Slide]
+   Gengar             @ Gengarite        Cursed Body      guessed  gen9championsvgc2026regmc/fe900e28aaef  [Focus Blast, Protect, Shadow Ball, Sludge Bomb]
+
+## 3. Camerupt Trick Room (Hyera (placed #3)) - same-roster team (2 candidates; best move match); validator: ok
+   report moves missing from the copy: []
+   Raichu             @ Raichunite Y     Lightning Rod    matched  gen9championsvgc2026regmd/5b86285dc328  [Fake Out, Focus Blast, Protect, Zap Cannon]
+   Rillaboom          @ Assault Vest     Grassy Surge     matched  gen9championsvgc2026regmd/5b86285dc328  [Fake Out, Grassy Glide, U-turn*, Wood Hammer]
+   Farigiraf          @ Sitrus Berry     Armor Tail       matched  gen9championsvgc2026regmd/5b86285dc328  [Helping Hand, Protect, Psychic Noise*, Trick Room]
+   Incineroar         @ Mirror Herb      Intimidate       matched  gen9championsvgc2026regmd/5b86285dc328  [Throat Chop*, Fake Out, Flare Blitz, Parting Shot*]
+   Primarina          @ Leftovers        Liquid Voice     matched  gen9championsvgc2026regmd/5b86285dc328  [Calm Mind, Hyper Voice, Moonblast, Protect]
+   Camerupt           @ Cameruptite      Solid Rock       matched  gen9championsvgc2026regmd/5b86285dc328  [Ancient Power, Earth Power, Heat Wave, Protect]
+
+## 4. Tyranitar Sand Rush (AKImain (placed #1)) - same-roster team (12 candidates; best move match); validator: ok
+   report moves missing from the copy: []
+   Tyranitar          @ Tyranitarite     Sand Stream      matched  gen9championsvgc2026regmc/ca2377830f66  [Dragon Dance, Knock Off, Protect, Rock Slide]
+   Excadrill          @ Focus Sash       Sand Rush        matched  gen9championsvgc2026regmc/ca2377830f66  [High Horsepower, Iron Head, Protect, Rock Slide]
+   Gholdengo          @ Life Orb         Good as Gold     matched  gen9championsvgc2026regmc/ca2377830f66  [Make It Rain, Nasty Plot, Protect, Shadow Ball]
+   Milotic            @ Sitrus Berry     Competitive      matched  gen9championsvgc2026regmc/ca2377830f66  [Ice Beam, Icy Wind, Protect, Scald]
+   Sinistcha          @ Rocky Helmet     Hospitality      matched  gen9championsvgc2026regmc/ca2377830f66  [Matcha Gotcha, Protect, Rage Powder, Strength Sap]
+   Staraptor          @ Staraptite       Intimidate       matched  gen9championsvgc2026regmc/ca2377830f66  [Brave Bird, Close Combat, Protect, Tailwind]
+
+## 5. Sylveon Tailwind (tryyourbest 1 (placed #1)) - same-roster team (1 candidates; best move match); validator: ok
+   report moves missing from the copy: []
+   Rillaboom          @ Assault Vest     Grassy Surge     matched  gen9championsvgc2026regmd/c3f2d33fa67a  [Fake Out, Grassy Glide, High Horsepower, Wood Hammer]
+   Heatran            @ Shuca Berry      Flash Fire       matched  gen9championsvgc2026regmd/c3f2d33fa67a  [Earth Power, Heat Wave, Protect, Flash Cannon*]
+   Raichu             @ Raichunite Y     Lightning Rod    matched  gen9championsvgc2026regmd/c3f2d33fa67a  [Fake Out, Focus Blast, Protect, Zap Cannon]
+   Staraptor          @ Staraptite       Intimidate       matched  gen9championsvgc2026regmd/c3f2d33fa67a  [Brave Bird, Close Combat, Protect, Tailwind]
+   Sylveon            @ Fairy Feather    Pixilate         matched  gen9championsvgc2026regmd/c3f2d33fa67a  [Detect, Hyper Beam, Hyper Voice, Quick Attack]
+   Basculegion        @ Focus Sash       Adaptability     matched  gen9championsvgc2026regmd/c3f2d33fa67a  [Aqua Jet, Last Respects, Liquidation, Protect]
+
+## 6. Salamence Priority Balance (Fizzy14 (placed #4)) - same-roster team (3 candidates; best move match); validator: ok
+   report moves missing from the copy: []
+   Heatran            @ Leftovers        Flash Fire       matched  gen9championsvgc2026regmd/a42e1a73cd08  [Earth Power, Flash Cannon, Heat Wave, Protect]
+   Sneasler           @ Focus Sash       Poison Touch     matched  gen9championsvgc2026regmd/a42e1a73cd08  [Close Combat, Fake Out, Poison Jab, Protect]
+   Rillaboom          @ Assault Vest     Grassy Surge     matched  gen9championsvgc2026regmd/a42e1a73cd08  [Fake Out, Grassy Glide, High Horsepower, Wood Hammer]
+   Basculegion        @ Sitrus Berry     Adaptability     matched  gen9championsvgc2026regmd/a42e1a73cd08  [Aqua Jet, Last Respects, Protect, Wave Crash]
+   Salamence          @ Salamencite      Intimidate       matched  gen9championsvgc2026regmd/a42e1a73cd08  [Draco Meteor, Hyper Voice, Protect, Tailwind]
+   Kingambit          @ Chople Berry     Defiant          matched  gen9championsvgc2026regmd/a42e1a73cd08  [Kowtow Cleave, Low Kick, Protect, Sucker Punch]
+
+## 7. Regieleki Rain (Suruga (placed #7)) - per-member sets (no same-roster team); validator: ok
+   report moves missing from the copy: []
+   Regieleki          @ Life Orb         Transistor       guessed  gen9championsvgc2026regmd/0349ad8ea5f9  [Electroweb, Protect, Rising Voltage*, Volt Switch]
+   Basculegion        @ Choice Scarf     Adaptability     guessed  gen9championsvgc2026regmc/5eba1d32d6df  [Aqua Jet, Flip Turn, Last Respects, Wave Crash]
+   Golisopod          @ Golisopite       Emergency Exit   guessed  gen9championsvgc2026regmc/4af2c7502081  [Drill Run, Iron Head, Leech Life, Protect]
+   Archaludon         @ Assault Vest     Stamina          guessed  gen9championsvgc2026regmd/3c09a0ce43e5  [Dragon Pulse, Electro Shot, Flash Cannon, Snarl]
+   Pelipper           @ Sitrus Berry     Drizzle          guessed  gen9championsvgc2026regmc/5eba1d32d6df  [Hurricane, Tailwind, Weather Ball, Wide Guard]
+   Sneasler           @ White Herb       Unburden         guessed  gen9championsvgc2026regmc/bdb7f7f23679  [Close Combat, Fake Out, Gunk Shot, Rain Dance]
+
+## 8. Froslass Aurora Veil (Laxus\_777 (placed #7)) - per-member sets (no same-roster team); validator: ok
+   report moves missing from the copy: []
+   Sneasler           @ Grassy Seed      Unburden         guessed  gen9championsvgc2026regmd/2c40d71470c0  [Acrobatics, Close Combat, Dire Claw, Protect]
+   Froslass           @ Froslassite      Cursed Body      guessed  gen9championsvgc2026regmd/1af7cea54b31  [Aurora Veil, Blizzard, Protect, Shadow Ball]
+   Heatran            @ Shuca Berry      Flash Fire       guessed  gen9championsvgc2026regmd/1af7cea54b31  [Earth Power, Flash Cannon, Heat Wave, Protect]
+   Regieleki          @ Focus Sash       Transistor       guessed  gen9championsvgc2026regmd/1af7cea54b31  [Electroweb, Protect, Thunderbolt, Volt Switch]
+   Garchomp           @ Life Orb         Rough Skin       guessed  gen9championsvgc2026regmd/3d61e7b2abdd  [Dragon Claw, Earthquake, Protect, Rock Slide]
+   Primarina          @ Mystic Water     Liquid Voice     guessed  gen9championsvgc2026regmd/92c846d1c9f6  [Aqua Jet, Hyper Voice, Moonblast, Protect]
+
+## 9. Cobalion Snow Setup (Cima93 (placed #4)) - per-member sets (no same-roster team); validator: ok
+   report moves missing from the copy: []
+   Volcarona          @ Grassy Seed      Flame Body       guessed  gen9championsvgc2026regmc/025a571e523f  [Fiery Dance, Protect, Quiver Dance, Struggle Bug]
+   Cobalion           @ Psychic Seed     Justified        guessed  gen9championsvgc2026regmd/87dfba942421  [Body Press, Iron Defense, Iron Head, Protect]
+   Rillaboom          @ Miracle Seed     Grassy Surge     guessed  gen9championsvgc2026regmc/3fd8a9114f25  [Fake Out, Grassy Glide, U-turn, Wood Hammer]
+   Raichu             @ Raichunite Y     Lightning Rod    guessed  gen9championsvgc2026regmd/bc60991ab28a  [Fake Out, Focus Blast, Protect, Zap Cannon]
+   Incineroar         @ Charcoal         Intimidate       guessed  gen9championsvgc2026regma/40156ea12e95  [Fake Out, Flare Blitz, Protect, Throat Chop]
+   Ninetales-Alola    @ Never-Melt Ice   Snow Warning     guessed  gen9championsvgc2026regmd/1a76e23d3686  [Aurora Veil, Blizzard, Freeze-Dry, Protect]
+
+## 10. Swampert Rain Tailroom (RelentlessRogue (placed #5)) - same-roster team (2 candidates; best move match); validator: ok
+   report moves missing from the copy: []
+   Swampert           @ Swampertite      Torrent          matched  gen9championsvgc2026regmc/95f62b5a8d48  [Earthquake, Ice Punch, Protect, Wave Crash]
+   Pelipper           @ Sitrus Berry     Drizzle          matched  gen9championsvgc2026regmc/95f62b5a8d48  [Hurricane, Tailwind, Weather Ball, Wide Guard]
+   Archaludon         @ Assault Vest     Stamina          guessed  gen9championsvgc2026regmd/3c09a0ce43e5  [Dragon Pulse, Electro Shot, Flash Cannon, Snarl]
+   Sinistcha          @ Kasib Berry      Hospitality      matched  gen9championsvgc2026regmc/95f62b5a8d48  [Matcha Gotcha, Protect, Rage Powder, Trick Room]
+   Staraptor          @ Staraptite       Intimidate       matched  gen9championsvgc2026regmc/95f62b5a8d48  [Brave Bird, Close Combat, Protect, Tailwind]
+   Gholdengo          @ Life Orb         Good as Gold     matched  gen9championsvgc2026regmc/95f62b5a8d48  [Make It Rain, Power Gem, Protect, Shadow Ball]
+
+## 11. Dondozo Psychic Terrain (tenki (placed #2)) - per-member sets (no same-roster team); validator: ok
+   report moves missing from the copy: []
+   Armarouge          @ Life Orb         Flash Fire       guessed  gen9championsvgc2026regmd/7deb8a411339  [Expanding Force, Heat Wave, Protect, Trick Room]
+   Primarina          @ Assault Vest     Liquid Voice     guessed  gen9championsvgc2026regmd/416b9994b396  [Aqua Jet, Dazzling Gleam, Hyper Voice, Energy Ball*]
+   Indeedee-F         @ Rocky Helmet     Psychic Surge    guessed  gen9championsvgc2026regmd/be5b0f17c1b2  [Follow Me, Helping Hand, Psychic, Trick Room]
+   Dondozo            @ Leftovers        Unaware          guessed  gen9championsvgc2026regmd/c803f5261af1  [Earthquake, Order Up, Protect, Wave Crash]
+   Tatsugiri          @ Tatsugirinite    Storm Drain      guessed  gen9championsvgc2026regmd/f47b5a12d346  [Draco Meteor, Dragon Pulse, Muddy Water, Protect]
+   Beedrill           @ Beedrillite      Swarm            guessed  gen9championsvgc2026regmb/6717c0cdb537  [Drill Run, Poison Jab, Protect, U-turn]
+
+## 12. Grimmsnarl Dual Weather (Shiun (placed #6)) - per-member sets (no same-roster team); validator: ok
+   report moves missing from the copy: []
+   Archaludon         @ Leftovers        Stamina          guessed  gen9championsvgc2026regmc/b5ecfa48c303  [Dragon Pulse, Electro Shot, Flash Cannon, Protect]
+   Golisopod          @ Golisopite       Emergency Exit   guessed  gen9championsvgc2026regmc/478aae3d127c  [Iron Head, Leech Life, Protect, Sucker Punch]
+   Grimmsnarl         @ Light Clay       Prankster        guessed  gen9championsvgc2026regmc/17aa1868058d  [Light Screen, Parting Shot*, Reflect, Spirit Break]
+   Politoed           @ Sitrus Berry     Drizzle          guessed  gen9championsvgc2026regmc/a3e19c735d48  [Ice Beam, Haze*, Protect, Weather Ball]
+   Charizard          @ Charizardite Y   Blaze            guessed  gen9championsvgc2026regmc/17aa1868058d  [Heat Wave, Hurricane, Protect, Weather Ball]
+   Garchomp           @ Assault Vest     Rough Skin       guessed  gen9championsvgc2026regmd/e8be6e5f9ebf  [Dragon Claw, Poison Jab, Rock Slide, Stomping Tantrum]

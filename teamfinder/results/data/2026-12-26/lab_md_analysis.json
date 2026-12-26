@@ -1,0 +1,411 @@
+{
+ "teams": {
+  "dec11": {
+   "real": [
+    41.333333333333336,
+    38.579107184134074,
+    44.142872185909276
+   ],
+   "arms": {
+    "own": 66.0,
+    "labbring": 56.166666666666664,
+    "forced": 45.5,
+    "forcedboth": 51.583333333333336
+   },
+   "blend": 61.083333333333336
+  },
+  "cleanbreak": {
+   "real": [
+    34.833333333333336,
+    32.18987561634659,
+    37.57358828122929
+   ],
+   "arms": {
+    "own": 46.333333333333336,
+    "labbring": 42.333333333333336,
+    "forced": 42.125,
+    "forcedboth": 34.083333333333336
+   },
+   "blend": 44.333333333333336
+  },
+  "cryogonal": {
+   "real": [
+    26.166666666666664,
+    23.75858501705359,
+    28.726858250565655
+   ],
+   "arms": {
+    "own": 79.66666666666667,
+    "labbring": 47.166666666666664,
+    "forced": 58.958333333333336,
+    "forcedboth": 47.375
+   },
+   "blend": 63.416666666666664
+  }
+ },
+ "order": {
+  "real": [
+   "dec11",
+   "cleanbreak",
+   "cryogonal"
+  ],
+  "sim": [
+   "cryogonal",
+   "dec11",
+   "cleanbreak"
+  ]
+ },
+ "gaps": [
+  {
+   "pair": "dec11-cleanbreak",
+   "real": 6.5,
+   "sim": 16.75,
+   "sim_ci": [
+    4.058776329758187,
+    29.44122367024181
+   ],
+   "ok": false
+  },
+  {
+   "pair": "cleanbreak-cryogonal",
+   "real": 8.666666666666671,
+   "sim": -19.08333333333333,
+   "sim_ci": [
+    -30.09173713143839,
+    -8.074929535228275
+   ],
+   "ok": false
+  },
+  {
+   "pair": "dec11-cryogonal",
+   "real": 15.166666666666671,
+   "sim": -2.3333333333333286,
+   "sim_ci": [
+    -10.976238347649407,
+    6.309571680982739
+   ],
+   "ok": false
+  }
+ ],
+ "main_test": false,
+ "cells": [
+  {
+   "team": "dec11",
+   "opp": "Regidrago Sun Offense",
+   "sim": 76.0,
+   "real": 24.0,
+   "err": 52.0
+  },
+  {
+   "team": "dec11",
+   "opp": "Gardevoir Psychic Terrain",
+   "sim": 59.25,
+   "real": 51.0,
+   "err": 8.25
+  },
+  {
+   "team": "dec11",
+   "opp": "Camerupt Trick Room",
+   "sim": 78.0,
+   "real": 62.0,
+   "err": 16.0
+  },
+  {
+   "team": "dec11",
+   "opp": "Tyranitar Sand Rush",
+   "sim": 54.5,
+   "real": 19.0,
+   "err": 35.5
+  },
+  {
+   "team": "dec11",
+   "opp": "Sylveon Tailwind",
+   "sim": 62.5,
+   "real": 17.0,
+   "err": 45.5
+  },
+  {
+   "team": "dec11",
+   "opp": "Salamence Priority Balance",
+   "sim": 44.75,
+   "real": 49.0,
+   "err": -4.25
+  },
+  {
+   "team": "dec11",
+   "opp": "Regieleki Rain",
+   "sim": 73.75,
+   "real": 45.0,
+   "err": 28.75
+  },
+  {
+   "team": "dec11",
+   "opp": "Froslass Aurora Veil",
+   "sim": 39.0,
+   "real": 52.0,
+   "err": -13.0
+  },
+  {
+   "team": "dec11",
+   "opp": "Cobalion Snow Setup",
+   "sim": 37.75,
+   "real": 60.0,
+   "err": -22.25
+  },
+  {
+   "team": "dec11",
+   "opp": "Swampert Rain Tailroom",
+   "sim": 67.0,
+   "real": 31.0,
+   "err": 36.0
+  },
+  {
+   "team": "dec11",
+   "opp": "Dondozo Psychic Terrain",
+   "sim": 55.0,
+   "real": 18.0,
+   "err": 37.0
+  },
+  {
+   "team": "dec11",
+   "opp": "Grimmsnarl Dual Weather",
+   "sim": 85.5,
+   "real": 68.0,
+   "err": 17.5
+  },
+  {
+   "team": "cleanbreak",
+   "opp": "Regidrago Sun Offense",
+   "sim": 56.75,
+   "real": 25.0,
+   "err": 31.75
+  },
+  {
+   "team": "cleanbreak",
+   "opp": "Gardevoir Psychic Terrain",
+   "sim": 47.5,
+   "real": 50.0,
+   "err": -2.5
+  },
+  {
+   "team": "cleanbreak",
+   "opp": "Camerupt Trick Room",
+   "sim": 73.5,
+   "real": 79.0,
+   "err": -5.5
+  },
+  {
+   "team": "cleanbreak",
+   "opp": "Tyranitar Sand Rush",
+   "sim": 41.75,
+   "real": 18.0,
+   "err": 23.75
+  },
+  {
+   "team": "cleanbreak",
+   "opp": "Sylveon Tailwind",
+   "sim": 32.75,
+   "real": 31.0,
+   "err": 1.75
+  },
+  {
+   "team": "cleanbreak",
+   "opp": "Salamence Priority Balance",
+   "sim": 10.5,
+   "real": 15.0,
+   "err": -4.5
+  },
+  {
+   "team": "cleanbreak",
+   "opp": "Regieleki Rain",
+   "sim": 24.0,
+   "real": 5.0,
+   "err": 19.0
+  },
+  {
+   "team": "cleanbreak",
+   "opp": "Froslass Aurora Veil",
+   "sim": 28.25,
+   "real": 57.0,
+   "err": -28.75
+  },
+  {
+   "team": "cleanbreak",
+   "opp": "Cobalion Snow Setup",
+   "sim": 66.75,
+   "real": 29.0,
+   "err": 37.75
+  },
+  {
+   "team": "cleanbreak",
+   "opp": "Swampert Rain Tailroom",
+   "sim": 57.25,
+   "real": 17.0,
+   "err": 40.25
+  },
+  {
+   "team": "cleanbreak",
+   "opp": "Dondozo Psychic Terrain",
+   "sim": 18.0,
+   "real": 41.0,
+   "err": -23.0
+  },
+  {
+   "team": "cleanbreak",
+   "opp": "Grimmsnarl Dual Weather",
+   "sim": 75.0,
+   "real": 51.0,
+   "err": 24.0
+  },
+  {
+   "team": "cryogonal",
+   "opp": "Regidrago Sun Offense",
+   "sim": 74.0,
+   "real": 20.0,
+   "err": 54.0
+  },
+  {
+   "team": "cryogonal",
+   "opp": "Gardevoir Psychic Terrain",
+   "sim": 53.5,
+   "real": 25.0,
+   "err": 28.5
+  },
+  {
+   "team": "cryogonal",
+   "opp": "Camerupt Trick Room",
+   "sim": 83.5,
+   "real": 13.0,
+   "err": 70.5
+  },
+  {
+   "team": "cryogonal",
+   "opp": "Tyranitar Sand Rush",
+   "sim": 58.0,
+   "real": 25.0,
+   "err": 33.0
+  },
+  {
+   "team": "cryogonal",
+   "opp": "Sylveon Tailwind",
+   "sim": 56.5,
+   "real": 17.0,
+   "err": 39.5
+  },
+  {
+   "team": "cryogonal",
+   "opp": "Salamence Priority Balance",
+   "sim": 51.0,
+   "real": 30.0,
+   "err": 21.0
+  },
+  {
+   "team": "cryogonal",
+   "opp": "Regieleki Rain",
+   "sim": 73.25,
+   "real": 45.0,
+   "err": 28.25
+  },
+  {
+   "team": "cryogonal",
+   "opp": "Froslass Aurora Veil",
+   "sim": 56.75,
+   "real": 24.0,
+   "err": 32.75
+  },
+  {
+   "team": "cryogonal",
+   "opp": "Cobalion Snow Setup",
+   "sim": 72.25,
+   "real": 53.0,
+   "err": 19.25
+  },
+  {
+   "team": "cryogonal",
+   "opp": "Swampert Rain Tailroom",
+   "sim": 46.5,
+   "real": 44.0,
+   "err": 2.5
+  },
+  {
+   "team": "cryogonal",
+   "opp": "Dondozo Psychic Terrain",
+   "sim": 54.75,
+   "real": 2.0,
+   "err": 52.75
+  },
+  {
+   "team": "cryogonal",
+   "opp": "Grimmsnarl Dual Weather",
+   "sim": 81.0,
+   "real": 16.0,
+   "err": 65.0
+  }
+ ],
+ "cell_metrics": {
+  "mae": 27.930555555555557,
+  "bias": 22.166666666666668,
+  "pearson": 0.1498796258417143,
+  "spearman": 0.09203918760923467
+ },
+ "split": {
+  "cryogonal": {
+   "heldout_blend": 70.41666666666667,
+   "heldout_ci": [
+    66.99147241960173,
+    73.84186091373161
+   ],
+   "real": 26.166666666666664,
+   "miss": 44.25000000000001,
+   "tougher_opponents": [
+    7.000000000000007,
+    -0.8877127353741301,
+    14.887712735374144
+   ],
+   "bring_ours": [
+    4.458333333333333,
+    -2.329604124235975,
+    11.246270790902642
+   ],
+   "bring_opp": [
+    11.583333333333334,
+    -1.8252564053256766,
+    24.991923071992346
+   ],
+   "left": [
+    21.208333333333336,
+    10.351557347740428,
+    32.06510931892625
+   ]
+  },
+  "dec11": {
+   "heldout_blend": 69.58333333333333,
+   "heldout_ci": [
+    66.18964786705968,
+    72.97701879960698
+   ],
+   "real": 41.333333333333336,
+   "miss": 28.249999999999993,
+   "tougher_opponents": [
+    8.499999999999993,
+    -0.9687017143380476,
+    17.96870171433803
+   ],
+   "bring_ours": [
+    15.583333333333334,
+    6.271026445802697,
+    24.89564022086397
+   ],
+   "bring_opp": [
+    -6.083333333333333,
+    -22.480880319691487,
+    10.314213653024822
+   ],
+   "left": [
+    10.25,
+    -2.0868874425863098,
+    22.58688744258631
+   ]
+  }
+ }
+}
