@@ -115,7 +115,8 @@ function dumpDex(formatId) {
  *       weather, terrain, atk_boosts, def_boosts, atk_status, def_status, atk_hp, def_hp
  *       (fractions), spread, crit, def_screens[], helping_hand, fainted_allies}
  * Battles are built in the real format, entry effects are then reset so the requested
- * state is exactly what applies. Returns all 16 rolls, or null if the move can't damage.
+ * state is exactly what applies. Returns all 16 rolls, or null if the move can't damage. With Parental Bond each roll
+ * is the total of both hits (same random factor), as `calc.damage` reports it.
  */
 const FILLER = {
 	species: 'Snorlax', ability: 'Gluttony', item: '', moves: ['Protect'], nature: 'Serious',
@@ -169,6 +170,7 @@ function calc(req) {
 	const rolls = [];
 	let finalType = null;
 	let category = null;
+	let parental = false;
 	for (let r = 0; r < 16; r++) {
 		battle.randomizer = d => tr(tr(d * (100 - r)) / 100);
 		for (const [p, it] of items) {
@@ -200,10 +202,23 @@ function calc(req) {
 		if (!tryHit && tryHit !== 0) break;
 		const d = battle.actions.getDamage(atk, def, move, true);
 		if (d === false || d === null || d === undefined || d < 0) break;
+		// Parental Bond: the total of both hits with the same roll; hit 2 sees the target after hit 1 (HP lowered,
+		// a resist berry eaten, Knock Off's item removed). Disguise and Focus Sash act in onDamage, outside getDamage.
+		const pbAbility = battle.dex.abilities.get('parentalbond');
+		if (atk.hasAbility('parentalbond')) pbAbility.onPrepareHit.call(battle, atk, def, move);
+		if (move.multihitType === 'parentalbond') {
+			parental = true;
+			def.hp = Math.max(1, def.hp - d);
+			if (move.id === 'knockoff' && d > 0) def.takeItem(atk);
+			move.hit = 2;
+			const d2 = battle.actions.getDamage(atk, def, move, true);
+			rolls.push(d + (d2 > 0 ? d2 : 0));
+			continue;
+		}
 		rolls.push(d);
 	}
 	return {
-		rolls: rolls.length ? rolls : null, type: finalType, category,
+		rolls: rolls.length ? rolls : null, type: finalType, category, parental_bond: parental,
 		// items as they were before the first roll (a roll may consume them)
 		attacker: { species: atk.species.name, maxhp: atk.maxhp, stats: atk.storedStats, hp: hps[0],
 			ability: atk.ability, item: items[0][1], types: atk.getTypes() },

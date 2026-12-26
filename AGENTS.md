@@ -160,3 +160,15 @@ The user cares about statistical honesty more than headline numbers:
 - Known bot blind spots worth fixing: contact recoil (Rocky Helmet, Rough Skin) isn't
   modeled, so Population Bomb can self-KO; Overheat is spammed despite SpA drops; a
   second consecutive Protect is sometimes chosen when it's likely to fail.
+- 2026-12-26 (`teamfinder/results/2026-12-26-singles-bot-fixes.md`, branch `feature/singles-bot-fixes`):
+  - The calc models Parental Bond (25% second hit) and Focus Sash / Sturdy in KO chances. Kept after a no-harm A/B test:
+    −0.05 [−0.31, +0.21]. `calc-check --parental-bond` compares two-hit totals.
+  - Dropping a foe's Mega belief after a whole turn without Mega Evolving failed its A/B test (−0.14 [−0.40, +0.11]), so
+    it is opt-in (`~megastay`). The opposing bot's Ground moves into an on-field Gyarados come from that belief.
+  - The search stalls were a memory leak: battle-pool runners kept every finished battle (~170 MB per 1,000 games per
+    worker). Fixed. Timeouts now write `data/runs/hangs.jsonl`, and 1-game jobs time out after 90 s.
+  - Policy `~` options (`~oldcalc`, `~nopb`, `~noendure`, `~megastay`) switch rules per player for A/B tests.
+- 2026-12-26 (`teamfinder/results/2026-12-26-doubles-calc-check.md`): the calc fix is safe in doubles. A/B +0.07
+  [−0.29, +0.43] over 6000 pairs. Sash/Sturdy changes 2.6% of doubles decisions. The real-lab MAE is unchanged
+  (blend 12.05 → 11.98 lab copy, 10.88 → 10.48 pkmn M-C). Memory is flat over 8000 doubles games. `bot_ab.py --doubles`
+  uses a saved 300-team doubles training pool.

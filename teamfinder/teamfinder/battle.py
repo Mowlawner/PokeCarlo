@@ -9,11 +9,14 @@ played without reconnecting.
 from __future__ import annotations
 
 import asyncio
+import collections
 import hashlib
 import json
 import logging
 import os
 import random
+from pathlib import Path
+import time
 from dataclasses import dataclass, field
 from typing import Protocol
 
@@ -23,6 +26,7 @@ from poke_env.concurrency import POKE_LOOP, handle_threaded_coroutines
 from poke_env.player import BattleOrder, Player
 
 from . import names, showdown
+from .calc import calc_rules
 from .dex import Dex, to_id
 from .teams import Team
 
@@ -188,7 +192,36 @@ def _is_float(x: str) -> bool:
         return False
 
 
+CALC_RULE_OPTS = {"nopb": "pb", "noendure": "endure",     # `~` options that switch a rule off for one player
+                  "nomegastay": "megastay"}
+RULE_ON_OPTS = {"megastay": "megastay"}                     # `~` options that switch an opt-in rule on
+BOT_OPTS = {"oldcalc": ("nopb", "noendure")}                # shorthands
+
+
 def make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Policy:
+    """`<policy>~<opt>~...`: per-player options (`~nopb`, `~noendure`, `~oldcalc` = both: the calc rules before
+    2026-12-26; `~megastay` / `~nomegastay`: fix 2 on / off), applied around each of this player's decisions."""
+    base, *opts = name.split("~")
+    if opts:
+        flat = [o2 for o in opts for o2 in BOT_OPTS.get(o, (o,))]
+        bad = [o for o in flat if o not in CALC_RULE_OPTS and o not in RULE_ON_OPTS and o not in BEHAVIOUR_OPTS]
+        if bad:
+            raise KeyError(f"unknown policy option(s) {bad} in {name!r}")
+        policy = _make_policy(base, ctx, seed)
+        policy.calc_off = frozenset(CALC_RULE_OPTS[o] for o in flat if o in CALC_RULE_OPTS)
+        policy.calc_on = frozenset(RULE_ON_OPTS[o] for o in flat if o in RULE_ON_OPTS)
+        for o in flat:
+            if o in BEHAVIOUR_OPTS:
+                BEHAVIOUR_OPTS[o](policy)
+        policy.label = name
+        return policy
+    return _make_policy(name, ctx, seed)
+
+
+BEHAVIOUR_OPTS: dict = {}       # option -> function(policy) that changes its play (filled by bot modules)
+
+
+def _make_policy(name: str, ctx: PolicyContext, seed: int | None = None) -> Policy:
     """`<policy>+lab<pct>` plays the lab-like team preview (bot/labbring.py) in pct% of battles, e.g. `search-d1-allystay+lab50`;
     `+lab<pct>b<beta>` sets β explicitly (`b0` = uniform random bring). Singles ignore `+lab<pct>` without an explicit β."""
     base, _, suffix = name.partition("+lab")
@@ -230,6 +263,14 @@ class _Tracking:
     matter: dict = field(default_factory=dict)      # battle tag -> MatterTracker
     seeded: set[str] = field(default_factory=set)
     announced: set[str] = field(default_factory=set)
+    recent: dict = field(default_factory=dict)      # battle tag -> deque of the last protocol lines (hang reports)
+    seeds: dict = field(default_factory=dict)       # battle tag -> CRN battle seed
+    think: dict = field(default_factory=dict)       # battle tag -> [decisions, total s, max s, turn of the max]
+
+
+RECENT_LINES = 40           # protocol lines kept per battle for hang reports
+SLOW_DECISION = 10.0        # s: a single decision this slow is logged with the battle's state
+HANG_LOG: Path | None = Path(os.environ["TF_HANG_LOG"]) if os.environ.get("TF_HANG_LOG") else None  # hang reports (JSONL); None = data/runs/hangs.jsonl; env TF_HANG_LOG reaches worker processes
 
 
 def install_bare_name_fallback(battle) -> None:
@@ -322,14 +363,41 @@ class PolicyPlayer(Player):
         raise RuntimeError(f"could not rename to {name!r}")
 
     def choose_move(self, battle: AbstractBattle):
-        return self.policy.choose_move(battle)
+        t0 = time.perf_counter()
+        with calc_rules(getattr(self.policy, "calc_off", None), getattr(self.policy, "calc_on", None)):
+            order = self.policy.choose_move(battle)
+        dt = time.perf_counter() - t0
+        st = self.tracking.think.setdefault(battle.battle_tag, [0, 0.0, 0.0, 0])
+        st[0] += 1
+        st[1] += dt
+        if dt > st[2]:
+            st[2], st[3] = dt, battle.turn
+        if dt > SLOW_DECISION:
+            try:
+                path = (HANG_LOG or Path("data/runs/hangs.jsonl")).with_name("slow_decisions.jsonl")
+                with path.open("a") as fh:
+                    fh.write(json.dumps({"time": time.strftime("%Y-%m-%d %H:%M:%S"), "tag": battle.battle_tag,
+                                         "turn": battle.turn, "seconds": round(dt, 2),
+                                         "policy": getattr(self.policy, "label", None),
+                                         "seed": self.tracking.seeds.get(battle.battle_tag),
+                                         "last": list(self.tracking.recent.get(battle.battle_tag, ()))}) + "\n")
+            except OSError:
+                pass
+            log.warning("slow decision: %.1fs in %s turn %d (%s): %s vs %s", dt, battle.battle_tag, battle.turn,
+                        getattr(self.policy, "label", "?"),
+                        [m.species for m in battle.active_pokemon if m] if isinstance(battle.active_pokemon, list)
+                        else getattr(battle.active_pokemon, "species", None),
+                        [m.species for m in battle.opponent_active_pokemon if m] if isinstance(battle.opponent_active_pokemon, list)
+                        else getattr(battle.opponent_active_pokemon, "species", None))
+        return order
 
     def teampreview(self, battle: AbstractBattle):
         # Showdown sends the preview request twice in these formats (the open-team-sheet
         # flow); decide once per battle and resend the same choice.
         tag = battle.battle_tag
         if tag not in self.tracking.preview:
-            cmd = self.policy.teampreview(battle, self.bring)
+            with calc_rules(getattr(self.policy, "calc_off", None), getattr(self.policy, "calc_on", None)):
+                cmd = self.policy.teampreview(battle, self.bring)
             mons = list(battle.team.values())
             slots = [int(ch) for ch in cmd.split()[-1] if ch.isdigit()]
             self.tracking.preview[tag] = cmd
@@ -348,6 +416,7 @@ class PolicyPlayer(Player):
         if crn is not None and tag and tag not in self.tracking.seeded:
             self.tracking.seeded.add(tag)
             seed = crn(tag)
+            self.tracking.seeds[tag] = seed
             if hasattr(self.policy, "begin_battle"):
                 self.policy.begin_battle(tag, seed ^ self.crn_salt)
             if self.crn_reseed:    # one side resets the battle's PRNG before the first decision
@@ -355,6 +424,11 @@ class PolicyPlayer(Player):
                 await self.ps_client.send_message(f"/editbattle reseed sodium,{digest}", tag)
         if self.tracking.log is not None:
             self.tracking.log.setdefault(tag, []).extend(m for m in split_messages[1:] if len(m) > 1)
+        if tag:
+            buf = self.tracking.recent.get(tag)
+            if buf is None:
+                buf = self.tracking.recent[tag] = collections.deque(maxlen=RECENT_LINES)
+            buf.extend("|".join(m)[:300] for m in split_messages[1:] if len(m) > 1 and m[1] != "request")
         counter = getattr(self.battles.get(tag), "_tf_hits", None) if tag else None
         if counter is not None:
             for msg in split_messages[1:]:
@@ -470,6 +544,11 @@ class MatchRunner:
         self.announce = None      # callable(room id, "user [team id]" a, "user [team id]" b): print a battle's room
         self.names: dict[str, dict] = {}     # username -> {"id", "policy", "members"} for every name this runner used
         self.rename_players = True           # readable per-matchup usernames (names.py)
+        # False: drop finished battles (poke-env Battle objects, ~85 KB each per player) and their tracking entries at the
+        # start of each play(). A long-lived runner that keeps them grows ~170 MB per 1,000 games, which is what made the
+        # 2026-12-25 islands swap and time out late in each island (results/2026-12-26-singles-bot-fixes.md). Callers
+        # that read battles or tracking after play() (exploit check, judge lineups, logged runs) keep the default.
+        self.keep_battles = True
 
     async def _name_players(self, team_a: Team, team_b: Team) -> None:
         """Rename both players for this matchup: `<team tag> <policy> <token+serial>` (names.py)."""
@@ -500,6 +579,8 @@ class MatchRunner:
         seed and policy seeds derived from (crn, both teams, k) alone, so the same matchup played by two different
         policies sees the same dice (until the decisions differ). Needs `forcewin` for the default group in
         Showdown's config.js (see the README)."""
+        if not self.keep_battles:
+            self.drop_finished()
         if self.validate:
             self.check_teams(team_a, team_b)   # an illegal team makes Showdown drop the challenge silently
         for player, team in ((self.player_a, team_a), (self.player_b, team_b)):
@@ -529,9 +610,75 @@ class MatchRunner:
         self.player_a.on_room = None if self.announce is None else (lambda tag: self.announce(tag, label_a, label_b))
         before = set(self.player_a.battles)
         coro = self.player_a.battle_against(self.player_b, n_battles=n_games)
-        await asyncio.wait_for(coro, timeout or 60 + 5 * n_games)
+        limit = timeout or 60 + 5 * n_games
+        t0 = time.perf_counter()
+        try:
+            await asyncio.wait_for(coro, limit)
+        except asyncio.TimeoutError:
+            self.report_hang(team_a, team_b, before, limit, time.perf_counter() - t0, crn=crn, first_game=first_game,
+                             crn_shared=crn_shared)
+            raise
         games = [self._result(tag, b, team_a) for tag, b in self.player_a.battles.items() if tag not in before]
+        self._forget(set(self.player_a.battles) - before)
         return MatchResult(team_a, team_b, self.format, games)
+
+    def drop_finished(self) -> int:
+        """Forget every finished battle of both players (Battle objects and per-battle tracking); returns the count."""
+        n = 0
+        for p in (self.player_a, self.player_b):
+            done = [tag for tag, b in p._battles.items() if b.finished]
+            for tag in done:
+                del p._battles[tag]
+                for d in (p.tracking.megas, p.tracking.preview, p.tracking.brought, p.tracking.played, p.tracking.errors,
+                          p.tracking.switched_in, p.tracking.items, p.tracking.matter, p.tracking.recent, p.tracking.seeds,
+                          p.tracking.think):
+                    d.pop(tag, None)
+                p.tracking.seeded.discard(tag)
+                p.tracking.announced.discard(tag)
+                if p.tracking.log is not None:
+                    p.tracking.log.pop(tag, None)
+            n += len(done)
+        return n
+
+    def _forget(self, tags) -> None:
+        for p in (self.player_a, self.player_b):
+            for tag in tags:
+                p.tracking.recent.pop(tag, None)
+                p.tracking.think.pop(tag, None)
+                p.tracking.seeds.pop(tag, None)
+
+    def report_hang(self, team_a: Team, team_b: Team, before: set, limit: float, waited: float, **crn_args) -> dict:
+        """Append what is known about a matchup that timed out to HANG_LOG (JSONL) and log a summary: both teams and
+        policies, CRN arguments and battle seeds, and per unfinished battle its turn, the last protocol lines and
+        the slowest decision of each side. `waited` far above `limit` means the event loop itself was blocked
+        (a decision that never returned control), not a battle waiting on the server."""
+        battles = []
+        for tag, b in self.player_a.battles.items():
+            if tag in before or b.finished:
+                continue
+            battles.append({
+                "tag": tag, "turn": b.turn, "seed": self.player_a.tracking.seeds.get(tag),
+                "last_a": list(self.player_a.tracking.recent.get(tag, ())),
+                "last_b": list(self.player_b.tracking.recent.get(tag, ()))[-5:],
+                "think_a": self.player_a.tracking.think.get(tag), "think_b": self.player_b.tracking.think.get(tag),
+                "waiting_a": bool(b.move_on_next_request) if hasattr(b, "move_on_next_request") else None,
+            })
+        rec = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "format": self.format, "limit_s": limit, "waited_s": round(waited, 1),
+               "policy_a": getattr(self.player_a.policy, "label", None), "policy_b": getattr(self.player_b.policy, "label", None),
+               "user_a": self.player_a.username, "user_b": self.player_b.username,
+               "team_a": team_a.to_showdown(), "team_b": team_b.to_showdown(), "name_a": team_a.name, "name_b": team_b.name,
+               "crn": crn_args, "battles": battles}
+        path = HANG_LOG or Path("data/runs/hangs.jsonl")
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("a") as fh:
+                fh.write(json.dumps(rec) + "\n")
+        except OSError as e:
+            log.warning("could not write hang report: %r", e)
+        log.warning("hung matchup %s vs %s after %.0fs (limit %.0fs): %d unfinished battle(s) %s; report in %s",
+                    team_a.name, team_b.name, waited, limit, len(battles),
+                    [(x["tag"], x["turn"], x["think_a"], x["think_b"]) for x in battles], path)
+        return rec
 
     def _result(self, tag: str, b: AbstractBattle, team_a: Team | None = None) -> GameResult:
         role_a = b.player_role or "p1"

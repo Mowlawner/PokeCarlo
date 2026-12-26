@@ -11,7 +11,7 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass, field, replace
 
-from poke_env.battle import AbstractBattle, Effect, Field, SideCondition, Status, Weather
+from poke_env.battle import AbstractBattle, DoubleBattle, Effect, Field, SideCondition, Status, Weather
 from poke_env.battle.pokemon import Pokemon
 
 from ..calc import SEMI_INVULNERABLE, CalcField, CalcMon, DamageResult, boosted, mon_from_set, total_damage
@@ -31,6 +31,9 @@ SCREENS = {SideCondition.REFLECT: "reflect", SideCondition.LIGHT_SCREEN: "lights
 WEATHER_SPEED = {"swiftswim": ("raindance", "primordialsea"), "chlorophyll": ("sunnyday", "desolateland"),
                  "sandrush": ("sandstorm",), "slushrush": ("snowscape",)}
 AURAS = {"fairyaura", "darkaura", "aurabreak"}
+MEGA_STAY = False         # singles: drop the Mega belief of a foe that stayed a whole turn without Mega Evolving (fix 2).
+#                           Off: its pre-registered validation was -0.14 [-0.40, +0.11] (results/2026-12-26-singles-bot-fixes.md);
+#                           opt in per player with the `~megastay` policy option
 
 
 _MEGA_INDEX: dict[int, dict[str, list[dict]]] = {}
@@ -63,6 +66,8 @@ class HitCounter:
     def __init__(self):
         self.hits: dict[str, int] = {}
         self._src: str | None = None
+        self.turn = 0                       # the latest |turn| number
+        self.entered: dict[str, int] = {}   # ident -> turn number when it came in (switch / drag)
 
     def feed(self, msg: list[str]) -> None:
         if len(msg) < 3:
@@ -72,14 +77,28 @@ class HitCounter:
             self._src = _ident(msg[2])
         elif kind == "turn" or kind == "upkeep":
             self._src = None
+            if kind == "turn" and msg[2].isdigit():
+                self.turn = int(msg[2])
         elif kind in ("switch", "drag", "replace"):
             self.hits.pop(_ident(msg[2]), None)
+            if kind != "replace":           # Illusion ending is not an entry
+                self.entered[_ident(msg[2])] = self.turn
         elif kind == "faint":
             self.hits.pop(_ident(msg[2]), None)
         elif kind == "-damage" and self._src and not any(x.startswith("[from]") for x in msg[4:]):
             tgt = _ident(msg[2])
             if tgt != self._src:
                 self.hits[tgt] = self.hits.get(tgt, 0) + 1
+
+    def had_full_turn(self, battle, p) -> bool:
+        """True if `p` has been on the field through at least one whole turn (it chose an action in it): it came in
+        before turn N started and we are now deciding turn N+1 or later."""
+        for team in (battle.team, battle.opponent_team):
+            for k, v in team.items():
+                if v is p:
+                    t = self.entered.get(_ident(k))
+                    return t is not None and battle.turn >= t + 2
+        return False
 
     def of(self, battle, p) -> int:
         for team in (battle.team, battle.opponent_team):
@@ -368,19 +387,31 @@ class BattleView:
         team_species = self.dex.out_of_battle(forme)
         known_moves = tuple(sorted(to_id(m) for m in p.moves))
         item = p.item if p.item not in (None, "unknown_item", "") else None
+        is_mega = self.dex.get_species(forme)["isMega"]
+        no_mega = bool(getattr(self.battle, "opponent_used_mega_evolve", False)) or (
+            not is_mega and self._stayed_without_mega(p))
         sheet = self.guesser.guess(forme, species=team_species, nature=getattr(p, "_nature", None),
                                    item=item, ability=p.ability if p.ability else None, moves=known_moves,
                                    key=(getattr(self.battle, "battle_tag", None), to_id(team_species)),
-                                   mega_used=bool(getattr(self.battle, "opponent_used_mega_evolve", False)))
-        is_mega = self.dex.get_species(forme)["isMega"]
+                                   mega_used=no_mega)
         calc = self._live(mon_from_set(self.dex, sheet, mega=is_mega), p, False)
         mega_calc = None
-        if not is_mega and not self.battle.opponent_used_mega_evolve and sheet.mega_forme(self.dex):
+        if not is_mega and not no_mega and sheet.mega_forme(self.dex):
             mega_calc = self._live(mon_from_set(self.dex, sheet, mega=True), p, False)
         mv = known_moves or tuple(to_id(m) for m in sheet.moves)
         view = MonView(p, False, slot, sheet, calc, mega_calc, mv, p.current_hp_fraction)
         self._speeds(view, mine=False)
         return view
+
+    def _stayed_without_mega(self, p: Pokemon) -> bool:
+        """Singles: a foe that spent a whole turn on the field without Mega Evolving (while its side still could) is taken
+        not to hold its stone, so it is no longer scored as its Mega forme (2026-12-26 fix: Ground moves into an on-field
+        Gyarados believed to become Mega Gyarados). Opt-in: MEGA_STAY or the `~megastay` policy option."""
+        from ..calc import rules_off, rules_on
+        if not (MEGA_STAY or "megastay" in rules_on()) or "megastay" in rules_off() or isinstance(self.battle, DoubleBattle):
+            return False
+        counter = getattr(self.battle, "_tf_hits", None)
+        return bool(counter is not None and getattr(p, "active", False) and counter.had_full_turn(self.battle, p))
 
     def _fallback_set(self, p: Pokemon) -> PokemonSet:
         return PokemonSet(species=self.dex.out_of_battle(self._forme_of(p)), moves=tuple(p.moves),

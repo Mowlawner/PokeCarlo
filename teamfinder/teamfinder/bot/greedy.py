@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from poke_env.battle import AbstractBattle, DoubleBattle
 from poke_env.player import BattleOrder, DefaultBattleOrder, DoubleBattleOrder, PassBattleOrder, SingleBattleOrder
 
-from ..calc import SEMI_INVULNERABLE, DamageResult, priority_blocked
+from ..calc import SEMI_INVULNERABLE, DamageResult, parental_bond_applies, priority_blocked
 from ..dex import Dex, to_id
 from ..pool import CandidatePool
 from ..teams import PokemonSet, Team
@@ -885,6 +885,8 @@ class GreedyPolicy:
                               hhr.ko_chance(hp) * acc * act * (1 - p_prot))
                 hits = data.get("multihit")
                 n_hits = (sum(hits) / 2 if isinstance(hits, list) else hits) if hits else 1
+                if parental_bond_applies(data, mc.ability, spread_flag):
+                    n_hits = 2          # Parental Bond: two contact hits
                 recoil = rules.contact_recoil(data, mc, foe.as_calc(bool(foe.mega_calc))) * n_hits
                 return exp, pko, hh, p_prot, recoil
 
