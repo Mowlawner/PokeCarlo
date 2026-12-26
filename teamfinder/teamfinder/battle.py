@@ -9,11 +9,14 @@ played without reconnecting.
 from __future__ import annotations
 
 import asyncio
+import collections
 import hashlib
 import json
 import logging
 import os
 import random
+from pathlib import Path
+import time
 from dataclasses import dataclass, field
 from typing import Protocol
 
@@ -257,6 +260,14 @@ class _Tracking:
     matter: dict = field(default_factory=dict)      # battle tag -> MatterTracker
     seeded: set[str] = field(default_factory=set)
     announced: set[str] = field(default_factory=set)
+    recent: dict = field(default_factory=dict)      # battle tag -> deque of the last protocol lines (hang reports)
+    seeds: dict = field(default_factory=dict)       # battle tag -> CRN battle seed
+    think: dict = field(default_factory=dict)       # battle tag -> [decisions, total s, max s, turn of the max]
+
+
+RECENT_LINES = 40           # protocol lines kept per battle for hang reports
+SLOW_DECISION = 10.0        # s: a single decision this slow is logged with the battle's state
+HANG_LOG: Path | None = Path(os.environ["TF_HANG_LOG"]) if os.environ.get("TF_HANG_LOG") else None  # hang reports (JSONL); None = data/runs/hangs.jsonl; env TF_HANG_LOG reaches worker processes
 
 
 def install_bare_name_fallback(battle) -> None:
@@ -349,8 +360,33 @@ class PolicyPlayer(Player):
         raise RuntimeError(f"could not rename to {name!r}")
 
     def choose_move(self, battle: AbstractBattle):
+        t0 = time.perf_counter()
         with calc_rules(getattr(self.policy, "calc_off", None)):
-            return self.policy.choose_move(battle)
+            order = self.policy.choose_move(battle)
+        dt = time.perf_counter() - t0
+        st = self.tracking.think.setdefault(battle.battle_tag, [0, 0.0, 0.0, 0])
+        st[0] += 1
+        st[1] += dt
+        if dt > st[2]:
+            st[2], st[3] = dt, battle.turn
+        if dt > SLOW_DECISION:
+            try:
+                path = (HANG_LOG or Path("data/runs/hangs.jsonl")).with_name("slow_decisions.jsonl")
+                with path.open("a") as fh:
+                    fh.write(json.dumps({"time": time.strftime("%Y-%m-%d %H:%M:%S"), "tag": battle.battle_tag,
+                                         "turn": battle.turn, "seconds": round(dt, 2),
+                                         "policy": getattr(self.policy, "label", None),
+                                         "seed": self.tracking.seeds.get(battle.battle_tag),
+                                         "last": list(self.tracking.recent.get(battle.battle_tag, ()))}) + "\n")
+            except OSError:
+                pass
+            log.warning("slow decision: %.1fs in %s turn %d (%s): %s vs %s", dt, battle.battle_tag, battle.turn,
+                        getattr(self.policy, "label", "?"),
+                        [m.species for m in battle.active_pokemon if m] if isinstance(battle.active_pokemon, list)
+                        else getattr(battle.active_pokemon, "species", None),
+                        [m.species for m in battle.opponent_active_pokemon if m] if isinstance(battle.opponent_active_pokemon, list)
+                        else getattr(battle.opponent_active_pokemon, "species", None))
+        return order
 
     def teampreview(self, battle: AbstractBattle):
         # Showdown sends the preview request twice in these formats (the open-team-sheet
@@ -377,6 +413,7 @@ class PolicyPlayer(Player):
         if crn is not None and tag and tag not in self.tracking.seeded:
             self.tracking.seeded.add(tag)
             seed = crn(tag)
+            self.tracking.seeds[tag] = seed
             if hasattr(self.policy, "begin_battle"):
                 self.policy.begin_battle(tag, seed ^ self.crn_salt)
             if self.crn_reseed:    # one side resets the battle's PRNG before the first decision
@@ -384,6 +421,11 @@ class PolicyPlayer(Player):
                 await self.ps_client.send_message(f"/editbattle reseed sodium,{digest}", tag)
         if self.tracking.log is not None:
             self.tracking.log.setdefault(tag, []).extend(m for m in split_messages[1:] if len(m) > 1)
+        if tag:
+            buf = self.tracking.recent.get(tag)
+            if buf is None:
+                buf = self.tracking.recent[tag] = collections.deque(maxlen=RECENT_LINES)
+            buf.extend("|".join(m)[:300] for m in split_messages[1:] if len(m) > 1 and m[1] != "request")
         counter = getattr(self.battles.get(tag), "_tf_hits", None) if tag else None
         if counter is not None:
             for msg in split_messages[1:]:
@@ -558,9 +600,57 @@ class MatchRunner:
         self.player_a.on_room = None if self.announce is None else (lambda tag: self.announce(tag, label_a, label_b))
         before = set(self.player_a.battles)
         coro = self.player_a.battle_against(self.player_b, n_battles=n_games)
-        await asyncio.wait_for(coro, timeout or 60 + 5 * n_games)
+        limit = timeout or 60 + 5 * n_games
+        t0 = time.perf_counter()
+        try:
+            await asyncio.wait_for(coro, limit)
+        except asyncio.TimeoutError:
+            self.report_hang(team_a, team_b, before, limit, time.perf_counter() - t0, crn=crn, first_game=first_game,
+                             crn_shared=crn_shared)
+            raise
         games = [self._result(tag, b, team_a) for tag, b in self.player_a.battles.items() if tag not in before]
+        self._forget(set(self.player_a.battles) - before)
         return MatchResult(team_a, team_b, self.format, games)
+
+    def _forget(self, tags) -> None:
+        for p in (self.player_a, self.player_b):
+            for tag in tags:
+                p.tracking.recent.pop(tag, None)
+                p.tracking.think.pop(tag, None)
+                p.tracking.seeds.pop(tag, None)
+
+    def report_hang(self, team_a: Team, team_b: Team, before: set, limit: float, waited: float, **crn_args) -> dict:
+        """Append what is known about a matchup that timed out to HANG_LOG (JSONL) and log a summary: both teams and
+        policies, CRN arguments and battle seeds, and per unfinished battle its turn, the last protocol lines and
+        the slowest decision of each side. `waited` far above `limit` means the event loop itself was blocked
+        (a decision that never returned control), not a battle waiting on the server."""
+        battles = []
+        for tag, b in self.player_a.battles.items():
+            if tag in before or b.finished:
+                continue
+            battles.append({
+                "tag": tag, "turn": b.turn, "seed": self.player_a.tracking.seeds.get(tag),
+                "last_a": list(self.player_a.tracking.recent.get(tag, ())),
+                "last_b": list(self.player_b.tracking.recent.get(tag, ()))[-5:],
+                "think_a": self.player_a.tracking.think.get(tag), "think_b": self.player_b.tracking.think.get(tag),
+                "waiting_a": bool(b.move_on_next_request) if hasattr(b, "move_on_next_request") else None,
+            })
+        rec = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "format": self.format, "limit_s": limit, "waited_s": round(waited, 1),
+               "policy_a": getattr(self.player_a.policy, "label", None), "policy_b": getattr(self.player_b.policy, "label", None),
+               "user_a": self.player_a.username, "user_b": self.player_b.username,
+               "team_a": team_a.to_showdown(), "team_b": team_b.to_showdown(), "name_a": team_a.name, "name_b": team_b.name,
+               "crn": crn_args, "battles": battles}
+        path = HANG_LOG or Path("data/runs/hangs.jsonl")
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("a") as fh:
+                fh.write(json.dumps(rec) + "\n")
+        except OSError as e:
+            log.warning("could not write hang report: %r", e)
+        log.warning("hung matchup %s vs %s after %.0fs (limit %.0fs): %d unfinished battle(s) %s; report in %s",
+                    team_a.name, team_b.name, waited, limit, len(battles),
+                    [(x["tag"], x["turn"], x["think_a"], x["think_b"]) for x in battles], path)
+        return rec
 
     def _result(self, tag: str, b: AbstractBattle, team_a: Team | None = None) -> GameResult:
         role_a = b.player_role or "p1"

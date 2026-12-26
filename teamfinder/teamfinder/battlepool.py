@@ -29,6 +29,7 @@ class Job:
     opponent: Team
     games: int
     tag: object = None          # caller's identifier, returned untouched
+    crn: int | None = None      # common random numbers: battle and policy seeds from (crn, both teams, game index)
 
 
 @dataclass(frozen=True)
@@ -47,7 +48,12 @@ class JobResult:
 
 
 class BattlePool:
-    PLAY_TIMEOUT = 300.0   # seconds per job; a stuck battle replaces the player pair instead of hanging
+    PLAY_TIMEOUT = 300.0   # seconds per job at most; a stuck battle replaces the player pair instead of hanging
+    PLAY_TIMEOUT_BASE, PLAY_TIMEOUT_PER_GAME = 60.0, 30.0   # 1-game jobs: 90 s (a game takes ~0.5 s, the slowest seen ~40 s)
+
+    @classmethod
+    def job_timeout(cls, games: int) -> float:
+        return min(cls.PLAY_TIMEOUT, cls.PLAY_TIMEOUT_BASE + cls.PLAY_TIMEOUT_PER_GAME * games)
 
     def __init__(self, spec: FormatSpec, ctx=None, *, policy: str = "greedy", opponent_policy: str | None = None,
                  pairs: int = 6, concurrency: int = 4, seed: int = 0):
@@ -83,7 +89,7 @@ class BattlePool:
                     return
                 for attempt in range(2):
                     try:
-                        m = await self.runners[slot].play(j.team, j.opponent, j.games, timeout=self.PLAY_TIMEOUT)
+                        m = await self.runners[slot].play(j.team, j.opponent, j.games, timeout=self.job_timeout(j.games), crn=j.crn)
                         turns = sum(g.turns for g in m.games) / max(len(m.games), 1)
                         brought = Counter(to_id(sp) for g in m.games for sp in g.brought_a)
                         fired = Counter(sp for g in m.games for sp in g.fired_a)
