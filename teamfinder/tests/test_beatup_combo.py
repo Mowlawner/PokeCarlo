@@ -97,3 +97,15 @@ def test_partner_protect_cancels_the_combo(ctx):
     cc = p._move_option(None, view, 1, "closecombat", 1, False, th, pr, w)
     assert bu.beatup_ally and prot.protects
     assert p._joint_value(bu, prot, w, view) < p._joint_value(bu, cc, w, view) - 1.0
+
+
+def test_nobeatup_option_drops_the_combo(ctx):
+    """`~nobeatup` (A/B switch, 2026-12-26): Beat Up at the partner gets no combo value and the bring traits lose it."""
+    from teamfinder.battle import make_policy
+    p, view, th, pr, w = scene(ctx, bench=(INCINEROAR, GARCHOMP))
+    on = p._move_option(None, view, 0, "beatup", -2, False, th, pr, w)
+    off_p = make_policy("greedy~nobeatup", ctx, seed=0)
+    assert off_p.beatup_combo is False and p.beatup_combo is True
+    off_p.temperature = 0
+    off = off_p._move_option(None, view, 0, "beatup", -2, False, th, pr, w)
+    assert not off.beatup_ally and off.misc < on.misc - 0.25
