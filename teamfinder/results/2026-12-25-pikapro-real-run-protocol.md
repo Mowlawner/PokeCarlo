@@ -68,3 +68,16 @@ Not before evaluation 5. `simple_heuristics` is logged but never triggers or pre
 
 Win rates with 95% Wilson CIs; training and unseen teams separately; the final checkpoint is the last saved one (not the best
 eval, to avoid selection optimism); results note in `teamfinder/results/`.
+
+## Addendum (2026-12-26, added after the 8-hour run ended, before any evaluation result or final-test game was looked at)
+
+This tightens the success criterion of "Final test" above; it replaces item 3 there. Added at the user's instruction once the run had stopped at its wall-clock cap
+(`STOPPED.txt`: wall-clock cap 8.00 h, update 25,005). Nothing in it depends on the hourly evaluation results, which had not been opened when this was written.
+
+- **Success needs both groups.** The 95% CI must lie above 50% on **both**:
+  1. the five trained teams (Takeout, I1T5, I2T3, I1T1, The Last in Line), and
+  2. teams never trained on: the 100 generated held-out teams (the fixed sample above), the 34 real pkmn teams, and I1T2.
+- **CIs resample teams, not games.** Each team is one unit (its games pooled over both directions); a group's rate is the mean of its teams' rates, and its 95% CI is the percentile
+  interval of 10,000 bootstrap resamples of the teams (seed 9001). Wilson CIs per team stay as descriptive rows. A mirror-match team with 200 games and a held-out team with 4 games count equally.
+- **Only the final checkpoint is tested**: `final.pt` of the run (update 25,005), not the best evaluation checkpoint. Hourly evaluations (`eval_NN.pt`) are history, not candidates.
+- A miss on either group is reported as a miss; the two groups are not pooled into one number.
