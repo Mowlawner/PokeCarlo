@@ -37,7 +37,7 @@ p.add_argument("--force-stage2-minutes", type=float, default=None, help="smoke t
 p.add_argument("--hourly-every-minutes", type=float, default=60.0); p.add_argument("--hourly-pairs", type=int, default=100)
 p.add_argument("--heur-games", type=int, default=10, help="games per orientation per pair vs simple_heuristics at each hourly check")
 p.add_argument("--bot-games", type=int, default=1, help="games per direction per orientation per pair vs our bot at each hourly check")
-p.add_argument("--eval-jobs", type=int, default=6); p.add_argument("--bot-python", default="teamfinder/.venv/Scripts/python.exe")
+p.add_argument("--eval-jobs", type=int, default=8); p.add_argument("--bot-python", default="teamfinder/.venv/Scripts/python.exe")
 p.add_argument("--no-bot", action="store_true"); p.add_argument("--fresh", action="store_true"); p.add_argument("--check-only", action="store_true")
 args = p.parse_args()
 cap_s = (args.minutes * 60) if args.minutes is not None else args.hours * 3600

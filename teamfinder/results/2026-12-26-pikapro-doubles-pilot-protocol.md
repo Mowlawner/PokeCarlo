@@ -91,6 +91,34 @@ Net: MLP 1688 -> 512 -> 512 (tanh), masked policy over the 2,569 joint choices (
 `dbl_play.py` starts a local Showdown server if none runs, logs the net in as `PikaNet` with any team (a team file or a pool id) and accepts challenges in
 `[Gen 9 Champions] VGC 2026 Reg M-D`; you connect with `https://play.pokemonshowdown.com/~~localhost:8000`. Each battle is saved as `.log` and `.html` replay files.
 
-## 7. Smoke test *(filled in later)*
+## 7. Smoke test (done before the hand-over)
 
-10 training minutes with a check, a forced switch from stage 1 to stage 2, and a stop and resume; games/s and a time estimate for a fair try.
+10 training minutes in two segments with the real code path: stage 1 for 3.0 minutes (gate checks every minute on 500 games: 67.9%, then 79.5%, so no pass yet), then a **forced
+switch to stage 2** (`--force-stage2-minutes 3`, logged as FORCED), a smaller **check** at 5 minutes (20 pairs, 5 engine games per orientation, 1 bot game per direction per
+orientation), a **stop** with the `STOP` file at update 191 (6.4 minutes), a **resume** with the same command (stage, weights, EMA, optimizer, checkpoint pool and check history
+restored), and the final check at the 10-minute cap (update 273). Both checks had 0 invalid, unavailable, fallback or unfinished games and 0 failed jobs.
+
+- **Speed:** stage 1 about **1,900 games/s**; stage 2 about **1,100 games/s** (both seats learn, more learning per game; time split in stage 2: inference ~31%, learning ~56%, battles ~13%).
+  A smoke-sized check (80 bot games and 400 engine games) took ~2.4 minutes, mostly process start-up, so the real hourly check (100 pairs = 400 bot jobs) is estimated at 6-10 minutes.
+- **What it learned in 10 minutes** (not evidence of anything): training win rate against `simple_heuristics` on junk teams 87% by update 100 and 91% by update 190; stage-2 self-play seat-0 win rate ~50% against the live net and
+  57-58% against older checkpoints (as it should be); on unseen pairs 24% then 28% against `simple_heuristics` and 13.8% against our bot (20 pairs, CIs about +-9 points).
+- The check against our bot logs 2 in-game bot error messages per check (the bot's own `tracking.errors`, recovered, not investigated).
+- **Estimate for a fair try: 12 training hours** (about 14 hours of wall time with 12 checks): ~0.5 h to pass the stage-1 gate (three 5-minute checks need at least 15 minutes; it passed the 80% line after
+  about 3 minutes in the smoke test) and ~11.5 h of stage 2 at ~1,100 games/s = ~46 million games. The basis is the singles run, which needed roughly 12 million games before its curve went flat in a much simpler
+  game (one active Pokemon, bring 3, one team); doubles has 2,569 joint choices, bring 4 and 2,592 teams, so 3 to 4 times that is the guess. This is a judgment, not a measurement: a 6-hour run (~23 million games) is only a first read.
+
+## 8. Commands (from the repo root `C:\Users\elias\PycharmProjects\PokeCarlo`)
+
+Start or resume (12 training hours; `-Hours 6` for less): `powershell -NoProfile -ExecutionPolicy Bypass -File .\teamfinder\scripts\pikapro\run_doubles.ps1`.
+Stop (saves first): create `vendor\pikapro\work\doubles\STOP` or press Ctrl+C. Force stage 2: create `vendor\pikapro\work\doubles\FORCE_STAGE2`. Results: `vendor\pikapro\work\doubles\evals\eval_NN.json`,
+the log `train.log`, and at the end `final_ema.pt` (the net that is tested) and `STOPPED.txt`.
+
+Final test (run by me after you report the run stopped):
+
+    dbl_eval.py --checkpoint vendor/pikapro/work/doubles/final_ema.pt --pair-set final --games 2 --jobs 8 --out <dir>/final_bot.json      then dbl_stats.py bot <dir>/final_bot.json
+    dbl_heur_eval.py vendor/pikapro/work/doubles/final_ema.pt final 20 <dir>/final_heur.json                                              then dbl_stats.py heur <dir>/final_heur.json
+    the same two with --pair-set train for the memorization gauge
+
+Play the net yourself:
+`vendor\pikapro\venv\Scripts\python.exe -I -u teamfinder\scripts\pikapro\dbl_play.py --checkpoint vendor\pikapro\work\doubles\final_ema.pt --team <pool id or a team file>` then open
+`https://play.pokemonshowdown.com/~~localhost:8000` and challenge `PikaNet`; replays are saved in `teamfinder\data\runs\pikapro_doubles\replays\`.
