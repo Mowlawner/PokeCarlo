@@ -56,16 +56,17 @@ def move_stats(log: list, our_side: str) -> dict:
 async def run_direction(args, team_name: str, mode: str, n: int, tag: str, bot_team_name: str | None = None) -> dict:
     """mode = 'net_challenges' | 'bot_challenges'. team_name is the net's team; the bot plays bot_team_name (default: the same team)."""
     bot_team_name = bot_team_name or team_name
-    team_text = (TEAM_DIR / f"{bot_team_name}.txt").read_text(encoding="utf-8")
+    team_dir = Path(getattr(args, "team_dir", None) or TEAM_DIR); fmt = getattr(args, "fmt", None) or FORMAT
+    team_text = (team_dir / f"{bot_team_name}.txt").read_text(encoding="utf-8")
     team = parse_team(team_text) if not hasattr(team_text, "sets") else team_text
-    spec = get_format("singles-md"); ctx = battle.policy_context(spec)
-    dex = Dex.load(FORMAT)
+    spec = get_format(getattr(args, "spec", None) or "singles-md"); ctx = battle.policy_context(spec)
+    dex = Dex.load(fmt)
     suffix = f"{random.randrange(36**3):03x}"
     bot_name, net_name = f"tfbot{tag}{suffix}", f"pknet{tag}{suffix}"
     policy = battle.make_policy(args.policy, ctx, args.seed)
     if hasattr(policy, "on_team"):
         policy.on_team(team)
-    bot = PolicyPlayer(policy, bring=dex.format.picked_team_size, dex=dex, battle_format=FORMAT, server_configuration=LocalhostServerConfiguration,
+    bot = PolicyPlayer(policy, bring=dex.format.picked_team_size, dex=dex, battle_format=fmt, server_configuration=LocalhostServerConfiguration,
                        account_configuration=AccountConfiguration(bot_name, None), max_concurrent_battles=args.concurrent, team=team.to_showdown(),
                        accept_open_team_sheet=False, log_level=40)
     bot.tracking.log = {}
@@ -73,7 +74,7 @@ async def run_direction(args, team_name: str, mode: str, n: int, tag: str, bot_t
     pair = team_name if bot_team_name == team_name else f"{team_name}-vs-{bot_team_name}"
     out_file = Path(args.out).resolve().with_suffix(f".{pair}.{mode}.net.json")
     out_file.with_suffix(".ready").unlink(missing_ok=True)
-    cmd = [str(PY_NET), "-I", str(Path(__file__).with_name("bridge_net.py")), "--checkpoint", str(Path(args.checkpoint).resolve()), "--team", str(TEAM_DIR / f"{team_name}.txt"),
+    cmd = [str(PY_NET), "-I", str(Path(__file__).with_name(getattr(args, "net_script", None) or "bridge_net.py")), "--checkpoint", str(Path(args.checkpoint).resolve()), "--team", str(team_dir / f"{team_name}.txt"),
            "--user", net_name, "--mode", net_mode, "--opponent", bot_name, "--games", str(n), "--concurrent", str(args.concurrent), "--out", str(out_file)]
     if args.builtin:
         cmd += ["--builtin", args.builtin]

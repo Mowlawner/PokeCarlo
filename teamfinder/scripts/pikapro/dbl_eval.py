@@ -1,0 +1,73 @@
+"""Doubles pilot: the net vs our bot on team PAIRS through Showdown (teamfinder venv, run from the repo root, Showdown server on :8000).
+
+  dbl_eval.py --checkpoint CK.pt --pair-set hourly|final|train [--pairs N] --games 1 --jobs 8 --out OUT.json
+
+For every pair (A, B) of different teams: the net plays A against our bot playing B, then the net plays B against the bot playing A (teams swapped, so team
+strength cancels); each orientation is played with the net as challenger and as the bot's guest (--games per direction). Our bot is --policy
+(default search-d1-allystay, bring 4). Each job (pair x orientation x direction) runs in its own worker process (several bot pairs in one process deadlock
+poke-env). Output rows: {pair, a, b, orient, dir, games, wins, invalid, ...}; dbl_stats.py turns them into pair-resampled CIs."""
+from __future__ import annotations
+import argparse, asyncio, json, sys, time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import bridge_run as br                         # noqa: E402
+import dbl_pairs as P                           # noqa: E402
+
+
+async def job(args, pair_i, a, b, orient, direction):
+    net_team, bot_team = (a, b) if orient == 0 else (b, a)
+    mode = "net_challenges" if direction == "net_challenges" else "bot_challenges"
+    args.spec, args.fmt, args.team_dir, args.net_script = "doubles-md", "gen9championsvgc2026regmd", str(P.TEAM_DIR), "dbl_bridge_net.py"
+    r = await br.run_direction(args, net_team, mode, args.games, "a" if mode == "net_challenges" else "b", bot_team_name=bot_team)
+    g = r["net"]["games"]
+    return {"pair": pair_i, "a": a, "b": b, "orient": orient, "dir": direction, "asked": args.games, "games": len(g), "wins": sum(x["won"] is True for x in g),
+            "invalid": sum(x.get("invalid", 0) for x in g), "unavailable": sum(x.get("unavailable", 0) for x in g), "fallbacks": sum(x.get("fallbacks", 0) for x in g),
+            "unfinished": sum(not x.get("finished", True) for x in g), "bot_errors": sum(len(x["errors"]) for x in r["bot_games"]), "net_rc": r["net_rc"],
+            "diag": {k: r["net"].get("diag", {}).get(k, 0) for k in ("decisions", "obs_shape_bad", "obs_nonfinite", "mask_empty")},
+            "rooms": [x["room"] for x in g], "seconds": r["seconds"]}
+
+
+async def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--checkpoint", required=True); ap.add_argument("--pair-set", default="hourly"); ap.add_argument("--pairs", type=int, default=None)
+    ap.add_argument("--games", type=int, default=1, help="per direction per orientation"); ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--concurrent", type=int, default=1); ap.add_argument("--policy", default="search-d1-allystay"); ap.add_argument("--builtin", default=None)
+    ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", required=True)
+    ap.add_argument("--worker", default=None, help="internal: 'PAIR_INDEX,ORIENT,DIRECTION'")
+    args = ap.parse_args()
+    pairs = P.pair_set(args.pair_set)
+    if args.pairs: pairs = pairs[:args.pairs]
+    if args.worker:
+        i, o, d = args.worker.split(","); i, o = int(i), int(o)
+        r = await job(args, i, pairs[i][0], pairs[i][1], o, d)
+        Path(args.out).write_text(json.dumps(r), encoding="utf-8"); return
+    out = Path(args.out); jobs_dir = out.with_name(out.stem + "_jobs"); jobs_dir.mkdir(parents=True, exist_ok=True)
+    sem = asyncio.Semaphore(args.jobs); rows = []; t0 = time.perf_counter(); total = len(pairs) * 4
+    base = [sys.executable, "-u", str(Path(__file__).resolve()), "--checkpoint", str(Path(args.checkpoint).resolve()), "--pair-set", args.pair_set, "--games", str(args.games),
+            "--concurrent", str(args.concurrent), "--policy", args.policy, "--seed", str(args.seed)]
+    if args.pairs: base += ["--pairs", str(args.pairs)]
+    if args.builtin: base += ["--builtin", args.builtin]
+
+    async def run(i, o, d):
+        jf = jobs_dir / f"{i}.{o}.{d}.json"
+        async with sem:
+            proc = await asyncio.create_subprocess_exec(*base, "--worker", f"{i},{o},{d}", "--out", str(jf), stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT)
+            try:
+                txt, _ = await asyncio.wait_for(proc.communicate(), 120 + 60 * args.games)
+            except asyncio.TimeoutError:
+                proc.kill(); txt = b"TIMEOUT"
+        r = json.loads(jf.read_text(encoding="utf-8")) if jf.exists() else {"pair": i, "orient": o, "dir": d, "asked": args.games, "games": 0, "wins": 0,
+                                                                              "error": f"rc={proc.returncode} " + txt.decode("utf-8", "replace")[-300:]}
+        rows.append(r); out.write_text(json.dumps(rows), encoding="utf-8")
+        if len(rows) % 40 == 0 or len(rows) == total:
+            print(f"{len(rows)}/{total} jobs, {sum(x['wins'] for x in rows)}/{sum(x['games'] for x in rows)} wins, {time.perf_counter() - t0:.0f}s", flush=True)
+
+    await asyncio.gather(*[run(i, o, d) for i in range(len(pairs)) for o in (0, 1) for d in ("net_challenges", "bot_challenges")])
+    w, g = sum(x["wins"] for x in rows), sum(x["games"] for x in rows)
+    print(f"DONE pairs={len(pairs)} games={g} net wins={w} ({w / max(1, g):.3f}) in {time.perf_counter() - t0:.0f}s; jobs with problems: {sum('error' in x for x in rows)}", flush=True)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

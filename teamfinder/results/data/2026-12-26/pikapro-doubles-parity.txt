@@ -1,0 +1,6 @@
+games 1000: finished in both 1000, same winner 1000, same turn count 1000, identical normalised log 956, identical after ignoring the cosmetic log differences 996, showdown errors 0
+first-difference kinds (after the cosmetic normalisation): {'-miss vs -supereffective': 1, '-miss vs -damage': 1, '-miss vs -resisted': 2}
+  game 244: line 67: pikapro |-miss|p1a: Regieleki|p2a: Tatsugiri || showdown |-supereffective|p2b: Dondozo|1
+  game 463: line 86: pikapro |-miss|p2a: Garchomp|p1a: Tatsugiri || showdown |-damage|p1b: Dondozo|32/100
+  game 611: line 139: pikapro |-miss|p2b: Heatran|p1b: Tatsugiri || showdown |-resisted|p1a: Dondozo|1
+  game 824: line 103: pikapro |-miss|p1b: Milotic|p2a: Tatsugiri || showdown |-resisted|p2b: Dondozo|1
