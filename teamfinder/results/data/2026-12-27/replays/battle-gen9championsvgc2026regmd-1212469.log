@@ -1,0 +1,197 @@
+|init|battle
+|title|tfbotb194f vs. pknetb194f
+|j|☆tfbotb194f
+|j|☆pknetb194f
+|t:|1798385967
+|gametype|doubles
+tfbotb194f rejected open team sheets.
+|player|p1|tfbotb194f|170|
+|player|p2|pknetb194f|101|
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Eelektross, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Scolipede, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Pyroar, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Zoroark-Hisui, L50, M|
+|teampreview|4
+|
+|t:|1798385967
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|switch|p2a: Sinistcha|Sinistcha, L50|178/178
+|switch|p2b: Pyroar|Pyroar, L50, M|132/132
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sinistcha|atk|1
+|-unboost|p2b: Pyroar|atk|1
+|turn|1
+|
+|t:|1798385967
+|move|p1a: Incineroar|Fake Out|p2b: Pyroar
+|-immune|p2b: Pyroar
+|move|p2b: Pyroar|Icy Wind|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1a: Incineroar|93/100
+|-damage|p1b: Sinistcha|60/100
+|-unboost|p1a: Incineroar|spe|1
+|-unboost|p1b: Sinistcha|spe|1
+|-damage|p2b: Pyroar|119/132|[from] item: Life Orb
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-resisted|p1b: Sinistcha|1
+|-damage|p1a: Incineroar|82/100
+|-damage|p1b: Sinistcha|48/100
+|-status|p1b: Sinistcha|brn
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Pyroar|[spread] p2a,p2b
+|-resisted|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|157/178
+|-heal|p1b: Sinistcha|54/100 brn|[from] drain|[of] p2a: Sinistcha
+|-damage|p2b: Pyroar|47/132
+|-heal|p1b: Sinistcha|75/100 brn|[from] drain|[of] p2b: Pyroar
+|replace|p2b: Zoroark|Zoroark-Hisui, L50, M
+|-end|p2b: Zoroark|Illusion
+|
+|-damage|p1b: Sinistcha|68/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798385967
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|move|p2b: Zoroark|Icy Wind|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-supereffective|p1b: Garchomp|2
+|-crit|p1b: Garchomp
+|-damage|p1a: Incineroar|76/100
+|-damage|p1b: Garchomp|0 fnt
+|-unboost|p1a: Incineroar|spe|1
+|faint|p1b: Garchomp
+|-damage|p2b: Zoroark|34/132|[from] item: Life Orb
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|62/100
+|-heal|p2a: Sinistcha|171/178|[from] drain|[of] p1a: Incineroar
+|move|p1a: Incineroar|Darkest Lariat|p2b: Zoroark
+|-supereffective|p2b: Zoroark|1
+|-damage|p2b: Zoroark|0 fnt
+|faint|p2b: Zoroark
+|
+|upkeep
+|
+|t:|1798385967
+|switch|p2b: Whimsicott|Whimsicott, L50, M|137/137
+|switch|p1b: Sinistcha|Sinistcha, L50|68/100 brn
+|-heal|p1a: Incineroar|87/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|turn|3
+|
+|t:|1798385967
+|move|p2b: Whimsicott|Moonblast|p1a: Incineroar
+|-damage|p1a: Incineroar|59/100
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-resisted|p1b: Sinistcha|1
+|-damage|p1a: Incineroar|50/100g
+|-heal|p2a: Sinistcha|178/178|[from] drain|[of] p1a: Incineroar
+|-damage|p1b: Sinistcha|56/100 brn
+|move|p1a: Incineroar|Flare Blitz|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/137
+|-damage|p1a: Incineroar|28/100|[from] Recoil
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|53/100|[from] item: Sitrus Berry
+|move|p1b: Sinistcha|Trick Room|p1b: Sinistcha
+|-fieldstart|move: Trick Room|[of] p1b: Sinistcha
+|
+|-damage|p1b: Sinistcha|50/100g brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798385967
+|move|p1a: Incineroar|Flare Blitz|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|22/178
+|-enditem|p2a: Sinistcha|Sitrus Berry|[eat]
+|-heal|p2a: Sinistcha|66/178|[from] item: Sitrus Berry
+|-damage|p1a: Incineroar|27/100|[from] Recoil
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Sinistcha|[spread] p2a,p2b
+|-resisted|p2a: Sinistcha|1
+|-resisted|p2b: Whimsicott|1
+|-damage|p2a: Sinistcha|44/178
+|-heal|p1b: Sinistcha|56/100 brn|[from] drain|[of] p2a: Sinistcha
+|-damage|p2b: Whimsicott|0 fnt
+|-heal|p1b: Sinistcha|57/100 brn|[from] drain|[of] p2b: Whimsicott
+|faint|p2b: Whimsicott
+|move|p2a: Sinistcha|Matcha Gotcha|p1b: Sinistcha|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-resisted|p1b: Sinistcha|1
+|-damage|p1a: Incineroar|18/100
+|-heal|p2a: Sinistcha|54/178|[from] drain|[of] p1a: Incineroar
+|-damage|p1b: Sinistcha|46/100 brn
+|-heal|p2a: Sinistcha|64/178|[from] drain|[of] p1b: Sinistcha
+|
+|-damage|p1b: Sinistcha|39/100 brn|[from] brn
+|upkeep
+|
+|t:|1798385967
+|switch|p2b: Pyroar|Pyroar, L50, M|163/163
+|-ability|p2b: Pyroar|Unnerve
+|turn|5
+|
+|t:|1798385967
+|detailschange|p2b: Pyroar|Pyroar-Mega, L50, M
+|-mega|p2b: Pyroar|Pyroar|Pyroarite
+|move|p1a: Incineroar|Darkest Lariat|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|0 fnt
+|faint|p2a: Sinistcha
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Pyroar
+|-resisted|p2b: Pyroar|1
+|-damage|p2b: Pyroar|130/163
+|-heal|p1b: Sinistcha|49/100 brn|[from] drain|[of] p2b: Pyroar
+|move|p2b: Pyroar|Heat Wave|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1a: Incineroar|0 fnt
+|-damage|p1b: Sinistcha|0 fnt
+|faint|p1a: Incineroar
+|faint|p1b: Sinistcha
+|
+|upkeep
+|
+|t:|1798385967
+|switch|p1a: Eelektross|Eelektross, L50, M|100/100
+|turn|6
+|
+|t:|1798385967
+|detailschange|p1a: Eelektross|Eelektross-Mega, L50, M
+|-mega|p1a: Eelektross|Eelektross|Eelektrossite
+|move|p1a: Eelektross|Thunderbolt|p2b: Pyroar
+|-damage|p2b: Pyroar|19/163
+|move|p2b: Pyroar|Overheat|p1a: Eelektross
+|-damage|p1a: Eelektross|3/100
+|-unboost|p2b: Pyroar|spa|2
+|
+|upkeep
+|turn|7
+|
+|t:|1798385967
+|move|p1a: Eelektross|Grass Knot|p2b: Pyroar
+|-resisted|p2b: Pyroar|1
+|-damage|p2b: Pyroar|0 fnt
+|faint|p2b: Pyroar
+|
+|win|tfbotb194f

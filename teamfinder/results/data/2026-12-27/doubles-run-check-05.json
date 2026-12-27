@@ -1,0 +1,41 @@
+{
+ "check": 5,
+ "update": 7103,
+ "train_min": 300.0188449165318,
+ "stage": 2,
+ "vs_heuristics_hourly": {
+  "mean": 0.38800000127404927,
+  "ci": [
+   0.3560000015422702,
+   0.42099999986682085
+  ],
+  "games": 2000,
+  "ties": 0,
+  "errors": 0
+ },
+ "vs_heuristics_train_pairs": {
+  "mean": 0.6065000019967556,
+  "ci": [
+   0.5720000041909516,
+   0.6400000014975668
+  ],
+  "games": 2000
+ },
+ "vs_bot": {
+  "mean": 0.2275,
+  "ci": [
+   0.18,
+   0.2775
+  ],
+  "pairs": 100,
+  "games": 400,
+  "problems": {
+   "invalid": 0,
+   "unavailable": 0,
+   "fallbacks": 0,
+   "unfinished": 0,
+   "bot_errors": 0,
+   "failed_jobs": 0
+  }
+ }
+}

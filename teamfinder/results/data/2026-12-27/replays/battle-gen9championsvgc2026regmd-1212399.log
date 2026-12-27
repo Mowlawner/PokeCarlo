@@ -1,0 +1,118 @@
+|init|battle
+|title|pkneta2bb0 vs. tfbota2bb0
+|j|☆pkneta2bb0
+|j|☆tfbota2bb0
+|t:|1798385925
+|gametype|doubles
+|player|p1|pkneta2bb0|102|
+tfbota2bb0 rejected open team sheets.
+|player|p2|tfbota2bb0|170|
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Hydreigon, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Mawile, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798385925
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|185/185
+|switch|p1b: Delphox|Delphox, L50, M|151/151
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Delphox|atk|1
+|turn|1
+|
+|t:|1798385925
+|detailschange|p1b: Delphox|Delphox-Mega, L50, M
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Kingambit|Sucker Punch|p1b: Delphox
+|-supereffective|p1b: Delphox|1
+|-damage|p1b: Delphox|0 fnt
+|faint|p1b: Delphox
+|move|p1a: Garchomp|Rock Slide|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Kingambit|94/100
+|-damage|p2b: Salamence|75/100
+|cant|p2b: Salamence|flinch
+|
+|upkeep
+|
+|t:|1798385925
+|switch|p1b: Incineroar|Incineroar, L50, M|201/201
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Salamence|atk|1
+|turn|2
+|
+|t:|1798385925
+|move|p1b: Incineroar|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|90/100
+|move|p1a: Garchomp|Rock Slide|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Kingambit|85/100
+|-damage|p2b: Salamence|54/100
+|move|p2b: Salamence|Draco Meteor|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|-unboost|p2b: Salamence|spa|2
+|faint|p1a: Garchomp
+|cant|p2a: Kingambit|flinch
+|
+|upkeep
+|
+|t:|1798385925
+|switch|p1a: Mawile|Mawile, L50, M|157/157
+|turn|3
+|
+|t:|1798385925
+|move|p2b: Salamence|Hyper Voice|p1a: Mawile|[spread] p1a,p1b
+|-resisted|p1a: Mawile|1
+|-crit|p1a: Mawile
+|-damage|p1a: Mawile|73/157
+|-damage|p1b: Incineroar|161/201
+|move|p2a: Kingambit|Iron Head|p1a: Mawile
+|-damage|p1a: Mawile|0 fnt
+|faint|p1a: Mawile
+|move|p1b: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|9/100
+|-damage|p1b: Incineroar|117/201|[from] Recoil
+|
+|upkeep
+|turn|4
+|
+|t:|1798385925
+|move|p2b: Salamence|Hyper Voice|p1b: Incineroar
+|-damage|p1b: Incineroar|66/201
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|116/201|[from] item: Sitrus Berry
+|move|p2a: Kingambit|Low Kick|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|tfbota2bb0

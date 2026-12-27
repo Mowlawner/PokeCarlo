@@ -38,6 +38,8 @@ p.add_argument("--hourly-every-minutes", type=float, default=60.0); p.add_argume
 p.add_argument("--heur-games", type=int, default=10, help="games per orientation per pair vs simple_heuristics at each hourly check")
 p.add_argument("--bot-games", type=int, default=1, help="games per direction per orientation per pair vs our bot at each hourly check")
 p.add_argument("--eval-jobs", type=int, default=8); p.add_argument("--bot-python", default="teamfinder/.venv/Scripts/python.exe")
+p.add_argument("--augment", action="store_true", help="short test: the learner's and the opponent's proven teams are VARIANTS of train teams (1-2 members swapped for proven sets of other train teams, members and moves shuffled)")
+p.add_argument("--aug-pool", type=int, default=200000); p.add_argument("--aug-keep", type=float, default=0.2, help="share of variants with no member swapped (order still shuffled)"); p.add_argument("--aug-swap", type=int, default=2)
 p.add_argument("--no-bot", action="store_true"); p.add_argument("--fresh", action="store_true"); p.add_argument("--check-only", action="store_true")
 args = p.parse_args()
 cap_s = (args.minutes * 60) if args.minutes is not None else args.hours * 3600
@@ -51,7 +53,14 @@ def say(*a): print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 # ---- teams: learner always a proven TRAIN team; junk pools for stage 1 / the junk share / the gate. Hourly and final-test teams are never loaded here.
 train_ids = P.split_ids("train")
-train_pool = C.team_pool(train_ids)
+if args.augment:
+    import dbl_augment as A
+    _txt = {t["id"]: t["text"] for t in P.load_pool()}
+    _var = A.make_variants({i: _txt[i] for i in train_ids}, args.aug_pool, args.seed + 3, args.aug_keep, args.aug_swap)       # donors: train teams only
+    train_pool = rl.teams.from_export_texts([t for _, t, _ in _var], C.FORMAT)
+    say(f"AUGMENT: {len(train_pool)} of {len(_var)} variants accepted by pikapro (swapped members: " + ", ".join(f"{k}: {sum(1 for x in _var if x[2] == k)}" for k in (0, 1, 2)) + ")")
+else:
+    train_pool = C.team_pool(train_ids)
 junk_train = C.junk_pool(args.junk_train, args.seed + 1)
 junk_gate = C.junk_pool(1000, args.seed + 2)                 # different junk teams for the gate checks
 N, T = args.envs, args.steps
@@ -176,9 +185,9 @@ def hourly_eval(idx):
     ck = out / f"eval_{idx:02d}.pt"; save_model(ck, ema, "ema")
     pairs = P.pair_set("hourly")[:args.hourly_pairs]; sd = args.seed + 10_000 * (idx + 1)
     w, ties, err = C.eval_pairs_vs_heuristics(ema, dev, pairs, args.heur_games, sd)
-    m, lo, hi = P.pair_stats(w.mean(1)); res["vs_heuristics_hourly"] = {"mean": m, "ci": [lo, hi], "games": int(w.size), "ties": ties, "errors": err}
+    m, lo, hi = P.pair_stats(w.mean(1)); res["vs_heuristics_hourly"] = {"mean": m, "ci": [lo, hi], "games": int(w.size), "ties": ties, "errors": err, "pair_rates": [float(x) for x in w.mean(1)]}
     w2, t2, e2 = C.eval_pairs_vs_heuristics(ema, dev, P.pair_set("train")[:args.hourly_pairs], args.heur_games, sd + 1)
-    m2, lo2, hi2 = P.pair_stats(w2.mean(1)); res["vs_heuristics_train_pairs"] = {"mean": m2, "ci": [lo2, hi2], "games": int(w2.size)}
+    m2, lo2, hi2 = P.pair_stats(w2.mean(1)); res["vs_heuristics_train_pairs"] = {"mean": m2, "ci": [lo2, hi2], "games": int(w2.size), "pair_rates": [float(x) for x in w2.mean(1)]}
     if not args.no_bot:
         try:
             ensure_server(); bo = out / "evals" / f"bot_{idx:02d}.json"

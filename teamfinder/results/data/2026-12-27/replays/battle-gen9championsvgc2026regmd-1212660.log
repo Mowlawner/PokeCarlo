@@ -1,0 +1,157 @@
+|init|battle
+|title|pkneta78ab vs. tfbota78ab
+|j|☆pkneta78ab
+|j|☆tfbota78ab
+|t:|1798386083
+|gametype|doubles
+|player|p1|pkneta78ab|169|
+tfbota78ab rejected open team sheets.
+|player|p2|tfbota78ab|265|
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Espathra, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kommo-o, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Aerodactyl, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Goodra-Hisui, L50, M|
+|poke|p2|Lopunny, L50, M|
+|poke|p2|Scovillain, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798386083
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Espathra|Espathra, L50, M|198/198
+|switch|p2a: Lopunny|Lopunny, L50, M|100/100
+|switch|p2b: Scovillain|Scovillain, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798386083
+|detailschange|p2a: Lopunny|Lopunny-Mega, L50, M
+|-mega|p2a: Lopunny|Lopunny|Lopunnite
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2a: Lopunny|Giga Impact|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Protect
+|move|p1b: Espathra|Expanding Force|p2a: Lopunny|[spread] p2a,p2b
+|-supereffective|p2a: Lopunny|1
+|-damage|p2a: Lopunny|0 fnt
+|-damage|p2b: Scovillain|18/100
+|faint|p2a: Lopunny
+|move|p2b: Scovillain|Super Fang|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Protect
+|
+|-ability|p1b: Espathra|Speed Boost|boost
+|-boost|p1b: Espathra|spe|1
+|-ability|p2b: Scovillain|Moody|boost
+|-boost|p2b: Scovillain|atk|2
+|-unboost|p2b: Scovillain|def|1
+|upkeep
+|
+|t:|1798386083
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|turn|2
+|
+|t:|1798386083
+|move|p2b: Scovillain|Protect|p2b: Scovillain
+|-singleturn|p2b: Scovillain|Protect
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Espathra|Expanding Force|p2b: Scovillain|[spread] p2a
+|-activate|p2b: Scovillain|move: Protect
+|-damage|p2a: Sylveon|65/100
+|move|p2a: Sylveon|Hyper Voice|p1b: Espathra|[spread] p1a,p1b
+|-damage|p1a: Indeedee|102/177
+|-damage|p1b: Espathra|104/198
+|
+|-ability|p1b: Espathra|Speed Boost|boost
+|-boost|p1b: Espathra|spe|1
+|-ability|p2b: Scovillain|Moody|boost
+|-boost|p2b: Scovillain|spe|2
+|-unboost|p2b: Scovillain|spd|1
+|upkeep
+|turn|3
+|
+|t:|1798386083
+|move|p2b: Scovillain|Protect||[still]
+|-fail|p2b: Scovillain
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Espathra|Expanding Force|p2b: Scovillain|[spread] p2a,p2b
+|-damage|p2a: Sylveon|27/100
+|-damage|p2b: Scovillain|0 fnt
+|faint|p2b: Scovillain
+|move|p2a: Sylveon|Hyper Voice|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|20/177
+|-damage|p1b: Espathra|7/198
+|
+|-ability|p1b: Espathra|Speed Boost|boost
+|-boost|p1b: Espathra|spe|1
+|upkeep
+|
+|t:|1798386083
+|switch|p2b: Aerodactyl|Aerodactyl, L50, M|100/100
+|-ability|p2b: Aerodactyl|Unnerve
+|turn|4
+|
+|t:|1798386083
+|move|p2a: Sylveon|Detect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Espathra|Expanding Force|p2b: Aerodactyl|[spread] p2b
+|-activate|p2a: Sylveon|move: Protect
+|-damage|p2b: Aerodactyl|21/100
+|move|p2b: Aerodactyl|Rock Slide|p1b: Espathra|[spread] p1a,p1b
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Espathra|0 fnt
+|faint|p1a: Indeedee
+|faint|p1b: Espathra
+|
+|upkeep
+|
+|t:|1798386083
+|switch|p1b: Kommo-o|Kommo-o, L50, M|176/176
+|switch|p1a: Charizard|Charizard, L50, M|173/173
+|turn|5
+|
+|t:|1798386083
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Aerodactyl|Rock Slide|p1a: Charizard|[spread] p1a
+|-miss|p2b: Aerodactyl|p1b: Kommo-o
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Kommo-o|Flamethrower|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798386083
+|move|p2b: Aerodactyl|Rock Slide|p1b: Kommo-o
+|-resisted|p1b: Kommo-o|1
+|-crit|p1b: Kommo-o
+|-damage|p1b: Kommo-o|138/176
+|move|p1b: Kommo-o|Flamethrower|p2b: Aerodactyl
+|-resisted|p2b: Aerodactyl|1
+|-damage|p2b: Aerodactyl|0 fnt
+|faint|p2b: Aerodactyl
+|
+|win|pkneta78ab

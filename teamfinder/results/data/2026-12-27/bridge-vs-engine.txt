@@ -1,0 +1,8 @@
+pairs 100: bridge 36.7% (2400 games) | engine 39.3% (2000 games)
+paired difference bridge - engine per pair: -2.5 points [-5.8, +0.6] (pair-resampled)
+orientation 0: bridge 36.8% | engine 36.5%
+orientation 1: bridge 36.6% | engine 42.0%
+net challenges: bridge 36.6%
+heuristics challenges: bridge 36.8%
+problems: {'invalid': 0, 'unavailable': 0, 'fallbacks': 0, 'unfinished': 0} failed jobs 0
+mean game length through the bridge: 6.0 turns (2400 games)

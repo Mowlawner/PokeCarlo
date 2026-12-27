@@ -6,7 +6,7 @@ mode `challenge`: this client challenges BOT (N games, one at a time); `accept`:
 The handler checks the observation shape and finiteness and that the mask is not empty; the server's own verdicts (invalid / unavailable
 choices, fallbacks, unfinished battles) are written to the result file. (The singles version's mask-vs-request comparison is not ported.)
 """
-import argparse, asyncio, json, logging, sys, time
+import argparse, asyncio, json, logging, os, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -80,13 +80,15 @@ async def main():
     hidden = (ck.get("args") or {}).get("hidden", 256) if ck else 256
     net = agent_net.load(a.checkpoint, OBS, ACTIONS, hidden) if not a.builtin else None
 
+    sample = bool(os.environ.get("DBL_SAMPLE"))          # diagnosis only: sample from the policy instead of the argmax (default: greedy)
+
     def policy(obs, mask):
         with torch.no_grad():
             m = torch.as_tensor(np.asarray(mask)).bool()[None]
             dist, _ = net(torch.as_tensor(np.asarray(obs), dtype=torch.float32)[None], m | ~m.any(-1, keepdim=True))
-            return int(dist.probs.argmax(-1))
+            return int(dist.sample()) if sample else int(dist.probs.argmax(-1))
     handler = CheckedHandler(a.builtin or policy, observation="basic", masks="joint")
-    handler.debug = False
+    handler.debug = False; handler.diag["sample_mode"] = sample
     team = Path(a.team).read_text(encoding="utf-8")
     t0 = time.perf_counter()
     async with ShowdownClient(a.user, server="local", handler=handler, max_concurrent=a.concurrent, log_dir=str(Path(a.out).resolve().parent / "roomlogs")) as client:
