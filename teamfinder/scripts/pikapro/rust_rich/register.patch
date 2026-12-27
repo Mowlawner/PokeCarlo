@@ -1,0 +1,49 @@
+diff --git a/crates/pikapro-py/src/rl.rs b/crates/pikapro-py/src/rl.rs
+index 1df32ca..ebb7785 100644
+--- a/crates/pikapro-py/src/rl.rs
++++ b/crates/pikapro-py/src/rl.rs
+@@ -16,7 +16,7 @@ use pyo3::types::{PyDict, PyList, PyString};
+ 
+ use pikapro::{BattleRng, Choice, Format, LegalActions, MAX_ACTIVE, Request, SideId, SlotAction};
+ use pikapro_protocol::{TeamSheet, export_sheet, pack_team};
+-use pikapro_rl::encode::Basic;
++use pikapro_rl::encode::{Basic, Rich};
+ use pikapro_rl::env::{EnvConfig, OpponentSpec, OtsView, Profile, VecEnv};
+ use pikapro_rl::policy::Policy;
+ use pikapro_rl::reward::RewardPreset;
+@@ -52,7 +52,11 @@ pub(crate) fn observation_arg(name: &str) -> PyResult<(Observation, ObsInfo)> {
+             Observation::new(Basic),
+             ObsInfo { kind: "basic".into(), size: Basic::SIZE, columns: Basic::columns() },
+         )),
+-        other => Err(err(format!("unknown observation {other:?} (names: basic)"))),
++        "rich" => Ok((
++            Observation::new(Rich),
++            ObsInfo { kind: "rich".into(), size: Rich::SIZE, columns: Rich::columns() },
++        )),
++        other => Err(err(format!("unknown observation {other:?} (names: basic, rich)"))),
+     }
+ }
+ 
+diff --git a/crates/pikapro-rl/src/encode/mod.rs b/crates/pikapro-rl/src/encode/mod.rs
+index eb9cf46..b5af7bf 100644
+--- a/crates/pikapro-rl/src/encode/mod.rs
++++ b/crates/pikapro-rl/src/encode/mod.rs
+@@ -10,10 +10,12 @@
+ 
+ pub mod basic;
+ pub mod ctx;
++pub mod rich;
+ 
+ use std::sync::Arc;
+ 
+ pub use basic::Basic;
++pub use rich::Rich;
+ pub use ctx::{MonRef, MoveInfo, MoveKnowledge, Types, ViewCtx};
+ 
+ use pikapro_view::PlayerView;
+@@ -76,3 +78,5 @@ pub fn flag(b: bool) -> f32 {
+ 
+ #[cfg(test)]
+ mod tests;
++#[cfg(test)]
++mod rich_tests;

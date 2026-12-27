@@ -1,6 +1,6 @@
 """Doubles pilot (pikapro venv): Reg M-D VGC env helpers, the junk-team pools, a multi-env wrapper and engine-side pair evaluation."""
 from __future__ import annotations
-import sys
+import os, sys
 from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
@@ -11,7 +11,19 @@ import dbl_pairs as P
 from agent_net import Agent
 
 FORMAT = "championsvgc"          # = gen9championsvgc2026regmd (Reg M-D is pikapro's current regulation)
-OBS, ACTIONS = 1688, 2569
+ACTIONS = 2569
+# The observation: "basic" (1688 values, the default, what every earlier run used) or "rich" (pikapro-rich build; DBL_OBS=rich).
+OBS_KIND = os.environ.get("DBL_OBS", "basic")
+BASIC_OBS = 1688
+
+
+def obs_size(kind=None):
+    """Values per observation of `kind`: read from a one-env probe for anything but basic."""
+    kind = kind or OBS_KIND
+    if kind == "basic": return BASIC_OBS
+    e = rl.VecEnv(FORMAT, n=1, threads=1, seed=1, teams=(team_pool(P.split_ids("train")[:1]), team_pool(P.split_ids("train")[:1])), opponent="simple_heuristics", observation=kind, masks="joint", reward="terminal", max_turns=100)
+    return int(e.observation["size"])
+
 
 
 def team_pool(ids_or_texts, by_id=True):
@@ -20,6 +32,9 @@ def team_pool(ids_or_texts, by_id=True):
     tp = rl.teams.from_export_texts(texts, FORMAT, labels=list(ids_or_texts) if by_id else None)
     assert len(tp) == len(texts), f"pikapro rejected {len(texts) - len(tp)} teams"
     return tp
+
+
+OBS = obs_size()
 
 
 def junk_pool(n, seed):
@@ -70,7 +85,7 @@ def eval_pairs_vs_heuristics(net, dev, pairs, games, seed, threads=10):
     pool = {t["id"]: t["text"] for t in P.load_pool()}
     entries = []
     for a, b in pairs: entries += [(pool[a], pool[b]), (pool[b], pool[a])]
-    env = rl.VecEnv(FORMAT, n=len(entries), threads=threads, seed=seed, teams=entries, opponent="simple_heuristics", observation="basic", masks="joint",
+    env = rl.VecEnv(FORMAT, n=len(entries), threads=threads, seed=seed, teams=entries, opponent="simple_heuristics", observation=getattr(net, "obs_kind", OBS_KIND), masks="joint",
                     reward="terminal", max_turns=100)
     step = env.reset(seed=seed); act = greedy_fn(net, dev)
     wins = np.zeros((len(entries), games), np.float32); done_n = np.zeros(len(entries), int); ties = 0
@@ -88,4 +103,6 @@ def eval_pairs_vs_heuristics(net, dev, pairs, games, seed, threads=10):
 def load_net(path, dev="cpu"):
     ck = torch.load(path, map_location=dev, weights_only=False)
     hidden = (ck.get("args") or {}).get("hidden", 512)
-    a = Agent(OBS, ACTIONS, hidden).to(dev); a.load_state_dict(ck["model"]); return a.eval()
+    first = next(v for k, v in ck["model"].items() if v.ndim == 2)   # the first layer's input width says which observation it was trained on
+    kind = "basic" if first.shape[-1] == BASIC_OBS else (ck.get("args") or {}).get("obs", "rich")
+    a = Agent(int(first.shape[-1]), ACTIONS, hidden).to(dev); a.load_state_dict(ck["model"]); a.obs_kind = kind; return a.eval()

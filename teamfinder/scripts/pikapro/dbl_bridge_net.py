@@ -59,7 +59,7 @@ class CheckedHandler(SessionHandler):
             s = room.state
             obs, mask = np.asarray(s.obs), np.asarray(s.mask)
             d["decisions"] += 1
-            if obs.shape[-1] != OBS or mask.shape[-1] != ACTIONS:
+            if obs.shape[-1] != getattr(self, "obs_size", OBS) or mask.shape[-1] != ACTIONS:
                 d["obs_shape_bad"] += 1
             if not np.isfinite(obs).all():
                 d["obs_nonfinite"] += 1
@@ -78,7 +78,10 @@ async def main():
     torch.set_num_threads(1)
     ck = torch.load(a.checkpoint, map_location="cpu", weights_only=False) if not a.builtin else None
     hidden = (ck.get("args") or {}).get("hidden", 256) if ck else 256
-    net = agent_net.load(a.checkpoint, OBS, ACTIONS, hidden) if not a.builtin else None
+    first = next(v for k, v in ck["model"].items() if v.ndim == 2) if ck else None   # the first layer's width says which observation the net was trained on
+    obs_size = int(first.shape[-1]) if ck else OBS; obs_kind = "basic" if obs_size == OBS else (ck.get("args") or {}).get("obs", "rich")
+    net = agent_net.load(a.checkpoint, obs_size, ACTIONS, hidden) if not a.builtin else None
+    CheckedHandler.obs_size = obs_size
 
     sample = bool(os.environ.get("DBL_SAMPLE"))          # diagnosis only: sample from the policy instead of the argmax (default: greedy)
 
@@ -87,7 +90,7 @@ async def main():
             m = torch.as_tensor(np.asarray(mask)).bool()[None]
             dist, _ = net(torch.as_tensor(np.asarray(obs), dtype=torch.float32)[None], m | ~m.any(-1, keepdim=True))
             return int(dist.sample()) if sample else int(dist.probs.argmax(-1))
-    handler = CheckedHandler(a.builtin or policy, observation="basic", masks="joint")
+    handler = CheckedHandler(a.builtin or policy, observation=obs_kind, masks="joint")
     handler.debug = False; handler.diag["sample_mode"] = sample
     team = Path(a.team).read_text(encoding="utf-8")
     t0 = time.perf_counter()

@@ -69,7 +69,7 @@ say(f"proven train teams {len(train_pool)} (hourly {len(P.split_ids('hourly'))} 
 
 
 def vec(teams, opponent, n, record=False, threads=None):
-    return rl.VecEnv(C.FORMAT, n=n, threads=threads or args.threads, seed=args.seed, teams=teams, opponent=opponent, observation="basic", masks="joint",
+    return rl.VecEnv(C.FORMAT, n=n, threads=threads or args.threads, seed=args.seed, teams=teams, opponent=opponent, observation=C.OBS_KIND, masks="joint",
                      reward="ko", max_turns=100, record=record)
 
 
@@ -99,8 +99,8 @@ if args.check_only:
               f"seat-1 proven train {sum(t in tr_packed for t in seat1)}, junk {sum(t in jk_packed for t in seat1)}, other {sum(t not in tr_packed and t not in jk_packed for t in seat1)}")
     sys.exit(0)
 
-agent = Agent(C.OBS, C.ACTIONS, args.hidden).to(dev)
-ema = copy.deepcopy(agent).eval()
+agent = Agent(C.OBS, C.ACTIONS, args.hidden).to(dev); agent.obs_kind = C.OBS_KIND
+ema = copy.deepcopy(agent).eval()  # (keeps obs_kind)
 for q in ema.parameters(): q.requires_grad_(False)
 opt = torch.optim.Adam(agent.parameters(), lr=args.lr, eps=1e-5)
 ema_params = list(ema.parameters()); live_params = list(agent.parameters())
@@ -119,7 +119,7 @@ def load_model(path):
 
 
 def save_model(path, net, tag=""):
-    torch.save({"model": net.state_dict(), "update": S["update"], "args": {"hidden": args.hidden, "tag": tag}}, path)
+    torch.save({"model": net.state_dict(), "update": S["update"], "args": {"hidden": args.hidden, "tag": tag, "obs": C.OBS_KIND}}, path)
 
 
 # ---- state (resumable)
@@ -238,18 +238,26 @@ def gae_rows(b, next_obs, next_masks, next_need):
     return (b["obs"].reshape(-1, C.OBS)[idx], b["mask"].reshape(-1, C.ACTIONS)[idx], b["act"].reshape(-1)[idx], b["logp"].reshape(-1)[idx], adv.reshape(-1)[idx], ret.reshape(-1)[idx])
 
 
+PPO_STATS = {}; STAT_WIN = []   # latest PPO health numbers; the ones logged since the last hourly check
+
+
 def ppo(rows):
     cat = [np.concatenate(x, 0) for x in zip(*rows)]
     if not len(cat[0]): return None
     T_ = lambda a: torch.as_tensor(a).to(dev); b_obs, b_mask, b_act, b_logp, b_adv, b_ret = map(T_, cat)
+    st = dict(ent=0.0, vloss=0.0, kl=0.0, clipfrac=0.0, n=0)
     for _ in range(4):
         for mb in torch.randperm(len(b_obs), device=dev).split(max(1, len(b_obs) // 4)):
             dist, value = agent(b_obs[mb], b_mask[mb]); ratio = (dist.log_prob(b_act[mb]) - b_logp[mb]).exp()
             a_ = b_adv[mb]; a_ = (a_ - a_.mean()) / (a_.std() + 1e-8) if len(mb) > 1 else a_
             pg = torch.max(-a_ * ratio, -a_ * ratio.clamp(1 - clip, 1 + clip)).mean()
             loss = pg + 0.5 * (value - b_ret[mb]).pow(2).mean() - 0.01 * dist.entropy().mean()
+            with torch.no_grad():   # training health: entropy, value loss, approximate KL(old || new) and the share of clipped ratios, per minibatch
+                st["ent"] += float(dist.entropy().mean()); st["vloss"] += float((value - b_ret[mb]).pow(2).mean()); st["kl"] += float((b_logp[mb] - dist.log_prob(b_act[mb])).mean())
+                st["clipfrac"] += float(((ratio - 1).abs() > clip).float().mean()); st["n"] += 1
             opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(agent.parameters(), 0.5); opt.step()
             with torch.no_grad(): torch._foreach_mul_(ema_params, args.ema ** (1 / 16)); torch._foreach_add_(ema_params, live_params, alpha=1 - args.ema ** (1 / 16))
+    PPO_STATS.update({k: v / max(1, st["n"]) for k, v in st.items() if k != "n"})
     return loss.detach()
 
 
@@ -279,7 +287,9 @@ def run_hourly():
     S["hourly_idx"] += 1; te = time.perf_counter(); r = hourly_eval(S["hourly_idx"]); say(fmt(r), f"({time.perf_counter() - te:.0f}s)")
     b = r.get("vs_bot", {})
     S["hist"].append({"check": S["hourly_idx"], "update": S["update"], "train_min": S["train_s"] / 60, "stage": S["stage"], "bot": b.get("mean"), "heur": r["vs_heuristics_hourly"]["mean"],
-                      "train_heur": r["vs_heuristics_train_pairs"]["mean"]})
+                      "train_heur": r["vs_heuristics_train_pairs"]["mean"],
+                      **{f"mean_{k}": float(np.mean([x[k] for x in STAT_WIN])) for k in ("ent", "vloss", "kl", "clipfrac") if STAT_WIN}})
+    STAT_WIN.clear()
     S["last_hourly_s"] = S["train_s"]; S["wall_s"] = wall0 + time.perf_counter() - t_run0; save_state()
 
 
@@ -359,10 +369,12 @@ try:
             pth = out / "pool" / f"ckpt_{S['update']:06d}.pt"; save_model(pth, agent, "live"); past.append(str(pth)); S["pool"].append(str(pth))
         if S["update"] % 10 == 0:
             S["wall_s"] = wall0 + time.perf_counter() - t_run0; save_state(); dt = time.perf_counter() - t_log
+            if PPO_STATS:
+                STAT_WIN.append(dict(PPO_STATS)); (out / "train_stats.jsonl").open("a").write(json.dumps({"update": S["update"], "train_min": round(S["train_s"] / 60, 2), "stage": S["stage"], **{k: round(v, 5) for k, v in PPO_STATS.items()}}) + "\n")
             say(f"update {S['update']:6d} stage {S['stage']} train {S['train_s'] / 60:6.1f} min | {games_log / dt:6.0f} games/s | "
                 + (f"win vs junk-heuristics {winsJ / max(1, epsJ):.3f} (n={epsJ})" if S["stage"] == 1 else
                    f"seat-0 win vs live {winsL / max(1, epsL):.3f} (n={epsL}), vs older {winsP / max(1, epsP):.3f} (n={epsP}), junk-heuristics {winsJ / max(1, epsJ):.3f} (n={epsJ})")
-                + f" | loss {lossv:+.3f} lr {lr_now():.2e} | env {t_env:.0f}s act {t_act:.0f}s learn {t_upd:.0f}s")
+                + (f" | ent {PPO_STATS['ent']:.2f} vloss {PPO_STATS['vloss']:.3f} kl {PPO_STATS['kl']:+.4f}" if PPO_STATS else "") + f" | loss {lossv:+.3f} lr {lr_now():.2e} | env {t_env:.0f}s act {t_act:.0f}s learn {t_upd:.0f}s")
             epsJ = winsJ = epsL = winsL = epsP = winsP = 0; games_log = 0; t_log = time.perf_counter()
 except KeyboardInterrupt:
     stop_reason = "Ctrl+C (resumable)"
