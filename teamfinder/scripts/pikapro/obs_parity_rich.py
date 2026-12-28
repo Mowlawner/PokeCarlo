@@ -23,6 +23,15 @@ rows = []
 DEBUG = len(sys.argv) > 4
 KIND = sys.argv[2] if len(sys.argv) > 2 else "rich"
 col_miss = {}; COLS = None
+# optional 3rd argument: a checkpoint. Then every compared decision also gets the net's greedy action from the training-env observation and from the Showdown-path one.
+CK = sys.argv[3] if len(sys.argv) > 3 else None
+NET = None
+if CK:
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import torch, dbl_common as C; NET = C.load_net(CK, "cpu")
+act_stats = {"compared": 0, "action_differs": 0, "action_differs_on_equal_obs": 0}
+def greedy(o, m):
+    with torch.no_grad():
+        mm = torch.as_tensor(np.asarray(m)).bool()[None]; d, _ = NET(torch.as_tensor(np.asarray(o), dtype=torch.float32)[None], mm | ~mm.any(-1, keepdim=True)); return int(d.probs.argmax(-1))
 for nm in names:
     ta, tb = rr.sample(pool, 2)
     env = rl.VecEnv(FORMAT, n=1, threads=1, seed=11, teams=[(ta["text"], tb["text"])], opponent="external", observation=KIND, masks="joint",
@@ -72,6 +81,9 @@ for nm in names:
                             print("OBS", ep, "side", s, "decision", k[s], "kind", b.request_kind(s), "idx", np.nonzero(~np.isclose(so, o, atol=1e-6))[0][:12].tolist(), flush=True)
                         if so.shape == o.shape:
                             stats["max_abs_diff"] = max(stats["max_abs_diff"], float(np.abs(so - o).max()))
+                    if NET is not None and so.shape == o.shape:
+                        act_stats["compared"] += 1; same_obs = bool(np.allclose(so, o, atol=1e-6)); differs = greedy(so, sm) != greedy(o, m)
+                        act_stats["action_differs"] += int(differs); act_stats["action_differs_on_equal_obs"] += int(differs and same_obs)
                     if not np.array_equal(sm, m):
                         stats["mask_mismatch"] += 1
                         if DEBUG and stats["mask_mismatch"] <= 6:
@@ -90,6 +102,6 @@ for nm in names:
     rows.append(stats)
     if rows[-1]["decisions"] and (len(rows) % 25 == 0): print(len(rows), "pairs", flush=True)
 tot = {k: sum(r[k] for r in rows) for k in ("episodes", "decisions", "obs_mismatch", "mask_mismatch", "unknown_lines", "replay_failed")}
-tot["max_abs_diff"] = max(r["max_abs_diff"] for r in rows); tot["kind"] = KIND
+tot["max_abs_diff"] = max(r["max_abs_diff"] for r in rows); tot["kind"] = KIND; tot["actions"] = act_stats
 tot["columns_that_differ"] = dict(sorted(col_miss.items(), key=lambda kv: -kv[1])[:40]); print("TOTAL", tot, flush=True)
-Path("teamfinder/data/runs/pikapro_doubles/obs_parity_%s.json" % KIND + "").write_text(json.dumps(tot))
+Path("teamfinder/data/runs/pikapro_doubles/obs_parity_%s%s.json" % (KIND, "_actions" if CK else "") + "").write_text(json.dumps(tot))

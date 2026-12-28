@@ -40,6 +40,9 @@ p.add_argument("--bot-games", type=int, default=1, help="games per direction per
 p.add_argument("--eval-jobs", type=int, default=8); p.add_argument("--bot-python", default="teamfinder/.venv/Scripts/python.exe")
 p.add_argument("--augment", action="store_true", help="short test: the learner's and the opponent's proven teams are VARIANTS of train teams (1-2 members swapped for proven sets of other train teams, members and moves shuffled)")
 p.add_argument("--aug-pool", type=int, default=200000); p.add_argument("--aug-keep", type=float, default=0.2, help="share of variants with no member swapped (order still shuffled)"); p.add_argument("--aug-swap", type=int, default=2)
+p.add_argument("--plateau-metric", choices=["bot", "heur"], default="bot", help="what the plateau stop rule reads: 'bot' = unseen pairs vs our bot (the original protocol, needs bot games), 'heur' = unseen pairs vs simple_heuristics")
+p.add_argument("--plateau-from", type=int, default=6, help="first check at which the plateau rule may fire (needs >= 6 checks of data)")
+p.add_argument("--min-entropy", type=float, default=0.0, help="stop (not resumable) if the mean policy entropy of the last 10 logged updates falls below this (0 = off)")
 p.add_argument("--no-bot", action="store_true"); p.add_argument("--fresh", action="store_true"); p.add_argument("--check-only", action="store_true")
 args = p.parse_args()
 cap_s = (args.minutes * 60) if args.minutes is not None else args.hours * 3600
@@ -295,8 +298,8 @@ def run_hourly():
 
 def plateau():
     """Protocol: from check 6 on, 3-check average vs our bot rising by < 1 point over the previous 3-check average, twice in a row -> stop."""
-    h = [x["bot"] for x in S["hist"] if x["bot"] is not None]
-    if len(h) < 6: return False
+    h = [x["bot" if args.plateau_metric == "bot" else "heur"] for x in S["hist"] if x["bot" if args.plateau_metric == "bot" else "heur"] is not None]
+    if len(h) < max(6, args.plateau_from): return False
     d = np.mean(h[-3:]) - np.mean(h[-6:-3]); S["plateau"] = S["plateau"] + 1 if d < 0.01 else 0
     return S["plateau"] >= 2
 
@@ -328,7 +331,7 @@ try:
                 stop_reason = f"STALLED: the stage-1 gate (>= {args.gate_threshold:.0%} x {args.gate_checks} in a row) did not pass in {args.stage1_max_minutes:.0f} training minutes"; break
         if S["train_s"] >= next_hourly and S["train_s"] < cap_s:
             run_hourly(); next_hourly += args.hourly_every_minutes * 60; step = env.reset(seed=args.seed + S["update"] + 7 * S["hourly_idx"])
-            if plateau(): stop_reason = "PLATEAU: 3-check average vs our bot rose < 1 point twice in a row"; break
+            if plateau(): stop_reason = f"PLATEAU: 3-check average of the unseen-pair rate vs {'our bot' if args.plateau_metric == 'bot' else 'simple_heuristics'} rose < 1 point twice in a row"; break
             continue
         t_train0 = time.perf_counter()
         for g_ in opt.param_groups: g_["lr"] = lr_now()
@@ -369,6 +372,7 @@ try:
             pth = out / "pool" / f"ckpt_{S['update']:06d}.pt"; save_model(pth, agent, "live"); past.append(str(pth)); S["pool"].append(str(pth))
         if S["update"] % 10 == 0:
             S["wall_s"] = wall0 + time.perf_counter() - t_run0; save_state(); dt = time.perf_counter() - t_log
+            if args.min_entropy > 0 and len(STAT_WIN) >= 10 and np.mean([x["ent"] for x in STAT_WIN[-10:]]) < args.min_entropy: stop_reason = f"COLLAPSE: mean entropy of the last 10 logged updates below {args.min_entropy}"; break
             if PPO_STATS:
                 STAT_WIN.append(dict(PPO_STATS)); (out / "train_stats.jsonl").open("a").write(json.dumps({"update": S["update"], "train_min": round(S["train_s"] / 60, 2), "stage": S["stage"], **{k: round(v, 5) for k, v in PPO_STATS.items()}}) + "\n")
             say(f"update {S['update']:6d} stage {S['stage']} train {S['train_s'] / 60:6.1f} min | {games_log / dt:6.0f} games/s | "

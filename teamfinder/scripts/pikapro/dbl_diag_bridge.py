@@ -41,7 +41,9 @@ async def job(args, work, i, a, b, orient, direction):
     try:
         await asyncio.wait_for(asyncio.gather(p1.wait(), p2.wait()), 60 + 40 * args.games)
     except asyncio.TimeoutError:
-        for p in (p1, p2): p.kill()
+        for p in (p1, p2):
+            try: p.kill()
+            except ProcessLookupError: pass
     if not nout.exists(): return {"pair": i, "orient": orient, "dir": direction, "games": 0, "wins": 0, "error": "no output"}
     r = json.loads(nout.read_text(encoding="utf-8")); g = r["games"]
     return {"pair": i, "orient": orient, "dir": direction, "games": len(g), "wins": sum(x["won"] is True for x in g), "invalid": sum(x["invalid"] for x in g),

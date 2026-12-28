@@ -1,0 +1,12 @@
+training games: A 9.95 M, B 8.77 M, C 3.97 M
+arm A checks at games (M): [2.51, 4.0, 5.48, 6.97, 8.47, 9.95]  unseen [33.5, 37.1, 36.8, 37.3, 37.5, 36.0]
+arm B checks at games (M): [2.23, 3.53, 4.83, 6.14, 7.46, 8.77]  unseen [28.6, 31.4, 33.0, 35.0, 33.1, 32.4]
+arm C checks at games (M): [1.21, 1.76, 2.26, 2.86, 3.4, 3.97]  unseen [23.6, 27.8, 32.1, 35.3, 37.5, 37.8]
+C - A at equal games (C checks [5, 6], games [np.float64(3.4), np.float64(3.97)] M): +1.3 [-1.2, +3.9] points
+C - A at equal games (C checks [4, 5, 6], games [np.float64(2.86), np.float64(3.4), np.float64(3.97)] M): +1.2 [-1.2, +3.5] points
+C - B at equal games (C checks [5, 6], games [np.float64(3.4), np.float64(3.97)] M): +6.2 [+3.9, +8.4] points
+C - B at equal games (C checks [4, 5, 6], games [np.float64(2.86), np.float64(3.4), np.float64(3.97)] M): +5.9 [+3.8, +8.0] points
+C unseen slope over its last 3 checks: +1.25 points per check [+0.07, +2.42]
+C unseen slope over its last 4 checks: +1.94 points per check [+1.08, +2.81]
+A unseen slope over its last 4 checks: -0.20 [-1.07, +0.65]
+B unseen slope over its last 4 checks: -0.36 [-1.24, +0.56]
