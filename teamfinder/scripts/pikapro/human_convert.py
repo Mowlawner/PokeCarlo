@@ -1,0 +1,277 @@
+"""Human Showdown logs -> (observation, human choice) samples for the pikapro doubles net (pikapro venv).
+
+A log is read once per player. The observation is exactly the one the net reads in play: a pikapro `ChannelSession` is fed the log's own lines (the public record) and, at each
+decision, a `|request|` built from what that player knew then: its own team from the Open Team Sheet (`|showteam|`), HP% from the log. Unknown to us, so not in the request:
+own exact stats (the encoder then estimates them from base stats), disabled moves (Choice locks, Taunt, Disable), trapped state. Only OTS games are usable (`|showteam|` present).
+
+A sample is one decision: team preview, a normal turn, or a forced replacement after a faint (mid-turn pivots are not decisions here).
+The human's choice is read from the log: the move each active used (and its target, and a Mega Evolution before it), the switches at the start of the turn, the replacement after
+upkeep. A slot whose action is not visible (fainted or flinched/asleep before moving) is left unknown: the label is then the SET of joint choices consistent with what is known.
+Team preview: the leads are the first two sent out; the others are only known if they appeared, so the label is again a set.
+`opp` labels (aux target for the opponent-prediction head): the opponent's per-slot action index for the same turn (move slot / target, switch row), -1 if unknown.
+Nothing about the future is ever in an observation: requests and lines fed up to the decision point only."""
+import json, re, sys
+from pathlib import Path
+import numpy as np
+
+SLOT, SW0, PASS = 47, 40, 46
+HERE = Path(__file__).resolve().parent
+tid = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+FMT_ID = {"gen9championsvgc2026regmd": "gen9championsvgc2026regmd"}
+NEEDS_TARGET = {"normal", "any", "adjacentAlly", "adjacentAllyOrSelf", "adjacentFoe"}
+_TARGETS = None
+
+
+def move_targets():
+    global _TARGETS
+    if _TARGETS is None:
+        _TARGETS = {}
+        for f in (HERE.parents[2] / "vendor/pokemon-showdown/data/moves.ts",):
+            cur = None
+            for l in f.read_text(encoding="utf-8").splitlines():
+                m = re.match(r"^\t([a-z0-9]+): \{", l)
+                if m: cur = m.group(1)
+                m = re.match(r'^\t\ttarget: "(\w+)"', l)
+                if m and cur: _TARGETS[cur] = m.group(1)
+    return _TARGETS
+
+
+def parse_showteam(line):
+    out = []
+    for m in "|".join(line.split("|")[3:]).split("]"):
+        f = m.split("|")
+        if len(f) < 5: continue
+        out.append(dict(name=f[0], species=f[1] or f[0], item=f[2], ability=f[3], moves=[x for x in f[4].split(",") if x], nature=f[5] if len(f) > 5 else ""))
+    return out
+
+
+def base(name): return re.sub(r"-(Mega(-[XYZ])?)$", "", name.split(",")[0].strip())
+
+
+class Side:
+    """What the player knows about its own team as the log goes by."""
+    def __init__(self, side, team, details):
+        self.side, self.team, self.details = side, team, list(details)       # details: `|poke|` strings in preview order
+        self.order = list(range(len(team)))                                      # current team order (row indices): actives first
+        self.hp = {i: "100/100" for i in range(len(team))}; self.status = {i: "" for i in range(len(team))}
+        self.fainted = set(); self.slot = {}; self.mega_used = False; self.cur_details = dict(enumerate(self.details))
+        self.brought = []                                                        # rows in order of first appearance
+        self.names = [base(d) for d in details]
+
+    def row_of(self, nm):
+        nm = base(nm)
+        for i, n in enumerate(self.names):
+            if n == nm or tid(n) == tid(nm): return i
+        for i, t in enumerate(self.team):
+            if tid(t["name"]) == tid(nm) or tid(t["species"]) == tid(nm): return i
+        return None
+
+    def request(self, kind, username):
+        pk = []
+        order = [i for i in self.order if i in self.brought or kind == "teamPreview"] if kind != "teamPreview" else list(range(len(self.team)))
+        for i in order:
+            t = self.team[i]; mv = [tid(m) for m in t["moves"]]
+            pk.append({"ident": f"{self.side}: {t['name']}", "details": self.cur_details[i], "condition": self.hp[i] + (" " + self.status[i] if self.status[i] and i not in self.fainted else ""),
+                       "active": self.slot.get(i) is not None, "moves": mv, "baseAbility": tid(t["ability"]), "item": tid(t["item"]), "pokeball": "pokeball", "ability": tid(t["ability"]), "commanding": False, "reviving": False})
+        if kind == "teamPreview":
+            return {"teamPreview": True, "maxChosenTeamSize": 4, "side": {"name": username, "id": self.side, "pokemon": pk}, "rqid": 1}
+        side = {"name": username, "id": self.side, "pokemon": pk}
+        if kind == "forceSwitch":
+            sl = [self.slot_fainted(k) for k in (0, 1)]
+            return {"forceSwitch": sl, "side": side, "rqid": 2}
+        act = []
+        for k in (0, 1):
+            row = next((i for i, s in self.slot.items() if s == k), None)
+            if row is None: act.append(None); continue
+            t = self.team[row]; moves = []
+            for m in t["moves"]:
+                mid = tid(m); moves.append({"move": m, "id": mid, "pp": 8, "maxpp": 8, "target": move_targets().get(mid, "normal"), "disabled": False})
+            a = {"moves": moves}
+            it = tid(t["item"])
+            if not self.mega_used and it.endswith(("ite", "itex", "itey", "itez")) and it != "eviolite" and "Mega" not in self.cur_details[row]: a["canMegaEvo"] = True
+            act.append(a)
+        return {"active": [a if a else {"moves": []} for a in act], "side": side, "rqid": 2}
+
+    def slot_fainted(self, k):
+        return not any(s == k and i not in self.fainted for i, s in self.slot.items())
+
+
+def slot_of(tag): return 0 if tag[2] == "a" else 1
+
+
+def run_player(lines, me, username, space, session_factory, fmt, collect_opp=True):
+    """Yields dict(kind, obs, mask, label_set(optional), opp, turn). `space` = pikapro ActionSpace (for encoding)."""
+    pokes = {"p1": [], "p2": []}; teams = {}
+    for x in lines:
+        p = x.split("|")
+        if len(p) > 3 and p[1] == "poke": pokes[p[2]].append(p[3])
+        if x.startswith("|showteam|"): teams[p[2]] = parse_showteam(x)
+    if me not in teams or ("p2" if me == "p1" else "p1") not in teams: return
+    opp = "p2" if me == "p1" else "p1"
+    mine = Side(me, teams[me], pokes[me]); theirs = Side(opp, teams[opp], pokes[opp])
+    ses = session_factory(fmt, username)
+    sides = {me: mine, opp: theirs}
+    i = 0; n = len(lines); turn = 0; samples = []
+    tp = next((k for k, x in enumerate(lines) if x.startswith("|teampreview")), None)
+    if tp is None: return
+
+    def feed_until(j):
+        nonlocal i
+        if j > i: ses.feed_many(lines[i:j]); i = j
+
+    def apply_state(x):
+        p = x.split("|")
+        if len(p) < 3: return
+        k = p[1]
+        if k in ("switch", "drag") and len(p) > 4:
+            s = p[2][:2]; sd = sides[s]; row = sd.row_of(p[3].split(",")[0] if False else p[2].split(": ", 1)[1]) if s in sides else None
+            row = sd.row_of(p[3]) if row is None else row
+            if row is None: row = sd.row_of(p[2].split(": ", 1)[1])
+            if row is None: return
+            for r, sl in list(sd.slot.items()):
+                if sl == slot_of(p[2]) and r != row: sd.slot[r] = None
+            sd.slot[row] = slot_of(p[2]); sd.cur_details[row] = p[3]
+            if row not in sd.brought: sd.brought.append(row)
+            m = re.match(r"(\d+)/(\d+)", p[4]); sd.hp[row] = p[4].split()[0] if m else sd.hp[row]
+            ac = [r for r in sd.order if sd.slot.get(r) is not None]
+            # keep the request order: actives first (slot 0, slot 1), then the rest in the old order
+            act = sorted([r for r in sd.order if sd.slot.get(r) is not None], key=lambda r: sd.slot[r]); rest = [r for r in sd.order if sd.slot.get(r) is None]
+            sd.order = act + rest
+        elif k in ("-damage", "-heal") and len(p) > 3:
+            s = p[2][:2]
+            if s in sides and ":" in p[2]:
+                row = sides[s].row_of(p[2].split(": ", 1)[1]); sd = sides[s]
+                if row is not None:
+                    m = re.match(r"(\d+)/(\d+)", p[3])
+                    if m: sd.hp[row] = f"{m.group(1)}/{m.group(2)}"
+                    elif p[3].startswith("0"): sd.hp[row] = "0 fnt"
+                    st = p[3].split(" ")[1] if " " in p[3] else ""
+                    if m: sd.status[row] = st if st in ("par", "brn", "psn", "tox", "slp", "frz") else sd.status[row]
+        elif k == "-status" and len(p) > 3:
+            s = p[2][:2]
+            if s in sides: row = sides[s].row_of(p[2].split(": ", 1)[1]); sides[s].status[row] = p[3] if row is not None else ""
+        elif k == "-curestatus" and len(p) > 2:
+            s = p[2][:2]
+            if s in sides: row = sides[s].row_of(p[2].split(": ", 1)[1]); sides[s].status[row] = "" if row is not None else ""
+        elif k == "faint" and len(p) > 2:
+            s = p[2][:2]; sd = sides[s]; row = sd.row_of(p[2].split(": ", 1)[1])
+            if row is not None: sd.fainted.add(row); sd.hp[row] = "0 fnt"; sd.status[row] = ""; sd.slot[row] = None
+        elif k == "-mega" and len(p) > 2: sides[p[2][:2]].mega_used = True
+        elif k == "detailschange" and len(p) > 3:
+            s = p[2][:2]; sd = sides[s]; row = sd.row_of(p[2].split(": ", 1)[1])
+            if row is not None: sd.cur_details[row] = p[3]
+
+    def choice_for(sd, ev_lines, kind):
+        """Per-slot action indices (47-space) of the player `sd` from the turn's event lines; -1 unknown. Returns (acts[2], moved_rows)."""
+        acts = [-1, -1]; mega = set(); tgt_lookup = move_targets()
+        seen_move = False
+        for x in ev_lines:
+            p = x.split("|")
+            if len(p) < 3: continue
+            if p[1] == "-mega" and p[2][:2] == sd.side: mega.add(slot_of(p[2]))
+            elif p[1] == "move" and len(p) > 4 and p[2][:2] == sd.side and "[from]" not in "".join(p[5:]) and "[still]" not in "".join(p[5:]):
+                k = slot_of(p[2]); row = next((r for r, s in sd.slot.items() if s == k), None)
+                if row is None: continue
+                mv = [tid(m) for m in sd.team[row]["moves"]]; mid = tid(p[3])
+                if mid not in mv: continue
+                tt = tgt_lookup.get(mid, "normal"); target = None
+                if tt in NEEDS_TARGET and p[4]:
+                    ts = p[4][:2]; tslot = slot_of(p[4]); target = (1 + tslot) if ts != sd.side else (-1 - tslot)
+                gim = "mega" if k in mega else None
+                if acts[k] == -1:
+                    try: acts[k] = space.encode_slot(SlotActionCls("move", mv.index(mid), target=target, gimmick=gim))
+                    except Exception: pass
+            elif p[1] == "switch" and p[2][:2] == sd.side and not seen_move_before(ev_lines, x):
+                k = slot_of(p[2]); row = sd.row_of(p[2].split(": ", 1)[1])
+                if row is not None and acts[k] == -1: acts[k] = SW0 + row
+        return acts
+
+    def seen_move_before(ev_lines, x):
+        for y in ev_lines:
+            if y is x: return False
+            if y.startswith("|move|"): return True
+        return False
+
+    from pikapro import SlotAction as SlotActionCls
+    # ---- team preview
+    feed_until(tp + 1)
+    ses.feed("|request|" + json.dumps(mine.request("teamPreview", username)))
+    start = next((k for k, x in enumerate(lines) if x.startswith("|start")), None)
+    if start is None or not ses.needs_action: return
+    leads = []; later = []
+    t_first = next((k for k, x in enumerate(lines) if x.startswith("|turn|1")), len(lines))
+    for x in lines[start:t_first]:
+        p = x.split("|")
+        if len(p) > 4 and p[1] == "switch" and p[2][:2] == me:
+            r = mine.row_of(p[2].split(": ", 1)[1]);
+            if r is not None and r not in leads: leads.append(r)
+    seen_rows = []
+    for x in lines[t_first:]:
+        p = x.split("|")
+        if len(p) > 4 and p[1] == "switch" and p[2][:2] == me:
+            r = mine.row_of(p[2].split(": ", 1)[1])
+            if r is not None and r not in seen_rows and r not in leads: seen_rows.append(r)
+    for side_, sd_ in ((me, mine), (opp, theirs)):                        # the player knew its own four: every mon that appears anywhere in the log, padded to four
+        app = []
+        for x in lines:
+            q = x.split("|")
+            if len(q) > 4 and q[1] == "switch" and q[2][:2] == side_:
+                r_ = sd_.row_of(q[2].split(": ", 1)[1])
+                if r_ is not None and r_ not in app: app.append(r_)
+        sd_.padded = len(app) < 4
+        sd_.brought_all = app + [r_ for r_ in range(len(sd_.team)) if r_ not in app][:max(0, 4 - len(app))]
+    mine.brought = list(mine.brought_all); theirs.brought = list(theirs.brought_all)
+    obs = ses.obs.copy(); mask = ses.mask.copy()
+    yield dict(kind="preview", obs=obs, mask=mask, leads=leads[:2], appeared=seen_rows, turn=0, opp=[-1, -1], acts=[-1, -1])
+    # answer the preview in the session with a consistent order so the rest of the log reads (the leads first, then the appeared, then anything left)
+    brought = leads[:2] + [r for r in seen_rows if r not in leads][:2]
+    rest = [r for r in range(len(mine.team)) if r not in brought]
+    order = (brought + rest)[:4]
+    try: ses.choice([int(next(j for j in np.flatnonzero(mask) if _preview_order(space, j) == order))])
+    except Exception: pass
+    # ---- turns
+    j = start
+    n_lines = len(lines)
+    idx = start
+    while idx < n_lines:
+        x = lines[idx]; p = x.split("|")
+        if len(p) > 1 and p[1] in ("switch", "drag", "-damage", "-heal", "-status", "-curestatus", "faint", "-mega", "detailschange"): apply_state(x)
+        # decision at `|turn|N`
+        if len(p) > 2 and p[1] == "turn":
+            turn = int(p[2]); feed_until(idx + 1)
+            end = next((k for k in range(idx + 1, n_lines) if lines[k].startswith("|turn|") or lines[k].startswith("|win|") or lines[k].startswith("|upkeep")), n_lines)
+            ev = lines[idx + 1:end]
+            ses.feed("|request|" + json.dumps(mine.request("move", username)))
+            if ses.needs_action and ses.request_kind == "move":
+                acts = choice_for(mine, ev, "move"); oacts = choice_for(theirs, ev, "move") if collect_opp else [-1, -1]
+                yield dict(kind="move", obs=ses.obs.copy(), mask=ses.mask.copy(), acts=acts, opp=oacts, turn=turn)
+                try: ses.choice([int(np.flatnonzero(ses.mask)[0])])
+                except Exception: pass
+        # forced replacement after upkeep
+        if len(p) > 1 and p[1] == "upkeep":
+            feed_until(idx + 1)
+            nxt = next((k for k in range(idx + 1, n_lines) if lines[k].startswith("|turn|") or lines[k].startswith("|win|")), n_lines)
+            ev = lines[idx + 1:nxt]
+            if any(l.startswith("|switch|" + "") and l.split("|")[2][:2] == me for l in ev):
+                for l in ev: apply_state(l) if False else None
+                # slots needing replacement = fainted active slots
+                ses.feed("|request|" + json.dumps(mine.request("forceSwitch", username)))
+                if ses.needs_action and ses.request_kind in ("switch", "force_switch"):
+                    acts = [-1, -1]
+                    for l in ev:
+                        q = l.split("|")
+                        if len(q) > 3 and q[1] == "switch" and q[2][:2] == me:
+                            r = mine.row_of(q[2].split(": ", 1)[1]); acts[slot_of(q[2])] = SW0 + r if r is not None else -1
+                    for k in (0, 1):
+                        if mine.slot_fainted(k) and acts[k] == -1: acts[k] = -1
+                        if not mine.slot_fainted(k) and acts[k] == -1: acts[k] = PASS
+                    yield dict(kind="replace", obs=ses.obs.copy(), mask=ses.mask.copy(), acts=acts, opp=[-1, -1], turn=turn)
+                    try: ses.choice([int(np.flatnonzero(ses.mask)[0])])
+                    except Exception: pass
+        idx += 1
+        feed_until(min(idx, n_lines)) if not (len(p) > 2 and p[1] == "turn") else None
+
+
+def _preview_order(space, j):
+    try: return list(space.decode(int(j)).order)
+    except Exception: return None

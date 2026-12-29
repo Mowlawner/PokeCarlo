@@ -989,3 +989,356 @@ impl Encoder for Rich {
         debug_assert_eq!(w.at, EXT);
     }
 }
+
+// =====================================================================================================================
+// `richer`: `rich` plus what a good player works out at a decision (see the module notes in the results file of 2026-12-29).
+//
+//  IDS    twelve rows x 7 identity tokens (species, item, ability, four moves) as `id + 1` (0 = not known), for an embedding layer. Own: exact. Foe: species
+//         (public at team preview), and items / abilities / moves only once revealed (or shown on an Open Team Sheet, then they are in the public record).
+//  RISK   per own active slot: how much the foe's known (revealed) and likely (usage-stat) moves would do to it this turn, with Speed order and priority.
+//  BENCH  per own Pokemon x foe active: what it would do back, and whether it moves first (Speed); and what the foe's known / likely moves would do to it if it came in.
+//  LATER  per own Pokemon x every foe Pokemon (also the unseen ones): best damage each way; and means over the foes that are alive and not on the field.
+//  PRIOR  per foe Pokemon: usage-weighted mean descriptors of its likely unrevealed moves, and of its likely item (Smogon usage, a table read from the file named
+//         by the env var PIKAPRO_USAGE; absent -> zeros).
+// Likely moves are the usage table's moves with probability >= 0.15 that have not been revealed. Estimates use the same foe stat estimates as `rich`.
+// =====================================================================================================================
+
+struct SpUse {
+    moves: Vec<(MoveId, f32)>,
+    items: Vec<(ItemId, f32)>,
+}
+
+pub(crate) struct Usage {
+    by_species: Vec<Option<SpUse>>,
+}
+
+fn usage_for(dex: &'static Dex) -> &'static Usage {
+    static CACHE: OnceLock<Mutex<Vec<(usize, &'static Usage)>>> = OnceLock::new();
+    let key = dex as *const Dex as usize;
+    let cache = CACHE.get_or_init(|| Mutex::new(Vec::new()));
+    let mut cache = cache.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(&(_, d)) = cache.iter().find(|(k, _)| *k == key) {
+        return d;
+    }
+    let mut by_species: Vec<Option<SpUse>> = (0..dex.species.len()).map(|_| None).collect();
+    if let Ok(path) = std::env::var("PIKAPRO_USAGE") {
+        if let Ok(text) = std::fs::read_to_string(&path) {
+            for line in text.lines() {
+                let f: Vec<&str> = line.split('\t').collect();
+                if f.len() < 3 {
+                    continue;
+                }
+                let Some(sp) = dex.species_by_name(f[0]) else { continue };
+                let pairs = |s: &str| -> Vec<(String, f32)> {
+                    s.split(';').filter_map(|kv| kv.rsplit_once(':').and_then(|(k, v)| v.parse::<f32>().ok().map(|p| (k.to_string(), p)))).collect()
+                };
+                let moves = pairs(f[1]).into_iter().filter_map(|(n, p)| dex.move_by_name(&n).map(|m| (m, p))).collect();
+                let items = pairs(f[2]).into_iter().filter_map(|(n, p)| dex.item_by_name(&n).map(|i| (i, p))).collect();
+                by_species[sp.index()] = Some(SpUse { moves, items });
+            }
+        }
+    }
+    let d: &'static Usage = Box::leak(Box::new(Usage { by_species }));
+    cache.push((key, d));
+    d
+}
+
+const IDS_X: usize = 2 * ROWS * 7;
+const RISK_X: usize = 2 * 12;
+const BENCH_X: usize = ROWS * 2 * 3 + ROWS * 2 * 2;
+const LATER_X: usize = 2 * ROWS * ROWS + 2 * ROWS;
+const PRIOR_X: usize = ROWS * (MV + IT);
+/// Values the `richer` block adds to `rich`.
+pub(crate) const EXT2: usize = IDS_X + RISK_X + BENCH_X + LATER_X + PRIOR_X;
+
+/// Damage fraction of the best of `a`'s revealed moves into `d` (0 if it has none that hurt).
+fn best_known(ctx: &ViewCtx<'_>, rd: &RichData, a: &Row, d: &Row) -> f32 {
+    let mut best = 0.0f32;
+    for mv in a.moves.iter().flatten() {
+        best = best.max(damage(ctx, rd, a, *mv, d).1);
+    }
+    best
+}
+
+/// The same over the usage table's likely moves (p >= 0.15) the row has not revealed (a foe row only).
+fn best_likely(ctx: &ViewCtx<'_>, rd: &RichData, us: &Usage, a: &Row, d: &Row) -> f32 {
+    let Some(sp) = a.species else { return 0.0 };
+    let base = species_base(ctx, sp);
+    let Some(Some(u)) = us.by_species.get(base.index()) else { return 0.0 };
+    let mut best = 0.0f32;
+    for (mv, p) in &u.moves {
+        if *p >= 0.15 && !a.moves.iter().flatten().any(|x| x == mv) {
+            best = best.max(damage(ctx, rd, a, *mv, d).1);
+        }
+    }
+    best
+}
+
+/// A Mega forme's usage is its base species' (the stats table folds them).
+fn species_base(ctx: &ViewCtx<'_>, sp: SpeciesId) -> SpeciesId {
+    let name = ctx.tables.dex.species[sp.index()].name;
+    if let Some(i) = name.find("-Mega") {
+        if let Some(b) = ctx.tables.dex.species_by_name(&name[..i]) {
+            return b;
+        }
+    }
+    sp
+}
+
+fn first_flags(tr: bool, a: &Row, b: &Row) -> (f32, f32) {
+    let (sure, maybe) = if tr { (a.spe_hi < b.spe_lo, a.spe_lo < b.spe_hi) } else { (a.spe_lo > b.spe_hi, a.spe_hi > b.spe_lo) };
+    (flag(sure), flag(maybe))
+}
+
+fn rows_of(ctx: &ViewCtx<'_>, rd: &RichData) -> [[Row; ROWS]; 2] {
+    let mut rows = [[Row::default(); ROWS]; 2];
+    for (side, rs) in rows.iter_mut().enumerate() {
+        for (k, r) in rs.iter_mut().enumerate() {
+            let m = ctx.mon(side, k);
+            if m.present() {
+                *r = if side == 0 { own_row(ctx, rd, side, m) } else { foe_row(ctx, rd, side, m) };
+            }
+        }
+    }
+    rows
+}
+
+impl Richer {
+    pub const SIZE: usize = Rich::SIZE + EXT2;
+
+    pub fn columns() -> Vec<String> {
+        let mut names = Rich::columns();
+        for who in ["own", "foe"] {
+            for r in 0..ROWS {
+                for n in ["species", "item", "ability", "move0", "move1", "move2", "move3"] {
+                    names.push(format!("id.{who}{r}.{n}"));
+                }
+            }
+        }
+        for s in 0..2 {
+            for n in ["hp", "max_known", "sum_known", "max_likely", "sum_likely", "ko_known", "ko_likely", "ko_sum_known", "foe_first_sure", "foe_first_maybe", "prio_known", "prio_likely_ko"] {
+                names.push(format!("risk.own_slot{s}.{n}"));
+            }
+        }
+        for t in 0..ROWS {
+            for f in 0..2 {
+                for n in ["best_into_foe_slot", "first_sure", "first_maybe"] {
+                    names.push(format!("bench.own{t}.{n}{f}"));
+                }
+            }
+        }
+        for t in 0..ROWS {
+            for f in 0..2 {
+                names.push(format!("bench.own{t}.known_in_from_foe_slot{f}"));
+                names.push(format!("bench.own{t}.likely_in_from_foe_slot{f}"));
+            }
+        }
+        for t in 0..ROWS {
+            for g in 0..ROWS {
+                names.push(format!("later.own{t}_best_into_foe{g}"));
+            }
+        }
+        for t in 0..ROWS {
+            for g in 0..ROWS {
+                names.push(format!("later.foe{g}_best_into_own{t}"));
+            }
+        }
+        for t in 0..ROWS {
+            names.push(format!("later.own{t}_mean_value_vs_remaining"));
+        }
+        for t in 0..ROWS {
+            names.push(format!("later.own{t}_mean_threat_from_remaining"));
+        }
+        for g in 0..ROWS {
+            for n in MV_NAMES {
+                names.push(format!("prior.foe{g}.likely_move_{n}"));
+            }
+            for k in 0..IT {
+                names.push(format!("prior.foe{g}.likely_item_{k}"));
+            }
+        }
+        names
+    }
+}
+
+/// The `richer` observation: [`Rich`] then [`EXT2`] values.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Richer;
+
+impl Encoder for Richer {
+    fn size(&self) -> usize {
+        Richer::SIZE
+    }
+
+    fn encode(&self, view: &PlayerView<'_>, tables: &Tables, out: &mut [f32]) {
+        Rich.encode(view, tables, &mut out[..Rich::SIZE]);
+        let x = &mut out[Rich::SIZE..];
+        x.fill(0.0);
+        let ctx = ViewCtx::new(view, tables);
+        let rd = data_for(tables.dex);
+        let us = usage_for(tables.dex);
+        let rows = rows_of(&ctx, rd);
+        let tr = ctx.view.field().trick_room.is_some();
+        let mut w = W { o: x, at: 0 };
+        // IDS
+        for side in 0..2 {
+            for k in 0..ROWS {
+                let r = &rows[side][k];
+                if !r.present {
+                    w.skip(7);
+                    continue;
+                }
+                w.v(r.species.map_or(0.0, |s| s.index() as f32 + 1.0));
+                w.v(r.item.map_or(0.0, |i| i.index() as f32 + 1.0));
+                w.v(r.ability.map_or(0.0, |a| a.index() as f32 + 1.0));
+                for i in 0..MAX_MOVES {
+                    w.v(r.moves[i].filter(|_| r.revealed[i] || r.own).map_or(0.0, |m| m.index() as f32 + 1.0));
+                }
+            }
+        }
+        // RISK (own active slots)
+        let foe_act: [Option<usize>; 2] = [ctx.slot_rows[1][0].map(usize::from), ctx.slot_rows[1][1].map(usize::from)];
+        for s in 0..2 {
+            let Some(ro) = ctx.slot_rows[0][s].map(usize::from) else {
+                w.skip(12);
+                continue;
+            };
+            let me = &rows[0][ro];
+            let (mut mk, mut sk, mut ml, mut sl) = (0.0f32, 0.0f32, 0.0f32, 0.0f32);
+            let (mut fs, mut fm) = (0.0f32, 0.0f32);
+            let (mut prio_known, mut prio_ko) = (0.0f32, 0.0f32);
+            for f in foe_act.iter().flatten() {
+                let foe = &rows[1][*f];
+                let kn = best_known(&ctx, rd, foe, me);
+                let li = kn.max(best_likely(&ctx, rd, us, foe, me));
+                sk += kn;
+                sl += li;
+                if li > ml {
+                    ml = li;
+                    (fs, fm) = {
+                        let (a, b) = first_flags(tr, foe, me);
+                        (a, b)
+                    };
+                }
+                mk = mk.max(kn);
+                for mv in foe.moves.iter().flatten() {
+                    if rd.moves[mv.index()][mv::PRIORITY] > 0.0 && damage(&ctx, rd, foe, *mv, me).1 > 0.0 {
+                        prio_known = 1.0;
+                        if damage(&ctx, rd, foe, *mv, me).1 >= 1.0 {
+                            prio_ko = 1.0;
+                        }
+                    }
+                }
+            }
+            w.v((me.hp_cur / me.hp_max.max(1.0)).min(1.0));
+            w.v((mk / 2.0).min(1.0));
+            w.v((sk / 2.0).min(1.0));
+            w.v((ml / 2.0).min(1.0));
+            w.v((sl / 2.0).min(1.0));
+            w.v(flag(mk >= 1.0));
+            w.v(flag(ml >= 1.0));
+            w.v(flag(sk >= 1.0));
+            w.v(fs);
+            w.v(fm);
+            w.v(prio_known);
+            w.v(prio_ko);
+        }
+        // BENCH: what each own Pokémon does back to the foe actives and whether it moves first; what the foe's moves would do to it
+        for t in 0..ROWS {
+            for fi in 0..2 {
+                match (rows[0][t].present && rows[0][t].hp_cur > 0.0, foe_act[fi]) {
+                    (true, Some(f)) => {
+                        let (me, foe) = (&rows[0][t], &rows[1][f]);
+                        w.v((best_known(&ctx, rd, me, foe) / 2.0).min(1.0));
+                        let (a, b) = first_flags(tr, me, foe);
+                        w.v(a);
+                        w.v(b);
+                    }
+                    _ => w.skip(3),
+                }
+            }
+        }
+        for t in 0..ROWS {
+            for fi in 0..2 {
+                match (rows[0][t].present && rows[0][t].hp_cur > 0.0, foe_act[fi]) {
+                    (true, Some(f)) => {
+                        let (me, foe) = (&rows[0][t], &rows[1][f]);
+                        let kn = best_known(&ctx, rd, foe, me);
+                        w.v((kn / 2.0).min(1.0));
+                        w.v((kn.max(best_likely(&ctx, rd, us, foe, me)) / 2.0).min(1.0));
+                    }
+                    _ => w.skip(2),
+                }
+            }
+        }
+        // LATER: every own x every foe (also the ones not seen yet, whose revealed moves are none: their threat is the usage-likely part)
+        let mut later = [[(0.0f32, 0.0f32); ROWS]; ROWS];
+        for t in 0..ROWS {
+            for g in 0..ROWS {
+                let (me, foe) = (&rows[0][t], &rows[1][g]);
+                if me.present && foe.present {
+                    later[t][g] = ((best_known(&ctx, rd, me, foe) / 2.0).min(1.0), (best_known(&ctx, rd, foe, me).max(best_likely(&ctx, rd, us, foe, me)) / 2.0).min(1.0));
+                }
+            }
+        }
+        for t in 0..ROWS {
+            for g in 0..ROWS {
+                w.v(later[t][g].0);
+            }
+        }
+        for t in 0..ROWS {
+            for g in 0..ROWS {
+                w.v(later[t][g].1);
+            }
+        }
+        let remaining: Vec<usize> = (0..ROWS).filter(|g| rows[1][*g].present && rows[1][*g].hp_cur > 0.0 && !foe_act.contains(&Some(*g))).collect();
+        for pass in 0..2 {
+            for t in 0..ROWS {
+                if !rows[0][t].present || rows[0][t].hp_cur <= 0.0 || remaining.is_empty() {
+                    w.v(0.0);
+                    continue;
+                }
+                let s: f32 = remaining.iter().map(|g| if pass == 0 { later[t][*g].0 } else { later[t][*g].1 }).sum();
+                w.v(s / remaining.len() as f32);
+            }
+        }
+        // PRIOR: usage-weighted descriptors of the likely unrevealed moves, and of the likely item
+        for g in 0..ROWS {
+            let r = &rows[1][g];
+            let u = r.species.and_then(|s| us.by_species.get(species_base(&ctx, s).index())).and_then(|u| u.as_ref());
+            let Some(u) = u.filter(|_| r.present) else {
+                w.skip(MV + IT);
+                continue;
+            };
+            let mut acc = [0.0f32; MV];
+            let mut tot = 0.0f32;
+            for (mvid, p) in &u.moves {
+                if !r.moves.iter().flatten().any(|x| x == mvid) {
+                    for (a, b) in acc.iter_mut().zip(rd.moves[mvid.index()].iter()) {
+                        *a += p * b;
+                    }
+                    tot += p;
+                }
+            }
+            for a in acc {
+                w.v(if tot > 0.0 { a / tot } else { 0.0 });
+            }
+            if r.item.is_some() || r.consumed {
+                w.skip(IT);
+            } else {
+                let mut ia = [0.0f32; IT];
+                let mut it_tot = 0.0f32;
+                for (iid, p) in &u.items {
+                    for (a, b) in ia.iter_mut().zip(rd.items[iid.index()].iter()) {
+                        *a += p * b;
+                    }
+                    it_tot += p;
+                }
+                for a in ia {
+                    w.v(if it_tot > 0.0 { a / it_tot } else { 0.0 });
+                }
+            }
+        }
+        debug_assert_eq!(w.at, EXT2);
+    }
+}

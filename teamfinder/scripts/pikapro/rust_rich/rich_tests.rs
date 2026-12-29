@@ -41,9 +41,16 @@ fn play(format: &Format, t: [Team; 2], seed: u64, mut check: impl FnMut(&Battle,
     }
 }
 
+thread_local! { static RICHER: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
+
 fn encode(b: &Battle, t: &PublicTracker, me: SideId, tables: &Tables) -> Vec<f32> {
     let own = OwnOverlay::from_request(&b.request_data(me));
     let view = PlayerView::new(me, t, &own);
+    if RICHER.with(|r| r.get()) {
+        let mut out = vec![f32::NAN; rich::Richer::SIZE];
+        rich::Richer.encode(&view, tables, &mut out);
+        return out;
+    }
     let mut out = vec![f32::NAN; Rich::SIZE];
     Rich.encode(&view, tables, &mut out);
     out
@@ -281,4 +288,98 @@ fn a_change_to_the_players_own_team_does_change_its_input() {
         changed_count += usize::from(first(base) != first(changed));
     }
     assert!(changed_count >= 9, "the player's own item and moves should show in its input ({changed_count}/10)");
+}
+
+
+// ---- `richer` ---------------------------------------------------------------------------------------------------------
+
+#[test]
+fn richer_names_match_size_and_start_with_rich() {
+    let names = rich::Richer::columns();
+    assert_eq!(names.len(), rich::Richer::SIZE);
+    assert_eq!(&names[..Rich::SIZE], &Rich::columns()[..], "the rich block comes first, unchanged");
+    let mut sorted = names.clone();
+    sorted.sort();
+    sorted.dedup();
+    assert_eq!(sorted.len(), names.len(), "duplicate column names");
+}
+
+#[test]
+fn richer_is_finite_deterministic_and_extends_rich_unchanged() {
+    RICHER.with(|r| r.set(true));
+    let format = Format::champions_vgc();
+    let tables = Tables::for_format(&format);
+    let names = rich::Richer::columns();
+    let mut points = 0;
+    for seed in SEED + 400..SEED + 410 {
+        play(&format, teams(&format, seed), seed, |b, t| {
+            points += 1;
+            for me in SideId::BOTH {
+                let a = encode(b, t, me, &tables);
+                assert!(a.iter().all(|x| x.is_finite()), "NaN or an unwritten value");
+                for (i, x) in a.iter().enumerate().skip(Rich::SIZE) {
+                    if names[i].starts_with("id.") {
+                        assert!(*x >= 0.0 && x.fract() == 0.0, "{} = {} is not an id", names[i], x);
+                    } else if !(-0.001..=4.001).contains(x) {
+                        panic!("{} = {} is outside [0, 4]", names[i], x);
+                    }
+                }
+                assert_eq!(a, encode(b, t, me, &tables), "not deterministic");
+                RICHER.with(|r| r.set(false));
+                let plain = encode(b, t, me, &tables);
+                RICHER.with(|r| r.set(true));
+                assert_eq!(&a[..Rich::SIZE], &plain[..], "the rich block changed");
+            }
+        });
+    }
+    assert!(points > 40);
+    RICHER.with(|r| r.set(false));
+}
+
+/// The new block must not read what the player cannot know about the opponent: change the hidden fields of unseen foe members.
+#[test]
+fn richer_hidden_opponent_information_cannot_change_the_input() {
+    RICHER.with(|r| r.set(true));
+    let format = Format::champions_vgc();
+    let mut compared = 0;
+    for seed in SEED + 500..SEED + 530 {
+        let (a, b) = foe_hidden_changes(&format, seed);
+        if b.is_empty() {
+            continue;
+        }
+        assert_eq!(a.len(), b.len(), "seed {seed}: the battle diverged");
+        for (i, (x, y)) in a.iter().zip(&b).enumerate() {
+            assert_eq!(x, y, "seed {seed}: input changed at decision point {i}");
+        }
+        compared += 1;
+    }
+    assert!(compared >= 10, "only {compared} seeds had an unseen foe member to change");
+    RICHER.with(|r| r.set(false));
+}
+
+/// Identity tokens: the foe's item / ability / moves are 0 until revealed, and the player's own are all present.
+#[test]
+fn richer_ids_foe_unrevealed_are_zero_and_own_are_present() {
+    RICHER.with(|r| r.set(true));
+    let format = Format::champions_vgc();
+    let tables = Tables::for_format(&format);
+    let names = rich::Richer::columns();
+    let col = |n: &str| names.iter().position(|x| x == n).unwrap();
+    let mut checked = false;
+    play(&format, teams(&format, SEED + 600), SEED + 600, |b, t| {
+        if checked {
+            return;
+        }
+        checked = true;                                   // the first decision point: team preview
+        let a = encode(b, t, SideId::P1, &tables);
+        for r in 0..6 {
+            assert!(a[col(&format!("id.own{r}.species"))] > 0.0);
+            assert!(a[col(&format!("id.foe{r}.species"))] > 0.0, "the foe's species is public at team preview");
+            // (a foe's ability is already known when its species can only have one: that is public knowledge, so `ability` is not asserted)
+            for n in ["item", "move0", "move1", "move2", "move3"] {
+                assert_eq!(a[col(&format!("id.foe{r}.{n}"))], 0.0, "foe {n} must be unknown at team preview");
+            }
+        }
+    });
+    RICHER.with(|r| r.set(false));
 }

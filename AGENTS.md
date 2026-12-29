@@ -157,6 +157,7 @@ The user cares about statistical honesty more than headline numbers:
   - Next candidate: singles-specific support weights (pre-register first).
   - Fixed: teams with our own Mimikyu + Zoroark-H were not run-to-run deterministic. An `id()`-keyed damage memo served
     freed temporaries' calcs, and the fix is in the README known issues.
+- 2026-12-29 (`teamfinder/results/2026-12-29-pikapro-human-start.md`, branch `feature/pikapro-human-start`): pikapro self-play is not shelved. Input audit, switch test (a switch was really better in about a fifth of positions, +1.5 points on average; repeated Protect +5.9), human-game stage (a) (VGC-Bench is Champions M-A/M-B only, median rating about 1150), `richer` observation + Net2 (ids, memory, opponent heads), stage (b) trainer and the pre-registered plan. The stage (a) net matches the human choice 25.7% vs 18.6% baseline on held-out games but wins only 17% vs simple_heuristics. No long run was started; the user starts it. `git worktree remove` can empty a linked `vendor/` dir of the main folder: check `vendor/pokemon-showdown` afterwards.
 - Known bot blind spots worth fixing: contact recoil (Rocky Helmet, Rough Skin) isn't
   modeled, so Population Bomb can self-KO; Overheat is spammed despite SpA drops; a
   second consecutive Protect is sometimes chosen when it's likely to fail.

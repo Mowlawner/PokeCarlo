@@ -1,5 +1,5 @@
 diff --git a/crates/pikapro-py/src/rl.rs b/crates/pikapro-py/src/rl.rs
-index 1df32ca..ebb7785 100644
+index 1df32ca..0a53010 100644
 --- a/crates/pikapro-py/src/rl.rs
 +++ b/crates/pikapro-py/src/rl.rs
 @@ -16,7 +16,7 @@ use pyo3::types::{PyDict, PyList, PyString};
@@ -7,11 +7,11 @@ index 1df32ca..ebb7785 100644
  use pikapro::{BattleRng, Choice, Format, LegalActions, MAX_ACTIVE, Request, SideId, SlotAction};
  use pikapro_protocol::{TeamSheet, export_sheet, pack_team};
 -use pikapro_rl::encode::Basic;
-+use pikapro_rl::encode::{Basic, Rich};
++use pikapro_rl::encode::{Basic, Rich, Richer};
  use pikapro_rl::env::{EnvConfig, OpponentSpec, OtsView, Profile, VecEnv};
  use pikapro_rl::policy::Policy;
  use pikapro_rl::reward::RewardPreset;
-@@ -52,7 +52,11 @@ pub(crate) fn observation_arg(name: &str) -> PyResult<(Observation, ObsInfo)> {
+@@ -52,7 +52,15 @@ pub(crate) fn observation_arg(name: &str) -> PyResult<(Observation, ObsInfo)> {
              Observation::new(Basic),
              ObsInfo { kind: "basic".into(), size: Basic::SIZE, columns: Basic::columns() },
          )),
@@ -20,12 +20,16 @@ index 1df32ca..ebb7785 100644
 +            Observation::new(Rich),
 +            ObsInfo { kind: "rich".into(), size: Rich::SIZE, columns: Rich::columns() },
 +        )),
-+        other => Err(err(format!("unknown observation {other:?} (names: basic, rich)"))),
++        "richer" => Ok((
++            Observation::new(Richer),
++            ObsInfo { kind: "richer".into(), size: Richer::SIZE, columns: Richer::columns() },
++        )),
++        other => Err(err(format!("unknown observation {other:?} (names: basic, rich, richer)"))),
      }
  }
  
 diff --git a/crates/pikapro-rl/src/encode/mod.rs b/crates/pikapro-rl/src/encode/mod.rs
-index eb9cf46..b5af7bf 100644
+index eb9cf46..01f95d5 100644
 --- a/crates/pikapro-rl/src/encode/mod.rs
 +++ b/crates/pikapro-rl/src/encode/mod.rs
 @@ -10,10 +10,12 @@
@@ -37,7 +41,7 @@ index eb9cf46..b5af7bf 100644
  use std::sync::Arc;
  
  pub use basic::Basic;
-+pub use rich::Rich;
++pub use rich::{Rich, Richer};
  pub use ctx::{MonRef, MoveInfo, MoveKnowledge, Types, ViewCtx};
  
  use pikapro_view::PlayerView;

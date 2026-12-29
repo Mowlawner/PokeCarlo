@@ -78,9 +78,15 @@ async def main():
     torch.set_num_threads(1)
     ck = torch.load(a.checkpoint, map_location="cpu", weights_only=False) if not a.builtin else None
     hidden = (ck.get("args") or {}).get("hidden", 256) if ck else 256
-    first = next(v for k, v in ck["model"].items() if v.ndim == 2) if ck else None   # the first layer's width says which observation the net was trained on
-    obs_size = int(first.shape[-1]) if ck else OBS; obs_kind = "basic" if obs_size == OBS else (ck.get("args") or {}).get("obs", "rich")
-    net = agent_net.load(a.checkpoint, obs_size, ACTIONS, hidden) if not a.builtin else None
+    net2 = bool(ck) and "obs_size" in ck                  # a Net2 checkpoint (stage a / b): richer observation, memory, identity embeddings
+    if net2:
+        import dbl_net2, net2_runtime
+        net = dbl_net2.load_net2(a.checkpoint); obs_size, obs_kind = int(ck["obs_size"]), "richer"; actor = net2_runtime.Actor(net, 1, torch.device("cpu"))
+        os.environ.setdefault("PIKAPRO_USAGE", str(Path(__file__).resolve().parents[3] / "vendor/pikapro/work/usage/doubles_md_usage.txt"))
+    else:
+        first = next(v for k, v in ck["model"].items() if v.ndim == 2) if ck else None   # the first layer's width says which observation the net was trained on
+        obs_size = int(first.shape[-1]) if ck else OBS; obs_kind = "basic" if obs_size == OBS else (ck.get("args") or {}).get("obs", "rich")
+        net = agent_net.load(a.checkpoint, obs_size, ACTIONS, hidden) if not a.builtin else None
     CheckedHandler.obs_size = obs_size
 
     sample = bool(os.environ.get("DBL_SAMPLE"))          # diagnosis only: sample from the policy instead of the argmax (default: greedy)
@@ -99,6 +105,10 @@ async def main():
                                  "p_switch_nonforced_only": float(p[sw & has_move].sum()), "n_switch_with_move": int((sw & has_move).sum()), "picked_switch": bool(pk < J and (pk // SLOT in range(SW0, SW1) or pk % SLOT in range(SW0, SW1)))}) + "\n"); swfile.flush()
 
     def policy(obs, mask):
+        if net2:                                          # one game at a time per process: the memory restarts at team preview (no joint-move choice is legal there)
+            mk = np.asarray(mask).astype(bool)[None]
+            if not mk[0, :SLOT * SLOT].any(): actor.reset(np.array([0]))
+            r = actor.act(np.array([0]), np.asarray(obs, np.float32)[None], mk, greedy=not sample); return int(r["a"][0])
         with torch.no_grad():
             m = torch.as_tensor(np.asarray(mask)).bool()[None]
             dist, _ = net(torch.as_tensor(np.asarray(obs), dtype=torch.float32)[None], m | ~m.any(-1, keepdim=True))

@@ -1,0 +1,102 @@
+{
+ "gen9championsvgc2026regma": {
+  "logs": 6905,
+  "ots_both": 6905,
+  "rated_line": 6071,
+  "finished": 6905,
+  "has_mega": 6643,
+  "forfeit": 2079,
+  "rated": 1394,
+  "commander": 1,
+  "turns_mean": 7.485590152063722,
+  "turns_median": 7.0,
+  "turns_lt3": 158,
+  "rating_bands": {
+   "1000": 436,
+   "1100": 283,
+   "1200": 202,
+   "1300": 204,
+   "1400": 128,
+   "1500": 73,
+   "1600": 56,
+   "1700": 11,
+   "1800+": 1,
+   "unrated": 5511
+  },
+  "first": 1775876849,
+  "last": 1781915854,
+  "rating_min_of_players_median": 1189.0
+ },
+ "gen9championsvgc2026regmabo3": {
+  "logs": 77833,
+  "ots_both": 77833,
+  "rated": 69007,
+  "rated_line": 69053,
+  "finished": 77831,
+  "has_mega": 74490,
+  "forfeit": 28908,
+  "commander": 1,
+  "tie": 1,
+  "turns_mean": 7.277221743990339,
+  "turns_median": 7.0,
+  "turns_lt3": 2742,
+  "rating_bands": {
+   "1000": 21121,
+   "1100": 23529,
+   "1200": 14517,
+   "1300": 8101,
+   "1400": 1630,
+   "1500": 105,
+   "1600": 4,
+   "unrated": 8826
+  },
+  "first": 1775877729,
+  "last": 1781994744,
+  "rating_min_of_players_median": 1152.0
+ },
+ "regmb": {
+  "logs": 324,
+  "ots_both": 324,
+  "finished": 324,
+  "has_mega": 318,
+  "rated_line": 263,
+  "forfeit": 104,
+  "rated": 57,
+  "turns_mean": 7.253086419753086,
+  "turns_median": 7.0,
+  "turns_lt3": 8,
+  "rating_bands": {
+   "1000": 33,
+   "1100": 13,
+   "1200": 6,
+   "1300": 3,
+   "1400": 2,
+   "unrated": 267
+  },
+  "first": 1781745156,
+  "last": 1781995016,
+  "rating_min_of_players_median": 1072.0
+ },
+ "gen9championsvgc2026regmbbo3": {
+  "logs": 3843,
+  "ots_both": 3843,
+  "rated": 2698,
+  "rated_line": 2705,
+  "finished": 3843,
+  "has_mega": 3750,
+  "forfeit": 1428,
+  "turns_mean": 7.236794171220401,
+  "turns_median": 7.0,
+  "turns_lt3": 161,
+  "rating_bands": {
+   "1000": 1933,
+   "1100": 699,
+   "1200": 58,
+   "1300": 8,
+   "unrated": 1145
+  },
+  "first": 1781738446,
+  "last": 1781995879,
+  "rating_min_of_players_median": 1049.0
+ }
+}
