@@ -1,0 +1,2 @@
+training cap 8.00 h
+stage 2 update 5310 train_min 480.0 hourly checks 16 games 5140546
