@@ -2,7 +2,7 @@
 
 A `Side` keeps a ChannelSession fed with the battle's own text log from that player's view (what a Showdown client would see) plus the request, so the
 net reads exactly the observation it reads through the Showdown bridge. `step_all` plays many battles in lock step with one batched forward pass."""
-import sys, json
+import os, sys, json
 from pathlib import Path
 import numpy as np, torch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -13,11 +13,25 @@ FMT = "gen9championsvgc2026regmd"
 STATS = {"fallbacks": 0, "decisions": 0}
 
 
+def _request_text(txt):
+    """DBL_HUMAN_VIEW=1: strip what the human-game inputs never had (exact stats, PP) from the request, so the net reads the same kind of input as in training."""
+    if os.environ.get("DBL_HUMAN_VIEW") != "1": return txt
+    r = json.loads(txt)
+    for p in r.get("side", {}).get("pokemon", []): p.pop("stats", None)
+    return json.dumps(r)
+
+
 class Seat:
-    def __init__(self, battle, side, kind, team_text):
+    def __init__(self, battle, side, kind, team_text, warm=True):
         self.b, self.side = battle, side
         self.s = rl.ChannelSession(FMT, observation=kind, masks="joint", team=team_text)
         self.n_log = 0; self.pending = None
+        if warm and battle.turn > 0 or (warm and battle.request_kind(side) not in ("team_preview", "wait") and battle.event_count > 0):
+            # A seat made on a battle that is already under way (a replayed or forked position) has not seen the team-preview request a seat made at the start has. The session keeps what it learned
+            # from it (own team size, left-out Pokemon), so without this it reads a different observation from the one the original game's seat read. Feed it the way the original was fed.
+            f = Battle(FMT, battle.teams(), battle.seed)
+            pre = f.log(side); self.n_log = len(pre); self.s.feed_many(pre)
+            if f.request_kind(side) != "wait": self.s.feed("|request|" + _request_text(f.request_json(side)))
         self.sync()
 
     def sync(self):
@@ -25,7 +39,7 @@ class Seat:
         self.n_log += len(lines)
         if lines: self.s.feed_many(lines)
         if not self.b.over and self.b.request_kind(self.side) != "wait":
-            self.s.feed("|request|" + self.b.request_json(self.side))
+            self.s.feed("|request|" + _request_text(self.b.request_json(self.side)))
 
     def needs(self):
         return (not self.b.over) and self.b.request_kind(self.side) != "wait" and self.s.needs_action

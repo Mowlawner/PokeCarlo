@@ -162,3 +162,113 @@ The final-split teams are not touched by any of this.
 - The human data are Champions Reg M-A/M-B games at about 1150 median rating (88,905 logs); Reg M-D public replays are not used yet: the Bo1 ladder is rated higher (median about 1390) but only about 7% carry the Open Team Sheet the converter needs to rebuild a player's own team, while Reg M-D Bo3 games (about 3,700 a day, all Open Team Sheet, median rating about 1140) are the usable source (section 3). The stage (a) net is therefore a prior from average ladder players on an older regulation, not a strong player.
 - The usage-based "likely moves" use Reg M-C statistics.
 - Stage (a) and the switch test use the net's own estimates and the playouts have the net on both sides.
+
+---
+
+# Follow-up (2026-12-29, later): stage (a) trained properly
+
+Instruction: do not start stage (b); first make stage (a) good; no training over 30 minutes; do not touch the final-test teams. The only training run here is one 25-minute stage (a) test (section 11). Data files for this section are in `results/data/2026-12-29-human/`.
+
+## 7. Lost files (step 1)
+
+**Cause: my doing, not a link in the user's folders.** For the PokeCarlo-rich worktree I created three Windows junctions (`New-Item -ItemType Junction`) from the worktree to the main folder's `vendor/pokemon-showdown`, `teamfinder/.venv` and `teamfinder/data/cache`. `git worktree remove` deletes the worktree recursively and **follows junctions**, so it emptied the three *targets* in the main folder. It is the only place I made links (searched the session record: one command). The other worktrees (`PokeCarlo-tech`, `-tech2`, `-tech3`, `-travel`) have no `vendor/` and were not touched.
+Checked: `vendor/pikapro` (venv, repo, `work/` with all checkpoints, datasets, logs), `teamfinder/data/runs` (all runs and logs), `src/`, tests, results: all present (`work/` lists every directory from before). Lost and what became of it:
+- `vendor/pokemon-showdown`: rebuilt at the pinned `59d1ddf8a` (git history, nothing local was lost as far as I can tell; the only local edit documented is `config/config.js` simulator 8 / validator 4, recreated). Full `teamfinder` test suite on the rebuilt checkout: 384 passed, 21 skipped.
+- `teamfinder/.venv`: recreated with `uv sync`. It is **Python 3.14.4, AGENTS.md says 3.13** (3.13 is not installed here; uv picked 3.14). Tests pass on it. It also created an untracked `teamfinder/uv.lock` (not committed).
+- `teamfinder/data/cache`: the dex and Smogon stats refilled on use (they are in again). **Not recoverable and now gone:** the SQLite battle-result cache, `throughput.json` (for `--estimate`), and the Pikalytics cache with its fetch dates (the last matters only for `stats_source = "pikalytics"/"hybrid"` runs; Smogon is the default). Results already written up in `teamfinder/results/*.md` and `data/runs/` are intact, so nothing that a finding rests on is missing; re-running a search will re-simulate what the result cache had stored.
+Nothing was found that cannot be rebuilt, so I went on. A warning is now in AGENTS.md ("Worktrees and `vendor/` links").
+
+## 8. Why was stage (a) weak? (step 2)
+
+The 26-minute net (`stage_a/stage_a.pt`):
+- **Data and passes:** trained on all 88,903 usable games (both players of each): 1,728,062 decisions, of which 1,554,228 train (games with hash%20 > 1), 85,624 validation, 88,210 test. 26,700 steps of 1,024 = 27.3 M samples = **17.6 passes**. Validation joint-match (every 3 minutes, 20k decisions): 23.2, 24.8, 25.4, 25.3, 25.6, 25.7, 25.8, 25.9, 25.9: **still creeping up by about 0.1 point per 3 minutes when it stopped, with the learning rate already at its floor** (it was cut by the cosine schedule), so it had not converged and was not clearly overfitting.
+- **Greedy vs sampling** (100 unseen pairs, 8 games each, same pairs and seeds, 1,600 games): greedy **16.6% [14.4, 18.9]**, sampling from its probabilities 14.4% [12.6, 16.3] (`stage_a_greedy_vs_sample.txt`). The earlier 17.0% was greedy on another seed. Sampling is worse (about 2 points, intervals overlap); the net is not rescued by choosing the top move.
+- **10 random losses** (`stage_a_losses_10.md`; habits of all 800 games in `stage_a_habits.json`): 118 wins in 800. Findings, with the counts:
+  - **It attacks its own partner.** A damaging move aimed at its own other Pokemon is 5.9% of its moves in losses (0.37 per game) and 1.4% in wins. In the 10 losses it is visible in at least 3 (Sylveon Hyper Beam into its own Rillaboom; Basculegion Aqua Jet into its own Sylveon at T2-T3; Mr. Rime Freeze-Dry into its own Mawile; Glimmora Power Gem into its own Baxcalibur). In the human labels only 1.5% of move actions have an ally target, so this is a failure of the learned policy, not what the humans did. The target numbering was checked against the engine (target 1 = foe slot a, 2 = foe slot b, -1/-2 = own slots; the labels use the same).
+  - **It repeats a move into a bad matchup for many turns** (Basculegion Aqua Jet for 9 turns while Altaria's Fire Spin and Toxapex's Infestation killed it; Kingambit Iron Head twice into Feint).
+  - **It loses by KOs not by stalling:** 19% of lost games it never scores a KO (0.0 in won games); games are short (5.7 turns lost, 6.5 won); Protect is 6.5% of moves in losses (3.0% in wins); repeated Protect 0.16 per lost game.
+  - Switching is not the issue in these games: about 2.1-2.3 switches per game in both wins and losses (most are forced replacements).
+- **Do the inputs built from logs equal the live inputs?** I tested this on the same positions: a Net2 plays engine battles (sampled, both seats) and each decision's live observation is kept; then the finished battle's spectator log (+ its open team sheets, as in a Bo3 replay) is read the way a human log is read, and the two observations of each decision are compared (`dbl_input_parity.py`; `input_parity_first_look.json`, `input_parity_after_fixes.json`). **They did not match, and the net's top choice differed on 64% of decisions** (60 battles, 1,605 decisions: top-1 agreement 35.9%, mean policy distance 0.42). Causes found, biggest first:
+  1. **The foe's open team sheet was leaking into the training inputs.** The converter fed the log, including its `|showteam|` lines, to the session, and the encoder reads whatever is public record; so in training the net saw both teams' items, abilities and all four moves, which it never has in play (the engine and the Showdown bridge show nothing of the kind). Team preview was the worst hit (the 12.6% preview match of the first test was mostly this; the same measure is 8.4% with the sheet hidden). This alone explains much of the weak play. **Fixed:** the main observation is now built by a session that never sees the sheet; the sheet is a separate input (step 5).
+  2. **Own stats and HP were wrong in the human inputs.** The converter gave the encoder percentage HP (max 100) and no stats for the player's own Pokemon, so the encoder used max HP 100 and zero stat points: own damage numbers and the incoming-damage fractions were off by up to 2x in the human data, not in play. **Fixed** (`human_convert.estimate_stats`): stats and absolute HP are estimated from the sheet's nature and base stats (32 points in the favoured attack, Speed 32/14/0 by nature, the rest into HP then Defence). The true stat points are not in any log, so this stays an estimate.
+  3. Choice locks and Assault Vest are now rebuilt from the log (`disabled` flags) as the player's request would have had them. Other restrictions (Taunt, Encore, PP) are still not known to the converter.
+  After 1 and 2 (sheet hidden in the human path, same legal mask on both sides) the top choice agrees on **71%** of decisions, mean policy distance 0.135 (100 battles, 2,655 decisions). What remains is mostly the estimate-vs-true own stats (replacing the rich/RISK/BENCH/LATER blocks with the live values lifts agreement to 75-76%), the memory inputs (74-75%) and PP fractions. I did not reach 100% and do not claim to.
+  The engine also marks Fake Out as not selectable after the first turn on the field, so live masks are smaller than the human ones in 47% of decisions (mostly that); it does not change what a legal label is.
+- **Bug in the *replay machinery* found on the way: see section 9.**
+
+## 9. The Protect positions that did not reproduce (step 3)
+
+**Cause:** a `Seat` built on a battle that is already under way (every replayed or forked position) starts its session with the log so far and only the *latest* request. A seat made at the start also saw the team-preview request, and the session keeps what it learned from it (own team size, the left-out Pokemon). So the replayed seat read a different observation from the original game's seat in 93% of positions and a different legal mask in 12% (684 positions, `random` play: obs differ 636, mask differ 84). The net's greedy choice on the replayed position then often was no longer Protect: 135 of 320 positions "did not reproduce".
+**Fixed** in `dbl_playout.Seat` (it replays the preview request first, as the original was fed): mask differences 84 -> 0, observation differences 636 -> 474 (what is left is PP fractions and the Protect-chain value: the seat that saw every request keeps a different PP estimate), and **319 of 320 Protect positions reproduce now**.
+**Did it affect the switch test and the training data? Yes for the test, no for the training data.** In the playouts every position's two seats were built that way, so the net acted on a slightly impoverished observation throughout (the same for the net's own choice and for every alternative, so the comparison is not biased in an obvious direction, but the numbers move). Training data (the human logs) never went through `Seat`. I re-ran stage 1 and the confirm step on the saved positions with the fix (`switch_test_v2_warm_seat.json`):
+
+| | before (published) | after the fix |
+|---|---|---|
+| voluntary-switch positions: mean gain best - net | +1.5 [0.0, +3.1] | **+0.5 [-0.9, +2.0]** |
+| share really better (net of the null control) | 21% | 17% |
+| class A (opponent move will not hurt much) | +8.9 [+2.3, +16.9], n=21 | +7.4 [-1.3, +16.3], n=23 |
+| class B (save a Pokemon for later) | -1.2 [-4.7, +2.1], n=119 | -1.7 [-4.6, +1.1], n=115 |
+| A and B | +3.5, n=27 | +5.4 [+0.1, +11.7], n=28 |
+| repeated Protect: best non-Protect - net | +5.9 [+4.4, +7.4], n=185 | **+2.7 [+1.4, +4.0], n=303** |
+
+So the switch result **weakens**: on average a better alternative to the net's choice is no longer distinguishable from 0, and class A no longer excludes 0 (small n). The repeated-Protect result stays positive but is about half the size. The switch-probability curve across checkpoints (25.4% at stage 1 down to 1.1% at the end) is recomputed on the replayed positions and differs a little from the published numbers (19.2% / 0.4%); the shape is the same. The earlier section 2 numbers are superseded by this table.
+
+## 10. Reg M-D games, team sheets, the long run (steps 4-6)
+
+**Download rules (step 4).** `replay.pokemonshowdown.com/robots.txt` returns 404 (no robots file); `pokemonshowdown.com/robots.txt` disallows only `/interstice`, `/forum/`, `/mediawiki/`; the site's rules page says nothing about bots, scraping or replays. So nothing published forbids it, and nothing grants permission either: I treat it as allowed-but-be-polite (one request per 4.0 s overall, a descriptive User-Agent, back-off on 429/5xx, a STOP file). Stop if the site operators object.
+**Downloader** `human_download_regmd.py` (`list`, `get`, `status`): listing of `gen9championsvgc2026regmdbo3` (51 per request, resumable cursor), then the replays **highest rating first** (rated games only: 41% of Bo3 listings carry a rating), up to 10,000, saved atomically, resumable, `STOP` file. Each saved replay carries its best-of-3 set id (from the log's `bestof` line) and `ots`; the dataset builder hashes the **set** id for the train/validation/test split, so all games of a Bo3 set land on the same side (also for the VGC-Bench Bo3 logs). **Test on 50 games** (`work/human/regmd_bo3_test`): listing 13 pages / 663 listings in 52 s (4.0 s per request), 50 replays downloaded (rating 1,595 and up), 50/50 with an open team sheet, 50 distinct set ids parsed, resume works, all 50 convert to 1,116 decisions (ratings, forfeit flag, sheet present).
+**Team sheets (step 5).** The net has a new input: the foe's 6 sheet rows (species, item, ability, 4 moves, as ids through the same embedding tables) and a known-flag (zeros + flag 0 when hidden). Stage (a) shows it in a random half of the training samples, so one net plays both ways. The dataset gets the sheet from a second session that is fed the `|showteam|` lines; the main observation comes from a session that never sees them (section 8, cause 1). In play and in the main test the sheet is hidden (the default of `Actor`, the bridge and the evaluators). Result of the 25-minute test: **sheet shown vs hidden changes the held-out match by 0.0 points** (24.66 vs 24.70). So in 25 minutes the net has not learned to use the sheet; this is not evidence that it is useless (see the long-run table).
+**Long run trainer (step 6)** `human_train_a2.py`: phase 1 = all VGC-Bench games, phase 2 = Reg M-D Bo3 (75%) mixed with VGC-Bench (25%) from the best phase-1 checkpoint at lr 1.5e-4; samples drawn with probability 0.3 + 0.7 x clip((rating - 1000)/500, 0, 1) (unknown 0.5), nothing dropped; no value target from forfeited games (policy still imitated); set-hash split (test %20==0, validation ==1); validation every 4 minutes (sheet hidden), lr halved after 2 and 3 evaluations without a gain of 0.05 points, phase ends after 4; best checkpoint per phase kept; STOP file; the same command resumes; phase 2 converts whatever replays are on disk when it starts (so the download can run alongside phase 1).
+
+## 11. Measured: the 25-minute test, speed
+
+Phase 1 only, the corrected inputs (`stage_a2_test`, 24.8 minutes of training, 25,000 steps of 1,024, no early stop reached; the CPU was shared with the 11-worker re-run of the switch test, so speed is if anything pessimistic):
+- **Speed: 16.8 steps/s = about 17,000 decisions/s: one pass over the 1.55 M training decisions takes about 90 s.** Loading the data takes about 40 s and about 31 GB of RAM (the size of the dataset on disk).
+- Held-out (87,111 decisions; new split, so **not comparable decision for decision with the 25.7% of the first test**):
+
+| | stage (a), 25 min, sheet hidden | sheet shown | most-common baseline |
+|---|---|---|---|
+| whole turn | 24.7% | 24.7% | 18.7% |
+| slot | 26.6% | 26.6% | 18.1% |
+| team preview | 8.4% | 8.4% | 4.1% |
+| opponent's move | 14.9% | 15.0% | 11.2% |
+| switch rate: humans / net greedy / net probability mass | 13.6% / 14.6% / 16.5% | 14.2% / 16.4% | |
+| switch recall / precision | 34.7% / 32.5% | 33.9% / 32.6% | |
+
+- **Against simple_heuristics** (100 unseen pairs, 8 games, same seeds): this net **19.2% [17.1, 21.6]** against **16.6% [14.4, 18.9]** for the first 26-minute net: paired difference **+2.6 [+0.3, +5.1] points** (`net2_paired_vs_heuristics.py`). Better, small, and still far below the overnight net's 42.1% (which was trained by self-play against this opponent).
+- I did not run this net against our bot.
+
+## 12. Pass rules for the long stage (a) run (step 7), fixed before it starts
+
+Test set for everything below: the same 100 unseen (hourly) team pairs; sheet hidden unless a row says shown.
+1. **Against simple_heuristics** (100 pairs x 8 games, `net2_paired_vs_heuristics.py FIRST.pt NEW.pt`, paired by pair): the new net must beat the 26-minute net's **17.0%** (16.6% in the paired run on the same seeds) with the **lower end of the 95% CI of the paired difference above 0**. For orientation only, it should also beat the 25-minute corrected test (19.2%) point-wise; failing that is not a fail by itself but is reported.
+2. **Held-out table** (written by the trainer to `heldout_metrics.json` at the end): whole turn, team preview, opponent's move, switch rate next to the humans', with the **sheet shown and hidden**, on the VGC-Bench test games and on the Reg M-D test sets. Reported whatever the numbers are, with the baseline next to each.
+3. **Against our bot**: the same 800 games on unseen teams as before (commands below), sheet hidden: report with the paired difference to the overnight net (25.8% [22.0, 29.5]) and to the earlier stage (a). No pass threshold is set for this row (stage (a) is imitation, not an opponent-beater); it is the number stage (b) has to beat.
+4. **Guards:** no invalid choice, fallback or failed game in the bot evaluation; the opponent-move head above the baseline by at least 3 points on held-out games; friendly fire (damaging moves at its own partner) reported from `dbl_loss_review.py` (the first net: 5.9% of moves in losses).
+5. **Stage (b) rules unchanged** (section 6), but it starts from the new stage (a) net (`--init .../stage_a2/stage_a.pt`) and is compared with it.
+If rule 1 fails, stage (a) is not "properly trained" yet and stage (b) does not start; the next suspects are the remaining input mismatch (section 8: own stats) and the friendly-fire habit.
+
+## 13. Commands and expected time (from the repo root; each in its own PowerShell window or block)
+
+Measured: the downloader makes 1 request per 4.0 s (50 replays in 200 s; 663 listings in 13 requests). Estimates are marked.
+1. **Listing** (14 days of Bo3 is about 52,000 listings = about 1,020 requests): ~68 min (estimate from the measured rate).
+
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "vendor\pikapro\venv\Scripts\python.exe -u teamfinder\scripts\pikapro\human_download_regmd.py list --dir vendor\pikapro\work\human\regmd_bo3 --days 14"
+
+2. **Download** the 10,000 highest-rated (needs the listing; a partial listing also works): 10,000 x 4 s = **11.1 h** (measured rate; the number of rated games in 14 days, about 21,000 by my estimate, is enough).
+
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "vendor\pikapro\venv\Scripts\python.exe -u teamfinder\scripts\pikapro\human_download_regmd.py get --dir vendor\pikapro\work\human\regmd_bo3 --max 10000"
+
+   Stop: create the empty file `vendor\pikapro\work\human\regmd_bo3\STOP`, or Ctrl+C. Resume: delete STOP and run the same command. Progress: the same script with `status` instead of `get`.
+3. **Training** (the VGC-Bench dataset `ds_v2` already exists; about 31 GB of RAM, the GPU). Phase 1 can run while the download goes on. Expected: phase 1 about 1 to 2.5 h (my estimate: the curve was still rising slowly at 25 minutes and the stop needs 4 evaluations without gain, each 4 minutes), phase 2 (about 6-8k games of about 20 decisions per player, passes take seconds) 15 to 40 min: **plan 1.5 to 3.5 h**.
+
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "$env:PIKAPRO_USAGE='vendor\pikapro\work\usage\doubles_md_usage.txt'; $env:OMP_NUM_THREADS='4'; vendor\pikapro\venv\Scripts\python.exe -u teamfinder\scripts\pikapro\human_train_a2.py --phase1 vendor\pikapro\work\human\ds_v2 --md-replays vendor\pikapro\work\human\regmd_bo3\replays --md-dir vendor\pikapro\work\human\ds_md --out vendor\pikapro\work\stage_a2"
+
+   If you start it before the download is far along, phase 2 trains on what is on disk at that moment. To train phase 2 later on more games, let it finish (or press STOP after phase 1), wait for the download, then run the same command again: a finished phase is skipped and phase 2 converts the new replays first. Stop: create `vendor\pikapro\work\stage_a2\STOP`. Resume: the same command (state in `stage_a2\state.pt`). Outputs: `stage_a2\stage_a.pt` (final), `best_p1.pt`, `best_p2.pt`, `last.pt`, `heldout_metrics.json`.
+4. **Pass-rule checks** (Showdown server running for the bot games; the first command is the paired heuristics test):
+
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "$env:PIKAPRO_USAGE='vendor\pikapro\work\usage\doubles_md_usage.txt'; vendor\pikapro\venv\Scripts\python.exe teamfinder\scripts\pikapro\net2_paired_vs_heuristics.py vendor\pikapro\work\stage_a\stage_a.pt vendor\pikapro\work\stage_a2\stage_a.pt"
+
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "teamfinder\.venv\Scripts\python.exe -u teamfinder\scripts\pikapro\dbl_eval.py --checkpoint vendor\pikapro\work\stage_a2\stage_a.pt --pair-set hourly --pairs 100 --games 2 --jobs 8 --out vendor\pikapro\work\stage_a2\bot_unseen.json"
+
+**Known limits:** the human games are Reg M-A/M-B (and Reg M-D Bo3 once downloaded) at median ratings around 1,150; stage (a) will not be a strong player; own stats are an estimate in the human inputs and exact in play; the first stage (a) net's results are no longer the baseline for input parity because its training inputs leaked the foe sheet.

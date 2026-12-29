@@ -71,17 +71,17 @@ class Actor:
         self.mem.reset(rows)
 
 
-def eval_vs_heuristics(net, dev, pairs, games, seed, threads=10):
+def eval_vs_heuristics(net, dev, pairs, games, seed, threads=10, greedy=True, **env_kw):
     """As dbl_common.eval_pairs_vs_heuristics, for a Net2 with memory (greedy): wins[pair, 2*games]."""
     import dbl_common as C, dbl_pairs as P, pikapro.rl as rl
     pool = {t["id"]: t["text"] for t in P.load_pool()}; entries = []
     for a, b in pairs: entries += [(pool[a], pool[b]), (pool[b], pool[a])]
-    env = rl.VecEnv(C.FORMAT, n=len(entries), threads=threads, seed=seed, teams=entries, opponent="simple_heuristics", observation="richer", masks="joint", reward="terminal", max_turns=100)
+    env = rl.VecEnv(C.FORMAT, n=len(entries), threads=threads, seed=seed, teams=entries, opponent="simple_heuristics", observation="richer", masks="joint", reward="terminal", max_turns=100, **env_kw)
     step = env.reset(seed=seed); actor = Actor(net, len(entries), dev); n = len(entries)
     wins = np.zeros((n, games), np.float32); done_n = np.zeros(n, int); ties = 0; guard = 0
     while done_n.min() < games and guard < 5000:
         guard += 1; rows = np.flatnonzero(step.needs_action[:, 0]); actions = np.full((n, 2), -1, np.int64)
-        if len(rows): actions[rows, 0] = actor.act(rows, step.obs[rows, 0], step.masks[rows, 0], greedy=True)["a"]
+        if len(rows): actions[rows, 0] = actor.act(rows, step.obs[rows, 0], step.masks[rows, 0], greedy=greedy)["a"]
         step = env.step(actions); d = step.terminated | step.truncated
         for i in np.flatnonzero(d & (done_n < games)):
             wins[i, done_n[i]] = 1.0 if step.winner[i] == 0 else 0.0; ties += int(step.winner[i] < 0); done_n[i] += 1

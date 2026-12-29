@@ -20,6 +20,10 @@ tid = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 FMT_ID = {"gen9championsvgc2026regmd": "gen9championsvgc2026regmd"}
 NEEDS_TARGET = {"normal", "any", "adjacentAlly", "adjacentAllyOrSelf", "adjacentFoe"}
 _TARGETS = None
+_CATS = None
+_DEX = None
+ESTIMATE_STATS = True          # the request gets estimated stats and absolute HP (the log shows percentages); False reproduces the first stage (a) dataset
+CHOICE = {"choiceband", "choicespecs", "choicescarf"}
 
 
 def move_targets():
@@ -34,6 +38,41 @@ def move_targets():
                 m = re.match(r'^\t\ttarget: "(\w+)"', l)
                 if m and cur: _TARGETS[cur] = m.group(1)
     return _TARGETS
+
+
+def move_cats():
+    global _CATS
+    if _CATS is None:
+        _CATS = {}; cur = None
+        for l in (HERE.parents[2] / "vendor/pokemon-showdown/data/moves.ts").read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^\t([a-z0-9]+): \{", l)
+            if m: cur = m.group(1)
+            m = re.match(r'^\t\tcategory: "(\w+)"', l)
+            if m and cur: _CATS[cur] = m.group(1)
+    return _CATS
+
+
+def dex():
+    global _DEX
+    if _DEX is None:
+        f = HERE.parents[1] / "data/cache/dex-gen9championsvgc2026regmd-59d1ddf8aa-v3.json"
+        _DEX = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"species": {}, "natures": {}}
+    return _DEX
+
+
+def estimate_stats(t):
+    """A Pokemon's stats as the encoder would have had them from the request, estimated from the sheet: the open team sheet shows the nature but not the stat points, so spread = 32 points in the
+    attacking stat the nature favours (else the higher base), Speed 32 / 14 / 0 by the nature (raises / neutral / lowers it), the rest of the 66 into HP then Defence. Returns (max_hp, stats dict) or None."""
+    sp = dex()["species"].get(tid(t["species"]))
+    if not sp: return None
+    b = sp["baseStats"]; nat = dex()["natures"].get(tid(t.get("nature", "")), {}); plus, minus = nat.get("plus"), nat.get("minus")
+    off = plus if plus in ("atk", "spa") else (("spa" if minus == "atk" else "atk") if minus in ("atk", "spa") else ("atk" if b["atk"] >= b["spa"] else "spa"))
+    spe = 32 if plus == "spe" else (0 if minus == "spe" else 14); rest = 66 - 32 - spe; hp = min(32, rest); de = rest - hp
+    pts = {"hp": hp, "atk": 0, "def": de, "spa": 0, "spd": 0, "spe": spe}; pts[off] = 32
+    st = {}
+    for k in ("atk", "def", "spa", "spd", "spe"):
+        m = 1.1 if plus == k else (0.9 if minus == k else 1.0); st[k] = int((b[k] + 20 + pts[k]) * m)
+    return b["hp"] + 75 + pts["hp"], st
 
 
 def parse_showteam(line):
@@ -54,7 +93,7 @@ class Side:
         self.side, self.team, self.details = side, team, list(details)       # details: `|poke|` strings in preview order
         self.order = list(range(len(team)))                                      # current team order (row indices): actives first
         self.hp = {i: "100/100" for i in range(len(team))}; self.status = {i: "" for i in range(len(team))}
-        self.fainted = set(); self.slot = {}; self.mega_used = False; self.cur_details = dict(enumerate(self.details))
+        self.fainted = set(); self.locked = {}; self.slot = {}; self.mega_used = False; self.cur_details = dict(enumerate(self.details))
         self.brought = []                                                        # rows in order of first appearance
         self.names = [base(d) for d in details]
 
@@ -71,7 +110,13 @@ class Side:
         order = [i for i in self.order if i in self.brought or kind == "teamPreview"] if kind != "teamPreview" else list(range(len(self.team)))
         for i in order:
             t = self.team[i]; mv = [tid(m) for m in t["moves"]]
-            pk.append({"ident": f"{self.side}: {t['name']}", "details": self.cur_details[i], "condition": self.hp[i] + (" " + self.status[i] if self.status[i] and i not in self.fainted else ""),
+            cond, stats = self.hp[i], None
+            if kind != "teamPreview" and ESTIMATE_STATS:
+                est = estimate_stats(t); m_ = re.match(r"(\d+)/(\d+)", self.hp[i])
+                if est:
+                    stats = est[1]
+                    if m_: cond = f"{round(int(m_.group(1)) / max(int(m_.group(2)), 1) * est[0])}/{est[0]}"
+            pk.append({"ident": f"{self.side}: {t['name']}", "details": self.cur_details[i], "condition": cond + (" " + self.status[i] if self.status[i] and i not in self.fainted else ""), **({"stats": stats} if stats else {}),
                        "active": self.slot.get(i) is not None, "moves": mv, "baseAbility": tid(t["ability"]), "item": tid(t["item"]), "pokeball": "pokeball", "ability": tid(t["ability"]), "commanding": False, "reviving": False})
         if kind == "teamPreview":
             return {"teamPreview": True, "maxChosenTeamSize": 4, "side": {"name": username, "id": self.side, "pokemon": pk}, "rqid": 1}
@@ -85,12 +130,20 @@ class Side:
             if row is None: act.append(None); continue
             t = self.team[row]; moves = []
             for m in t["moves"]:
-                mid = tid(m); moves.append({"move": m, "id": mid, "pp": 8, "maxpp": 8, "target": move_targets().get(mid, "normal"), "disabled": False})
+                mid = tid(m); moves.append({"move": m, "id": mid, "pp": 8, "maxpp": 8, "target": move_targets().get(mid, "normal"), "disabled": self.is_disabled(row, mid, tid(t["item"]))})
             a = {"moves": moves}
             it = tid(t["item"])
             if not self.mega_used and it.endswith(("ite", "itex", "itey", "itez")) and it != "eviolite" and "Mega" not in self.cur_details[row]: a["canMegaEvo"] = True
             act.append(a)
         return {"active": [a if a else {"moves": []} for a in act], "side": side, "rqid": 2}
+
+    def is_disabled(self, row, mid, item):
+        """What the player's request would mark disabled that the log lets us rebuild: a Choice lock (the move used since the Pokemon came in), Assault Vest (no status moves).
+        Other restrictions (Taunt, Encore, Disable, Torment, Imprison, PP) are not tracked."""
+        lk = self.locked.get(row)
+        if item in CHOICE and lk and mid != lk: return True
+        if item == "assaultvest" and move_cats().get(mid) == "Status": return True
+        return False
 
     def slot_fainted(self, k):
         return not any(s == k and i not in self.fainted for i, s in self.slot.items())
@@ -99,14 +152,16 @@ class Side:
 def slot_of(tag): return 0 if tag[2] == "a" else 1
 
 
-def run_player(lines, me, username, space, session_factory, fmt, collect_opp=True):
-    """Yields dict(kind, obs, mask, label_set(optional), opp, turn). `space` = pikapro ActionSpace (for encoding)."""
+def run_player(lines, me, username, space, session_factory, fmt, collect_opp=True, sheet=True):
+    """Yields dict(kind, obs, mask, label_set(optional), opp, turn). `space` = pikapro ActionSpace (for encoding).
+    sheet=True: the session is fed the log as it is, `|showteam|` lines included, so the foe's open team sheet is public record and the encoder reads it. sheet=False blanks those lines: the observation is then what a player without the sheet sees."""
     pokes = {"p1": [], "p2": []}; teams = {}
     for x in lines:
         p = x.split("|")
         if len(p) > 3 and p[1] == "poke": pokes[p[2]].append(p[3])
         if x.startswith("|showteam|"): teams[p[2]] = parse_showteam(x)
     if me not in teams or ("p2" if me == "p1" else "p1") not in teams: return
+    if not sheet: lines = [("|" if x.startswith("|showteam|") else x) for x in lines]       # the session never sees the sheet lines (its own team still comes from the request)
     opp = "p2" if me == "p1" else "p1"
     mine = Side(me, teams[me], pokes[me]); theirs = Side(opp, teams[opp], pokes[opp])
     ses = session_factory(fmt, username)
@@ -123,14 +178,17 @@ def run_player(lines, me, username, space, session_factory, fmt, collect_opp=Tru
         p = x.split("|")
         if len(p) < 3: return
         k = p[1]
-        if k in ("switch", "drag") and len(p) > 4:
+        if k == "move" and len(p) > 3 and p[2][:2] in sides and "[from]" not in "".join(p[5:]):
+            sd = sides[p[2][:2]]; row = sd.row_of(p[2].split(": ", 1)[1]) if ":" in p[2] else None
+            if row is not None and tid(sd.team[row]["item"]) in CHOICE and tid(p[3]) in [tid(m) for m in sd.team[row]["moves"]]: sd.locked[row] = tid(p[3])
+        elif k in ("switch", "drag") and len(p) > 4:
             s = p[2][:2]; sd = sides[s]; row = sd.row_of(p[3].split(",")[0] if False else p[2].split(": ", 1)[1]) if s in sides else None
             row = sd.row_of(p[3]) if row is None else row
             if row is None: row = sd.row_of(p[2].split(": ", 1)[1])
             if row is None: return
             for r, sl in list(sd.slot.items()):
                 if sl == slot_of(p[2]) and r != row: sd.slot[r] = None
-            sd.slot[row] = slot_of(p[2]); sd.cur_details[row] = p[3]
+            sd.slot[row] = slot_of(p[2]); sd.cur_details[row] = p[3]; sd.locked.pop(row, None)
             if row not in sd.brought: sd.brought.append(row)
             m = re.match(r"(\d+)/(\d+)", p[4]); sd.hp[row] = p[4].split()[0] if m else sd.hp[row]
             ac = [r for r in sd.order if sd.slot.get(r) is not None]
@@ -235,7 +293,7 @@ def run_player(lines, me, username, space, session_factory, fmt, collect_opp=Tru
     idx = start
     while idx < n_lines:
         x = lines[idx]; p = x.split("|")
-        if len(p) > 1 and p[1] in ("switch", "drag", "-damage", "-heal", "-status", "-curestatus", "faint", "-mega", "detailschange"): apply_state(x)
+        if len(p) > 1 and p[1] in ("move", "switch", "drag", "-damage", "-heal", "-status", "-curestatus", "faint", "-mega", "detailschange"): apply_state(x)
         # decision at `|turn|N`
         if len(p) > 2 and p[1] == "turn":
             turn = int(p[2]); feed_until(idx + 1)

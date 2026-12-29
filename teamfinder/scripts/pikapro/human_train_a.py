@@ -17,8 +17,8 @@ SLOT, J = 47, 47 * 47
 SW0, SW1, PASS = 40, 46, 46
 
 
-def load_data(dirs, max_n=None):
-    files = [f for d in dirs for f in sorted(Path(d).glob("shard_*.npz"))]; keys = list(np.load(files[0]).files); D = {}
+def load_data(dirs, max_n=None, prefix="shard"):
+    files = [f for d in dirs for f in sorted(Path(d).glob(f"{prefix}_*.npz"))]; keys = list(np.load(files[0]).files); D = {}
     for k in keys:                                  # one key at a time keeps the peak memory near one copy of the data
         D[k] = np.concatenate([np.load(f)[k] for f in files])
     if max_n and len(D["kind"]) > max_n:
@@ -40,7 +40,8 @@ def batch(D, idx, dev):
     g = lambda k, dt=None: torch.as_tensor(D[k][idx] if dt is None else D[k][idx].astype(dt)).to(dev)
     obs = g("obs", np.float32); ids = g("ids", np.int64); mem = torch.cat([g("prev1", np.float32), g("prev2", np.float32)], -1)
     return dict(obs=obs, ids=ids, mem=mem, prev=g("prev_act", np.int64), mask=g("mask"), kind=g("kind", np.int64), acts=g("acts", np.int64), opp=g("opp", np.int64),
-                lead=g("lead", np.int64), app=g("app", np.int64), win=g("win", np.float32))
+                lead=g("lead", np.int64), app=g("app", np.int64), win=g("win", np.float32),
+                **({k: g(k, np.int64) for k in ("sheet", "rating", "ff") if k in D}))
 
 
 def target_sets(b, orders):
@@ -67,9 +68,17 @@ def target_sets(b, orders):
     return S
 
 
-def losses(net, b, orders):
-    x, ids = net.split_obs(b["obs"]) if False else (b["obs"], b["ids"])
-    dist, value, ol = net(x, ids, b["mem"], b["prev"], b["mask"], with_opp=True)
+def fwd(net, b, sheet_mode="train", with_opp=True, p_sheet=0.5):
+    """The net on a batch. A net with a sheet input gets the foe's open team sheet: shown in a random `p_sheet` of the samples while training ("train"), always ("shown"), never ("hidden", as in play)."""
+    if getattr(net, "use_sheet", False) and "sheet" in b:
+        B = b["obs"].shape[0]
+        known = (torch.rand(B, device=b["obs"].device) < p_sheet) if sheet_mode == "train" else torch.full((B,), sheet_mode == "shown", device=b["obs"].device)
+        return net(b["obs"], b["ids"], b["mem"], b["prev"], b["mask"], with_opp=with_opp, sheet=b["sheet"], sheet_known=known)
+    return net(b["obs"], b["ids"], b["mem"], b["prev"], b["mask"], with_opp=with_opp)
+
+
+def losses(net, b, orders, sheet_mode="train", p_sheet=0.5):
+    dist, value, ol = fwd(net, b, sheet_mode, True, p_sheet)
     lp = torch.log_softmax(dist.logits, -1)
     S = target_sets(b, orders); valid = S.any(-1)
     ll = torch.logsumexp(lp.masked_fill(~S, -1e9), -1)
@@ -79,19 +88,20 @@ def losses(net, b, orders):
         y = b["opp"][:, k]; ok = (y >= 0) & (b["kind"] == 1)
         if ok.any(): opp = opp + F.cross_entropy(ol[ok, k], y[ok]); n += 1
     opp = opp / max(n, 1)
-    val = F.mse_loss(torch.tanh(value), b["win"])
+    ok_v = (b["ff"] == 0) if "ff" in b else torch.ones_like(b["win"], dtype=torch.bool)       # a forfeited game's result says nothing about the position: no value target from it
+    val = F.mse_loss(torch.tanh(value[ok_v]), b["win"][ok_v]) if ok_v.any() else value.sum() * 0
     return pol, opp, val, valid.float().mean()
 
 
 @torch.no_grad()
-def evaluate(net, D, idx, dev, orders, freq, opp_freq, bs=2048):
+def evaluate(net, D, idx, dev, orders, freq, opp_freq, bs=2048, sheet_mode="hidden"):
     """Held-out metrics: see the module docstring of human_eval_a.py for the definitions."""
     net.eval(); out = dict(n=0)
     hit = base_hit = 0; n_ev = 0; sw_human = sw_net = sw_both = 0; n_move = 0; p_sw = 0.0; slot_hit = slot_n = 0; slot_base = 0
     pv_hit = pv_base = pv_n = 0; opp_hit = opp_n = opp_base = 0; opp_top3 = 0
     sw_dec_hit = sw_dec_n = 0; sw_dec_base = 0
     for i in range(0, len(idx), bs):
-        b = batch(D, idx[i:i + bs], dev); dist, value, ol = net(b["obs"], b["ids"], b["mem"], b["prev"], b["mask"], with_opp=True)
+        b = batch(D, idx[i:i + bs], dev); dist, value, ol = fwd(net, b, sheet_mode, True)
         S = target_sets(b, orders); valid = S.any(-1); pred = dist.logits.argmax(-1)
         fm = torch.as_tensor(freq, device=dev)[None].expand(len(pred), -1).masked_fill(~b["mask"], -1.0); bpred = fm.argmax(-1)
         h = S.gather(1, pred[:, None])[:, 0]; bh = S.gather(1, bpred[:, None])[:, 0]

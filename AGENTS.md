@@ -110,6 +110,12 @@ The user cares about statistical honesty more than headline numbers:
   to `my_teams.txt` under a `Search <Mode>` folder with descriptive names that include the
   held-out rate.
 
+## Worktrees and `vendor/` links (do not repeat 2026-12-29)
+
+Never link `vendor/pokemon-showdown`, `teamfinder/.venv` or `teamfinder/data/cache` (or anything else untracked) into a linked worktree with a junction or symlink. `git worktree remove`
+(and `rm -r`, `Remove-Item -Recurse`) follows Windows junctions and deletes the target's contents: that emptied all three in the main folder. Use the `SHOWDOWN_DIR` environment variable for the Showdown checkout, make a
+separate `.venv` per worktree, and copy the (small) cache; if a link is unavoidable, remove a link with `cmd /c rmdir <link>` (which only removes the link) before removing the worktree.
+
 ## Git workflow
 
 - One feature branch per milestone/task (`feature/<kebab-name>`), with a PR to `master`
@@ -157,7 +163,7 @@ The user cares about statistical honesty more than headline numbers:
   - Next candidate: singles-specific support weights (pre-register first).
   - Fixed: teams with our own Mimikyu + Zoroark-H were not run-to-run deterministic. An `id()`-keyed damage memo served
     freed temporaries' calcs, and the fix is in the README known issues.
-- 2026-12-29 (`teamfinder/results/2026-12-29-pikapro-human-start.md`, branch `feature/pikapro-human-start`): pikapro self-play is not shelved. Input audit, switch test (a switch was really better in about a fifth of positions, +1.5 points on average; repeated Protect +5.9), human-game stage (a) (VGC-Bench is Champions M-A/M-B only, median rating about 1150), `richer` observation + Net2 (ids, memory, opponent heads), stage (b) trainer and the pre-registered plan. The stage (a) net matches the human choice 25.7% vs 18.6% baseline on held-out games but wins only 17% vs simple_heuristics. No long run was started; the user starts it. `git worktree remove` can empty a linked `vendor/` dir of the main folder: check `vendor/pokemon-showdown` afterwards.
+- 2026-12-29 (`teamfinder/results/2026-12-29-pikapro-human-start.md`, branch `feature/pikapro-human-start`): pikapro self-play is not shelved. Input audit, switch test (a switch was really better in about a fifth of positions, +1.5 points on average; repeated Protect +5.9), human-game stage (a) (VGC-Bench is Champions M-A/M-B only, median rating about 1150), `richer` observation + Net2 (ids, memory, opponent heads), stage (b) trainer and the pre-registered plan. The stage (a) net matches the human choice 25.7% vs 18.6% baseline on held-out games but wins only 17% vs simple_heuristics. No long run was started; the user starts it. Follow-up: the first stage (a) net's training inputs leaked the foe's open team sheet and had wrong own stats/HP (fixed; sheet is now an explicit hideable input); replayed positions in the switch test lacked the preview request (fixed; switch gain falls to +0.5 [-0.9, +2.0], repeated Protect +2.7 [+1.4, +4.0]); Reg M-D Bo3 downloader and `human_train_a2.py` written, pass rules in section 12 of the note. `git worktree remove` can empty a linked `vendor/` dir of the main folder: check `vendor/pokemon-showdown` afterwards.
 - Known bot blind spots worth fixing: contact recoil (Rocky Helmet, Rough Skin) isn't
   modeled, so Population Bomb can self-KO; Overheat is spammed despite SpA drops; a
   second consecutive Protect is sometimes chosen when it's likely to fail.

@@ -52,7 +52,7 @@ env = C.Multi([vec("external", n_self), vec("simple_heuristics", n_heur)]); obs_
 
 
 def load(path):
-    ck = torch.load(path, map_location=dev, weights_only=False); net = N.Net2(ck["obs_size"], ck.get("args", {}).get("hidden", 768)).to(dev); net.load_state_dict(ck["model"]); return net.eval(), ck
+    ck = torch.load(path, map_location=dev, weights_only=False); net = N.Net2(ck["obs_size"], ck.get("args", {}).get("hidden", 768), use_sheet=ck.get("args", {}).get("sheet", False)).to(dev); net.load_state_dict(ck["model"]); return net.eval(), ck
 
 
 agent, ck0 = load(args.init); human, _ = load(args.init)

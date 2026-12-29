@@ -1,0 +1,2 @@
+greedy vs simple_heuristics on 100 unseen pairs, 1600 games: 16.6% [14.4, 18.9] ties 0 errors 0
+sampling vs simple_heuristics on 100 unseen pairs, 1600 games: 14.4% [12.6, 16.3] ties 0 errors 0

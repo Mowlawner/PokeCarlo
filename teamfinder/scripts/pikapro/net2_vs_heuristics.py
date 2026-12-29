@@ -7,5 +7,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import torch, dbl_net2 as N, net2_runtime as R, dbl_pairs as P
 g = int(sys.argv[sys.argv.index("--games") + 1]) if "--games" in sys.argv else 10; npairs = int(sys.argv[sys.argv.index("--pairs") + 1]) if "--pairs" in sys.argv else 100
 dev = torch.device("cuda" if torch.cuda.is_available() else "cpu"); net = N.load_net2(sys.argv[1], dev)
-w, ties, err = R.eval_vs_heuristics(net, dev, P.pair_set("hourly")[:npairs], g, 777); m, lo, hi = P.pair_stats(w.mean(1))
-print(f"vs simple_heuristics on {npairs} unseen pairs, {w.size} games: {100*m:.1f}% [{100*lo:.1f}, {100*hi:.1f}] ties {ties} errors {err}")
+sample = "--sample" in sys.argv
+w, ties, err = R.eval_vs_heuristics(net, dev, P.pair_set("hourly")[:npairs], g, 777, greedy=not sample); m, lo, hi = P.pair_stats(w.mean(1))
+print("sampling" if sample else "greedy", f"vs simple_heuristics on {npairs} unseen pairs, {w.size} games: {100*m:.1f}% [{100*lo:.1f}, {100*hi:.1f}] ties {ties} errors {err}")

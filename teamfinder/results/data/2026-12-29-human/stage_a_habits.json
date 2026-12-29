@@ -1,0 +1,32 @@
+{
+ "summary": {
+  "win": {
+   "games": 118,
+   "turns": 6.52542372881356,
+   "ko_for": 4.0,
+   "ko_against": 2.2711864406779663,
+   "protect_per_turn": 0.02954660687711535,
+   "protect_repeat_per_game": 0.0847457627118644,
+   "switches_per_game": 2.0847457627118646,
+   "mega_per_game": 0.6949152542372882,
+   "ally_attacks_per_game": 0.11016949152542373,
+   "ally_attack_share": 0.014014719909535463,
+   "games_no_ko": 0.0
+  },
+  "loss": {
+   "games": 682,
+   "turns": 5.683284457478006,
+   "ko_for": 1.4193548387096775,
+   "ko_against": 4.0,
+   "protect_per_turn": 0.06450132630484537,
+   "protect_repeat_per_game": 0.16129032258064516,
+   "switches_per_game": 2.309384164222874,
+   "mega_per_game": 0.7228739002932552,
+   "ally_attacks_per_game": 0.37390029325513197,
+   "ally_attack_share": 0.058642775223549756,
+   "games_no_ko": 0.1906158357771261
+  }
+ },
+ "wins": 118,
+ "games": 800
+}
