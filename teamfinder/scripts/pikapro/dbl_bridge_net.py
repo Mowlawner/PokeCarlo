@@ -59,7 +59,7 @@ class CheckedHandler(SessionHandler):
             s = room.state
             obs, mask = np.asarray(s.obs), np.asarray(s.mask)
             d["decisions"] += 1
-            if obs.shape[-1] != OBS or mask.shape[-1] != ACTIONS:
+            if obs.shape[-1] != getattr(self, "obs_size", OBS) or mask.shape[-1] != ACTIONS:
                 d["obs_shape_bad"] += 1
             if not np.isfinite(obs).all():
                 d["obs_nonfinite"] += 1
@@ -78,16 +78,34 @@ async def main():
     torch.set_num_threads(1)
     ck = torch.load(a.checkpoint, map_location="cpu", weights_only=False) if not a.builtin else None
     hidden = (ck.get("args") or {}).get("hidden", 256) if ck else 256
-    net = agent_net.load(a.checkpoint, OBS, ACTIONS, hidden) if not a.builtin else None
+    first = next(v for k, v in ck["model"].items() if v.ndim == 2) if ck else None   # the first layer's width says which observation the net was trained on
+    obs_size = int(first.shape[-1]) if ck else OBS; obs_kind = "basic" if obs_size == OBS else (ck.get("args") or {}).get("obs", "rich")
+    net = agent_net.load(a.checkpoint, obs_size, ACTIONS, hidden) if not a.builtin else None
+    CheckedHandler.obs_size = obs_size
 
     sample = bool(os.environ.get("DBL_SAMPLE"))          # diagnosis only: sample from the policy instead of the argmax (default: greedy)
+
+    swlog = os.environ.get("DBL_SWITCH_LOG")             # diagnosis only (opt-in): one JSON line per decision with the switch legality and the net's probability mass on switches
+    swfile = open(f"{swlog}.{os.getpid()}.jsonl", "a", encoding="utf-8") if swlog else None
+    SLOT, SW0, SW1 = 47, 40, 46                          # per-slot action space: 40 moves (4 x gimmick x 5 targets), 6 switches (40..45), pass (46); joint = slot0 * 47 + slot1 below 2209
+
+    def log_switch(m, probs, pick):
+        J = SLOT * SLOT; legal = torch.nonzero(m[:J]).flatten()
+        if legal.numel() == 0: return                    # team preview
+        a0, a1 = legal // SLOT, legal % SLOT
+        has_move = ((a0 < SW0) | (a1 < SW0)); sw = (((a0 >= SW0) & (a0 < SW1)) | ((a1 >= SW0) & (a1 < SW1)))
+        p = probs[legal]; pk = int(pick)
+        swfile.write(json.dumps({"forced": not bool(has_move.any()), "n_legal": int(legal.numel()), "n_switch_legal": int(sw.sum()), "p_switch": float(p[sw].sum()),
+                                 "p_switch_nonforced_only": float(p[sw & has_move].sum()), "n_switch_with_move": int((sw & has_move).sum()), "picked_switch": bool(pk < J and (pk // SLOT in range(SW0, SW1) or pk % SLOT in range(SW0, SW1)))}) + "\n"); swfile.flush()
 
     def policy(obs, mask):
         with torch.no_grad():
             m = torch.as_tensor(np.asarray(mask)).bool()[None]
             dist, _ = net(torch.as_tensor(np.asarray(obs), dtype=torch.float32)[None], m | ~m.any(-1, keepdim=True))
-            return int(dist.sample()) if sample else int(dist.probs.argmax(-1))
-    handler = CheckedHandler(a.builtin or policy, observation="basic", masks="joint")
+            pick = int(dist.sample()) if sample else int(dist.probs.argmax(-1))
+            if swfile: log_switch(m[0], dist.probs[0], pick)
+            return pick
+    handler = CheckedHandler(a.builtin or policy, observation=obs_kind, masks="joint")
     handler.debug = False; handler.diag["sample_mode"] = sample
     team = Path(a.team).read_text(encoding="utf-8")
     t0 = time.perf_counter()

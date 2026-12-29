@@ -45,7 +45,9 @@ async def main():
     if not tp.exists(): tp = REPO / "teamfinder/data/runs/pikapro_doubles/teams" / (a.team if a.team.endswith(".txt") else a.team + ".txt")
     team = tp.read_text(encoding="utf-8")
     ck = torch.load(a.checkpoint, map_location="cpu", weights_only=False); hidden = (ck.get("args") or {}).get("hidden", 512)
-    net = agent_net.load(a.checkpoint, OBS, ACTIONS, hidden); torch.set_num_threads(2)
+    first = next(v for k, v in ck["model"].items() if v.ndim == 2); obs_size = int(first.shape[-1])
+    obs_kind = "basic" if obs_size == OBS else (ck.get("args") or {}).get("obs", "rich")
+    net = agent_net.load(a.checkpoint, obs_size, ACTIONS, hidden); torch.set_num_threads(2)
 
     def policy(obs, mask):
         with torch.no_grad():
@@ -61,7 +63,7 @@ async def main():
             time.sleep(0.25)
         print("started a local Showdown server on :8000 (stopped when this script exits)")
     REPLAYS.mkdir(parents=True, exist_ok=True)
-    handler = SessionHandler(policy, observation="basic", masks="joint")
+    handler = SessionHandler(policy, observation=obs_kind, masks="joint")
     print(f"PikaNet ({a.user}) plays {tp.name} with {Path(a.checkpoint).name}. Open https://play.pokemonshowdown.com/~~localhost:8000 , challenge {a.user} in [Gen 9 Champions] VGC 2026 Reg M-D.", flush=True)
     async with ShowdownClient(a.user, server="local", handler=handler, max_concurrent=1, log_dir=str(REPLAYS)) as client:
         results = await client.accept_challenges(n=a.games, team=team, format=FORMAT)

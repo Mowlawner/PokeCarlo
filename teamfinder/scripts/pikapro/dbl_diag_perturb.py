@@ -44,7 +44,7 @@ def run(pairs, mode, seed):
     for a, b in pairs:
         ta, tb = make(a, mode, rng), make(b, mode, rng); entries += [(ta, tb), (tb, ta)]
     ok = rl.teams.from_export_texts([t for e in entries for t in e], C.FORMAT)
-    env = rl.VecEnv(C.FORMAT, n=len(entries), threads=10, seed=seed, teams=entries, opponent="simple_heuristics", observation="basic", masks="joint", reward="terminal", max_turns=100)
+    env = rl.VecEnv(C.FORMAT, n=len(entries), threads=10, seed=seed, teams=entries, opponent="simple_heuristics", observation=getattr(net, "obs_kind", "basic"), masks="joint", reward="terminal", max_turns=100)
     step = env.reset(seed=seed); act = C.greedy_fn(net, dev); wins = np.zeros((len(entries), G), np.float32); dn = np.zeros(len(entries), int); guard = 0
     while dn.min() < G and guard < 5000:
         guard += 1; a = np.full((len(entries), 2), -1, np.int64); a[:, 0] = act(step.obs[:, 0], step.masks[:, 0]); step = env.step(a); d = step.terminated | step.truncated

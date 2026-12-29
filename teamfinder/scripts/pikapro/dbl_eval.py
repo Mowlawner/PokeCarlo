@@ -26,7 +26,8 @@ async def job(args, pair_i, a, b, orient, direction):
             "invalid": sum(x.get("invalid", 0) for x in g), "unavailable": sum(x.get("unavailable", 0) for x in g), "fallbacks": sum(x.get("fallbacks", 0) for x in g),
             "unfinished": sum(not x.get("finished", True) for x in g), "bot_errors": sum(len(x["errors"]) for x in r["bot_games"]), "net_rc": r["net_rc"],
             "diag": {k: r["net"].get("diag", {}).get(k, 0) for k in ("decisions", "obs_shape_bad", "obs_nonfinite", "mask_empty")},
-            "rooms": [x["room"] for x in g], "seconds": r["seconds"]}
+            "rooms": [x["room"] for x in g], "seconds": r["seconds"],
+            "error_samples": sorted({e[:160] for x in r["bot_games"] for e in x["errors"]})[:5]}
 
 
 async def main():
