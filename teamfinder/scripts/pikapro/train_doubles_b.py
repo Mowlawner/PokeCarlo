@@ -38,6 +38,9 @@ def parse():
     p.add_argument("--batch", type=int, default=16000, help="learner decisions per update"); p.add_argument("--epochs", type=int, default=4); p.add_argument("--minibatches", type=int, default=4)
     p.add_argument("--lr", type=float, default=1e-4); p.add_argument("--lr-final", type=float, default=0.1); p.add_argument("--lr-v", type=float, default=1e-3, help="phase V value-head learning rate"); p.add_argument("--ema", type=float, default=0.998)
     p.add_argument("--warmup-updates", type=int, default=60); p.add_argument("--kl-beta0", type=float, default=20.0); p.add_argument("--kl-beta-min", type=float, default=2.0); p.add_argument("--fade-updates", type=int, default=1500)
+    p.add_argument("--kl-beta-end", type=float, default=0.2, help="second fade: after the stop-check is passed, beta goes from --kl-beta-min to this, then is held"); p.add_argument("--fade2-end-hours", type=float, default=5.0, help="training hour at which the second fade ends")
+    p.add_argument("--plateau-after-fade2-checks", type=int, default=2, help="plateau rule is silent until this many checks have been made after the second fade ended")
+    p.add_argument("--force-pass-stop-check", action="store_true", help="TEST ONLY: treat the stop-check as passed (to test the second fade with short timings)")
     p.add_argument("--ent", type=float, default=0.01); p.add_argument("--aux-w", type=float, default=0.3); p.add_argument("--ko-weight", type=float, default=0.1)
     p.add_argument("--view", default="real", choices=["real", "human"]); p.add_argument("--seed", type=int, default=5_300_000); p.add_argument("--variants", type=int, default=20000)
     p.add_argument("--share-live", type=float, default=0.35); p.add_argument("--share-frozen", type=float, default=0.15); p.add_argument("--share-past", type=float, default=0.25); p.add_argument("--share-heur", type=float, default=0.25)
@@ -106,10 +109,15 @@ def main():
 
     def beta_now():
         u = S["update"] - args.warmup_updates
-        return 0.0 if u < 0 else args.kl_beta_min + (args.kl_beta0 - args.kl_beta_min) * max(0.0, 1.0 - u / max(1, args.fade_updates))
+        if u < 0: return 0.0
+        b1 = args.kl_beta_min + (args.kl_beta0 - args.kl_beta_min) * max(0.0, 1.0 - u / max(1, args.fade_updates))        # first fade: by update count
+        f2 = S.get("fade2")                                                                                              # second fade: by training time, only after the stop-check was passed (state in S, so a resume keeps its place)
+        if f2 is None: return b1
+        fr = min(1.0, max(0.0, (S["train_s"] - f2["start_s"]) / max(1.0, f2["end_s"] - f2["start_s"])))
+        return b1 + (args.kl_beta_end - args.kl_beta_min) * fr
     def lr_now(): return args.lr * (args.lr_final + (1 - args.lr_final) * 0.5 * (1 + math.cos(math.pi * min(1.0, S["train_s"] / cap_s))))
 
-    STAT = {}
+    STAT = {}; RECENT = []                                                                                            # RECENT: the last 20 updates' STAT, for the failed-check log
 
     def ppo(b, phase_v):
         bad = [k for k in ("adv", "ret", "mc", "logp", "res") if not np.isfinite(np.asarray(b[k], np.float64)).all()]
@@ -146,6 +154,7 @@ def main():
                     st["kl_human"] += float(klh); st["agree_human"] += float((dist.probs.argmax(-1) == hl.masked_fill(~m_ok, -1e9).argmax(-1)).float().mean()); st["aux"] += float(aux); st["aux_acc"] += acc / max(k_, 1)
                     st["ev"] += 1 - float((value - ret).var()) / max(float(ret.var()), 1e-8); st["n"] += 1
         STAT.update({k: v / max(1, st["n"]) for k, v in st.items() if k != "n"})
+        if not phase_v: RECENT.append(dict(STAT)); del RECENT[:-20]
 
     # ---------------- evaluations (the same code that plays in training: stage_b_rollout / dbl_playout seats)
     import dbl_seat_eval as DS
@@ -198,9 +207,20 @@ def main():
             S["best"] = dict(val=v["mean"], check=idx, update=S["update"]); save_model(out / "best_val.pt", ema, "best on validation teams"); say(f"  new best on validation teams: {bar(v['mean'])}% (check {idx})")
         S["last_check_s"] = S["train_s"]; reason = None
         if S["train_s"] >= args.stop_check_hours * 3600 and not S["passed_stop_check"]:
-            if lo > 0: S["passed_stop_check"] = True; say(f"  stop-check passed: paired difference to Net 2 {100 * m:+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}]")
-            else: reason = f"stop rule: at {S['train_s'] / 3600:.1f} h the net does not beat Net 2 against simple_heuristics on validation teams (paired {100 * m:+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}])"
-        if reason is None and S["passed_stop_check"]:
+            if args.force_pass_stop_check and not lo > 0: say("  (TEST ONLY: stop-check forced to pass)"); lo = 1e-9
+            if lo > 0:
+                S["passed_stop_check"] = True; S["fade2"] = dict(start_s=S["train_s"], end_s=max(args.fade2_end_hours * 3600, S["train_s"] + 60), check=idx, update=S["update"])
+                say(f"  second fade: beta {args.kl_beta_min} -> {args.kl_beta_end} from {S['train_s'] / 3600:.2f} h to {S['fade2']['end_s'] / 3600:.2f} h of training, then held"); say(f"  stop-check passed: paired difference to Net 2 {100 * m:+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}]")
+            else:
+                reason = f"stop rule: at {S['train_s'] / 3600:.1f} h the net does not beat Net 2 against simple_heuristics on validation teams (paired {100 * m:+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}])"
+                # to tell "held too close to Net 2" (klHuman small, agree high, no gain) from "not learning" (klHuman large or training stats flat): save the checkpoint and the numbers
+                rc = {k: float(np.mean([r_[k] for r_ in RECENT])) for k in ("kl_human", "agree_human", "ent", "vloss", "ev", "clipfrac")} if RECENT else {}
+                fc = dict(check=idx, update=S["update"], train_min=S["train_s"] / 60, beta=beta_now(), recent_training_stats_mean_last_20_updates=rc, last_update_stat=dict(STAT), validation_paired_vs_net2=dict(mean=m, ci=[lo, hi]), validation_win_rate=v["mean"], net2_validation_win_rate=S["base_val"]["mean"], hourly_paired_vs_net2=dict(mean=dh[0], ci=list(dh[1:])), best=S["best"])
+                save_model(out / "failed_2h_check.pt", ema, "ema at the failed stop-check"); (out / "failed_2h_check.json").write_text(json.dumps(fc, indent=1), encoding="utf-8")
+                say(f"  FAILED stop-check, checkpoint failed_2h_check.pt saved: klHuman {rc.get('kl_human', float('nan')):.4f} agree {rc.get('agree_human', float('nan')):.3f} (training means, last 20 updates, beta {beta_now():.2f}); paired difference from Net 2 {100 * m:+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}]")
+                reason += f" | klHuman {rc.get('kl_human', float('nan')):.4f}, agree {rc.get('agree_human', float('nan')):.3f}, beta {beta_now():.2f}; checkpoint failed_2h_check.pt"
+        f2 = S.get("fade2"); after = sum(1 for x in S["hist"] if f2 and x["train_min"] * 60 > f2["end_s"] + 60)
+        if reason is None and S["passed_stop_check"] and after >= args.plateau_after_fade2_checks:                       # silent until 2 checks after the second fade ended
             vals = [x["val"] for x in S["hist"]]; k = args.plateau_checks
             if len(vals) > k and max(vals[-k:]) < max(vals[:-k]) + 0.005: reason = f"plateau: no new best (by 0.5 points) on validation teams in the last {k} checks"
         save_state(); return reason
@@ -226,7 +246,7 @@ def main():
     baseline(); publish()
     procs = [mp.Process(target=SB.worker_main, args=(i, cfg, q, stop_evt, ver), daemon=True) for i in range(args.workers)]
     for p_ in procs: p_.start()
-    say(f"start: {args.workers} workers x {args.conc} battles, update {S['update']}, phase V {args.warmup_updates} updates, KL beta {args.kl_beta0} -> {args.kl_beta_min} over {args.fade_updates} updates, budget {cap_s / 3600:.2f} h, view {args.view}, checks every {args.check_every_minutes:.0f} min")
+    say(f"start: {args.workers} workers x {args.conc} battles, update {S['update']}, phase V {args.warmup_updates} updates, KL beta {args.kl_beta0} -> {args.kl_beta_min} over {args.fade_updates} updates (second fade to {args.kl_beta_end} by hour {args.fade2_end_hours} if the {args.stop_check_hours} h check passes; fade2 state {S.get('fade2')}), budget {cap_s / 3600:.2f} h, view {args.view}, checks every {args.check_every_minutes:.0f} min")
     t_run0 = time.perf_counter(); wall0 = S["wall_s"]; stop_reason = None; wl = {k: [0, 0] for k in ("live", "frozen", "older", "heur")}; lagsum = [0, 0]; fb_tot = 0; games_win = 0; dec_win = 0; t_log = time.perf_counter()
     next_check = (S["checks"] + 1) * args.check_every_minutes * 60; proc = __import__("psutil").Process()
     try:
@@ -266,8 +286,11 @@ def main():
         stop_reason = "Ctrl+C (resumable)"
     finally:
         if sd_proc[0] is not None: subprocess.run(["taskkill", "/F", "/T", "/PID", str(sd_proc[0].pid)], capture_output=True) if os.name == "nt" else sd_proc[0].terminate()
-        stop_evt.set()
-        for p_ in procs: p_.join(timeout=20)
+        stop_evt.set(); t_d = time.time()
+        while time.time() - t_d < 30 and any(p_.is_alive() for p_ in procs):                                           # workers block on a full queue: drain it so they see the stop event (stopping took ~2 min without this)
+            try: q.get(timeout=0.5)
+            except Exception: pass
+        for p_ in procs: p_.join(timeout=5)
         for p_ in procs:
             if p_.is_alive(): p_.terminate()
     S["wall_s"] = wall0 + time.perf_counter() - t_run0; S["stopped"] = None if (stop_reason is None or stop_reason.startswith(("STOP", "Ctrl+C", "training cap"))) else stop_reason

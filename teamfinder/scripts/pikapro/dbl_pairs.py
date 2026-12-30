@@ -24,6 +24,8 @@ PAIR_SETS = {"hourly": ("hourly", 100, 9201), "final": ("final", 200, 9202), "tr
 
 
 def pair_set(name):
+    if name == "validation":        # stage (b) validation teams (every 20th sorted train id; same as stage_b_rollout.val_pairs): never the final-test split
+        ids = sorted(split_ids("train"))[::20]; rng = random.Random(9301); return [tuple(rng.sample(ids, 2)) for _ in range(100)]
     split, n, seed = PAIR_SETS[name]
     return make_pairs(split, n, seed)
 
