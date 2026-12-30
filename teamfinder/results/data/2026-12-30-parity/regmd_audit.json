@@ -1,0 +1,82 @@
+{
+ "files": 10000,
+ "tmp_files_left": 0,
+ "counts": {
+  "complete": 9983,
+  "no_start": 17
+ },
+ "complete_unique": 9983,
+ "forfeits": 960,
+ "games_missing_sheet": 0,
+ "duplicates": 0,
+ "broken": 17,
+ "rating": {
+  "min": 1131,
+  "p10": 1151,
+  "median": 1356,
+  "p90": 1569,
+  "max": 1869,
+  "below_1200": 2721,
+  "above_1500": 2295
+ },
+ "dates": {
+  "first": "2026-12-15 15:36",
+  "last": "2026-12-29 16:23"
+ },
+ "sets": {
+  "distinct": 9983,
+  "games_in_biggest": 1,
+  "sets_with_2plus": 0
+ },
+ "turns": {
+  "median": 7,
+  "p10": 5,
+  "p90": 11
+ },
+ "examples": {
+  "broken": [
+   [
+    "gen9championsvgc2026regmdbo3-2730105295",
+    "no |start"
+   ],
+   [
+    "gen9championsvgc2026regmdbo3-2730576361",
+    "no |start"
+   ],
+   [
+    "gen9championsvgc2026regmdbo3-2730613009",
+    "no |start"
+   ],
+   [
+    "gen9championsvgc2026regmdbo3-2732611085",
+    "no |start"
+   ],
+   [
+    "gen9championsvgc2026regmdbo3-2733308969",
+    "no |start"
+   ],
+   [
+    "gen9championsvgc2026regmdbo3-2734066495",
+    "no |start"
+   ],
+   [
+    "gen9championsvgc2026regmdbo3-2734375739",
+    "no |start"
+   ],
+   [
+    "gen9championsvgc2026regmdbo3-2734532159",
+    "no |start"
+   ],
+   [
+    "gen9championsvgc2026regmdbo3-2734678280",
+    "no |start"
+   ],
+   [
+    "gen9championsvgc2026regmdbo3-2734869288",
+    "no |start"
+   ]
+  ],
+  "dup": [],
+  "nosheet": []
+ }
+}

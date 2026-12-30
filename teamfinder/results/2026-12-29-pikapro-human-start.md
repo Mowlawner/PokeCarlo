@@ -1,5 +1,7 @@
 # 2026-12-29: what the net is missing, and starting it from human games (pikapro, doubles Reg M-D)
 
+> **Correction 2026-12-30:** the switch-test and repeated-Protect numbers of section 9 "after the fix" (+0.5 and +2.7) are wrong: the replay `Seat` also gave `Battle.log(start=)` a line count where it needs an event index. A full re-run with the fixed seat gives switch gain **+3.1 [+1.6, +4.6]**, class A **+13.0 [+5.3, +21.7]** (n=20), class B -0.5 [-3.7, +2.7] (n=106), repeated Protect **+5.0 [+3.8, +6.3]** (n=319). See `2026-12-30-pikapro-input-parity.md`. Other numbers there that came from the same seat path (the 19.2% win rate was VecEnv, so it stands) are marked in that note.
+
 Branch `feature/pikapro-human-start` (off the merged `feature/pikapro-trial`). Nothing here changes a default, touches the final-test teams, or starts a training run longer than 30 minutes. The only training that ran is the stage (a) small test (section 5, 26 minutes of training).
 
 ## 0. Cleanup (step 1), and one side effect you need to know about
@@ -204,12 +206,12 @@ The 26-minute net (`stage_a/stage_a.pt`):
 
 | | before (published) | after the fix |
 |---|---|---|
-| voluntary-switch positions: mean gain best - net | +1.5 [0.0, +3.1] | **+0.5 [-0.9, +2.0]** |
+| voluntary-switch positions: mean gain best - net | +1.5 [0.0, +3.1] | ~~+0.5 [-0.9, +2.0]~~ (wrong: the replay seat still had the event-index bug; see `2026-12-30-pikapro-input-parity.md`: **+3.1 [+1.6, +4.6]**) |
 | share really better (net of the null control) | 21% | 17% |
 | class A (opponent move will not hurt much) | +8.9 [+2.3, +16.9], n=21 | +7.4 [-1.3, +16.3], n=23 |
 | class B (save a Pokemon for later) | -1.2 [-4.7, +2.1], n=119 | -1.7 [-4.6, +1.1], n=115 |
 | A and B | +3.5, n=27 | +5.4 [+0.1, +11.7], n=28 |
-| repeated Protect: best non-Protect - net | +5.9 [+4.4, +7.4], n=185 | **+2.7 [+1.4, +4.0], n=303** |
+| repeated Protect: best non-Protect - net | +5.9 [+4.4, +7.4], n=185 | ~~+2.7 [+1.4, +4.0]~~ (wrong, same bug; corrected re-run: **+5.0 [+3.8, +6.3], n=319**) |
 
 So the switch result **weakens**: on average a better alternative to the net's choice is no longer distinguishable from 0, and class A no longer excludes 0 (small n). The repeated-Protect result stays positive but is about half the size. The switch-probability curve across checkpoints (25.4% at stage 1 down to 1.1% at the end) is recomputed on the replayed positions and differs a little from the published numbers (19.2% / 0.4%); the shape is the same. The earlier section 2 numbers are superseded by this table.
 

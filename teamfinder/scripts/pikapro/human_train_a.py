@@ -41,7 +41,7 @@ def batch(D, idx, dev):
     obs = g("obs", np.float32); ids = g("ids", np.int64); mem = torch.cat([g("prev1", np.float32), g("prev2", np.float32)], -1)
     return dict(obs=obs, ids=ids, mem=mem, prev=g("prev_act", np.int64), mask=g("mask"), kind=g("kind", np.int64), acts=g("acts", np.int64), opp=g("opp", np.int64),
                 lead=g("lead", np.int64), app=g("app", np.int64), win=g("win", np.float32),
-                **({k: g(k, np.int64) for k in ("sheet", "rating", "ff") if k in D}))
+                **({k: g(k, np.int64) for k in ("sheet", "rating", "ff") if k in D}), **({"res": g("res", np.float32)} if "res" in D else {}))
 
 
 def target_sets(b, orders):
@@ -70,11 +70,12 @@ def target_sets(b, orders):
 
 def fwd(net, b, sheet_mode="train", with_opp=True, p_sheet=0.5):
     """The net on a batch. A net with a sheet input gets the foe's open team sheet: shown in a random `p_sheet` of the samples while training ("train"), always ("shown"), never ("hidden", as in play)."""
+    kw = dict(res=b["res"]) if getattr(net, "use_res", False) and "res" in b else {}
     if getattr(net, "use_sheet", False) and "sheet" in b:
         B = b["obs"].shape[0]
         known = (torch.rand(B, device=b["obs"].device) < p_sheet) if sheet_mode == "train" else torch.full((B,), sheet_mode == "shown", device=b["obs"].device)
-        return net(b["obs"], b["ids"], b["mem"], b["prev"], b["mask"], with_opp=with_opp, sheet=b["sheet"], sheet_known=known)
-    return net(b["obs"], b["ids"], b["mem"], b["prev"], b["mask"], with_opp=with_opp)
+        return net(b["obs"], b["ids"], b["mem"], b["prev"], b["mask"], with_opp=with_opp, sheet=b["sheet"], sheet_known=known, **kw)
+    return net(b["obs"], b["ids"], b["mem"], b["prev"], b["mask"], with_opp=with_opp, **kw)
 
 
 def losses(net, b, orders, sheet_mode="train", p_sheet=0.5):

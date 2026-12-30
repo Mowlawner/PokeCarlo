@@ -55,14 +55,15 @@ class Actor:
     def __init__(self, net, n, dev, hide_ids=False, seed=0):
         self.net, self.mem, self.dev, self.hide_ids = net, Mem(n), dev, hide_ids; self.rng = np.random.default_rng(seed)
 
-    def act(self, rows, obs, mask, greedy=False):
+    def act(self, rows, obs, mask, greedy=False, res=None):
         """rows: env indices that must act; obs/mask: their rows. Returns dict(a, logp, value, x, ids, mem, prev, opp_logits)."""
         x, ids = split_ids(obs)
         if self.hide_ids: ids = hide(ids, self.rng)
         mem, prev = self.mem.inputs(rows); T = lambda z, dt=None: torch.as_tensor(z, dtype=dt).to(self.dev)
         m = T(mask, torch.bool); m = m | ~m.any(-1, keepdim=True)
         with torch.no_grad():
-            dist, value, ol = self.net(T(x), T(ids, torch.long), T(mem), T(prev, torch.long), m, with_opp=True)
+            kw = dict(res=T(res, torch.float32)) if (res is not None and getattr(self.net, "use_res", False)) else {}
+            dist, value, ol = self.net(T(x), T(ids, torch.long), T(mem), T(prev, torch.long), m, with_opp=True, **kw)
             a = dist.probs.argmax(-1) if greedy else dist.sample(); logp = dist.log_prob(a)
         a = a.cpu().numpy(); self.mem.commit(rows, obs, a)
         return dict(a=a, logp=logp.cpu().numpy(), value=value.cpu().numpy(), x=x, ids=ids, mem=mem, prev=prev)

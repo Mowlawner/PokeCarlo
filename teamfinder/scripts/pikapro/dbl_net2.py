@@ -27,14 +27,17 @@ def prev_action_onehot(prev_act):
     return out
 
 
+RES_N = 14
+
+
 class Net2(nn.Module):
-    def __init__(self, obs_size, hidden=768, hide_row=0.25, hide_tok=0.10, dropout=0.2, use_sheet=False):
+    def __init__(self, obs_size, hidden=768, hide_row=0.25, hide_tok=0.10, dropout=0.2, use_sheet=False, use_res=False):
         super().__init__()
-        self.use_sheet = use_sheet
+        self.use_sheet = use_sheet; self.use_res = use_res
         self.obs_size, self.hidden, self.hide_row, self.hide_tok = obs_size, hidden, hide_row, hide_tok
         self.e_sp, self.e_it, self.e_ab, self.e_mv = nn.Embedding(N_SPECIES, 24, padding_idx=0), nn.Embedding(N_ITEM, 12, padding_idx=0), nn.Embedding(N_ABILITY, 12, padding_idx=0), nn.Embedding(N_MOVE, 12, padding_idx=0)
         row_dim = 24 + 12 + 12 + 12
-        inp = obs_size + 12 * row_dim + 2 * MEM + 2 * SLOT + (6 * row_dim + 1 if use_sheet else 0)
+        inp = obs_size + 12 * row_dim + 2 * MEM + 2 * SLOT + (6 * row_dim + 1 if use_sheet else 0) + (RES_N if use_res else 0)
         self.body = nn.Sequential(nn.Dropout(dropout / 2), nn.Linear(inp, hidden), nn.Tanh(), nn.Dropout(dropout), nn.Linear(hidden, hidden), nn.Tanh(), nn.Dropout(dropout))
         self.opp = nn.Linear(hidden, 2 * SLOT)
         self.pi = nn.Linear(hidden + 2 * SLOT, ACTIONS)
@@ -54,7 +57,7 @@ class Net2(nn.Module):
         mvi = ids[..., 3:7].clamp(max=N_MOVE - 1); mv = self.e_mv(mvi); w = (mvi > 0).float().unsqueeze(-1); mv = (mv * w).sum(2) / w.sum(2).clamp_min(1.0)
         return torch.cat([sp, it, ab, mv], -1).reshape(B, -1)
 
-    def forward(self, x, ids, mem, prev_act, mask, with_opp=False, sheet=None, sheet_known=None):
+    def forward(self, x, ids, mem, prev_act, mask, with_opp=False, sheet=None, sheet_known=None, res=None):
         """x [B, OBS] (ids zeroed), ids [B, 84] long, mem [B, 2*MEM], prev_act [B, 2] -> (dist, value[, opp logits [B, 2, 47]])."""
         B = x.shape[0]; ids = ids.view(B, 12, 7)
         if self.training and (self.hide_row > 0 or self.hide_tok > 0):
@@ -65,6 +68,8 @@ class Net2(nn.Module):
         if self.use_sheet:      # the foe's open team sheet: 6 rows of ids and a flag for whether it is known (hidden = zeros and flag 0, as in play without a sheet)
             if sheet is None: sheet = torch.zeros(B, 6, 7, dtype=torch.long, device=x.device); sheet_known = torch.zeros(B, device=x.device)
             k = sheet_known.float().view(B, 1); parts += [self.embed_rows(sheet.long().view(B, 6, 7)) * k, k]
+        if self.use_res:        # what happened to the player's own moves since its last decision (missed / failed / immune / blocked / stopped / hit), 2 slots x 7 flags
+            parts.append(torch.zeros(B, RES_N, device=x.device) if res is None else res.float().view(B, RES_N))
         h = self.body(torch.cat(parts, -1))
         ol = self.opp(h).view(B, 2, SLOT)
         po = torch.cat([F.softmax(ol[:, 0], -1), F.softmax(ol[:, 1], -1)], -1)
@@ -76,4 +81,4 @@ class Net2(nn.Module):
 
 def load_net2(path, dev="cpu"):
     ck = torch.load(path, map_location=dev, weights_only=False)
-    a = ck.get("args", {}); net = Net2(ck["obs_size"], a.get("hidden", 768), dropout=0.0, use_sheet=a.get("sheet", False)).to(dev); net.load_state_dict(ck["model"]); net.eval(); return net
+    a = ck.get("args", {}); net = Net2(ck["obs_size"], a.get("hidden", 768), dropout=0.0, use_sheet=a.get("sheet", False), use_res=a.get("res", False)).to(dev); net.load_state_dict(ck["model"]); net.eval(); return net

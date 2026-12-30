@@ -43,7 +43,7 @@ class Game:
         ta, tb = pool()[ids[0]], pool()[ids[1]]
         self.b = battle or Battle(D.FMT, [ta, tb], seed)
         self.seats = (D.Seat(self.b, "p1", net_kind, ta), D.Seat(self.b, "p2", net_kind, tb))
-        self.hist = []; self.tainted = False; self.protected_last = set(); self.nl = len(self.b.log('p1'))
+        self.hist = []; self.tainted = False; self.protected_last = set(); self.nl = self.b.event_count
 
 
 def replay(rec, net_kind):
@@ -117,7 +117,7 @@ def gen_worker(args):
             for g in games:
                 if g.b.over: continue
                 for st in g.seats: st.sync()
-                lines = g.b.log("p1", start=g.nl); g.nl += len(lines)
+                lines = g.b.log("p1", start=g.nl); g.nl = g.b.event_count
                 for l in lines:                                     # who used a Protect-like move on the turn that just resolved
                     p = l.split("|")
                     if len(p) > 3 and p[1] == "move" and p[3].replace(" ", "").replace("'", "").lower() in PROTECT_IDS:

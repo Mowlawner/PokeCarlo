@@ -1,0 +1,89 @@
+{
+ "vendor/pikapro/work/human/regmd_bo3/replays": {
+  "player_games": 20000,
+  "moves": 227141,
+  "damaging": 162926,
+  "single_target_at_partner_per_move": 0.0014132191017913983,
+  "single_target_at_partner_per_move_ci": [
+   0.0011352513336234636,
+   0.0017117578522868645
+  ],
+  "single_target_at_partner_per_move_winners": 0.0021817829206800697,
+  "single_target_at_partner_per_move_losers": 0.0004932826509589995,
+  "spread_also_hits_partner_per_move": 0.0004270475167407029,
+  "spread_also_hits_partner_per_move_ci": [
+   0.0003373744981121197,
+   0.0005290241994407208
+  ],
+  "spread_also_hits_partner_per_move_winners": 0.00044443726162001423,
+  "spread_also_hits_partner_per_move_losers": 0.0004062327713779996,
+  "partner_named_as_target_per_move": 0.002372975376528236,
+  "partner_named_as_target_per_move_ci": [
+   0.0020398320697160525,
+   0.002678133701458133
+  ],
+  "partner_named_as_target_per_move_winners": 0.002432283922684078,
+  "partner_named_as_target_per_move_losers": 0.002301985704475331,
+  "games_with_a_single_target_partner_attack": 0.00965,
+  "repeated_protect_rate": 0.1367593103282895,
+  "protects": 41701
+ },
+ "vendor/pikapro/work/human/logs_gen9championsvgc2026regmabo3.json": {
+  "player_games": 155662,
+  "moves": 1640894,
+  "damaging": 1098073,
+  "single_target_at_partner_per_move": 0.0006411139293580207,
+  "single_target_at_partner_per_move_ci": [
+   0.0005991117477783958,
+   0.0006827734826154937
+  ],
+  "single_target_at_partner_per_move_winners": 0.0006098147362466412,
+  "single_target_at_partner_per_move_losers": 0.000677658024435318,
+  "spread_also_hits_partner_per_move": 0.004783977514696257,
+  "spread_also_hits_partner_per_move_ci": [
+   0.004635524278087789,
+   0.0049078559735499456
+  ],
+  "spread_also_hits_partner_per_move_winners": 0.004548154433602037,
+  "spread_also_hits_partner_per_move_losers": 0.005059318194127228,
+  "partner_named_as_target_per_move": 0.0007087599808397129,
+  "partner_named_as_target_per_move_ci": [
+   0.0006710268079096388,
+   0.0007539405781643593
+  ],
+  "partner_named_as_target_per_move_winners": 0.0006516758591429783,
+  "partner_named_as_target_per_move_losers": 0.0007754098642174106,
+  "games_with_a_single_target_partner_attack": 0.00616720843879688,
+  "repeated_protect_rate": 0.0672055324272065,
+  "protects": 246691
+ },
+ "vendor/pikapro/work/human/regmb.json": {
+  "player_games": 648,
+  "moves": 6925,
+  "damaging": 4499,
+  "single_target_at_partner_per_move": 0.0017328519855595668,
+  "single_target_at_partner_per_move_ci": [
+   0.0007352727457691162,
+   0.0030598538118886197
+  ],
+  "single_target_at_partner_per_move_winners": 0.0013415615776764154,
+  "single_target_at_partner_per_move_losers": 0.002188868042526579,
+  "spread_also_hits_partner_per_move": 0.007075812274368231,
+  "spread_also_hits_partner_per_move_ci": [
+   0.004800252842654247,
+   0.009476307938538925
+  ],
+  "spread_also_hits_partner_per_move_winners": 0.007781057150523209,
+  "spread_also_hits_partner_per_move_losers": 0.006253908692933083,
+  "partner_named_as_target_per_move": 0.0017328519855595668,
+  "partner_named_as_target_per_move_ci": [
+   0.0006477983175181451,
+   0.003167294715672467
+  ],
+  "partner_named_as_target_per_move_winners": 0.0013415615776764154,
+  "partner_named_as_target_per_move_losers": 0.002188868042526579,
+  "games_with_a_single_target_partner_attack": 0.015432098765432098,
+  "repeated_protect_rate": 0.06760847628657922,
+  "protects": 991
+ }
+}

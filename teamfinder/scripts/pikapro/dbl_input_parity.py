@@ -31,13 +31,15 @@ def play(net, dev, pairs, seed):
         guard += 1; todo = [j for j, s in enumerate(flat) if s.needs()]
         if not todo: break
         obs = np.stack([flat[j].s.obs for j in todo]); mask = np.stack([flat[j].s.mask for j in todo])
-        out = actor.act(np.array(todo), obs, mask, greedy=False)
+        out_res = np.stack([flat[j].res for j in todo]); out = actor.act(np.array(todo), obs, mask, greedy=False, res=out_res)
         for t, j in enumerate(todo):
             s = flat[j]; kind = KIND.get(str(s.s.request_kind), 1)
-            rec[(j // 2, j % 2)].append(dict(req=s.b.request_json(s.side), obs=obs[t].copy(), mask=mask[t].copy(), kind=kind, mem=out["mem"][t].copy(), prev=out["prev"][t].copy(), a=int(out["a"][t]), turn=s.b.turn))
+            rec[(j // 2, j % 2)].append(dict(req=s.b.request_json(s.side), pa=None, res=out_res[t], obs=obs[t].copy(), mask=mask[t].copy(), kind=kind, mem=out["mem"][t].copy(), prev=out["prev"][t].copy(), a=int(out["a"][t]), turn=s.b.turn))
             s.act(int(out["a"][t]))
         for a, b in seats:
             if not a.b.over: a.sync(); b.sync()
+        for j, s in enumerate(flat):
+            if s.vis is not None: actor.mem.pa[j] = s.vis; s.vis = None             # view "human": the previous action as a log shows it
     return battles, rec
 
 
@@ -52,14 +54,15 @@ def human_chain(lines, side, space, sheet=True):
     me = "p1" if side == 0 else "p2"; fac = lambda f, u: rl.ChannelSession(C.FORMAT, observation="richer", masks="joint", username=u)
     chain = list(H.run_player(lines, me, me, space, fac, C.FORMAT, sheet=sheet)); out = []; m1 = m2 = np.zeros(HB.MEM, np.float16); pa = np.full(2, -1, np.int64)
     for s in chain:
-        out.append(dict(obs=np.asarray(s["obs"], np.float32), mask=np.asarray(s["mask"], bool), kind={"preview": 0, "move": 1, "replace": 2}[s["kind"]], mem=np.concatenate([m2, m1]).astype(np.float32), prev=pa.copy(), acts=s["acts"], turn=s["turn"]))
+        out.append(dict(obs=np.asarray(s["obs"], np.float32), mask=np.asarray(s["mask"], bool), kind={"preview": 0, "move": 1, "replace": 2}[s["kind"]], mem=np.concatenate([m1, m2]).astype(np.float32), prev=pa.copy(), acts=s["acts"], turn=s["turn"], padded=bool(s.get("padded", False)), res=np.asarray(s["res"], np.int8)))
         m2, m1 = m1, HB.mem_of(s["obs"]); pa = np.asarray(s["acts"], np.int64) if s["kind"] != "preview" else np.full(2, -1, np.int64)
     return out
 
 
-def policy(net, dev, obs, mem, prev, mask):
+def policy(net, dev, obs, mem, prev, mask, res=None):
     x, ids = R.split_ids(obs); T = lambda z, dt=None: torch.as_tensor(z, dtype=dt).to(dev); m = T(mask, torch.bool); m = m | ~m.any(-1, keepdim=True)
-    with torch.no_grad(): d, v = net(T(x), T(ids, torch.long), T(mem), T(prev, torch.long), m)
+    kw = dict(res=T(res, torch.float32)) if (res is not None and getattr(net, "use_res", False)) else {}
+    with torch.no_grad(): d, v = net(T(x), T(ids, torch.long), T(mem), T(prev, torch.long), m, **kw)
     return d.probs.cpu().numpy(), v.cpu().numpy()
 
 
@@ -86,13 +89,14 @@ if __name__ == "__main__":
     lo = np.stack([a["obs"] for a in L]); ho = np.stack([b["obs"] for b in Hh]); diff = np.abs(lo - ho) > 1e-2
     colrate = diff.mean(0); mrate = np.mean([bool((a["mask"] != b["mask"]).any()) for a, b in zip(L, Hh)])
     # the net's reading of both
-    pl, vl = policy(net, dev, lo, np.stack([a["mem"] for a in L]), np.stack([a["prev"] for a in L]), np.stack([a["mask"] for a in L]))
-    ph, vh = policy(net, dev, ho, np.stack([b["mem"] for b in Hh]), np.stack([b["prev"] for b in Hh]), np.stack([b["mask"] for b in Hh]))
+    pl, vl = policy(net, dev, lo, np.stack([a["mem"] for a in L]), np.stack([a["prev"] for a in L]), np.stack([a["mask"] for a in L]), np.stack([a["res"] for a in L]))
+    ph, vh = policy(net, dev, ho, np.stack([b["mem"] for b in Hh]), np.stack([b["prev"] for b in Hh]), np.stack([b["mask"] for b in Hh]), np.stack([b["res"] for b in Hh]))
     tv = 0.5 * np.abs(pl - ph).sum(1); top = (pl.argmax(1) == ph.argmax(1))
     # live observation with the identity tokens zeroed vs human-built: is the id block the culprit?
     cols = np.flatnonzero(colrate > 0.05); res = dict(decisions=n, mask_differs=float(mrate), cols_differing_gt5pct=int(len(cols)), n_cols=int(lo.shape[1]), policy_tv_mean=float(tv.mean()), top1_agree=float(top.mean()), value_abs_diff=float(np.abs(vl - vh).mean()),
                                                    top_columns=[(int(c), round(float(colrate[c]), 3)) for c in np.argsort(-colrate)[:60]])
     # by kind
-    kinds = np.array([a["kind"] for a in L]); res["by_kind"] = {int(k): dict(n=int((kinds == k).sum()), top1_agree=float(top[kinds == k].mean()), tv=float(tv[kinds == k].mean())) for k in np.unique(kinds)}
+    kinds = np.array([a["kind"] for a in L]); res["padded_share"] = float(np.mean([b["padded"] for b in Hh])); pad = np.array([b["padded"] for b in Hh]); res["top1_agree_not_padded"] = float(top[~pad].mean()); res["top1_agree_padded"] = float(top[pad].mean()) if pad.any() else None; res["n_not_padded"] = int((~pad).sum())
+    res["by_kind"] = {int(k): dict(n=int((kinds == k).sum()), top1_agree=float(top[kinds == k].mean()), tv=float(tv[kinds == k].mean())) for k in np.unique(kinds)}
     print(json.dumps({k: v for k, v in res.items() if k != "top_columns"}, indent=1)); print("top differing columns (index, rate):", res["top_columns"][:40])
-    if outf: np.savez_compressed(outf.replace(".json", ".npz"), live=lo, human=ho, lmask=np.stack([a["mask"] for a in L]), hmask=np.stack([b["mask"] for b in Hh]), kind=kinds, turn=np.array([a["turn"] for a in L]), la=np.array([a["a"] for a in L]), lmem=np.stack([a["mem"] for a in L]), hmem=np.stack([b["mem"] for b in Hh]), lprev=np.stack([a["prev"] for a in L]), hprev=np.stack([b["prev"] for b in Hh])); Path(outf).write_text(json.dumps(res, indent=1))
+    if outf: np.savez_compressed(outf.replace(".json", ".npz"), live=lo, human=ho, lmask=np.stack([a["mask"] for a in L]), hmask=np.stack([b["mask"] for b in Hh]), kind=kinds, turn=np.array([a["turn"] for a in L]), la=np.array([a["a"] for a in L]), padded=np.array([b["padded"] for b in Hh]), lres=np.stack([a["res"] for a in L]), hres=np.stack([b["res"] for b in Hh]), lreq=np.array([a["req"] for a in L]), lmem=np.stack([a["mem"] for a in L]), hmem=np.stack([b["mem"] for b in Hh]), lprev=np.stack([a["prev"] for a in L]), hprev=np.stack([b["prev"] for b in Hh])); Path(outf).write_text(json.dumps(res, indent=1))

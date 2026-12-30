@@ -1,0 +1,287 @@
+{
+ "decisions": 2586,
+ "baseline_top1": 0.9690641918020109,
+ "baseline_tv": 0.023765582591295242,
+ "groups": {
+  "basic own: alive/active/fainted": {
+   "differs_in_positions": 0.0003866976024748647,
+   "cells_differing": 4.296640027498496e-05,
+   "mean_abs_diff_where_differs": 1.0,
+   "top1_if_only_this_matched": 0.9690641918020109,
+   "gain": 0.0,
+   "tv_if_only_this_matched": 0.023765582591295242
+  },
+  "basic own: hp": {
+   "differs_in_positions": 0.5835266821345708,
+   "cells_differing": 0.13631090487238978,
+   "mean_abs_diff_where_differs": 0.011985735967755318,
+   "top1_if_only_this_matched": 0.9690641918020109,
+   "gain": 0.0,
+   "tv_if_only_this_matched": 0.023751532658934593
+  },
+  "basic own: status": {
+   "differs_in_positions": 0.0
+  },
+  "basic own: boosts": {
+   "differs_in_positions": 0.012761020881670533,
+   "cells_differing": 0.00044194011711413104,
+   "mean_abs_diff_where_differs": 0.4583333432674408,
+   "top1_if_only_this_matched": 0.9690641918020109,
+   "gain": 0.0,
+   "tv_if_only_this_matched": 0.02365092746913433
+  },
+  "basic own: types": {
+   "differs_in_positions": 0.0003866976024748647,
+   "cells_differing": 1.074160006874624e-05,
+   "mean_abs_diff_where_differs": 1.0,
+   "top1_if_only_this_matched": 0.9694508894044856,
+   "gain": 0.0003866976024747837,
+   "tv_if_only_this_matched": 0.02374967746436596
+  },
+  "basic own: gimmick": {
+   "differs_in_positions": 0.007733952049497293,
+   "cells_differing": 0.001288992008249549,
+   "mean_abs_diff_where_differs": 1.0,
+   "top1_if_only_this_matched": 0.9698375870069605,
+   "gain": 0.0007733952049496784,
+   "tv_if_only_this_matched": 0.023718498647212982
+  },
+  "basic own: move known/power/type/category": {
+   "differs_in_positions": 0.0
+  },
+  "basic own: move PP": {
+   "differs_in_positions": 0.0
+  },
+  "basic own: move disabled": {
+   "differs_in_positions": 0.03596287703016241,
+   "cells_differing": 0.003544728022686259,
+   "mean_abs_diff_where_differs": 1.0,
+   "top1_if_only_this_matched": 0.9706109822119103,
+   "gain": 0.0015467904098994678,
+   "tv_if_only_this_matched": 0.02322835475206375
+  },
+  "basic foe: alive/active/fainted": {
+   "differs_in_positions": 0.0003866976024748647,
+   "cells_differing": 4.296640027498496e-05,
+   "mean_abs_diff_where_differs": 1.0,
+   "top1_if_only_this_matched": 0.9690641918020109,
+   "gain": 0.0,
+   "tv_if_only_this_matched": 0.023747961968183517
+  },
+  "basic foe: hp": {
+   "differs_in_positions": 0.0007733952049497294,
+   "cells_differing": 0.00019334880123743234,
+   "mean_abs_diff_where_differs": 0.5099999904632568,
+   "top1_if_only_this_matched": 0.9690641918020109,
+   "gain": 0.0,
+   "tv_if_only_this_matched": 0.023766236379742622
+  },
+  "basic foe: status": {
+   "differs_in_positions": 0.0
+  },
+  "basic foe: boosts": {
+   "differs_in_positions": 0.0003866976024748647,
+   "cells_differing": 2.762125731963319e-05,
+   "mean_abs_diff_where_differs": 0.2777777910232544,
+   "top1_if_only_this_matched": 0.9690641918020109,
+   "gain": 0.0,
+   "tv_if_only_this_matched": 0.023773202672600746
+  },
+  "basic foe: types": {
+   "differs_in_positions": 0.0
+  },
+  "basic foe: gimmick": {
+   "differs_in_positions": 0.0
+  },
+  "basic foe: move known/power/type/category": {
+   "differs_in_positions": 0.0
+  },
+  "basic foe: move PP": {
+   "differs_in_positions": 0.0
+  },
+  "basic foe: move disabled": {
+   "differs_in_positions": 0.0
+  },
+  "basic tail (side summaries, field, turn, request kind)": {
+   "differs_in_positions": 0.020494972931167827,
+   "cells_differing": 0.00036598165948513976,
+   "mean_abs_diff_where_differs": 0.25943395495414734,
+   "top1_if_only_this_matched": 0.9694508894044856,
+   "gain": 0.0003866976024747837,
+   "tv_if_only_this_matched": 0.02374921180307865
+  },
+  "rich own: species/base stats/mega": {
+   "differs_in_positions": 0.007733952049497293,
+   "cells_differing": 8.056200051559681e-05,
+   "mean_abs_diff_where_differs": 1.0,
+   "top1_if_only_this_matched": 0.9690641918020109,
+   "gain": 0.0,
+   "tv_if_only_this_matched": 0.023760072886943817
+  },
+  "rich own: speed range": {
+   "differs_in_positions": 0.0030935808197989174,
+   "cells_differing": 0.0005155968032998196,
+   "mean_abs_diff_where_differs": 0.6131250858306885,
+   "top1_if_only_this_matched": 0.9690641918020109,
+   "gain": 0.0,
+   "tv_if_only_this_matched": 0.023756910115480423
+  },
+  "rich own: ability flags": {
+   "differs_in_positions": 0.007733952049497293,
+   "cells_differing": 2.3017714433027657e-05,
+   "mean_abs_diff_where_differs": 1.0,
+   "top1_if_only_this_matched": 0.9690641918020109,
+   "gain": 0.0,
+   "tv_if_only_this_matched": 0.023729991167783737
+  },
+  "rich own: item flags": {
+   "differs_in_positions": 0.011987625676720804,
+   "cells_differing": 3.9958752255736014e-05,
+   "mean_abs_diff_where_differs": 1.0,
+   "top1_if_only_this_matched": 0.9690641918020109,
+   "gain": 0.0,
+   "tv_if_only_this_matched": 0.023764735087752342
+  },
+  "rich own: protect chain+turns active+choice lock": {
+   "differs_in_positions": 0.03402938901778809,
+   "cells_differing": 0.00268540001718656,
+   "mean_abs_diff_where_differs": 0.7495999932289124,
+   "top1_if_only_this_matched": 0.9709976798143851,
+   "gain": 0.0019334880123742515,
+   "tv_if_only_this_matched": 0.023401768878102303
+  },
+  "rich own: move descriptions": {
+   "differs_in_positions": 0.0448569218870843,
+   "cells_differing": 0.00013097822019309931,
+   "mean_abs_diff_where_differs": 0.6666666865348816,
+   "top1_if_only_this_matched": 0.9721577726218097,
+   "gain": 0.0030935808197988246,
+   "tv_if_only_this_matched": 0.022872446104884148
+  },
+  "rich foe: species/base stats/mega": {
+   "differs_in_positions": 0.0
+  },
+  "rich foe: speed range": {
+   "differs_in_positions": 0.0
+  },
+  "rich foe: ability flags": {
+   "differs_in_positions": 0.0
+  },
+  "rich foe: item flags": {
+   "differs_in_positions": 0.0003866976024748647,
+   "cells_differing": 1.288992008249549e-06,
+   "mean_abs_diff_where_differs": 1.0,
+   "top1_if_only_this_matched": 0.9690641918020109,
+   "gain": 0.0,
+   "tv_if_only_this_matched": 0.023765582591295242
+  },
+  "rich foe: protect chain+turns active+choice lock": {
+   "differs_in_positions": 0.0003866976024748647,
+   "cells_differing": 8.593280054996992e-05,
+   "mean_abs_diff_where_differs": 0.8999999761581421,
+   "top1_if_only_this_matched": 0.9694508894044856,
+   "gain": 0.0003866976024747837,
+   "tv_if_only_this_matched": 0.023716963827610016
+  },
+  "rich foe: move descriptions": {
+   "differs_in_positions": 0.0
+  },
+  "damage: own moves into foes": {
+   "differs_in_positions": 0.011214230471771076,
+   "cells_differing": 0.00021080390134914497,
+   "mean_abs_diff_where_differs": 0.5242058634757996,
+   "top1_if_only_this_matched": 0.9690641918020109,
+   "gain": 0.0,
+   "tv_if_only_this_matched": 0.023741764947772026
+  },
+  "damage: foe moves into own": {
+   "differs_in_positions": 0.5676720804331014,
+   "cells_differing": 0.006400650940964166,
+   "mean_abs_diff_where_differs": 0.03880885988473892,
+   "top1_if_only_this_matched": 0.9698375870069605,
+   "gain": 0.0007733952049496784,
+   "tv_if_only_this_matched": 0.023614468052983284
+  },
+  "speed order": {
+   "differs_in_positions": 0.0030935808197989174,
+   "cells_differing": 0.0006767208043310132,
+   "mean_abs_diff_where_differs": 1.0,
+   "top1_if_only_this_matched": 0.9690641918020109,
+   "gain": 0.0,
+   "tv_if_only_this_matched": 0.023732956498861313
+  },
+  "team summaries": {
+   "differs_in_positions": 0.010054137664346482,
+   "cells_differing": 0.00031419180201082756,
+   "mean_abs_diff_where_differs": 0.1794871687889099,
+   "top1_if_only_this_matched": 0.9694508894044856,
+   "gain": 0.0003866976024747837,
+   "tv_if_only_this_matched": 0.023758167400956154
+  },
+  "field effects": {
+   "differs_in_positions": 0.0
+  },
+  "identity tokens": {
+   "differs_in_positions": 0.008120649651972157,
+   "cells_differing": 9.667440061871617e-05,
+   "mean_abs_diff_where_differs": 172.09524536132812,
+   "top1_if_only_this_matched": 0.9698375870069605,
+   "gain": 0.0007733952049496784,
+   "tv_if_only_this_matched": 0.02371571958065033
+  },
+  "RISK block": {
+   "differs_in_positions": 0.5904872389791184,
+   "cells_differing": 0.0595030935808198,
+   "mean_abs_diff_where_differs": 0.03852227330207825,
+   "top1_if_only_this_matched": 0.9702242846094354,
+   "gain": 0.001160092807424573,
+   "tv_if_only_this_matched": 0.02299039252102375
+  },
+  "BENCH block": {
+   "differs_in_positions": 0.5150812064965197,
+   "cells_differing": 0.018197344676463004,
+   "mean_abs_diff_where_differs": 0.03799848258495331,
+   "top1_if_only_this_matched": 0.9694508894044856,
+   "gain": 0.0003866976024747837,
+   "tv_if_only_this_matched": 0.023576363921165466
+  },
+  "LATER block": {
+   "differs_in_positions": 0.33410672853828305,
+   "cells_differing": 0.008286377195889956,
+   "mean_abs_diff_where_differs": 0.021637538447976112,
+   "top1_if_only_this_matched": 0.9690641918020109,
+   "gain": 0.0,
+   "tv_if_only_this_matched": 0.02373894676566124
+  },
+  "PRIOR block (usage table)": {
+   "differs_in_positions": 0.0003866976024748647,
+   "cells_differing": 5.261191870406322e-06,
+   "mean_abs_diff_where_differs": 0.17926457524299622,
+   "top1_if_only_this_matched": 0.9690641918020109,
+   "gain": 0.0,
+   "tv_if_only_this_matched": 0.023765582591295242
+  },
+  "memory summaries (last two decisions)": {
+   "differs_in_positions": 0.5974477958236659,
+   "cells_differing": 0.0037494502828200114,
+   "mean_abs_diff_where_differs": 0.024605540558695793,
+   "top1_if_only_this_matched": 0.9694508894044856,
+   "gain": 0.0003866976024747837,
+   "tv_if_only_this_matched": 0.02363133244216442
+  },
+  "previous action": {
+   "differs_in_positions": 0.025908739365815933,
+   "top1_if_only_this_matched": 0.9702242846094354,
+   "gain": 0.001160092807424573,
+   "tv_if_only_this_matched": 0.02321840636432171
+  },
+  "legal-choice mask": {
+   "differs_in_positions": 0.05336426914153132,
+   "mean_cells_differing": 1.5359628770301623,
+   "top1_if_only_this_matched": 0.9814385150812065,
+   "gain": 0.012374323279195631,
+   "tv_if_only_this_matched": 0.006549054756760597
+  }
+ },
+ "all_matched_check": 1.0
+}
