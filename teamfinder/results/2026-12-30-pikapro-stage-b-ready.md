@@ -1,0 +1,89 @@
+# 2026-12-30: stage (b) self-play from Net 2, ready to start (pikapro, doubles Reg M-D)
+
+Branch `feature/pikapro-human-start`, main folder, no worktrees. Nothing here changes a default of the team finder, touches the final-test teams (never loaded), or runs training longer than 30 minutes (the longest was 14 minutes of training). The long run is for you to start. Data: `results/data/2026-12-30-parity/` (`stageb_parity_net2_real.json`, `net2_final_eval.json`, `net2_real_5seeds.json`, `human_rates_b.json`).
+
+**Is it ready? Yes, with one honest warning about the pass rule (section 7).** The pieces that could crash did not: two smoke runs, a stop and a resume, the stop rule, the checks against our bot through the real Showdown server, and the server start and stop. What has not been run is the hours-long behaviour (disk, memory over time, a check at the 2-hour mark).
+
+## 1. Stage (b) runs Net 2, and the net sees the same thing in self-play and in live play
+
+**Problem.** `train_doubles_b.py` played in the native `VecEnv`, which has no log, so Net 2's last-move-result input (`res`) could not be built there, and its loader ignored `use_res`. The bot-evaluation bridge (`dbl_bridge_net.py`) did not feed `res` either (it would have fed zeros to a net that trained on real flags).
+
+**Fix.**
+- Self-play now runs through the text channel (`stage_b_rollout.py`): every seat is a `ChannelSession` fed with the battle's own log, which is what a Showdown client gives the net. The same `Seat` code plays training games, evaluation games and the replay checks. Rollout worker processes play and send finished games to the learner (`--workers`, default 6).
+- `res` is built from the log lines since the net's last decision (`human_convert.window_results`, the same function that built the training data) in training games, in evaluation, and now in the bridge (`dbl_bridge_net.py` keeps each room's lines since the last decision and passes `res`).
+- Net loading reads `args["res"]`, `args["sheet"]` and a new `args["vmlp"]` (`stage_b_rollout.load_b`).
+
+**Agreement, same positions through both paths** (`dbl_stageb_parity.py`, 150 self-play games of Net 2 against itself, 3,793 decisions: moves 2,936, switches/forced replacements 557, team preview 300). Self-play path = the training rollout code (lock-step batched seats, incremental session feed, memory kept by the actor, result window kept by the seat). Live path, rebuilt independently for the same positions: the recorded choices are replayed on a fresh engine battle, and at each decision a brand-new session gets the player's whole log so far plus the preview request and the current request (what a client holds when its turn comes); `res` is cut from the log lines between the two decisions; memory and previous action are rebuilt from the fresh observations. Then the top choice is computed from both sets of inputs.
+- **Top choice agrees in 99.95% of positions** (2 differences in 3,793; moves 99.97%, switches 100%, preview 100%). Legal masks equal in 100%, `res` equal in 100%, mean total-variation distance between the two policies 0.0003. The aim was 95%.
+- Observations are bit-equal in only 36% of positions, but only about 3 of 7,719 values differ by more than 0.01 in the others: the own rows' move PP fields (the incremental seat keeps a different PP estimate from one built from the whole log). They do not change the choice.
+- What this does and does not show: Showdown's own text was checked against the engine's earlier (1,000 random games, identical winners and logs), and the real-server bot games below use this same session code, but I did not play a Net 2 game through the server and compare observations decision by decision.
+
+**Net 2 scores the same through the stage (b) code.** 100 unseen pairs, 8 games each side, 5 seeds (8,000 games), greedy, exact own stats: **22.0% [19.8, 24.3]** (`stage_b_final_eval.py`) against **21.7%** in the earlier test with estimated stats: paired real minus estimated **+0.4 [-0.9, +1.6]**. Against our bot through Showdown (800 games, the overnight net's protocol): **Net 2 11.8% [9.0, 14.8]** against the overnight net's 25.8% [22.0, 29.5], paired -14.0 [-18.2, -9.6].
+
+## 2. Own stats: stage (b) uses the exact stats (`--view real`), in training and in testing
+
+Net 2 learned from logs, which never show the opponent's own stats, so its stage (a) data used an estimate (32 points in the favoured attack stat, Speed by nature, the rest to HP and Defence). Real play shows the exact stats. Reasons for the exact view: (1) it is what the net gets in a real game and in the bot evaluation through Showdown; (2) throwing information away would cap the net below what it can know; (3) Net 2 does not care: 22.1% with exact stats against 21.7% with estimates (paired +0.4 [-0.9, +1.6]), and the parity of the two views was +-0.1 for the 25-minute net, so the shift is not a problem for the start; (4) the training games, the checks, the final evaluation and the replay check all use the same view argument (`--view`, default `real`), so train and test cannot differ. `--view human` keeps the estimated-stats view for comparison runs.
+
+## 3. Keeping the net close to human play, and letting it fade
+
+**What it did before (the first stage (b) version).** A penalty `beta(t) * KL(policy || Net 2)` with beta 0.3 fading linearly to 0 at half the budget, the value head trained together with the policy from the first step, no floor.
+
+**Now:**
+- **Phase V (value first, policy frozen).** The first 60 updates (about 4 minutes) change nothing but a new value head (a small separate network, `vmlp`), trained on the Monte-Carlo returns of Net 2's own games; the trunk and policy have no gradient. Checked at the end of the phase: the policy weights are identical (`policy weights unchanged = True`, tested in both smoke runs). Value loss 0.98 -> 0.90, explained variance 0.25 -> 0.31 in 20 updates; when the trunk joins in the main phase it reaches explained variance 0.45 within 10 updates. (A value head on frozen features can only go so far; the number is what it is.)
+- **Pull toward Net 2 on a fixed schedule:** `beta(u) = 2.0 + (20.0 - 2.0) * max(0, 1 - u/1500)` over the updates `u` after phase V, then constant 2.0. At about 3.8 s per update that is about 95 minutes of fade, then a floor.
+- **Why these numbers.** Gradient norms were measured in the smoke run (`grad pg` and `kl/unit`, the policy gradient with advantages normalised to unit spread, and the unit-weight KL term): the pg norm is about 0.36 throughout, the KL norm about 0.58 sqrt(KL) (0.058 at KL 0.04, 0.18 at 0.096, 0.29 at 0.18). A pull of weight beta balances the policy gradient where beta x KL-norm = 0.36: beta 20 holds the policy at KL of about 0.0003, beta 2 at about 0.1 nats per decision, beta 1 at about 0.4, beta 0.02 not at all. I measured the "not at all" case: with beta falling to 0.02 within 40 updates the policy moved to KL 0.21 and changed its top choice in half of all positions within 14 minutes (the first smoke run). So the floor of 2.0 is the level where the human prior still limits the drift to about 0.1 nats on average, and where a position with a clear signal (advantage several standard deviations) can still override it; it is small (a tenth of the start) but not zero. It is a judgement, not a measurement of what is best; it is a command-line argument (`--kl-beta-min`), and the run's `klHuman` and `agree` columns show what actually happens. If after the 2-hour check the net is stuck at KL near 0.1 with no gain, lower the floor and resume.
+- **No reward or penalty for switching, Protect or anything but the result.** The only reward is +1/-1 at the end plus 0.1 per KO of margin (what the first design used; nothing move-specific). The smoke runs show what the net does on its own: voluntary switches per game went 0.72 -> 0.47 with a weak pull (humans 1.32), repeated Protect stayed at 35% (humans 13.7%), partner single-target attacks fell 0.43% -> 0.16% of moves (humans 0.14%). That is what winning and losing taught it in 14 minutes against these opponents.
+
+## 4. Opponents and teams
+
+- **Train teams only, with shuffled layouts and member swaps.** `stage_b_rollout.team_variants_b`: 20,000 variants of proven TRAIN teams (every team's six members and each member's four moves shuffled; about 80% have one or two members swapped for complete proven sets of other train teams; species and item clause kept, pikapro's validator has the last word). The learner's team and the opponent's team are drawn independently each game, and the learner's side (p1 or p2) is random. Identities are hidden at random in the learner's input during training (as before), never in evaluation. (The earlier version played the unmodified proven teams: variants and swaps are new here, from the earlier `dbl_augment.py`.)
+- **Held out:** 1 in 20 of the train teams (115) are validation teams: never played, never donors (`val_ids`, 100 fixed validation pairs); the 68 hourly teams are only reported; the final-test teams are never loaded.
+- **Opponents:** per game, drawn from 35% the live net (both seats learn), 15% the frozen Net 2, 25% older checkpoints (one saved every 300 updates, three drawn at random each refresh), 25% simple_heuristics. In the smoke runs the win rates against each came out near 0.5 for live and older, 0.5 for frozen Net 2 early, and 0.17-0.21 for simple_heuristics (the learner samples and hides identities during training).
+
+## 5. Smoke tests (`sb_smoke`, `sb_smoke2`: 14 minutes of training each, 6 workers)
+
+- **Speed:** about **250 games/s** (4,000-4,750 decisions/s; the native environment did about 1,500 in the overnight run, so this is about 6 times slower: the text channel is the price of `res`). An update of 16,000 decisions takes about 3.8 s. 2 workers gave 106 games/s, 6 workers 250 (the check games and updates share the machine).
+- **Memory:** 9.7-9.8 GB total for the learner and 6 workers (stable over 14 minutes); `--workers 8` would be about 11 GB. Experience lag: 1.0-1.3 updates (rollouts are played with weights one or two updates old; the PPO ratio uses the weights that played).
+- **Value loss:** phase V 0.98 -> 0.90; main phase 0.55-0.58 with explained variance 0.43-0.46, flat after the first 10 main updates (a flat value curve is expected this early; it is what to watch over hours).
+- **Distance from Net 2** (mean KL on the batch / share of positions where the top choice is unchanged): weak pull (beta to 0.02): 0.04/71% at 3 min, 0.10/60% at 5 min, 0.21/50% at 14 min. The real schedule (beta 20 -> 2 over 100 updates in the smoke): 0.004/90% at 5 min, 0.007/88% at 14 min (the learning rate also decays in a 14-minute run, so this is not the long-run equilibrium).
+- **Checks:** weak pull, validation vs simple_heuristics: Net 2 25.4%, after 14 min 27.5% (paired **+2.1 [+0.5, +3.8]**), hourly 22.9%; real schedule: 25.8% / 26.1% (paired +0.8 [-0.0, +1.6]). The first bot check through the server: 11.5% [8.0, 15.5] (100 pairs, one game per direction; Net 2: 11.8%). A bot check takes 11.5 minutes; the other evaluations about 1 minute.
+- **Stop and resume:** STOP file ended the run cleanly in about 2 minutes (it was inside a check); the same command resumed at update 92 / 5.2 minutes with checks and best checkpoint intact; identical weights gave identical check numbers (26.1% twice).
+- **Stop rule:** the resumed state with the 2-hour check moved to 6 minutes stopped with "the net does not beat Net 2 against simple_heuristics on validation teams (paired +0.8 [-0.0, +1.6])".
+- **Crashes found and fixed:** a one-element minibatch made the advantage standard deviation NaN (a non-finite-loss guard now names the cause); the Showdown server for the bot checks is started by the trainer when nothing listens on :8000 and stopped when the trainer ends (tested; nothing was left running).
+
+## 6. Checks during the long run
+
+Every 60 minutes of training time (evaluations are not counted in the budget), the trainer pauses, saves the EMA weights, and logs (`evals/eval_NN.json`, the console line `CHECK`): on validation teams (4,800 games) and on the unseen hourly teams (1,600 games) the win rate vs simple_heuristics (validation also paired with Net 2 on the same games), on the hourly teams against our bot through Showdown (400 games: 100 pairs, one game per direction and orientation), and from the hourly games the voluntary switches per game, the repeated-Protect rate and the partner single-target attack rate, each next to the human rates from 9,983 Reg M-D games with the same counting code (`human_rates_b.py`: **1.32 voluntary switches per game, repeated Protect 13.7%, partner single-target 0.14% of moves**). "Voluntary switch" = a switch before the turn's first move, no replacement after a faint, no pivot.
+- **Best checkpoint (`best_val.pt`) is chosen on validation teams only** (win rate vs simple_heuristics); the hourly teams and the bot never influence the choice, so the reported hourly and bot numbers carry no selection optimism from the checkpoint choice. They carry the usual optimism of an evaluation that is repeated every hour on the same teams.
+- **Stop at 2 hours:** the first check at or after 2 hours of training stops the run unless the net beats Net 2 against simple_heuristics on the validation teams with the lower end of the paired 95% CI above 0 (same games for both nets). **I kept 2 hours.** The fade lasts about 95 minutes, so by the 2-hour check the net has run about 25 minutes at the floor; a net that cannot beat Net 2 on 4,800 paired games by then is not learning anything the human prior was holding back. Evidence it can show quickly: with a weak pull the paired gain was already +2.1 [+0.5, +3.8] after 14 minutes; with the real schedule it is smaller (+0.8) but positive. If a longer fade is wanted, move the check with `--stop-check-hours` (it is a command-line argument) to fade end + 30 minutes.
+- **After that:** stop on a plateau (no new best on validation teams by at least 0.5 points in the last 3 checks) or at the hour cap (**8 hours of training**, `--hours`).
+
+## 7. Pass rule (written before the run)
+
+Keep the existing stage (b) rule: against our bot on the 100 unseen pairs, 800 games, the net (`best_val.pt`) beats the overnight net's **25.8% [22.0, 29.5]** by **at least 5.0 points, with the lower end of the 95% CI of the paired difference (pair-resampled, same pairs and orientations as the overnight net's games, `rich_overnight/bot/O_unseen.json`) above 0** (`stage_b_final_eval.py` computes it and prints PASSED or NOT PASSED). Also reported, with no threshold: against simple_heuristics (8,000 games, exact stats, paired with Net 2's same games) next to the overnight net's roughly 42% (native-environment measurement, a different path) and Net 2's 22.0% (21.7% in the earlier test), the rates in section 6 next to the humans', and the paired difference to Net 2 against our bot.
+
+**What the rule means from here.** Net 2 scores 11.8% against our bot, so the rule needs about 31% (+19 points) from a net that has about 6 times fewer games per second than the overnight run (about 250 against 1,500 per second, so about 7 million games in 8 hours against about 43 million). The smoke runs show a real but small gain in 14 minutes (+2.1 points against simple_heuristics with a weak pull). I do not expect the 8-hour run to pass; it may, and the 2-hour check will say early whether it is moving at all. If it stops at 2 hours, what limits it is the games per second and the human prior, not a bug that I know of.
+
+## 8. Commands (from the repo root; each in its own PowerShell block or window)
+
+Start (also resumes: the same command continues from `state.pt`; it starts the Showdown server by itself for the bot checks and stops it at the end; time: 1 minute to load, 1 minute for the Net 2 baseline, then phase V 4 minutes; each hour of training is followed by about 13 minutes of checks, so an 8-hour run takes about **9.7 hours wall time**; a plateau or the 2-hour rule may end it earlier):
+
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "vendor\pikapro\venv\Scripts\python.exe -X utf8 -u teamfinder\scripts\pikapro\train_doubles_b.py --init vendor\pikapro\work\net2\stage_a.pt --out vendor\pikapro\work\stage_b"
+
+Stop cleanly (it stops at its next safe point, inside a check this can take a few minutes; the best checkpoint is kept):
+
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "New-Item -ItemType File -Force vendor\pikapro\work\stage_b\STOP"
+
+Resume: the start command again (it deletes the STOP file).
+
+Final evaluation (after the run stopped; about 3 minutes for the heuristics games and about 23 minutes for the 800 bot games; starts its own Showdown server if none runs; the server start in this script was not run, the trainer's was):
+
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "vendor\pikapro\venv\Scripts\python.exe -X utf8 -u teamfinder\scripts\pikapro\stage_b_final_eval.py vendor\pikapro\work\stage_b\best_val.pt --out vendor\pikapro\work\stage_b\final_eval"
+
+Output: `stage_b\evals\eval_NN.json` (every check), `train_stats.jsonl` (every 10 updates), `STOPPED.txt` (why it stopped), `final_eval\final_eval.json`. Disk: about 41 MB per hourly check plus 41 MB per 300 updates (about 1.1 GB in 8 hours), plus a 166 MB state file.
+
+## Known limits
+
+- Games per second are 6 times lower than the native environment's (text channel); `--workers 8` should be a little faster (CPU has the room; not measured).
+- Final-test teams were not touched. Net 2's two views, the bot baseline and the 99.95% agreement are on the unseen (hourly) pairs or on self-play games of train-team variants.
+- The bridge fix feeds `res` to every Net 2 played through Showdown (`dbl_bridge_net.py`), so earlier bot results of nets with `res` (there are none besides the smoke checks) would have been wrong.

@@ -1,0 +1,67 @@
+{
+ "checkpoint": "vendor/pikapro/work/net2/stage_a.pt",
+ "vs_heuristics": {
+  "net": [
+   0.22025001049041748,
+   0.19837501645088196,
+   0.24299997091293335
+  ],
+  "net2": [
+   0.2201250046491623,
+   0.19824999570846558,
+   0.24287502467632294
+  ],
+  "paired_vs_net2": [
+   0.0001250002533197403,
+   -0.0006250008009374142,
+   0.0008750021224841475
+  ],
+  "games": 8000,
+  "overnight_native_env_reference": 0.421
+ },
+ "rates_net": {
+  "vol_switches_per_game": 0.7305,
+  "repeated_protect": 0.3696726525419582,
+  "partner_single": 0.004286387187941592,
+  "partner_spread": 0.009173339613754121
+ },
+ "rates_net2": {
+  "vol_switches_per_game": 0.731375,
+  "repeated_protect": 0.3696185152495832,
+  "partner_single": 0.004253865007541478,
+  "partner_spread": 0.009167609351432881
+ },
+ "rates_humans": {
+  "player_games": 19966,
+  "games": 9983,
+  "vol_switches_per_game": 1.3184413502955024,
+  "repeated_protect": 0.1367593103282895,
+  "partner_single": 0.0014132191017913983,
+  "partner_spread": 0.0004270475167407029,
+  "protects_per_game": 2.088600621055795,
+  "moves_per_game": 11.376389862766704,
+  "source": "vendor\\pikapro\\work\\human\\regmd_bo3\\replays"
+ },
+ "vs_bot": {
+  "net": [
+   0.1175,
+   0.09,
+   0.1475
+  ],
+  "games": 800,
+  "overnight": [
+   0.2575,
+   0.22,
+   0.295
+  ],
+  "overnight_games": 800,
+  "paired_vs_overnight": [
+   -0.14,
+   -0.1825,
+   -0.09625
+  ],
+  "pass_rule_min_points": 5.0,
+  "passed": false
+ },
+ "seconds": 755.6656143665314
+}

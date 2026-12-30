@@ -23,10 +23,12 @@ SINGLE = {"normal", "any", "adjacentFoe", "adjacentAlly", "adjacentAllyOrSelf"}
 def game_stats(lines, me="p1"):
     """From a spectator log: the net's (= me) move lines. Returns dict(moves, damaging, ally_single, ally_spread, protects, protect_repeats)."""
     cats, tg = H.move_cats(), H.move_targets(); partner = {"a": "b", "b": "a"}
-    d = dict(moves=0, damaging=0, ally_single=0, ally_spread=0, ally_target_field=0, protects=0, protect_repeats=0); last_protect = {}; turn = 0; used_this_turn = set()
+    d = dict(moves=0, damaging=0, ally_single=0, ally_spread=0, ally_target_field=0, protects=0, protect_repeats=0, vol_switches=0); last_protect = {}; turn = 0; used_this_turn = set(); can_vol = False
     for x in lines:
         q = x.split("|")
-        if len(q) > 2 and q[1] == "turn": turn = int(q[2]); used_this_turn = set()
+        if len(q) > 2 and q[1] == "turn": turn = int(q[2]); used_this_turn = set(); can_vol = True
+        elif len(q) > 2 and q[1] in ("move", "upkeep", "cant"): can_vol = False
+        if len(q) > 3 and q[1] == "switch" and can_vol and q[2][:2] == me and "[from]" not in "".join(q[4:]): d["vol_switches"] += 1      # a switch chosen as the turn's action (before the turn's first move; not a replacement after a faint, not a pivot)
         if len(q) < 5 or q[1] != "move" or q[2][:2] != me: continue
         tail = "".join(q[5:])
         if "[from]" in tail: continue

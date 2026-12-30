@@ -96,6 +96,7 @@ class Seat:
         else: self.dec = None
         txt = self.s.choice([int(a)]) if not isinstance(a, str) else a
         txt = txt.replace("/choose ", "", 1) if txt.startswith("/choose ") else txt
+        self.last_txt = txt
         try:
             self.b.submit(self.side, self.b.parse_choice(self.side, txt))
         except ValueError:                # the session's mask and the engine disagreed (about 1 in 300 games): play a random engine-legal choice and count it

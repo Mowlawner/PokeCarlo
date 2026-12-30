@@ -25,11 +25,13 @@ OBS, ACTIONS = 1688, 2569
 class CheckedHandler(SessionHandler):
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
+        self.win = {}; self.cur_res = None
         self.diag = {"decisions": 0, "preview_decisions": 0, "obs_shape_bad": 0, "obs_nonfinite": 0, "mask_empty": 0,
                      "mask_vs_request_mismatch": 0, "examples": [], "illegal_mask_actions": 0}
 
     def feed(self, room, lines):
         ok = super().feed(room, lines)
+        self.win.setdefault(room.id, []).extend(x for x in lines if not x.startswith("|request|"))      # the room's lines since the net's last decision (the last-move-result input)
         if getattr(self, "debug", False):
             try:
                 st = room.state
@@ -46,7 +48,11 @@ class CheckedHandler(SessionHandler):
         except Exception as e:                      # a bug in the check must not change play
             import traceback; traceback.print_exc()
             d["check_errors"] = d.get("check_errors", 0) + 1
+        if len(rooms) == 1 and rooms[0].side:
+            import human_convert as _H
+            self.cur_res = _H.window_results(self.win.get(rooms[0].id, []), rooms[0].side)
         out = await super().choose(rooms)
+        for r_ in rooms: self.win[r_.id] = []
         if getattr(self, "debug", False):
             print("CHOOSE", [r.id[-6:] for r in rooms], [_deciding(r) for r in rooms], "->", out, flush=True)
         return out
@@ -108,7 +114,8 @@ async def main():
         if net2:                                          # one game at a time per process: the memory restarts at team preview (no joint-move choice is legal there)
             mk = np.asarray(mask).astype(bool)[None]
             if not mk[0, :SLOT * SLOT].any(): actor.reset(np.array([0]))
-            r = actor.act(np.array([0]), np.asarray(obs, np.float32)[None], mk, greedy=not sample); return int(r["a"][0])
+            res_ = None if handler.cur_res is None else np.asarray(handler.cur_res, np.float32)[None]
+            r = actor.act(np.array([0]), np.asarray(obs, np.float32)[None], mk, greedy=not sample, res=res_); return int(r["a"][0])
         with torch.no_grad():
             m = torch.as_tensor(np.asarray(mask)).bool()[None]
             dist, _ = net(torch.as_tensor(np.asarray(obs), dtype=torch.float32)[None], m | ~m.any(-1, keepdim=True))

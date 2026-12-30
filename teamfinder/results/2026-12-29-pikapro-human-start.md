@@ -1,5 +1,7 @@
 # 2026-12-29: what the net is missing, and starting it from human games (pikapro, doubles Reg M-D)
 
+> **Update 2026-12-30:** stage (b) was rebuilt (text-channel rollouts, exact own stats, value-only phase, a fading pull toward Net 2 with a floor, validation teams): see `2026-12-30-pikapro-stage-b-ready.md`. The stage (b) design in section 6 below (VecEnv, linear fade to 0) is superseded.
+
 > **Correction 2026-12-30:** the switch-test and repeated-Protect numbers of section 9 "after the fix" (+0.5 and +2.7) are wrong: the replay `Seat` also gave `Battle.log(start=)` a line count where it needs an event index. A full re-run with the fixed seat gives switch gain **+3.1 [+1.6, +4.6]**, class A **+13.0 [+5.3, +21.7]** (n=20), class B -0.5 [-3.7, +2.7] (n=106), repeated Protect **+5.0 [+3.8, +6.3]** (n=319). See `2026-12-30-pikapro-input-parity.md`. Other numbers there that came from the same seat path (the 19.2% win rate was VecEnv, so it stands) are marked in that note.
 
 Branch `feature/pikapro-human-start` (off the merged `feature/pikapro-trial`). Nothing here changes a default, touches the final-test teams, or starts a training run longer than 30 minutes. The only training that ran is the stage (a) small test (section 5, 26 minutes of training).

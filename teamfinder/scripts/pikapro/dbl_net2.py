@@ -31,9 +31,9 @@ RES_N = 14
 
 
 class Net2(nn.Module):
-    def __init__(self, obs_size, hidden=768, hide_row=0.25, hide_tok=0.10, dropout=0.2, use_sheet=False, use_res=False):
+    def __init__(self, obs_size, hidden=768, hide_row=0.25, hide_tok=0.10, dropout=0.2, use_sheet=False, use_res=False, use_vmlp=False):
         super().__init__()
-        self.use_sheet = use_sheet; self.use_res = use_res
+        self.use_sheet = use_sheet; self.use_res = use_res; self.use_vmlp = use_vmlp
         self.obs_size, self.hidden, self.hide_row, self.hide_tok = obs_size, hidden, hide_row, hide_tok
         self.e_sp, self.e_it, self.e_ab, self.e_mv = nn.Embedding(N_SPECIES, 24, padding_idx=0), nn.Embedding(N_ITEM, 12, padding_idx=0), nn.Embedding(N_ABILITY, 12, padding_idx=0), nn.Embedding(N_MOVE, 12, padding_idx=0)
         row_dim = 24 + 12 + 12 + 12
@@ -42,6 +42,7 @@ class Net2(nn.Module):
         self.opp = nn.Linear(hidden, 2 * SLOT)
         self.pi = nn.Linear(hidden + 2 * SLOT, ACTIONS)
         self.v = nn.Linear(hidden + 2 * SLOT, 1)
+        if use_vmlp: self.vmlp = nn.Sequential(nn.Linear(hidden + 2 * SLOT, 256), nn.Tanh(), nn.Linear(256, 1))     # stage (b): a separate value head, trained first with the policy frozen
 
     @staticmethod
     def split_obs(obs):
@@ -75,10 +76,10 @@ class Net2(nn.Module):
         po = torch.cat([F.softmax(ol[:, 0], -1), F.softmax(ol[:, 1], -1)], -1)
         hp = torch.cat([h, po], -1)
         logits = self.pi(hp).masked_fill(~mask, -1e9)
-        dist = torch.distributions.Categorical(logits=logits); value = self.v(hp).squeeze(-1)
+        dist = torch.distributions.Categorical(logits=logits); value = (self.vmlp(hp) if self.use_vmlp else self.v(hp)).squeeze(-1)
         return (dist, value, ol) if with_opp else (dist, value)
 
 
 def load_net2(path, dev="cpu"):
     ck = torch.load(path, map_location=dev, weights_only=False)
-    a = ck.get("args", {}); net = Net2(ck["obs_size"], a.get("hidden", 768), dropout=0.0, use_sheet=a.get("sheet", False), use_res=a.get("res", False)).to(dev); net.load_state_dict(ck["model"]); net.eval(); return net
+    a = ck.get("args", {}); net = Net2(ck["obs_size"], a.get("hidden", 768), dropout=0.0, use_sheet=a.get("sheet", False), use_res=a.get("res", False), use_vmlp=a.get("vmlp", False)).to(dev); net.load_state_dict(ck["model"]); net.eval(); return net

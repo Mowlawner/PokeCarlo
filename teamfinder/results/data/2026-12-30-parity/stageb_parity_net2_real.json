@@ -1,0 +1,62 @@
+{
+ "checkpoint": "vendor/pikapro/work/net2/stage_a.pt",
+ "view": "real",
+ "games": 150,
+ "decisions": 3799,
+ "top1_agree": 0.9994735456699131,
+ "obs_equal": 0.3635167149249803,
+ "mask_equal": 1.0,
+ "res_equal": 1.0,
+ "policy_tv_mean": 0.00030191379482857883,
+ "value_abs_diff": 0.00035202415892854333,
+ "top1_agree_by_kind": {
+  "move": {
+   "n": 2964,
+   "agree": 0.9996626180836707
+  },
+  "switch": {
+   "n": 535,
+   "agree": 0.9981308411214953
+  },
+  "teampreview": {
+   "n": 300,
+   "agree": 1.0
+  }
+ },
+ "sampled_action_is_top_of_rebuilt": 0.27270334298499604,
+ "obs_columns_differing_per_unequal": 3.0020678246484698,
+ "differing_columns_top": [
+  [
+   59,
+   458
+  ],
+  [
+   195,
+   400
+  ],
+  [
+   467,
+   349
+  ],
+  [
+   492,
+   345
+  ],
+  [
+   356,
+   338
+  ],
+  [
+   542,
+   330
+  ],
+  [
+   220,
+   325
+  ],
+  [
+   84,
+   322
+  ]
+ ]
+}

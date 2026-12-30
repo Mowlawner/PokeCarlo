@@ -1,0 +1,11 @@
+{
+ "player_games": 19966,
+ "games": 9983,
+ "vol_switches_per_game": 1.3184413502955024,
+ "repeated_protect": 0.1367593103282895,
+ "partner_single": 0.0014132191017913983,
+ "partner_spread": 0.0004270475167407029,
+ "protects_per_game": 2.088600621055795,
+ "moves_per_game": 11.376389862766704,
+ "source": "vendor\\pikapro\\work\\human\\regmd_bo3\\replays"
+}
