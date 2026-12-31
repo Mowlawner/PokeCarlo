@@ -1,0 +1,205 @@
+"""Foul Play worker: one Foul Play bot on the LOCAL Showdown server, driven over stdin/stdout by fp_match.py.
+
+Runs under Foul Play's own venv (vendor/fp/.venv), never the teamfinder venv:
+  vendor/fp/.venv/bin/python teamfinder/scripts/foulplay/fp_worker.py USERNAME FORMAT SEARCH_MS [PREVIEW_MS] [LOGFILE]
+
+Protocol (one JSON object per line):
+  stdin : {"team": "<Showdown export>"}           -> sets the team, then waits for ONE challenge in FORMAT and plays it
+  stdout: {"ready": true}                          after /utm, before waiting for the challenge
+          {"tag": ..., "winner": ..., "decisions": n, "think_s": t, "max_think_s": t, "errors": n, "error_lines": [...]}
+          {"crash": "<traceback>"}                 a Python exception inside Foul Play during the battle
+Login: the local server runs with --no-security, so the worker sends `/trn NAME,0,` with no assertion. Foul Play's own
+login() posts to play.pokemonshowdown.com for a guest assertion; that call is skipped here so nothing touches the public
+server. Only ws://localhost:8000 is used.
+"""
+from __future__ import annotations
+
+import asyncio, faulthandler, json, logging, os, signal, sys, time, traceback
+from pathlib import Path
+
+FP_DIR = Path(__file__).resolve().parents[3] / "vendor" / "fp" / "foul-play"
+sys.path.insert(0, str(FP_DIR))
+os.chdir(FP_DIR)
+
+from fp.config import FoulPlayConfig, BotModes, SaveReplay           # noqa: E402
+from fp.data.mods.apply_mods import apply_mods                      # noqa: E402
+from fp.teams.team_converter import export_to_packed, export_to_dict  # noqa: E402
+from fp.websocket_client import PSWebsocketClient                    # noqa: E402
+import fp.run_battle as run_battle                                   # noqa: E402
+import fp.modes.base as modes_base                                   # noqa: E402
+
+LOCAL_WS = "ws://localhost:8000/showdown/websocket"
+faulthandler.register(signal.SIGUSR1, all_threads=True)   # `kill -USR1 PID` dumps every thread's stack to stderr
+
+
+def emit(obj):
+    sys.stdout.write(json.dumps(obj) + "\n")
+    sys.stdout.flush()
+
+
+def configure(username, fmt, search_ms, preview_ms, logfile):
+    c = FoulPlayConfig
+    c.websocket_uri = LOCAL_WS
+    c.username = username
+    c.password = None
+    c.avatar = None
+    c.bot_mode = BotModes.accept_challenge
+    c.pokemon_format = fmt
+    c.smogon_stats = os.environ.get("FP_SMOGON_STATS") or None
+    c.search_time_ms = search_ms
+    c.parallelism = 1
+    c.team_preview_search_time_ms = preview_ms
+    c.team_preview_search_parallelism = 1
+    c.search_threads = 1
+    c.run_count = 1
+    c.team_name = None
+    c.team_list = None
+    c.user_to_challenge = None
+    c.save_replay = SaveReplay.never
+    c.room_name = None
+    c.log_level = os.environ.get("FP_LOG_LEVEL", "INFO")
+    c.log_to_file = False
+    root = logging.getLogger()
+    root.handlers.clear()
+    h = logging.FileHandler(logfile) if logfile else logging.StreamHandler(sys.stderr)
+    h.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
+    root.addHandler(h)
+    root.setLevel(c.log_level)
+    for noisy in ("websockets", "urllib3"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
+    c.stdout_log_handler = h
+    c.file_log_handler = None
+    apply_mods(c.format_spec)
+    apply_md_data_fixes()
+
+
+def apply_md_data_fixes():
+    """FIX 3-5: small Reg M-D data gaps in Foul Play's own data (step 2), checked against Showdown 59d1ddf."""
+    from fp.data import pokedex, all_move_json
+    from fp.battle.state import Pokemon
+    # FIX 3: Heatran-Mega's ability is Water Compaction in Champions (Foul Play's pokedex: Flash Fire / Flame Body)
+    if "heatranmega" in pokedex:
+        pokedex["heatranmega"]["abilities"] = {"0": "Water Compaction"}
+    # FIX 4: Champions Rock Slide is 95% with a 20% flinch (Foul Play: 90% / 30%)
+    all_move_json["rockslide"]["accuracy"] = 95
+    all_move_json["rockslide"]["secondary"] = {"chance": 20, "volatileStatus": "flinch"}
+    # FIX 5: Foul Play looks up <name>mega / megax / megay only, so an unrevealed opposing Garchomp, Lucario or Absol
+    # holding a Z stone was never considered as its Mega-Z. Add <name>megaz.
+    orig = Pokemon.get_mega_pkmn_info
+
+    def get_mega_pkmn_info(self):
+        out = orig(self)
+        z = f"{self.name}megaz"
+        if z in pokedex and pokedex[z].get("requiredItem"):
+            from fp.battle.helpers import normalize_name
+            out.append((z, normalize_name(pokedex[z]["requiredItem"])))
+        return out
+    Pokemon.get_mega_pkmn_info = get_mega_pkmn_info
+
+
+class Stats:
+    def reset(self):
+        self.decisions = 0
+        self.think = 0.0
+        self.max_think = 0.0
+        self.errors = []
+
+
+STATS = Stats()
+STATS.reset()
+_orig_pick = modes_base.async_pick_move
+
+
+async def timed_pick(battle):
+    t0 = time.perf_counter()
+    try:
+        return await _orig_pick(battle)
+    finally:
+        dt = time.perf_counter() - t0
+        STATS.decisions += 1
+        STATS.think += dt
+        STATS.max_think = max(STATS.max_think, dt)
+
+
+run_battle.async_pick_move = timed_pick
+
+
+# --- small fixes to the pinned Foul Play, applied at runtime so vendor/fp stays at the pinned commit -------------------
+# FIX 1 (crash): a Mega forme with no entry in the usage file has raw count None; sample_mega_evolution then compares
+# None with an int (TypeError at BSS team preview) and random.choices gets a None weight. Missing counts become 1.
+from fp.modes.bss import BSSMode                                      # noqa: E402
+from fp.modes.base import BattleMode as _BaseMode                      # noqa: E402
+
+
+def _no_none_counts(fn):
+    def wrapped(self, battle, smogon_sets):
+        return [(p, info, 1 if c is None else c) for p, info, c in fn(self, battle, smogon_sets)]
+    return wrapped
+
+
+# FIX 2 (hang): sample_pokemon_moveset_with_known_pkmn_set loops `while True` over the remaining moves and accepts one
+# with probability `chance`; Smogon's weighted counts include moves at rates ~1e-9, so when only such moves remain the
+# loop needs ~1e9 passes (seen as a worker spinning at 100% CPU for minutes). Chances are floored at 0.001, which
+# ends the loop in ~1000 passes and changes no move with a usage rate above ~0.4%.
+import fp.search.standard_battles as _sb                              # noqa: E402
+_orig_adjust = _sb.adjust_probabilities_for_sampling
+
+
+def _adjust_floored(move_rates, num_moves=4):
+    return [(m, max(r, 1e-3)) for m, r in _orig_adjust(move_rates, num_moves)]
+
+
+_sb.adjust_probabilities_for_sampling = _adjust_floored
+
+for _cls in {BSSMode, _BaseMode}:
+    if "opponent_possible_mega_evolutions" in _cls.__dict__:
+        _cls.opponent_possible_mega_evolutions = _no_none_counts(_cls.__dict__["opponent_possible_mega_evolutions"])
+
+
+async def main():
+    username, fmt, search_ms = sys.argv[1], sys.argv[2], int(sys.argv[3])
+    preview_ms = int(sys.argv[4]) if len(sys.argv) > 4 else search_ms
+    logfile = sys.argv[5] if len(sys.argv) > 5 else None
+    configure(username, fmt, search_ms, preview_ms, logfile)
+
+    ws = await PSWebsocketClient.create(username, None, LOCAL_WS)
+    orig_recv = ws.receive_message
+
+    async def recv():
+        msg = await orig_recv()
+        for line in msg.split("\n"):
+            if line.startswith("|error|"):
+                STATS.errors.append(line[:300])
+        return msg
+    ws.receive_message = recv
+    await ws.get_id_and_challstr()
+    await ws.send_message("", [f"/trn {username},0,"])
+    await asyncio.sleep(1)
+    FoulPlayConfig.user_id = username
+    emit({"login": username})
+
+    loop = asyncio.get_running_loop()
+    reader = asyncio.StreamReader()
+    await loop.connect_read_pipe(lambda: asyncio.StreamReaderProtocol(reader), sys.stdin)
+    while True:
+        line = await reader.readline()
+        if not line:
+            break
+        job = json.loads(line)
+        team = job["team"]
+        await ws.update_team(export_to_packed(team))
+        STATS.reset()
+        emit({"ready": True})
+        try:
+            await ws.accept_challenge(fmt, None)
+            winner = await run_battle.pokemon_battle(ws, fmt, export_to_dict(team))
+            emit({"winner": winner, "decisions": STATS.decisions, "think_s": round(STATS.think, 3),
+                  "max_think_s": round(STATS.max_think, 3), "errors": len(STATS.errors), "error_lines": STATS.errors[:5]})
+        except Exception:
+            emit({"crash": traceback.format_exc()[-3000:], "decisions": STATS.decisions,
+                  "errors": len(STATS.errors), "error_lines": STATS.errors[:5]})
+            return
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

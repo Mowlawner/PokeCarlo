@@ -1,0 +1,104 @@
+diff -ru poke-engine-61a305a/src/choices.rs poke-engine-61a305a-patched/src/choices.rs
+--- poke-engine-61a305a/src/choices.rs	2026-12-26 19:30:32
++++ poke-engine-61a305a-patched/src/choices.rs	2026-12-31 14:16:44
+@@ -20725,7 +20725,27 @@
+         target: MoveTarget::Opponent,
+         effect: Effect::VolatileStatus(PokemonVolatileStatus::FLINCH),
+     }]);
+-    moves.get_mut(&Choices::MAKEITRAIN).unwrap().base_power = 95.0;
++    moves.get_mut(&Choices::MAKEITRAIN).unwrap().base_power = 120.0; // Showdown 59d1ddf champions: 120 BP, 95%
++    moves.get_mut(&Choices::MAKEITRAIN).unwrap().accuracy = 95.0;
++    // Reg M-D data fixes (teamfinder scripts/foulplay/patch_engine.py), checked against Showdown 59d1ddf
++    moves.get_mut(&Choices::ROCKSLIDE).unwrap().accuracy = 95.0;
++    moves.get_mut(&Choices::ROCKSLIDE).unwrap().secondaries = Some(vec![Secondary {
++        chance: 20.0,
++        target: MoveTarget::Opponent,
++        effect: Effect::VolatileStatus(PokemonVolatileStatus::FLINCH),
++    }]);
++    moves.get_mut(&Choices::FREEZEDRY).unwrap().secondaries = None;
++    moves.get_mut(&Choices::ARMORCANNON).unwrap().boost = Some(Boost {
++        target: MoveTarget::User,
++        boosts: StatBoosts {
++            attack: 0,
++            defense: -1,
++            special_attack: 0,
++            special_defense: -1,
++            speed: 0,
++            accuracy: 0,
++        },
++    });
+     moves.get_mut(&Choices::MAKEITRAIN).unwrap().boost = Some(Boost {
+         target: MoveTarget::User,
+         boosts: StatBoosts {
+diff -ru poke-engine-61a305a/src/genx/abilities.rs poke-engine-61a305a-patched/src/genx/abilities.rs
+--- poke-engine-61a305a/src/genx/abilities.rs	2026-12-26 19:30:32
++++ poke-engine-61a305a-patched/src/genx/abilities.rs	2026-12-31 14:16:44
+@@ -2300,7 +2300,14 @@
+             if attacking_pkmn.status == PokemonStatus::POISON
+                 || attacking_pkmn.status == PokemonStatus::TOXIC
+             {
+-                attacker_choice.base_power *= 1.5;
++                if cfg!(feature = "champions") {
++                    // Champions: 2x, physical moves only (Showdown 59d1ddf data/mods/champions/abilities.ts)
++                    if attacker_choice.category == MoveCategory::Physical {
++                        attacker_choice.base_power *= 2.0;
++                    }
++                } else {
++                    attacker_choice.base_power *= 1.5;
++                }
+             }
+         }
+         _ => {}
+diff -ru poke-engine-61a305a/src/genx/base_stats.rs poke-engine-61a305a-patched/src/genx/base_stats.rs
+--- poke-engine-61a305a/src/genx/base_stats.rs	2026-12-26 19:30:32
++++ poke-engine-61a305a-patched/src/genx/base_stats.rs	2026-12-31 14:16:44
+@@ -90,7 +90,7 @@
+             PokemonName::GLIMMORAMEGA => (83, 90, 105, 150, 96, 101),
+             PokemonName::FLOETTEMEGA => (74, 85, 87, 155, 148, 102),
+             PokemonName::VICTREEBELMEGA => (80, 125, 85, 135, 95, 70),
+-            PokemonName::STARMIEMEGA => (60, 140, 105, 130, 105, 120),
++            PokemonName::STARMIEMEGA => (60, 100, 105, 130, 105, 120),
+             PokemonName::HAWLUCHAMEGA => (78, 137, 100, 74, 93, 118),
+             PokemonName::SKARMORYMEGA => (65, 140, 110, 40, 100, 110),
+             PokemonName::MEOWSTICMMEGA => (74, 48, 76, 143, 101, 124),
+@@ -501,7 +501,7 @@
+                 id: PokemonName::STARMIEMEGA,
+                 types: (PokemonType::WATER, PokemonType::PSYCHIC),
+                 ability: Abilities::HUGEPOWER,
+-                base_stats: (60, 140, 105, 130, 105, 120),
++                base_stats: (60, 100, 105, 130, 105, 120),
+             }),
+             (PokemonName::HAWLUCHA, Items::HAWLUCHANITE) => Some(MegaEvolveData {
+                 id: PokemonName::HAWLUCHAMEGA,
+@@ -632,19 +632,19 @@
+             (PokemonName::GOLISOPOD, Items::GOLISOPITE) => Some(MegaEvolveData {
+                 id: PokemonName::GOLISOPODMEGA,
+                 types: (PokemonType::BUG, PokemonType::STEEL),
+-                ability: Abilities::EMERGENCYEXIT,
++                ability: Abilities::TOUGHCLAWS,
+                 base_stats: (75, 150, 175, 70, 120, 40),
+             }),
+             (PokemonName::HEATRAN, Items::HEATRANITE) => Some(MegaEvolveData {
+                 id: PokemonName::HEATRANMEGA,
+                 types: (PokemonType::FIRE, PokemonType::STEEL),
+-                ability: Abilities::FLASHFIRE,
++                ability: Abilities::WATERCOMPACTION,
+                 base_stats: (91, 120, 106, 175, 141, 67),
+             }),
+             (PokemonName::ABSOL, Items::ABSOLITEZ) => Some(MegaEvolveData {
+                 id: PokemonName::ABSOLMEGAZ,
+                 types: (PokemonType::DARK, PokemonType::GHOST),
+-                ability: Abilities::MAGICBOUNCE,
++                ability: Abilities::SHARPNESS,
+                 base_stats: (65, 154, 60, 75, 60, 151),
+             }),
+             (PokemonName::BAXCALIBUR, Items::BAXCALIBRITE) => Some(MegaEvolveData {
+@@ -656,7 +656,7 @@
+             (PokemonName::GARCHOMP, Items::GARCHOMPITEZ) => Some(MegaEvolveData {
+                 id: PokemonName::GARCHOMPMEGAZ,
+                 types: (PokemonType::DRAGON, PokemonType::TYPELESS),
+-                ability: Abilities::SANDFORCE,
++                ability: Abilities::LEVITATE,
+                 base_stats: (108, 130, 85, 141, 85, 151),
+             }),
+             (PokemonName::LUCARIO, Items::LUCARIONITEZ) => Some(MegaEvolveData {

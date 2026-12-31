@@ -1,0 +1,77 @@
+# Pre-registered: Foul Play vs our bot as the Reg M-D singles pilot (2026-12-31)
+
+Written and committed before any step-4 comparison game. Games played before this commit are setup checks only:
+smoke games and the two-Mega-Stone check (`data/runs/foulplay/smoke_*`, `megacheck_*`). Their outcomes are not used for anything below.
+
+## State
+- Branch `feature/foul-play-singles` off master 62d1b9b. Local Showdown only (pinned 59d1ddf, port 8000, `--no-security`).
+- **Foul Play** github.com/pmariglia/foul-play at **8f541f80f91f960603673796559f796b10ccf0fb** (2026-10-03), in its own venv
+  `vendor/fp/.venv-latest` (Python 3.13, requests 2.33.0, websockets 14.1, python-dateutil 2.8.0).
+- **poke-engine** github.com/pmariglia/poke-engine at **61a305ae0e143d1a10c070386166737f305f7ae1** (latest, 2026-12-26), built
+  from source with `--features poke-engine/bss --no-default-features` (Champions + BSS team preview; not the terastallization
+  build in requirements.txt).
+  - Small Reg M-D data fixes are applied to the 61a305a sources by `scripts/foulplay/patch_engine.py` (diff in
+    `scripts/foulplay/engine_md_fixes.patch`), each checked against Showdown 59d1ddf's Champions dex.
+    - Mega abilities: Golisopod Tough Claws, Garchomp-Z Levitate, Absol-Z Sharpness, Heatran Water Compaction.
+    - Mega Starmie base Attack 100.
+    - Moves: Make It Rain 120 BP / 95%; Rock Slide 95% with a 20% flinch; Freeze-Dry without a freeze chance; Armor Cannon's Def/SpD drop.
+    - Toxic Boost 2x, physical moves only.
+  - Foul Play's requirements pin 0.0.48 (tag v0.0.48 = bcf1382, 2026-07-19). That build is kept in `vendor/fp/.venv` for the
+    gap audit, but it lacks the Champions Megas added in September: Golisopod, Garchomp-Z, Baxcalibur, Excadrill and
+    Lucario-Z never Mega Evolve. The latest commit adds them, so the comparison uses the latest commit.
+- Runtime fixes, applied in `scripts/foulplay/fp_worker.py` (the vendor clone stays at the pinned commit):
+  1. A Mega forme with no usage entry has count None, which crashed BSS team preview. Missing counts become 1.
+  2. The moveset sampler loops until a move with chance ~1e-9 is accepted, which hung the worker. Chances are floored at 0.001.
+  3. Foul Play's data: Heatran-Mega's ability is Water Compaction; Rock Slide is 95% with a 20% flinch.
+  4. Opposing Garchomp, Lucario and Absol can now be guessed as their Mega-Z forme. Foul Play only looked up mega / megax / megay.
+- Information: Foul Play logs in to the local server without the public login server. Its guesses for opponents' sets come
+  from `fp/data/smogon_stats_cache/gen9championsbssregmd-0.json`, written by `scripts/foulplay/fp_usage.py`.
+  - The per-species sets are the same Smogon M-C 2026-11 @1630 file our bot uses.
+  - Species usage is rescaled to our Reg M-D weights (`benchmarks/singles_md_usage.json`).
+  - Neither bot has set data for the 12 species new in M-D.
+- **Our bot:** `search-d1-allystay`, the current singles default, with its own bring.
+
+## Design (step 4)
+- **Pairs:** the 184 held-out teams (150 usage-built + 34 real pkmn teams) in a fixed shuffled cycle (`random.Random(20261231)`).
+  Pair i = (team i, team i+1), so there are 184 pairs and every team is in two of them.
+- **Duplicate games:** for each pair (X, Y) and seed k, both seatings are played: Foul Play on X vs our bot on Y, then Foul Play
+  on Y vs our bot on X.
+  - Both games get the same battle seed (`/editbattle reseed`, sent by our player).
+  - Each side picks its own bring of 3 and lead.
+  - So only the piloting differs between the two games.
+- **Thinking times:** Foul Play at 100, 300 and 1000 ms per decision (team preview uses the same time). One search thread, parallelism 1.
+- **Hardware:** 2 slots (two games at once), each a Foul Play worker plus one of our players. Everything runs under nice 19, with
+  no other games on the machine.
+- **Timing pilot** (20 smoke games at 1000 ms, outcomes unused): 491 games/h. Earlier smoke games at 100 ms ran at about 2,400/h.
+  - The full plan (4 seeds, 1,472 games per thinking time) is estimated at about 4.7 h, which is over 2 h.
+- **Stage A (this study):** seed k = 0, all 184 pairs × 2 seatings = **368 games per thinking time**, 1,104 games in total.
+  - If the full plan would take more than 2 hours, stage A is the smaller run.
+  - Stage B (seeds 1–3, the rest of the full comparison) is listed with its command and time estimate, not run here.
+
+## Measures
+- **Foul Play score per pair:** the mean over its games in that pair (win 1, tie ½, loss 0).
+- **Win rate:** the mean over pairs.
+- **CI:** t interval over the 184 pairs (clustered by pair; 183 df). The Wilson CI over games is reported alongside.
+- **Real teams:** the same measure over the pairs that contain at least one of the 34 real pkmn teams.
+- **Failures:** Foul Play crashes, timeouts (900 s per game), worker deaths and harness errors are counted and listed.
+  - A failed game is dropped together with its partner seating, so pairs stay balanced.
+  - If more than 2% of games fail at a thinking time, that time cannot pass.
+- **Illegal choices:** Showdown `|error|` replies to Foul Play, and separately to our bot, counted per game.
+- **Speed:** games per hour over the whole run at each thinking time, with both slots busy. Mean Foul Play think time per decision is also reported.
+
+## Pass rule (fixed here)
+- Foul Play **passes at thinking time T** when all of these hold:
+  - its win rate is at least 55.0%;
+  - the lower end of its pair-clustered CI is above 50.0%. The CI is two-sided 1 − 0.05/3, Bonferroni over the three thinking times;
+  - at most 2% of games failed;
+  - the speed is usable.
+- **Usable speed:** at least 1,000 games per hour on the 2-slot setup. That lets a 3,680-game judge of one team (184 × 20)
+  finish in under 4 hours.
+- **Verdict:**
+  - **Adopt** as the singles pilot for team testing: it passes at some T with at least 1,000 games/h.
+  - **Adopt only for re-checking finalists:** the strength part passes only at a T with 100 to 1,000 games/h.
+  - **Don't adopt:** the strength part fails at every T, or passes only below 100 games/h.
+- **Step 5** (both sides piloted by Foul Play, re-scoring Takeout, The Last in Line, I2T1, I1T5 and I1T2) runs only if some T passes the strength part.
+  - It uses the fastest passing T.
+  - Its design is fixed in an addendum before its games.
+- Reported but not part of the rule: Foul Play's Mega use, and Trick / Shed Tail use (from logs), on both sides.
