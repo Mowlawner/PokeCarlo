@@ -1,0 +1,1591 @@
+[
+ {
+  "kind": "move",
+  "name": "Sparkling Aria",
+  "teams": {
+   "train": 125,
+   "heldout": 76,
+   "five": 2,
+   "total": 203
+  },
+  "status": "not_modeled",
+  "detail": "damage modeled; the burn-cure on the target (SPARKLINGARIA volatile) is never read. Low impact (only vs burned targets)",
+  "evidence": "src/choices.rs:15680; src/genx/state.rs:251 (enum only)",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "onAfterMove"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:15680",
+  "data_diffs": []
+ },
+ {
+  "kind": "ability",
+  "name": "Emergency Exit",
+  "teams": {
+   "train": 61,
+   "heldout": 50,
+   "five": 0,
+   "total": 111
+  },
+  "status": "not_modeled",
+  "detail": "no switch-out at 1/2 HP (mid-turn switch needed)",
+  "evidence": "src/genx/abilities.rs (enum only)",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "onEmergencyExit"
+  ],
+  "engine_refs": []
+ },
+ {
+  "kind": "mega",
+  "name": "Golisopod-Mega",
+  "teams": {
+   "train": 46,
+   "heldout": 47,
+   "five": 0,
+   "total": 93
+  },
+  "status": "missing",
+  "detail": "PokemonName::GOLISOPODMEGA missing; Items::GOLISOPITE missing (stone parses to Items::NONE); no mega_evolve_target(GOLISOPOD, GOLISOPITE) => never Mega Evolves",
+  "evidence": "src/genx/base_stats.rs (v0.0.48) mega_evolve_target / base_stats; src/genx/state.rs:551",
+  "fixed_in_latest": "false: still Mega ability engine EMERGENCYEXIT vs SD TOUGHCLAWS",
+  "size": "small",
+  "engine_latest": [
+   "Mega ability engine EMERGENCYEXIT vs SD TOUGHCLAWS"
+  ]
+ },
+ {
+  "kind": "mega",
+  "name": "Garchomp-Mega-Z",
+  "teams": {
+   "train": 47,
+   "heldout": 15,
+   "five": 0,
+   "total": 62
+  },
+  "status": "missing",
+  "detail": "PokemonName::GARCHOMPMEGAZ missing; Items::GARCHOMPITEZ missing (stone parses to Items::NONE); no mega_evolve_target(GARCHOMP, GARCHOMPITEZ) => never Mega Evolves",
+  "evidence": "src/genx/base_stats.rs (v0.0.48) mega_evolve_target / base_stats; src/genx/state.rs:551",
+  "fixed_in_latest": "false: still Mega ability engine SANDFORCE vs SD LEVITATE",
+  "size": "small",
+  "engine_latest": [
+   "Mega ability engine SANDFORCE vs SD LEVITATE"
+  ]
+ },
+ {
+  "kind": "mega",
+  "name": "Garchomp-Mega-Z",
+  "teams": {
+   "train": 47,
+   "heldout": 15,
+   "five": 0,
+   "total": 62
+  },
+  "status": "wrong_data",
+  "detail": "Foul Play: Foul Play get_mega_pkmn_info only looks up <name>mega/megax/megay, so an unrevealed opposing holder is never sampled as this Mega (fp/battle/state.py:668)",
+  "evidence": "fp/data/pokedex.json",
+  "fixed_in_latest": "n/a (Foul Play)",
+  "size": "small"
+ },
+ {
+  "kind": "ability",
+  "name": "Cursed Body",
+  "teams": {
+   "train": 37,
+   "heldout": 19,
+   "five": 0,
+   "total": 56
+  },
+  "status": "not_modeled",
+  "detail": "no 30% Disable on being hit",
+  "evidence": "src/genx/abilities.rs (enum only)",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "onDamagingHit"
+  ],
+  "engine_refs": []
+ },
+ {
+  "kind": "move",
+  "name": "Curse",
+  "teams": {
+   "train": 40,
+   "heldout": 12,
+   "five": 0,
+   "total": 52
+  },
+  "status": "partly_modeled",
+  "detail": "non-Ghost Curse (+1 Atk/+1 Def/-1 Spe) is modeled by data; Ghost-type Curse (lose 1/2 HP, curse the foe for 1/4 per turn) is not: no Choices::CURSE handling and PokemonVolatileStatus::CURSE is never read; the data also puts CURSE on the user. Only matters for Ghost-type users (which species use it is not in the inventory)",
+  "evidence": "src/choices.rs:3286; src/genx/state.rs (CURSE enum only)",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "condition.onResidual",
+   "condition.onStart",
+   "onHit",
+   "onModifyMove",
+   "onTryHit"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:3286",
+  "data_diffs": [
+   "boosts SD {} vs engine {'attack': 1, 'defense': 1, 'speed': -1}"
+  ]
+ },
+ {
+  "kind": "move",
+  "name": "Psychic Fangs",
+  "teams": {
+   "train": 31,
+   "heldout": 16,
+   "five": 3,
+   "total": 50
+  },
+  "status": "partly_modeled",
+  "detail": "damage modeled; breaking Reflect/Light Screen/Aurora Veil is not (no Choices::PSYCHICFANGS handling)",
+  "evidence": "src/choices.rs:12790",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "onTryHit"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:12790",
+  "data_diffs": []
+ },
+ {
+  "kind": "move",
+  "name": "Steel Beam",
+  "teams": {
+   "train": 34,
+   "heldout": 16,
+   "five": 0,
+   "total": 50
+  },
+  "status": "partly_modeled",
+  "detail": "1/2 max HP self-damage modeled as heal -0.5 on hit; the self-damage on a miss (onMoveFail) is not (miss branch only applies `crash`)",
+  "evidence": "src/choices.rs:16070; src/genx/generate_instructions.rs:1216",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "onMoveFail"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:16070",
+  "data_diffs": []
+ },
+ {
+  "kind": "item",
+  "name": "Light Clay",
+  "teams": {
+   "train": 31,
+   "heldout": 14,
+   "five": 0,
+   "total": 45
+  },
+  "status": "missing",
+  "detail": "Items::LIGHTCLAY not in engine enum (parses to NONE: no effect, and Knock Off sees no item)",
+  "evidence": "src/genx/items.rs",
+  "fixed_in_latest": false,
+  "size": "small"
+ },
+ {
+  "kind": "ability",
+  "name": "Aura Guard (Mega ability: Lucario-Mega-Z)",
+  "teams": {
+   "train": 28,
+   "heldout": 13,
+   "five": 0,
+   "total": 41
+  },
+  "status": "missing",
+  "detail": "Abilities::AURAGUARD not in engine enum",
+  "evidence": "src/genx/abilities.rs",
+  "fixed_in_latest": false,
+  "size": "big"
+ },
+ {
+  "kind": "mega",
+  "name": "Lucario-Mega-Z",
+  "teams": {
+   "train": 28,
+   "heldout": 13,
+   "five": 0,
+   "total": 41
+  },
+  "status": "missing",
+  "detail": "PokemonName::LUCARIOMEGAZ missing; Items::LUCARIONITEZ missing (stone parses to Items::NONE); no mega_evolve_target(LUCARIO, LUCARIONITEZ) => never Mega Evolves; Mega ability Aura Guard is not an engine Ability",
+  "evidence": "src/genx/base_stats.rs (v0.0.48) mega_evolve_target / base_stats; src/genx/state.rs:551",
+  "fixed_in_latest": "false: still Mega ability engine ADAPTABILITY vs SD AURAGUARD",
+  "size": "big",
+  "engine_latest": [
+   "Mega ability engine ADAPTABILITY vs SD AURAGUARD"
+  ]
+ },
+ {
+  "kind": "mega",
+  "name": "Lucario-Mega-Z",
+  "teams": {
+   "train": 28,
+   "heldout": 13,
+   "five": 0,
+   "total": 41
+  },
+  "status": "wrong_data",
+  "detail": "Foul Play: Foul Play get_mega_pkmn_info only looks up <name>mega/megax/megay, so an unrevealed opposing holder is never sampled as this Mega (fp/battle/state.py:668)",
+  "evidence": "fp/data/pokedex.json",
+  "fixed_in_latest": "n/a (Foul Play)",
+  "size": "small"
+ },
+ {
+  "kind": "ability",
+  "name": "Stance Change",
+  "teams": {
+   "train": 24,
+   "heldout": 16,
+   "five": 0,
+   "total": 40
+  },
+  "status": "not_modeled",
+  "detail": "Aegislash never changes to Blade forme (no handler, no AEGISLASH base_stats), so it attacks with Shield-forme stats; together with King's Shield doing nothing Aegislash is badly mis-modeled",
+  "evidence": "src/genx/abilities.rs:280 (enum only)",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "onModifyMove"
+  ],
+  "engine_refs": []
+ },
+ {
+  "kind": "move",
+  "name": "Make It Rain",
+  "teams": {
+   "train": 16,
+   "heldout": 20,
+   "five": 0,
+   "total": 36
+  },
+  "status": "wrong_data",
+  "detail": "basePower SD 120 vs engine 95; accuracy SD 95 vs engine 100",
+  "evidence": "src/choices.rs:10177",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [],
+  "engine_refs": [
+   "src/choices.rs:20703",
+   "src/choices.rs:20704"
+  ],
+  "data_line": "src/choices.rs:10177"
+ },
+ {
+  "kind": "ability",
+  "name": "Mirror Armor",
+  "teams": {
+   "train": 22,
+   "heldout": 13,
+   "five": 0,
+   "total": 35
+  },
+  "status": "not_modeled",
+  "detail": "stat drops are not reflected (only listed as Mold-Breaker-ignorable)",
+  "evidence": "src/genx/abilities.rs:449 (mold_breaker_ignores)",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "onTryBoost"
+  ],
+  "engine_refs": []
+ },
+ {
+  "kind": "move",
+  "name": "Glaive Rush",
+  "teams": {
+   "train": 21,
+   "heldout": 13,
+   "five": 0,
+   "total": 34
+  },
+  "status": "partly_modeled",
+  "detail": "damage modeled; the user's 2x-damage-taken/can't-miss state is never set by the move (damage_calc honors a GLAIVERUSH volatile only if Foul Play passes one in)",
+  "evidence": "src/choices.rs:6652; src/genx/damage_calc.rs:282",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "condition.onAccuracy",
+   "condition.onBeforeMove",
+   "condition.onSourceModifyDamage",
+   "condition.onStart"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:6652",
+  "data_diffs": []
+ },
+ {
+  "kind": "fp_move",
+  "name": "Rock Slide",
+  "teams": {
+   "train": 19,
+   "heldout": 11,
+   "five": 2,
+   "total": 32
+  },
+  "status": "wrong_data",
+  "detail": "accuracy fp 90 vs SD 95",
+  "evidence": "fp/data/moves.json (+ mods/gen9champions_move_mods.json)",
+  "fixed_in_latest": "n/a (Foul Play)",
+  "size": "small"
+ },
+ {
+  "kind": "move",
+  "name": "King's Shield",
+  "teams": {
+   "train": 19,
+   "heldout": 13,
+   "five": 0,
+   "total": 32
+  },
+  "status": "not_modeled",
+  "detail": "applies a KINGSSHIELD volatile that nothing reads: it is not in PROTECT_VOLATILES, so it neither protects nor drops Atk on contact",
+  "evidence": "src/choices.rs:9129; src/genx/generate_instructions.rs:150",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "condition.onHit",
+   "condition.onStart",
+   "condition.onTryHit",
+   "onHit",
+   "onPrepareHit"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:9129",
+  "data_diffs": []
+ },
+ {
+  "kind": "move",
+  "name": "Rock Slide",
+  "teams": {
+   "train": 19,
+   "heldout": 11,
+   "five": 2,
+   "total": 32
+  },
+  "status": "wrong_data",
+  "detail": "accuracy SD 95 vs engine 90; secondaries SD [(20, 'Opponent', 'VolatileStatus', 'FLINCH')] vs engine [(30.0, 'Opponent', 'VolatileStatus', 'FLINCH')]",
+  "evidence": "src/choices.rs:13726",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:13726"
+ },
+ {
+  "kind": "ability",
+  "name": "Toxic Boost",
+  "teams": {
+   "train": 21,
+   "heldout": 10,
+   "five": 0,
+   "total": 31
+  },
+  "status": "wrong_data",
+  "detail": "Champions Toxic Boost is 2x Physical power while poisoned; engine gives 1.5x and to any category",
+  "evidence": "src/genx/abilities.rs:2246; Showdown data/mods/champions/abilities.ts toxicboost",
+  "fixed_in_latest": "false: latest abilities.rs:2299 still 1.5x",
+  "size": "small",
+  "showdown_callbacks": [
+   "onBasePower"
+  ],
+  "engine_refs": [
+   "src/genx/abilities.rs:2246",
+   "src/genx/evaluate.rs:60"
+  ]
+ },
+ {
+  "kind": "mega",
+  "name": "Raichu-Mega-Y",
+  "teams": {
+   "train": 16,
+   "heldout": 11,
+   "five": 0,
+   "total": 27
+  },
+  "status": "wrong_data",
+  "detail": "RAICHUNITEY not in item_is_permanent => Knock Off/Trick can remove it",
+  "evidence": "src/genx/base_stats.rs (v0.0.48) mega_evolve_target / base_stats; src/genx/state.rs:551",
+  "fixed_in_latest": true,
+  "size": "small",
+  "engine_latest": []
+ },
+ {
+  "kind": "move",
+  "name": "Dire Claw",
+  "teams": {
+   "train": 13,
+   "heldout": 10,
+   "five": 1,
+   "total": 24
+  },
+  "status": "wrong_data",
+  "detail": "flag slicing: SD 1 vs engine 0",
+  "evidence": "src/choices.rs:3668",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "secondary.onHit"
+  ],
+  "engine_refs": [
+   "src/genx/choice_effects.rs:56",
+   "src/genx/choice_effects.rs:76",
+   "src/choices.rs:20462"
+  ],
+  "data_line": "src/choices.rs:3668"
+ },
+ {
+  "kind": "move",
+  "name": "Temper Flare",
+  "teams": {
+   "train": 9,
+   "heldout": 12,
+   "five": 0,
+   "total": 21
+  },
+  "status": "partly_modeled",
+  "detail": "fixed 75 BP; doubling after a failed move not modeled",
+  "evidence": "no Choices::TEMPERFLARE handling",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "basePowerCallback"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:17290",
+  "data_diffs": []
+ },
+ {
+  "kind": "move",
+  "name": "Blizzard",
+  "teams": {
+   "train": 12,
+   "heldout": 5,
+   "five": 0,
+   "total": 17
+  },
+  "status": "wrong_data",
+  "detail": "flag wind: SD 1 vs engine 0",
+  "evidence": "src/choices.rs:1485",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "onModifyMove"
+  ],
+  "engine_refs": [
+   "src/genx/choice_effects.rs:477"
+  ],
+  "data_line": "src/choices.rs:1485"
+ },
+ {
+  "kind": "move",
+  "name": "Freeze-Dry",
+  "teams": {
+   "train": 11,
+   "heldout": 6,
+   "five": 0,
+   "total": 17
+  },
+  "status": "wrong_data",
+  "detail": "secondaries SD [] vs engine [(10.0, 'Opponent', 'Status', 'FREEZE')]",
+  "evidence": "src/choices.rs:6147",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "onEffectiveness"
+  ],
+  "engine_refs": [
+   "src/genx/choice_effects.rs:598"
+  ],
+  "data_line": "src/choices.rs:6147"
+ },
+ {
+  "kind": "move",
+  "name": "Throat Chop",
+  "teams": {
+   "train": 8,
+   "heldout": 9,
+   "five": 0,
+   "total": 17
+  },
+  "status": "not_modeled",
+  "detail": "damage modeled; the THROATCHOP volatile is applied but never read, so sound moves are not blocked for 2 turns",
+  "evidence": "src/choices.rs:17463; src/genx/state.rs:260 (enum only)",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "condition.onBeforeMove",
+   "condition.onDisableMove",
+   "condition.onEnd",
+   "condition.onModifyMove",
+   "condition.onStart",
+   "secondary.onHit"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:17463",
+  "data_diffs": [
+   "secondaries SD [] vs engine [(100.0, 'Opponent', 'VolatileStatus', 'THROATCHOP')]"
+  ]
+ },
+ {
+  "kind": "mega",
+  "name": "Starmie-Mega",
+  "teams": {
+   "train": 11,
+   "heldout": 5,
+   "five": 0,
+   "total": 16
+  },
+  "status": "wrong_data",
+  "detail": "base_stats engine (60, 140, 105, 130, 105, 120) vs SD (60, 100, 105, 130, 105, 120)",
+  "evidence": "src/genx/base_stats.rs (v0.0.48) mega_evolve_target / base_stats; src/genx/state.rs:551",
+  "fixed_in_latest": "false: still base_stats engine (60, 140, 105, 130, 105, 120) vs SD (60, 100, 105, 130, 105, 120)",
+  "size": "small",
+  "engine_latest": [
+   "base_stats engine (60, 140, 105, 130, 105, 120) vs SD (60, 100, 105, 130, 105, 120)"
+  ]
+ },
+ {
+  "kind": "ability",
+  "name": "Moody",
+  "teams": {
+   "train": 4,
+   "heldout": 7,
+   "five": 0,
+   "total": 11
+  },
+  "status": "not_modeled",
+  "detail": "no random end-of-turn boosts",
+  "evidence": "src/genx/abilities.rs (enum only)",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "onResidual"
+  ],
+  "engine_refs": []
+ },
+ {
+  "kind": "mega",
+  "name": "Baxcalibur-Mega",
+  "teams": {
+   "train": 7,
+   "heldout": 4,
+   "five": 0,
+   "total": 11
+  },
+  "status": "missing",
+  "detail": "PokemonName::BAXCALIBURMEGA missing; Items::BAXCALIBRITE missing (stone parses to Items::NONE); no mega_evolve_target(BAXCALIBUR, BAXCALIBRITE) => never Mega Evolves",
+  "evidence": "src/genx/base_stats.rs (v0.0.48) mega_evolve_target / base_stats; src/genx/state.rs:551",
+  "fixed_in_latest": true,
+  "size": "small",
+  "engine_latest": []
+ },
+ {
+  "kind": "ability",
+  "name": "Electromorphosis",
+  "teams": {
+   "train": 6,
+   "heldout": 4,
+   "five": 0,
+   "total": 10
+  },
+  "status": "not_modeled",
+  "detail": "no Charge on being hit (a CHARGE volatile exists)",
+  "evidence": "src/genx/abilities.rs (enum only); src/genx/state.rs:171",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "onDamagingHit"
+  ],
+  "engine_refs": []
+ },
+ {
+  "kind": "item",
+  "name": "Damp Rock",
+  "teams": {
+   "train": 9,
+   "heldout": 1,
+   "five": 0,
+   "total": 10
+  },
+  "status": "missing",
+  "detail": "Items::DAMPROCK not in engine enum (parses to NONE: no effect, and Knock Off sees no item)",
+  "evidence": "src/genx/items.rs",
+  "fixed_in_latest": false,
+  "size": "small"
+ },
+ {
+  "kind": "item",
+  "name": "Scope Lens",
+  "teams": {
+   "train": 6,
+   "heldout": 4,
+   "five": 0,
+   "total": 10
+  },
+  "status": "missing",
+  "detail": "Items::SCOPELENS not in engine enum (parses to NONE: no effect, and Knock Off sees no item)",
+  "evidence": "src/genx/items.rs",
+  "fixed_in_latest": false,
+  "size": "small"
+ },
+ {
+  "kind": "item",
+  "name": "Heat Rock",
+  "teams": {
+   "train": 6,
+   "heldout": 3,
+   "five": 0,
+   "total": 9
+  },
+  "status": "missing",
+  "detail": "Items::HEATROCK not in engine enum (parses to NONE: no effect, and Knock Off sees no item)",
+  "evidence": "src/genx/items.rs",
+  "fixed_in_latest": false,
+  "size": "small"
+ },
+ {
+  "kind": "mega",
+  "name": "Staraptor-Mega",
+  "teams": {
+   "train": 5,
+   "heldout": 4,
+   "five": 0,
+   "total": 9
+  },
+  "status": "wrong_data",
+  "detail": "STARAPTITE not in item_is_permanent => Knock Off/Trick can remove it",
+  "evidence": "src/genx/base_stats.rs (v0.0.48) mega_evolve_target / base_stats; src/genx/state.rs:551",
+  "fixed_in_latest": true,
+  "size": "small",
+  "engine_latest": []
+ },
+ {
+  "kind": "move",
+  "name": "Soak",
+  "teams": {
+   "train": 6,
+   "heldout": 3,
+   "five": 0,
+   "total": 9
+  },
+  "status": "not_modeled",
+  "detail": "no effect (no type change)",
+  "evidence": "src/choices.rs:15569",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "onHit"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:15569",
+  "data_diffs": []
+ },
+ {
+  "kind": "item",
+  "name": "Terrain Extender",
+  "teams": {
+   "train": 6,
+   "heldout": 2,
+   "five": 0,
+   "total": 8
+  },
+  "status": "missing",
+  "detail": "Items::TERRAINEXTENDER not in engine enum (parses to NONE: no effect, and Knock Off sees no item)",
+  "evidence": "src/genx/items.rs",
+  "fixed_in_latest": false,
+  "size": "small"
+ },
+ {
+  "kind": "ability",
+  "name": "Synchronize",
+  "teams": {
+   "train": 5,
+   "heldout": 2,
+   "five": 0,
+   "total": 7
+  },
+  "status": "not_modeled",
+  "detail": "status not passed back",
+  "evidence": "src/genx/abilities.rs (enum only)",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "onAfterSetStatus"
+  ],
+  "engine_refs": []
+ },
+ {
+  "kind": "move",
+  "name": "Brick Break",
+  "teams": {
+   "train": 2,
+   "heldout": 5,
+   "five": 0,
+   "total": 7
+  },
+  "status": "partly_modeled",
+  "detail": "damage modeled; screen breaking is not",
+  "evidence": "src/choices.rs:1806",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "onTryHit"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:1806",
+  "data_diffs": []
+ },
+ {
+  "kind": "ability",
+  "name": "Parental Bond (Mega ability: Kangaskhan-Mega)",
+  "teams": {
+   "train": 5,
+   "heldout": 1,
+   "five": 0,
+   "total": 6
+  },
+  "status": "not_modeled",
+  "detail": "Showdown callbacks ['onPrepareHit', 'onSourceModifySecondaries']; no Abilities::PARENTALBOND reference outside the enum",
+  "evidence": "src/genx/abilities.rs (enum only)",
+  "fixed_in_latest": false,
+  "size": "big"
+ },
+ {
+  "kind": "item",
+  "name": "Red Card",
+  "teams": {
+   "train": 3,
+   "heldout": 3,
+   "five": 0,
+   "total": 6
+  },
+  "status": "missing",
+  "detail": "Items::REDCARD not in enum (parses to NONE); forced switch needed",
+  "evidence": "src/genx/items.rs enum",
+  "fixed_in_latest": false,
+  "size": "big"
+ },
+ {
+  "kind": "move",
+  "name": "Rage Fist",
+  "teams": {
+   "train": 4,
+   "heldout": 2,
+   "five": 0,
+   "total": 6
+  },
+  "status": "partly_modeled",
+  "detail": "fixed 50 BP; +50 per hit taken not modeled",
+  "evidence": "no Choices::RAGEFIST handling",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "basePowerCallback"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:13159",
+  "data_diffs": []
+ },
+ {
+  "kind": "ability",
+  "name": "Cute Charm",
+  "teams": {
+   "train": 2,
+   "heldout": 3,
+   "five": 0,
+   "total": 5
+  },
+  "status": "not_modeled",
+  "detail": "no infatuation (genders not modeled)",
+  "evidence": "src/genx/abilities.rs (enum only)",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "onDamagingHit"
+  ],
+  "engine_refs": []
+ },
+ {
+  "kind": "ability",
+  "name": "Illusion",
+  "teams": {
+   "train": 3,
+   "heldout": 2,
+   "five": 0,
+   "total": 5
+  },
+  "status": "not_modeled",
+  "detail": "no disguise",
+  "evidence": "src/genx/abilities.rs (enum only)",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "onBeforeSwitchIn",
+   "onDamagingHit",
+   "onEnd",
+   "onFaint"
+  ],
+  "engine_refs": []
+ },
+ {
+  "kind": "ability",
+  "name": "Light Metal",
+  "teams": {
+   "train": 0,
+   "heldout": 5,
+   "five": 0,
+   "total": 5
+  },
+  "status": "not_modeled",
+  "detail": "weight not halved (Low Kick/Heavy Slam damage)",
+  "evidence": "src/genx/abilities.rs (enum only)",
+  "fixed_in_latest": "true: c3d051f (heavy|light)metal abilities",
+  "size": "small",
+  "showdown_callbacks": [
+   "onModifyWeight"
+  ],
+  "engine_refs": []
+ },
+ {
+  "kind": "move",
+  "name": "Double Shock",
+  "teams": {
+   "train": 2,
+   "heldout": 3,
+   "five": 0,
+   "total": 5
+  },
+  "status": "wrong_data",
+  "detail": "flag punch: SD 1 vs engine 0",
+  "evidence": "src/choices.rs:3966",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "onTryMove",
+   "self.onHit"
+  ],
+  "engine_refs": [
+   "src/genx/choice_effects.rs:95",
+   "src/genx/choice_effects.rs:694"
+  ],
+  "data_line": "src/choices.rs:3966"
+ },
+ {
+  "kind": "move",
+  "name": "Revival Blessing",
+  "teams": {
+   "train": 2,
+   "heldout": 3,
+   "five": 0,
+   "total": 5
+  },
+  "status": "not_modeled",
+  "detail": "no effect in engine (status move with no data/handler)",
+  "evidence": "src/choices.rs:13568",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "onTryHit"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:13568",
+  "data_diffs": [
+   "pivot/selfSwitch: SD True vs engine pivot 0"
+  ]
+ },
+ {
+  "kind": "ability",
+  "name": "Super Luck",
+  "teams": {
+   "train": 2,
+   "heldout": 2,
+   "five": 0,
+   "total": 4
+  },
+  "status": "not_modeled",
+  "detail": "no +1 crit stage",
+  "evidence": "src/genx/abilities.rs (enum only)",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "onModifyCritRatio"
+  ],
+  "engine_refs": []
+ },
+ {
+  "kind": "item",
+  "name": "Bright Powder",
+  "teams": {
+   "train": 1,
+   "heldout": 1,
+   "five": 2,
+   "total": 4
+  },
+  "status": "missing",
+  "detail": "Items::BRIGHTPOWDER not in engine enum (parses to NONE: no effect, and Knock Off sees no item)",
+  "evidence": "src/genx/items.rs",
+  "fixed_in_latest": false,
+  "size": "small"
+ },
+ {
+  "kind": "item",
+  "name": "Mental Herb",
+  "teams": {
+   "train": 2,
+   "heldout": 2,
+   "five": 0,
+   "total": 4
+  },
+  "status": "missing",
+  "detail": "Items::MENTALHERB not in engine enum (parses to NONE: no effect, and Knock Off sees no item)",
+  "evidence": "src/genx/items.rs",
+  "fixed_in_latest": false,
+  "size": "small"
+ },
+ {
+  "kind": "mega",
+  "name": "Heatran-Mega",
+  "teams": {
+   "train": 2,
+   "heldout": 2,
+   "five": 0,
+   "total": 4
+  },
+  "status": "missing",
+  "detail": "PokemonName::HEATRANMEGA missing; Items::HEATRANITE missing (stone parses to Items::NONE); no mega_evolve_target(HEATRAN, HEATRANITE) => never Mega Evolves",
+  "evidence": "src/genx/base_stats.rs (v0.0.48) mega_evolve_target / base_stats; src/genx/state.rs:551",
+  "fixed_in_latest": "false: still Mega ability engine FLASHFIRE vs SD WATERCOMPACTION",
+  "size": "small",
+  "engine_latest": [
+   "Mega ability engine FLASHFIRE vs SD WATERCOMPACTION"
+  ]
+ },
+ {
+  "kind": "mega",
+  "name": "Heatran-Mega",
+  "teams": {
+   "train": 2,
+   "heldout": 2,
+   "five": 0,
+   "total": 4
+  },
+  "status": "wrong_data",
+  "detail": "Foul Play: fp ability {'0': 'Flash Fire', 'H': 'Flame Body'} vs SD {'0': 'Water Compaction'}",
+  "evidence": "fp/data/pokedex.json",
+  "fixed_in_latest": "n/a (Foul Play)",
+  "size": "small"
+ },
+ {
+  "kind": "move",
+  "name": "Alluring Voice",
+  "teams": {
+   "train": 3,
+   "heldout": 1,
+   "five": 0,
+   "total": 4
+  },
+  "status": "partly_modeled",
+  "detail": "damage modeled; confusion if the target raised stats this turn is not",
+  "evidence": "no Choices::ALLURINGVOICE handling",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "secondary.onHit"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:338",
+  "data_diffs": []
+ },
+ {
+  "kind": "ability",
+  "name": "Unnerve",
+  "teams": {
+   "train": 0,
+   "heldout": 3,
+   "five": 0,
+   "total": 3
+  },
+  "status": "not_modeled",
+  "detail": "foe can still eat berries",
+  "evidence": "src/genx/abilities.rs (enum only)",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "onStart",
+   "onEnd",
+   "onFoeTryEatItem"
+  ],
+  "engine_refs": []
+ },
+ {
+  "kind": "item",
+  "name": "Eject Button",
+  "teams": {
+   "train": 1,
+   "heldout": 2,
+   "five": 0,
+   "total": 3
+  },
+  "status": "missing",
+  "detail": "Items::EJECTBUTTON not in enum (parses to NONE); mid-turn switch needed",
+  "evidence": "src/genx/items.rs enum",
+  "fixed_in_latest": false,
+  "size": "big"
+ },
+ {
+  "kind": "item",
+  "name": "Leppa Berry",
+  "teams": {
+   "train": 2,
+   "heldout": 1,
+   "five": 0,
+   "total": 3
+  },
+  "status": "missing",
+  "detail": "Items::LEPPABERRY not in engine enum (parses to NONE: no effect, and Knock Off sees no item)",
+  "evidence": "src/genx/items.rs",
+  "fixed_in_latest": false,
+  "size": "small"
+ },
+ {
+  "kind": "move",
+  "name": "Armor Cannon",
+  "teams": {
+   "train": 2,
+   "heldout": 1,
+   "five": 0,
+   "total": 3
+  },
+  "status": "wrong_data",
+  "detail": "boosts SD {'defense': -1, 'special_defense': -1} vs engine {}",
+  "evidence": "src/choices.rs:572",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:572"
+ },
+ {
+  "kind": "move",
+  "name": "Last Resort",
+  "teams": {
+   "train": 1,
+   "heldout": 1,
+   "five": 1,
+   "total": 3
+  },
+  "status": "partly_modeled",
+  "detail": "usable at any time (restriction not modeled)",
+  "evidence": "no Choices::LASTRESORT handling",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "onDisableMove",
+   "onTry"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:9266",
+  "data_diffs": []
+ },
+ {
+  "kind": "ability",
+  "name": "Imposter",
+  "teams": {
+   "train": 1,
+   "heldout": 1,
+   "five": 0,
+   "total": 2
+  },
+  "status": "not_modeled",
+  "detail": "no Transform on switch-in",
+  "evidence": "src/genx/abilities.rs (enum only)",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "onSwitchIn"
+  ],
+  "engine_refs": []
+ },
+ {
+  "kind": "mega",
+  "name": "Absol-Mega-Z",
+  "teams": {
+   "train": 1,
+   "heldout": 1,
+   "five": 0,
+   "total": 2
+  },
+  "status": "missing",
+  "detail": "PokemonName::ABSOLMEGAZ missing; Items::ABSOLITEZ missing (stone parses to Items::NONE); no mega_evolve_target(ABSOL, ABSOLITEZ) => never Mega Evolves",
+  "evidence": "src/genx/base_stats.rs (v0.0.48) mega_evolve_target / base_stats; src/genx/state.rs:551",
+  "fixed_in_latest": "false: still Mega ability engine MAGICBOUNCE vs SD SHARPNESS",
+  "size": "small",
+  "engine_latest": [
+   "Mega ability engine MAGICBOUNCE vs SD SHARPNESS"
+  ]
+ },
+ {
+  "kind": "mega",
+  "name": "Absol-Mega-Z",
+  "teams": {
+   "train": 1,
+   "heldout": 1,
+   "five": 0,
+   "total": 2
+  },
+  "status": "wrong_data",
+  "detail": "Foul Play: Foul Play get_mega_pkmn_info only looks up <name>mega/megax/megay, so an unrevealed opposing holder is never sampled as this Mega (fp/battle/state.py:668)",
+  "evidence": "fp/data/pokedex.json",
+  "fixed_in_latest": "n/a (Foul Play)",
+  "size": "small"
+ },
+ {
+  "kind": "mega",
+  "name": "Pyroar-Mega",
+  "teams": {
+   "train": 0,
+   "heldout": 2,
+   "five": 0,
+   "total": 2
+  },
+  "status": "wrong_data",
+  "detail": "PYROARITE not in item_is_permanent => Knock Off/Trick can remove it",
+  "evidence": "src/genx/base_stats.rs (v0.0.48) mega_evolve_target / base_stats; src/genx/state.rs:551",
+  "fixed_in_latest": true,
+  "size": "small",
+  "engine_latest": []
+ },
+ {
+  "kind": "move",
+  "name": "Burning Jealousy",
+  "teams": {
+   "train": 1,
+   "heldout": 1,
+   "five": 0,
+   "total": 2
+  },
+  "status": "partly_modeled",
+  "detail": "damage modeled; burn if the target raised stats this turn is not",
+  "evidence": "no Choices::BURNINGJEALOUSY handling",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "secondary.onHit"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:2153",
+  "data_diffs": []
+ },
+ {
+  "kind": "move",
+  "name": "Minimize",
+  "teams": {
+   "train": 2,
+   "heldout": 0,
+   "five": 0,
+   "total": 2
+  },
+  "status": "not_modeled",
+  "detail": "evasion boosts don't exist in the engine (StatBoosts has no evasion); only the MINIMIZE volatile (Stomp etc. double damage) is applied",
+  "evidence": "src/choices.rs:10644; src/choices.rs StatBoosts struct",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "condition.onAccuracy",
+   "condition.onRestart",
+   "condition.onSourceModifyDamage"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:10644",
+  "data_diffs": [
+   "boosts SD {'evasion': 2} vs engine {}"
+  ]
+ },
+ {
+  "kind": "move",
+  "name": "Transform",
+  "teams": {
+   "train": 1,
+   "heldout": 1,
+   "five": 0,
+   "total": 2
+  },
+  "status": "not_modeled",
+  "detail": "no effect",
+  "evidence": "no Choices::TRANSFORM handling",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "onHit"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:17990",
+  "data_diffs": []
+ },
+ {
+  "kind": "ability",
+  "name": "Klutz",
+  "teams": {
+   "train": 0,
+   "heldout": 1,
+   "five": 0,
+   "total": 1
+  },
+  "status": "not_modeled",
+  "detail": "held item still works",
+  "evidence": "src/genx/abilities.rs (enum only)",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "onStart"
+  ],
+  "engine_refs": []
+ },
+ {
+  "kind": "ability",
+  "name": "Sand Veil",
+  "teams": {
+   "train": 0,
+   "heldout": 0,
+   "five": 1,
+   "total": 1
+  },
+  "status": "not_modeled",
+  "detail": "evasion not modeled (sand immunity is generic)",
+  "evidence": "src/genx/abilities.rs (enum only)",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "onImmunity",
+   "onModifyAccuracy"
+  ],
+  "engine_refs": []
+ },
+ {
+  "kind": "item",
+  "name": "Big Root",
+  "teams": {
+   "train": 0,
+   "heldout": 1,
+   "five": 0,
+   "total": 1
+  },
+  "status": "missing",
+  "detail": "Items::BIGROOT not in engine enum (parses to NONE: no effect, and Knock Off sees no item)",
+  "evidence": "src/genx/items.rs",
+  "fixed_in_latest": false,
+  "size": "small"
+ },
+ {
+  "kind": "item",
+  "name": "Quick Claw",
+  "teams": {
+   "train": 1,
+   "heldout": 0,
+   "five": 0,
+   "total": 1
+  },
+  "status": "missing",
+  "detail": "Items::QUICKCLAW not in enum (parses to NONE); random move-first branch needed",
+  "evidence": "src/genx/items.rs enum",
+  "fixed_in_latest": false,
+  "size": "big"
+ },
+ {
+  "kind": "mega",
+  "name": "Barbaracle-Mega",
+  "teams": {
+   "train": 1,
+   "heldout": 0,
+   "five": 0,
+   "total": 1
+  },
+  "status": "wrong_data",
+  "detail": "BARBARACITE not in item_is_permanent => Knock Off/Trick can remove it",
+  "evidence": "src/genx/base_stats.rs (v0.0.48) mega_evolve_target / base_stats; src/genx/state.rs:551",
+  "fixed_in_latest": true,
+  "size": "small",
+  "engine_latest": []
+ },
+ {
+  "kind": "mega",
+  "name": "Dragalge-Mega",
+  "teams": {
+   "train": 1,
+   "heldout": 0,
+   "five": 0,
+   "total": 1
+  },
+  "status": "wrong_data",
+  "detail": "DRAGALGITE not in item_is_permanent => Knock Off/Trick can remove it",
+  "evidence": "src/genx/base_stats.rs (v0.0.48) mega_evolve_target / base_stats; src/genx/state.rs:551",
+  "fixed_in_latest": true,
+  "size": "small",
+  "engine_latest": []
+ },
+ {
+  "kind": "mega",
+  "name": "Raichu-Mega-X",
+  "teams": {
+   "train": 0,
+   "heldout": 1,
+   "five": 0,
+   "total": 1
+  },
+  "status": "wrong_data",
+  "detail": "RAICHUNITEX not in item_is_permanent => Knock Off/Trick can remove it",
+  "evidence": "src/genx/base_stats.rs (v0.0.48) mega_evolve_target / base_stats; src/genx/state.rs:551",
+  "fixed_in_latest": true,
+  "size": "small",
+  "engine_latest": []
+ },
+ {
+  "kind": "move",
+  "name": "Air Cutter",
+  "teams": {
+   "train": 0,
+   "heldout": 1,
+   "five": 0,
+   "total": 1
+  },
+  "status": "wrong_data",
+  "detail": "flag slicing: SD 1 vs engine 0; flag wind: SD 1 vs engine 0",
+  "evidence": "src/choices.rs:301",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [],
+  "engine_refs": [
+   "src/choices.rs:20455"
+  ],
+  "data_line": "src/choices.rs:301"
+ },
+ {
+  "kind": "move",
+  "name": "Beat Up",
+  "teams": {
+   "train": 0,
+   "heldout": 1,
+   "five": 0,
+   "total": 1
+  },
+  "status": "partly_modeled",
+  "detail": "single fixed hit; per-teammate hits not modeled",
+  "evidence": "no Choices::BEATUP handling",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "basePowerCallback",
+   "onModifyMove"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:1113",
+  "data_diffs": []
+ },
+ {
+  "kind": "move",
+  "name": "Double Team",
+  "teams": {
+   "train": 1,
+   "heldout": 0,
+   "five": 0,
+   "total": 1
+  },
+  "status": "not_modeled",
+  "detail": "evasion boosts don't exist in the engine",
+  "evidence": "src/choices.rs",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:3997",
+  "data_diffs": [
+   "boosts SD {'evasion': 1} vs engine {}"
+  ]
+ },
+ {
+  "kind": "move",
+  "name": "Eerie Spell",
+  "teams": {
+   "train": 1,
+   "heldout": 0,
+   "five": 0,
+   "total": 1
+  },
+  "status": "partly_modeled",
+  "detail": "damage modeled; the 3 PP cut is not",
+  "evidence": "no Choices::EERIESPELL handling",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "secondary.onHit"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:4590",
+  "data_diffs": []
+ },
+ {
+  "kind": "move",
+  "name": "Gravity",
+  "teams": {
+   "train": 1,
+   "heldout": 0,
+   "five": 0,
+   "total": 1
+  },
+  "status": "not_modeled",
+  "detail": "no effect",
+  "evidence": "no Choices::GRAVITY handling",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "condition.durationCallback",
+   "condition.onBeforeMove",
+   "condition.onDisableMove",
+   "condition.onFieldEnd",
+   "condition.onFieldStart",
+   "condition.onModifyAccuracy",
+   "condition.onModifyMove"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:6883",
+  "data_diffs": []
+ },
+ {
+  "kind": "move",
+  "name": "Ingrain",
+  "teams": {
+   "train": 0,
+   "heldout": 1,
+   "five": 0,
+   "total": 1
+  },
+  "status": "not_modeled",
+  "detail": "no effect (no heal/trap)",
+  "evidence": "no Choices::INGRAIN handling",
+  "fixed_in_latest": false,
+  "size": "small",
+  "showdown_callbacks": [
+   "condition.onDragOut",
+   "condition.onResidual",
+   "condition.onStart",
+   "condition.onTrapPokemon"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:8827",
+  "data_diffs": []
+ },
+ {
+  "kind": "move",
+  "name": "Lash Out",
+  "teams": {
+   "train": 0,
+   "heldout": 1,
+   "five": 0,
+   "total": 1
+  },
+  "status": "partly_modeled",
+  "detail": "fixed BP; doubling after a stat drop this turn not modeled",
+  "evidence": "no Choices::LASHOUT handling",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "onBasePower"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:9230",
+  "data_diffs": []
+ },
+ {
+  "kind": "move",
+  "name": "Misty Terrain",
+  "teams": {
+   "train": 0,
+   "heldout": 1,
+   "five": 0,
+   "total": 1
+  },
+  "status": "not_modeled",
+  "detail": "the move doesn't set terrain at v0.0.48",
+  "evidence": "no Choices::MISTYTERRAIN handling",
+  "fixed_in_latest": "true: choice_effects.rs Choices::MISTYTERRAIN arm added in bcaa111",
+  "size": "small",
+  "showdown_callbacks": [
+   "condition.durationCallback",
+   "condition.onBasePower",
+   "condition.onFieldEnd",
+   "condition.onFieldStart",
+   "condition.onSetStatus",
+   "condition.onTryAddVolatile"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:10827",
+  "data_diffs": []
+ },
+ {
+  "kind": "move",
+  "name": "Psychic Terrain",
+  "teams": {
+   "train": 1,
+   "heldout": 0,
+   "five": 0,
+   "total": 1
+  },
+  "status": "not_modeled",
+  "detail": "the move doesn't set terrain at v0.0.48",
+  "evidence": "no Choices::PSYCHICTERRAIN handling",
+  "fixed_in_latest": "true: choice_effects.rs Choices::PSYCHICTERRAIN arm added in bcaa111",
+  "size": "small",
+  "showdown_callbacks": [
+   "condition.durationCallback",
+   "condition.onBasePower",
+   "condition.onFieldEnd",
+   "condition.onFieldStart",
+   "condition.onTryHit"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:12825",
+  "data_diffs": []
+ },
+ {
+  "kind": "move",
+  "name": "Stomping Tantrum",
+  "teams": {
+   "train": 0,
+   "heldout": 1,
+   "five": 0,
+   "total": 1
+  },
+  "status": "partly_modeled",
+  "detail": "fixed BP; doubling after a failed move not modeled",
+  "evidence": "no Choices::STOMPINGTANTRUM handling",
+  "fixed_in_latest": false,
+  "size": "big",
+  "showdown_callbacks": [
+   "basePowerCallback"
+  ],
+  "engine_refs": [],
+  "data_line": "src/choices.rs:16184",
+  "data_diffs": []
+ },
+ {
+  "kind": "mechanic",
+  "name": "Freeze duration",
+  "teams": {},
+  "status": "wrong_data",
+  "detail": "Champions freeze thaws with 25% per turn AND at the latest on the 3rd turn (statusState.time = 3); the engine has the 25% thaw chance but no 3-turn cap",
+  "evidence": "src/genx/generate_instructions.rs:78 THAW_CHANCE, src/genx/generate_instructions.rs:1794; Showdown data/mods/champions/conditions.ts frz",
+  "fixed_in_latest": false,
+  "size": "small"
+ }
+]

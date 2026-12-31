@@ -106,6 +106,8 @@ if __name__ == "__main__":
     log = None
     if "--stage-log" in args:
         i = args.index("--stage-log"); log = Path(args[i + 1]); args = args[:i] + args[i + 2:]
+    if not args:
+        sys.exit("usage: fp_analyse.py duel_MS.jsonl [...] [--stage-log LOG]  (refuses to overwrite the analysis with nothing)")
     mins = stage_minutes(log) if log else {}
     results = []
     for p in args:

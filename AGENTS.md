@@ -181,3 +181,11 @@ The user cares about statistical honesty more than headline numbers:
     generators are freed (`end_battle`). No fixed-seed result changed.
   - `--tech-rate` needs paired full searches.
   - The repo auto-deletes head branches on merge. Re-push them if they must be kept.
+- 2026-12-31 (`teamfinder/results/2026-12-31-foul-play-singles.md`, branch `feature/foul-play-singles`): Foul Play
+  (pmariglia, MCTS on poke-engine built with `bss`) tested as the singles pilot, in `vendor/fp` with its own venvs.
+  - Pre-registered verdict **Adopt**: at 300 ms it beats our bot 56.2% [51.4, 61.1] (adjusted [50.4, 62.1]) at 1,103 games/h.
+    Stage A only (seed 0); 100 ms and 1000 ms failed. It is ~100× slower than our bot, so use it to re-check finalists;
+    no default changed.
+  - With Foul Play piloting both sides, the five singles teams drop 20.7 points [16.1, 25.2] on held-out, and Takeout ranks first.
+  - Out of the box it has no Reg M-D set data (Smogon 404s). `scripts/foulplay/fp_usage.py` feeds it our M-D usage.
+    Engine gaps and fixes are in the note.

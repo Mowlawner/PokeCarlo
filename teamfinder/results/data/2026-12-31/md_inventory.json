@@ -1,0 +1,2635 @@
+{
+ "species": {
+  "Absol": {
+   "train": 2,
+   "heldout": 3
+  },
+  "Aegislash": {
+   "train": 24,
+   "heldout": 16
+  },
+  "Aerodactyl": {
+   "heldout": 1
+  },
+  "Annihilape": {
+   "train": 5,
+   "heldout": 3
+  },
+  "Araquanid": {
+   "train": 4,
+   "heldout": 1
+  },
+  "Arcanine-Hisui": {
+   "train": 3,
+   "heldout": 2
+  },
+  "Archaludon": {
+   "train": 55,
+   "heldout": 31,
+   "five": 1
+  },
+  "Armarouge": {
+   "train": 2,
+   "heldout": 1
+  },
+  "Banette": {
+   "train": 3,
+   "heldout": 6
+  },
+  "Barbaracle": {
+   "train": 1
+  },
+  "Basculegion": {
+   "train": 41,
+   "heldout": 32,
+   "five": 1
+  },
+  "Baxcalibur": {
+   "train": 24,
+   "heldout": 15
+  },
+  "Bellibolt": {
+   "train": 6,
+   "heldout": 4
+  },
+  "Blastoise": {
+   "train": 4,
+   "heldout": 4
+  },
+  "Blaziken": {
+   "train": 20,
+   "heldout": 11
+  },
+  "Ceruledge": {
+   "train": 2,
+   "heldout": 4
+  },
+  "Chandelure": {
+   "five": 1
+  },
+  "Charizard": {
+   "train": 32,
+   "heldout": 22,
+   "five": 1
+  },
+  "Cinderace": {
+   "train": 22,
+   "heldout": 8
+  },
+  "Clefable": {
+   "train": 11,
+   "heldout": 11
+  },
+  "Corviknight": {
+   "train": 41,
+   "heldout": 40
+  },
+  "Delphox": {
+   "train": 2,
+   "heldout": 6,
+   "five": 2
+  },
+  "Ditto": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Dondozo": {
+   "train": 28,
+   "heldout": 7
+  },
+  "Dragalge": {
+   "train": 1
+  },
+  "Dragapult": {
+   "train": 5,
+   "heldout": 2
+  },
+  "Dragonite": {
+   "train": 43,
+   "heldout": 25,
+   "five": 1
+  },
+  "Emboar": {
+   "train": 5,
+   "heldout": 1
+  },
+  "Empoleon": {
+   "train": 5,
+   "heldout": 2
+  },
+  "Espathra": {
+   "train": 4,
+   "heldout": 1
+  },
+  "Espeon": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Excadrill": {
+   "train": 8,
+   "heldout": 7
+  },
+  "Feraligatr": {
+   "five": 1
+  },
+  "Floette-Eternal": {
+   "train": 8,
+   "heldout": 5
+  },
+  "Gallade": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Garchomp": {
+   "train": 106,
+   "heldout": 75,
+   "five": 2
+  },
+  "Gardevoir": {
+   "train": 4,
+   "heldout": 1
+  },
+  "Garganacl": {
+   "heldout": 1
+  },
+  "Gengar": {
+   "train": 31,
+   "heldout": 12
+  },
+  "Gholdengo": {
+   "train": 17,
+   "heldout": 21
+  },
+  "Glimmora": {
+   "train": 14,
+   "heldout": 11
+  },
+  "Gliscor": {
+   "train": 25,
+   "heldout": 5
+  },
+  "Golisopod": {
+   "train": 61,
+   "heldout": 50
+  },
+  "Goodra-Hisui": {
+   "train": 8,
+   "heldout": 1
+  },
+  "Greninja": {
+   "train": 13,
+   "heldout": 8,
+   "five": 1
+  },
+  "Grimmsnarl": {
+   "train": 4,
+   "heldout": 4
+  },
+  "Gyarados": {
+   "train": 28,
+   "heldout": 18
+  },
+  "Hatterene": {
+   "train": 9,
+   "heldout": 3
+  },
+  "Heatran": {
+   "train": 61,
+   "heldout": 34
+  },
+  "Hippowdon": {
+   "train": 42,
+   "heldout": 38
+  },
+  "Hydreigon": {
+   "train": 13,
+   "heldout": 5
+  },
+  "Incineroar": {
+   "train": 6,
+   "heldout": 2
+  },
+  "Indeedee": {
+   "train": 16,
+   "heldout": 4
+  },
+  "Kangaskhan": {
+   "train": 5,
+   "heldout": 2,
+   "five": 1
+  },
+  "Kingambit": {
+   "train": 14,
+   "heldout": 12
+  },
+  "Kleavor": {
+   "train": 4,
+   "heldout": 1
+  },
+  "Latias": {
+   "train": 32,
+   "heldout": 17
+  },
+  "Latios": {
+   "train": 62,
+   "heldout": 39
+  },
+  "Lopunny": {
+   "train": 5,
+   "heldout": 7
+  },
+  "Lucario": {
+   "train": 46,
+   "heldout": 24
+  },
+  "Mamoswine": {
+   "train": 1,
+   "heldout": 2
+  },
+  "Mawile": {
+   "train": 16,
+   "heldout": 8
+  },
+  "Meganium": {
+   "train": 25,
+   "heldout": 6
+  },
+  "Meowscarada": {
+   "train": 51,
+   "heldout": 40
+  },
+  "Metagross": {
+   "train": 31,
+   "heldout": 16,
+   "five": 3
+  },
+  "Mimikyu": {
+   "train": 56,
+   "heldout": 30,
+   "five": 4
+  },
+  "Ninetales-Alola": {
+   "train": 13,
+   "heldout": 7
+  },
+  "Orthworm": {
+   "five": 1
+  },
+  "Palafin": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Pawmot": {
+   "train": 3,
+   "heldout": 3
+  },
+  "Pelipper": {
+   "train": 10,
+   "heldout": 2
+  },
+  "Politoed": {
+   "train": 3,
+   "heldout": 2
+  },
+  "Polteageist": {
+   "train": 3,
+   "heldout": 2
+  },
+  "Primarina": {
+   "train": 133,
+   "heldout": 81,
+   "five": 3
+  },
+  "Pyroar": {
+   "heldout": 2
+  },
+  "Quaquaval": {
+   "five": 1
+  },
+  "Raichu": {
+   "train": 18,
+   "heldout": 12
+  },
+  "Regieleki": {
+   "train": 28,
+   "heldout": 12
+  },
+  "Rillaboom": {
+   "train": 40,
+   "heldout": 29
+  },
+  "Rotom-Heat": {
+   "train": 18,
+   "heldout": 8
+  },
+  "Rotom-Mow": {
+   "five": 1
+  },
+  "Rotom-Wash": {
+   "train": 23,
+   "heldout": 10
+  },
+  "Sableye": {
+   "train": 2,
+   "heldout": 1
+  },
+  "Salamence": {
+   "train": 67,
+   "heldout": 31
+  },
+  "Samurott-Hisui": {
+   "train": 17,
+   "heldout": 5
+  },
+  "Sceptile": {
+   "five": 1
+  },
+  "Scizor": {
+   "train": 4,
+   "heldout": 12
+  },
+  "Scovillain": {
+   "train": 4,
+   "heldout": 8
+  },
+  "Serperior": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Sharpedo": {
+   "heldout": 1
+  },
+  "Skeledirge": {
+   "train": 9,
+   "heldout": 7,
+   "five": 1
+  },
+  "Slowbro": {
+   "train": 3,
+   "heldout": 1
+  },
+  "Slowking-Galar": {
+   "train": 8,
+   "heldout": 3
+  },
+  "Sneasler": {
+   "train": 13,
+   "heldout": 13,
+   "five": 1
+  },
+  "Snorlax": {
+   "train": 6,
+   "heldout": 3
+  },
+  "Staraptor": {
+   "train": 6,
+   "heldout": 6
+  },
+  "Starmie": {
+   "train": 12,
+   "heldout": 5
+  },
+  "Swampert": {
+   "train": 6,
+   "heldout": 6
+  },
+  "Sylveon": {
+   "train": 5,
+   "heldout": 1
+  },
+  "Tauros-Paldea-Aqua": {
+   "five": 1
+  },
+  "Tauros-Paldea-Blaze": {
+   "train": 6,
+   "heldout": 2
+  },
+  "Torkoal": {
+   "train": 6,
+   "heldout": 3
+  },
+  "Toxapex": {
+   "train": 11,
+   "heldout": 4
+  },
+  "Tyranitar": {
+   "train": 22,
+   "heldout": 5
+  },
+  "Umbreon": {
+   "train": 22,
+   "heldout": 12
+  },
+  "Venusaur": {
+   "train": 12,
+   "heldout": 8
+  },
+  "Victreebel": {
+   "train": 2,
+   "heldout": 2
+  },
+  "Volcarona": {
+   "train": 16,
+   "heldout": 9
+  },
+  "Weavile": {
+   "five": 1
+  },
+  "Whimsicott": {
+   "train": 3,
+   "heldout": 1
+  },
+  "Zangoose": {
+   "train": 21,
+   "heldout": 10
+  },
+  "Zoroark-Hisui": {
+   "train": 3,
+   "heldout": 2
+  }
+ },
+ "mega": {
+  "Absol-Mega-Z": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Aerodactyl-Mega": {
+   "heldout": 1
+  },
+  "Banette-Mega": {
+   "train": 2,
+   "heldout": 6
+  },
+  "Barbaracle-Mega": {
+   "train": 1
+  },
+  "Baxcalibur-Mega": {
+   "train": 7,
+   "heldout": 4
+  },
+  "Blastoise-Mega": {
+   "train": 4,
+   "heldout": 4
+  },
+  "Blaziken-Mega": {
+   "train": 14,
+   "heldout": 8
+  },
+  "Charizard-Mega-X": {
+   "train": 7,
+   "heldout": 8
+  },
+  "Charizard-Mega-Y": {
+   "train": 19,
+   "heldout": 11,
+   "five": 1
+  },
+  "Clefable-Mega": {
+   "train": 5,
+   "heldout": 7
+  },
+  "Delphox-Mega": {
+   "train": 2,
+   "heldout": 5,
+   "five": 2
+  },
+  "Dragalge-Mega": {
+   "train": 1
+  },
+  "Dragonite-Mega": {
+   "train": 7,
+   "heldout": 6,
+   "five": 1
+  },
+  "Emboar-Mega": {
+   "train": 4,
+   "heldout": 1
+  },
+  "Excadrill-Mega": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Floette-Mega": {
+   "train": 5,
+   "heldout": 5
+  },
+  "Garchomp-Mega-Z": {
+   "train": 47,
+   "heldout": 15
+  },
+  "Gardevoir-Mega": {
+   "train": 4,
+   "heldout": 1
+  },
+  "Gengar-Mega": {
+   "train": 19,
+   "heldout": 10
+  },
+  "Glimmora-Mega": {
+   "heldout": 1
+  },
+  "Golisopod-Mega": {
+   "train": 46,
+   "heldout": 47
+  },
+  "Greninja-Mega": {
+   "train": 9,
+   "heldout": 5,
+   "five": 1
+  },
+  "Gyarados-Mega": {
+   "train": 11,
+   "heldout": 7
+  },
+  "Heatran-Mega": {
+   "train": 2,
+   "heldout": 2
+  },
+  "Kangaskhan-Mega": {
+   "train": 5,
+   "heldout": 1
+  },
+  "Latias-Mega": {
+   "train": 17,
+   "heldout": 10
+  },
+  "Latios-Mega": {
+   "train": 7,
+   "heldout": 5
+  },
+  "Lopunny-Mega": {
+   "train": 5,
+   "heldout": 5
+  },
+  "Lucario-Mega": {
+   "train": 13,
+   "heldout": 8
+  },
+  "Lucario-Mega-Z": {
+   "train": 28,
+   "heldout": 13
+  },
+  "Mawile-Mega": {
+   "train": 12,
+   "heldout": 6
+  },
+  "Meganium-Mega": {
+   "train": 23,
+   "heldout": 5
+  },
+  "Metagross-Mega": {
+   "train": 27,
+   "heldout": 15,
+   "five": 3
+  },
+  "Pyroar-Mega": {
+   "heldout": 2
+  },
+  "Raichu-Mega-X": {
+   "heldout": 1
+  },
+  "Raichu-Mega-Y": {
+   "train": 16,
+   "heldout": 11
+  },
+  "Salamence-Mega": {
+   "train": 55,
+   "heldout": 26
+  },
+  "Sceptile-Mega": {
+   "five": 1
+  },
+  "Scizor-Mega": {
+   "heldout": 7
+  },
+  "Scovillain-Mega": {
+   "train": 2,
+   "heldout": 2
+  },
+  "Slowbro-Mega": {
+   "train": 1
+  },
+  "Staraptor-Mega": {
+   "train": 5,
+   "heldout": 4
+  },
+  "Starmie-Mega": {
+   "train": 11,
+   "heldout": 5
+  },
+  "Swampert-Mega": {
+   "train": 4,
+   "heldout": 4
+  },
+  "Tyranitar-Mega": {
+   "train": 10,
+   "heldout": 1
+  },
+  "Venusaur-Mega": {
+   "train": 5,
+   "heldout": 3
+  },
+  "Victreebel-Mega": {
+   "train": 2,
+   "heldout": 2
+  }
+ },
+ "move": {
+  "Acid Spray": {
+   "train": 1,
+   "heldout": 2
+  },
+  "Acrobatics": {
+   "train": 2,
+   "heldout": 3
+  },
+  "Agility": {
+   "train": 6,
+   "heldout": 4
+  },
+  "Air Cutter": {
+   "heldout": 1
+  },
+  "Air Slash": {
+   "train": 3,
+   "heldout": 4
+  },
+  "Alluring Voice": {
+   "train": 3,
+   "heldout": 1
+  },
+  "Aqua Cutter": {
+   "train": 6,
+   "heldout": 5
+  },
+  "Aqua Jet": {
+   "train": 150,
+   "heldout": 100,
+   "five": 4
+  },
+  "Aqua Step": {
+   "five": 1
+  },
+  "Armor Cannon": {
+   "train": 2,
+   "heldout": 1
+  },
+  "Aura Sphere": {
+   "train": 95,
+   "heldout": 41
+  },
+  "Aurora Veil": {
+   "train": 12,
+   "heldout": 5
+  },
+  "Avalanche": {
+   "train": 30,
+   "heldout": 11
+  },
+  "Baneful Bunker": {
+   "train": 2,
+   "heldout": 3
+  },
+  "Baton Pass": {
+   "train": 8,
+   "heldout": 7
+  },
+  "Beat Up": {
+   "heldout": 1
+  },
+  "Bitter Blade": {
+   "train": 2,
+   "heldout": 4
+  },
+  "Bitter Malice": {
+   "train": 2,
+   "heldout": 1
+  },
+  "Blaze Kick": {
+   "train": 2,
+   "heldout": 5
+  },
+  "Blizzard": {
+   "train": 12,
+   "heldout": 5
+  },
+  "Body Press": {
+   "train": 37,
+   "heldout": 27,
+   "five": 1
+  },
+  "Body Slam": {
+   "train": 3,
+   "heldout": 1,
+   "five": 1
+  },
+  "Brave Bird": {
+   "train": 18,
+   "heldout": 18
+  },
+  "Brick Break": {
+   "train": 2,
+   "heldout": 5
+  },
+  "Bug Buzz": {
+   "train": 7,
+   "heldout": 5
+  },
+  "Bulk Up": {
+   "train": 17,
+   "heldout": 11
+  },
+  "Bulldoze": {
+   "five": 1
+  },
+  "Bullet Punch": {
+   "train": 34,
+   "heldout": 27,
+   "five": 3
+  },
+  "Burning Jealousy": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Calm Mind": {
+   "train": 48,
+   "heldout": 25,
+   "five": 2
+  },
+  "Ceaseless Edge": {
+   "train": 12,
+   "heldout": 4
+  },
+  "Charge Beam": {
+   "heldout": 1
+  },
+  "Charm": {
+   "train": 1,
+   "heldout": 4
+  },
+  "Chilling Water": {
+   "train": 5
+  },
+  "Chilly Reception": {
+   "train": 2
+  },
+  "Circle Throw": {
+   "heldout": 2
+  },
+  "Clear Smog": {
+   "train": 3,
+   "heldout": 2
+  },
+  "Close Combat": {
+   "train": 101,
+   "heldout": 75,
+   "five": 2
+  },
+  "Coaching": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Cosmic Power": {
+   "train": 4,
+   "heldout": 6
+  },
+  "Cotton Guard": {
+   "train": 2
+  },
+  "Counter": {
+   "train": 1
+  },
+  "Cross Chop": {
+   "train": 1
+  },
+  "Crunch": {
+   "train": 1,
+   "heldout": 2
+  },
+  "Curse": {
+   "train": 40,
+   "heldout": 12
+  },
+  "Dark Pulse": {
+   "train": 61,
+   "heldout": 41,
+   "five": 1
+  },
+  "Darkest Lariat": {
+   "train": 2,
+   "heldout": 1
+  },
+  "Dazzling Gleam": {
+   "train": 25,
+   "heldout": 12,
+   "five": 2
+  },
+  "Defog": {
+   "heldout": 2
+  },
+  "Destiny Bond": {
+   "train": 19,
+   "heldout": 12
+  },
+  "Detect": {
+   "train": 9,
+   "heldout": 4
+  },
+  "Dire Claw": {
+   "train": 13,
+   "heldout": 10,
+   "five": 1
+  },
+  "Disable": {
+   "heldout": 1
+  },
+  "Double Shock": {
+   "train": 2,
+   "heldout": 3
+  },
+  "Double Team": {
+   "train": 1
+  },
+  "Double-Edge": {
+   "train": 54,
+   "heldout": 24
+  },
+  "Draco Meteor": {
+   "train": 154,
+   "heldout": 90,
+   "five": 1
+  },
+  "Dragon Claw": {
+   "train": 10,
+   "heldout": 8
+  },
+  "Dragon Dance": {
+   "train": 79,
+   "heldout": 47,
+   "five": 1
+  },
+  "Dragon Darts": {
+   "train": 5,
+   "heldout": 2
+  },
+  "Dragon Pulse": {
+   "train": 18,
+   "heldout": 14,
+   "five": 3
+  },
+  "Dragon Tail": {
+   "train": 48,
+   "heldout": 29,
+   "five": 2
+  },
+  "Drain Punch": {
+   "train": 15,
+   "heldout": 10
+  },
+  "Draining Kiss": {
+   "train": 13,
+   "heldout": 6,
+   "five": 1
+  },
+  "Drill Run": {
+   "train": 21,
+   "heldout": 21
+  },
+  "Drum Beating": {
+   "train": 32,
+   "heldout": 19
+  },
+  "Dual Wingbeat": {
+   "heldout": 1
+  },
+  "Earth Power": {
+   "train": 106,
+   "heldout": 60,
+   "five": 1
+  },
+  "Earthquake": {
+   "train": 228,
+   "heldout": 143,
+   "five": 4
+  },
+  "Eerie Spell": {
+   "train": 1
+  },
+  "Electro Shot": {
+   "heldout": 1
+  },
+  "Encore": {
+   "train": 47,
+   "heldout": 32
+  },
+  "Endeavor": {
+   "train": 1
+  },
+  "Endure": {
+   "heldout": 1
+  },
+  "Energy Ball": {
+   "train": 44,
+   "heldout": 27,
+   "five": 1
+  },
+  "Eruption": {
+   "heldout": 1
+  },
+  "Expanding Force": {
+   "train": 17,
+   "heldout": 5
+  },
+  "Explosion": {
+   "train": 17,
+   "heldout": 8
+  },
+  "Extreme Speed": {
+   "train": 35,
+   "heldout": 18
+  },
+  "Facade": {
+   "train": 18,
+   "heldout": 8
+  },
+  "Fake Out": {
+   "train": 35,
+   "heldout": 22,
+   "five": 2
+  },
+  "Feint": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Fiery Dance": {
+   "train": 12,
+   "heldout": 7
+  },
+  "Final Gambit": {
+   "train": 2,
+   "heldout": 1
+  },
+  "Fire Blast": {
+   "train": 43,
+   "heldout": 11,
+   "five": 1
+  },
+  "Fire Fang": {
+   "train": 16,
+   "heldout": 8
+  },
+  "Fire Punch": {
+   "train": 36,
+   "heldout": 19,
+   "five": 1
+  },
+  "Fire Spin": {
+   "train": 1,
+   "heldout": 1
+  },
+  "First Impression": {
+   "train": 35,
+   "heldout": 22
+  },
+  "Fissure": {
+   "train": 3
+  },
+  "Flame Charge": {
+   "train": 3
+  },
+  "Flamethrower": {
+   "train": 126,
+   "heldout": 71,
+   "five": 2
+  },
+  "Flare Blitz": {
+   "train": 44,
+   "heldout": 21
+  },
+  "Flash Cannon": {
+   "train": 118,
+   "heldout": 58,
+   "five": 1
+  },
+  "Flip Turn": {
+   "train": 156,
+   "heldout": 99,
+   "five": 2
+  },
+  "Flower Trick": {
+   "train": 42,
+   "heldout": 31
+  },
+  "Focus Blast": {
+   "train": 18,
+   "heldout": 11,
+   "five": 1
+  },
+  "Foul Play": {
+   "train": 28,
+   "heldout": 15
+  },
+  "Freeze-Dry": {
+   "train": 11,
+   "heldout": 6
+  },
+  "Future Sight": {
+   "train": 5
+  },
+  "Giga Drain": {
+   "train": 26,
+   "heldout": 20
+  },
+  "Glaive Rush": {
+   "train": 21,
+   "heldout": 13
+  },
+  "Glare": {
+   "train": 1
+  },
+  "Grass Knot": {
+   "train": 11,
+   "heldout": 9
+  },
+  "Grassy Glide": {
+   "train": 31,
+   "heldout": 22
+  },
+  "Gravity": {
+   "train": 1
+  },
+  "Guillotine": {
+   "train": 2
+  },
+  "Gunk Shot": {
+   "train": 19,
+   "heldout": 8
+  },
+  "Haze": {
+   "train": 7,
+   "heldout": 1,
+   "five": 1
+  },
+  "Head Smash": {
+   "train": 5,
+   "heldout": 1
+  },
+  "Healing Wish": {
+   "train": 8,
+   "heldout": 1
+  },
+  "Heat Crash": {
+   "train": 1
+  },
+  "Heavy Slam": {
+   "train": 3
+  },
+  "Helping Hand": {
+   "heldout": 2
+  },
+  "Hex": {
+   "train": 19,
+   "heldout": 11
+  },
+  "High Horsepower": {
+   "train": 37,
+   "heldout": 23
+  },
+  "High Jump Kick": {
+   "train": 21,
+   "heldout": 9
+  },
+  "Horn Drill": {
+   "train": 3,
+   "heldout": 3
+  },
+  "Hurricane": {
+   "train": 8,
+   "heldout": 2
+  },
+  "Hydro Pump": {
+   "train": 27,
+   "heldout": 13
+  },
+  "Hyper Beam": {
+   "train": 16,
+   "heldout": 9
+  },
+  "Hyper Voice": {
+   "train": 7,
+   "heldout": 3,
+   "five": 1
+  },
+  "Ice Beam": {
+   "train": 56,
+   "heldout": 20,
+   "five": 1
+  },
+  "Ice Fang": {
+   "train": 25,
+   "heldout": 11
+  },
+  "Ice Punch": {
+   "train": 60,
+   "heldout": 24,
+   "five": 3
+  },
+  "Ice Shard": {
+   "train": 23,
+   "heldout": 17,
+   "five": 1
+  },
+  "Ice Spinner": {
+   "train": 26,
+   "heldout": 10,
+   "five": 1
+  },
+  "Icicle Crash": {
+   "train": 19,
+   "heldout": 14
+  },
+  "Icicle Spear": {
+   "train": 1
+  },
+  "Icy Wind": {
+   "train": 17,
+   "heldout": 5
+  },
+  "Infestation": {
+   "train": 10,
+   "heldout": 4
+  },
+  "Ingrain": {
+   "heldout": 1
+  },
+  "Iron Defense": {
+   "train": 34,
+   "heldout": 31,
+   "five": 1
+  },
+  "Iron Head": {
+   "train": 60,
+   "heldout": 53
+  },
+  "Jet Punch": {
+   "heldout": 1
+  },
+  "King's Shield": {
+   "train": 19,
+   "heldout": 13
+  },
+  "Knock Off": {
+   "train": 85,
+   "heldout": 57,
+   "five": 1
+  },
+  "Kowtow Cleave": {
+   "train": 11,
+   "heldout": 11
+  },
+  "Lash Out": {
+   "heldout": 1
+  },
+  "Last Resort": {
+   "train": 1,
+   "heldout": 1,
+   "five": 1
+  },
+  "Last Respects": {
+   "train": 41,
+   "heldout": 31,
+   "five": 1
+  },
+  "Lava Plume": {
+   "train": 37,
+   "heldout": 16
+  },
+  "Leaf Blade": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Leaf Storm": {
+   "train": 3,
+   "heldout": 2,
+   "five": 1
+  },
+  "Leech Life": {
+   "train": 31,
+   "heldout": 18
+  },
+  "Leech Seed": {
+   "train": 8,
+   "heldout": 10
+  },
+  "Light Screen": {
+   "train": 14,
+   "heldout": 5
+  },
+  "Light of Ruin": {
+   "train": 4,
+   "heldout": 1
+  },
+  "Liquidation": {
+   "train": 15,
+   "heldout": 5,
+   "five": 1
+  },
+  "Low Kick": {
+   "train": 18,
+   "heldout": 10,
+   "five": 1
+  },
+  "Low Sweep": {
+   "train": 1
+  },
+  "Lumina Crash": {
+   "train": 4,
+   "heldout": 1
+  },
+  "Lunge": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Luster Purge": {
+   "train": 50,
+   "heldout": 33
+  },
+  "Mach Punch": {
+   "train": 2,
+   "heldout": 6
+  },
+  "Magma Storm": {
+   "train": 33,
+   "heldout": 19
+  },
+  "Make It Rain": {
+   "train": 16,
+   "heldout": 20
+  },
+  "Mega Kick": {
+   "heldout": 1
+  },
+  "Megahorn": {
+   "train": 1
+  },
+  "Memento": {
+   "train": 3
+  },
+  "Metal Burst": {
+   "heldout": 2
+  },
+  "Meteor Mash": {
+   "train": 14,
+   "heldout": 10
+  },
+  "Minimize": {
+   "train": 2
+  },
+  "Mirror Coat": {
+   "train": 2,
+   "heldout": 1
+  },
+  "Mist Ball": {
+   "train": 32,
+   "heldout": 17
+  },
+  "Misty Explosion": {
+   "heldout": 1
+  },
+  "Misty Terrain": {
+   "heldout": 1
+  },
+  "Moonblast": {
+   "train": 134,
+   "heldout": 90,
+   "five": 3
+  },
+  "Moonlight": {
+   "train": 13,
+   "heldout": 11
+  },
+  "Morning Sun": {
+   "train": 3,
+   "heldout": 5
+  },
+  "Mortal Spin": {
+   "train": 5,
+   "heldout": 5
+  },
+  "Mud Shot": {
+   "train": 5,
+   "heldout": 2
+  },
+  "Mystical Fire": {
+   "train": 96,
+   "heldout": 46
+  },
+  "Nasty Plot": {
+   "train": 23,
+   "heldout": 26,
+   "five": 2
+  },
+  "Night Slash": {
+   "train": 4,
+   "heldout": 3
+  },
+  "Nuzzle": {
+   "train": 2
+  },
+  "Outrage": {
+   "train": 61,
+   "heldout": 48,
+   "five": 2
+  },
+  "Overheat": {
+   "train": 18,
+   "heldout": 13
+  },
+  "Pain Split": {
+   "train": 42,
+   "heldout": 15
+  },
+  "Parabolic Charge": {
+   "train": 3,
+   "heldout": 3
+  },
+  "Parting Shot": {
+   "train": 6,
+   "heldout": 4
+  },
+  "Perish Song": {
+   "train": 2
+  },
+  "Phantom Force": {
+   "train": 3,
+   "heldout": 2
+  },
+  "Play Rough": {
+   "train": 60,
+   "heldout": 35,
+   "five": 4
+  },
+  "Poison Jab": {
+   "train": 6,
+   "heldout": 10
+  },
+  "Poltergeist": {
+   "train": 26,
+   "heldout": 20
+  },
+  "Power Gem": {
+   "train": 29,
+   "heldout": 28
+  },
+  "Power Trip": {
+   "heldout": 1
+  },
+  "Power Whip": {
+   "train": 24,
+   "heldout": 14
+  },
+  "Protect": {
+   "train": 80,
+   "heldout": 38,
+   "five": 1
+  },
+  "Psychic": {
+   "train": 15,
+   "heldout": 6
+  },
+  "Psychic Fangs": {
+   "train": 31,
+   "heldout": 16,
+   "five": 3
+  },
+  "Psychic Noise": {
+   "train": 8,
+   "heldout": 4
+  },
+  "Psychic Terrain": {
+   "train": 1
+  },
+  "Psycho Cut": {
+   "train": 8,
+   "heldout": 4
+  },
+  "Psyshock": {
+   "train": 4,
+   "heldout": 6
+  },
+  "Pyro Ball": {
+   "train": 22,
+   "heldout": 8
+  },
+  "Quick Attack": {
+   "train": 22,
+   "heldout": 10
+  },
+  "Quiver Dance": {
+   "train": 11,
+   "heldout": 6
+  },
+  "Rage Fist": {
+   "train": 4,
+   "heldout": 2
+  },
+  "Raging Bull": {
+   "train": 5,
+   "heldout": 1
+  },
+  "Rain Dance": {
+   "train": 2
+  },
+  "Rapid Spin": {
+   "train": 6,
+   "heldout": 4
+  },
+  "Razor Shell": {
+   "train": 1
+  },
+  "Recover": {
+   "train": 30,
+   "heldout": 22
+  },
+  "Reflect": {
+   "train": 18,
+   "heldout": 8
+  },
+  "Rest": {
+   "train": 21,
+   "heldout": 12
+  },
+  "Revival Blessing": {
+   "train": 2,
+   "heldout": 3
+  },
+  "Rising Voltage": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Roar": {
+   "train": 4,
+   "heldout": 7
+  },
+  "Rock Blast": {
+   "heldout": 1
+  },
+  "Rock Slide": {
+   "train": 19,
+   "heldout": 11,
+   "five": 2
+  },
+  "Rock Tomb": {
+   "train": 11,
+   "heldout": 13
+  },
+  "Roost": {
+   "train": 99,
+   "heldout": 80
+  },
+  "Sacred Sword": {
+   "train": 26,
+   "heldout": 9
+  },
+  "Safeguard": {
+   "train": 1
+  },
+  "Salt Cure": {
+   "heldout": 1
+  },
+  "Scald": {
+   "train": 2,
+   "heldout": 1
+  },
+  "Scale Shot": {
+   "train": 32,
+   "heldout": 28
+  },
+  "Scary Face": {
+   "train": 2,
+   "heldout": 1
+  },
+  "Scorching Sands": {
+   "train": 13,
+   "heldout": 9
+  },
+  "Self-Destruct": {
+   "train": 3
+  },
+  "Shadow Ball": {
+   "train": 56,
+   "heldout": 35,
+   "five": 1
+  },
+  "Shadow Claw": {
+   "train": 42,
+   "heldout": 28,
+   "five": 4
+  },
+  "Shadow Sneak": {
+   "train": 65,
+   "heldout": 48,
+   "five": 4
+  },
+  "Shed Tail": {
+   "five": 1
+  },
+  "Shell Smash": {
+   "train": 5,
+   "heldout": 5
+  },
+  "Shelter": {
+   "train": 1
+  },
+  "Slack Off": {
+   "train": 41,
+   "heldout": 38,
+   "five": 1
+  },
+  "Sleep Powder": {
+   "train": 1
+  },
+  "Sleep Talk": {
+   "train": 9
+  },
+  "Sludge Bomb": {
+   "train": 22,
+   "heldout": 9
+  },
+  "Sludge Wave": {
+   "train": 47,
+   "heldout": 31
+  },
+  "Smack Down": {
+   "heldout": 2
+  },
+  "Snarl": {
+   "train": 1
+  },
+  "Soak": {
+   "train": 6,
+   "heldout": 3
+  },
+  "Solar Beam": {
+   "train": 54,
+   "heldout": 22,
+   "five": 1
+  },
+  "Solar Blade": {
+   "train": 1
+  },
+  "Sparkling Aria": {
+   "train": 125,
+   "heldout": 76,
+   "five": 2
+  },
+  "Spikes": {
+   "heldout": 1
+  },
+  "Spiky Shield": {
+   "heldout": 1
+  },
+  "Spirit Break": {
+   "train": 3,
+   "heldout": 3
+  },
+  "Stealth Rock": {
+   "train": 141,
+   "heldout": 103,
+   "five": 2
+  },
+  "Steel Beam": {
+   "train": 34,
+   "heldout": 16
+  },
+  "Sticky Web": {
+   "train": 4,
+   "heldout": 1
+  },
+  "Stomping Tantrum": {
+   "heldout": 1
+  },
+  "Stone Axe": {
+   "train": 3,
+   "heldout": 1
+  },
+  "Stone Edge": {
+   "train": 24,
+   "heldout": 5
+  },
+  "Stored Power": {
+   "train": 7,
+   "heldout": 5
+  },
+  "Storm Throw": {
+   "train": 2
+  },
+  "Strength Sap": {
+   "train": 3,
+   "heldout": 4
+  },
+  "Struggle Bug": {
+   "train": 2
+  },
+  "Substitute": {
+   "train": 44,
+   "heldout": 23,
+   "five": 2
+  },
+  "Sucker Punch": {
+   "train": 102,
+   "heldout": 73,
+   "five": 1
+  },
+  "Supercell Slam": {
+   "train": 1
+  },
+  "Superpower": {
+   "train": 1
+  },
+  "Surf": {
+   "train": 17,
+   "heldout": 11
+  },
+  "Swords Dance": {
+   "train": 121,
+   "heldout": 93,
+   "five": 2
+  },
+  "Synthesis": {
+   "train": 22,
+   "heldout": 11
+  },
+  "Tailwind": {
+   "train": 9,
+   "heldout": 2
+  },
+  "Taunt": {
+   "train": 15,
+   "heldout": 10
+  },
+  "Temper Flare": {
+   "train": 9,
+   "heldout": 12
+  },
+  "Terrain Pulse": {
+   "train": 3,
+   "heldout": 3
+  },
+  "Thief": {
+   "heldout": 1
+  },
+  "Throat Chop": {
+   "train": 8,
+   "heldout": 9
+  },
+  "Thunder": {
+   "train": 4,
+   "heldout": 3
+  },
+  "Thunder Cage": {
+   "train": 9,
+   "heldout": 5
+  },
+  "Thunder Punch": {
+   "train": 67,
+   "heldout": 39,
+   "five": 2
+  },
+  "Thunder Wave": {
+   "train": 3,
+   "heldout": 3
+  },
+  "Thunderbolt": {
+   "train": 122,
+   "heldout": 78,
+   "five": 2
+  },
+  "Torch Song": {
+   "train": 9,
+   "heldout": 5,
+   "five": 1
+  },
+  "Toxic": {
+   "train": 48,
+   "heldout": 13
+  },
+  "Toxic Spikes": {
+   "train": 2
+  },
+  "Trailblaze": {
+   "train": 5,
+   "heldout": 1
+  },
+  "Transform": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Trick": {
+   "train": 17,
+   "heldout": 8,
+   "five": 1
+  },
+  "Trick Room": {
+   "train": 10,
+   "heldout": 4
+  },
+  "Triple Axel": {
+   "train": 47,
+   "heldout": 40,
+   "five": 1
+  },
+  "U-turn": {
+   "train": 135,
+   "heldout": 99
+  },
+  "Vacuum Wave": {
+   "train": 21,
+   "heldout": 12
+  },
+  "Volt Switch": {
+   "train": 64,
+   "heldout": 30,
+   "five": 1
+  },
+  "Water Pulse": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Water Shuriken": {
+   "train": 8,
+   "heldout": 5,
+   "five": 1
+  },
+  "Waterfall": {
+   "train": 15,
+   "heldout": 12
+  },
+  "Wave Crash": {
+   "train": 67,
+   "heldout": 40,
+   "five": 1
+  },
+  "Weather Ball": {
+   "train": 33,
+   "heldout": 16,
+   "five": 1
+  },
+  "Whirlpool": {
+   "train": 3,
+   "heldout": 1
+  },
+  "Whirlwind": {
+   "train": 25,
+   "heldout": 23
+  },
+  "Wide Guard": {
+   "train": 3
+  },
+  "Wild Charge": {
+   "train": 6,
+   "heldout": 3
+  },
+  "Will-O-Wisp": {
+   "train": 50,
+   "heldout": 24,
+   "five": 1
+  },
+  "Wish": {
+   "train": 18,
+   "heldout": 12
+  },
+  "Wood Hammer": {
+   "train": 32,
+   "heldout": 19,
+   "five": 2
+  },
+  "X-Scissor": {
+   "train": 3,
+   "heldout": 1
+  },
+  "Yawn": {
+   "train": 62,
+   "heldout": 53
+  },
+  "Zap Cannon": {
+   "train": 11,
+   "heldout": 10
+  },
+  "Zen Headbutt": {
+   "train": 3,
+   "heldout": 1
+  }
+ },
+ "ability": {
+  "Adaptability": {
+   "train": 42,
+   "heldout": 31,
+   "five": 1
+  },
+  "Analytic": {
+   "train": 1
+  },
+  "Battle Bond": {
+   "train": 13,
+   "heldout": 6,
+   "five": 1
+  },
+  "Blaze": {
+   "train": 33,
+   "heldout": 21,
+   "five": 3
+  },
+  "Chlorophyll": {
+   "train": 13,
+   "heldout": 10
+  },
+  "Clear Body": {
+   "train": 33,
+   "heldout": 11,
+   "five": 3
+  },
+  "Competitive": {
+   "train": 3,
+   "heldout": 2
+  },
+  "Contrary": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Cursed Body": {
+   "train": 37,
+   "heldout": 19
+  },
+  "Cute Charm": {
+   "train": 2,
+   "heldout": 3
+  },
+  "Damp": {
+   "heldout": 2
+  },
+  "Defiant": {
+   "train": 8,
+   "heldout": 4
+  },
+  "Disguise": {
+   "train": 56,
+   "heldout": 30,
+   "five": 4
+  },
+  "Drizzle": {
+   "train": 13,
+   "heldout": 4
+  },
+  "Drought": {
+   "train": 6,
+   "heldout": 3
+  },
+  "Early Bird": {
+   "heldout": 1
+  },
+  "Earth Eater": {
+   "five": 1
+  },
+  "Electromorphosis": {
+   "train": 6,
+   "heldout": 4
+  },
+  "Emergency Exit": {
+   "train": 61,
+   "heldout": 50
+  },
+  "Flame Body": {
+   "train": 12,
+   "heldout": 12
+  },
+  "Flash Fire": {
+   "train": 58,
+   "heldout": 30,
+   "five": 1
+  },
+  "Flower Veil": {
+   "train": 2,
+   "heldout": 2
+  },
+  "Frisk": {
+   "heldout": 1
+  },
+  "Gluttony": {
+   "heldout": 1
+  },
+  "Good as Gold": {
+   "train": 17,
+   "heldout": 21
+  },
+  "Gooey": {
+   "train": 4
+  },
+  "Grassy Surge": {
+   "train": 40,
+   "heldout": 29
+  },
+  "Illusion": {
+   "train": 3,
+   "heldout": 2
+  },
+  "Immunity": {
+   "train": 2
+  },
+  "Imposter": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Infiltrator": {
+   "train": 2,
+   "heldout": 1
+  },
+  "Inner Focus": {
+   "train": 61,
+   "heldout": 33
+  },
+  "Intimidate": {
+   "train": 107,
+   "heldout": 59,
+   "five": 1
+  },
+  "Iron Fist": {
+   "train": 3,
+   "heldout": 2
+  },
+  "Klutz": {
+   "heldout": 1
+  },
+  "Leaf Guard": {
+   "train": 7,
+   "heldout": 1
+  },
+  "Levitate": {
+   "train": 128,
+   "heldout": 70,
+   "five": 1
+  },
+  "Libero": {
+   "train": 22,
+   "heldout": 8
+  },
+  "Light Metal": {
+   "heldout": 5
+  },
+  "Lightning Rod": {
+   "train": 9,
+   "heldout": 8
+  },
+  "Limber": {
+   "train": 3,
+   "heldout": 5
+  },
+  "Liquid Voice": {
+   "train": 6,
+   "heldout": 5,
+   "five": 1
+  },
+  "Magic Bounce": {
+   "train": 10,
+   "heldout": 4
+  },
+  "Magic Guard": {
+   "train": 7,
+   "heldout": 2
+  },
+  "Magician": {
+   "heldout": 1
+  },
+  "Mirror Armor": {
+   "train": 22,
+   "heldout": 13
+  },
+  "Mold Breaker": {
+   "train": 5,
+   "heldout": 7
+  },
+  "Moody": {
+   "train": 4,
+   "heldout": 7
+  },
+  "Moxie": {
+   "heldout": 1,
+   "five": 1
+  },
+  "Multiscale": {
+   "train": 43,
+   "heldout": 25,
+   "five": 1
+  },
+  "Natural Cure": {
+   "train": 11,
+   "heldout": 6
+  },
+  "Oblivious": {
+   "heldout": 2
+  },
+  "Overgrow": {
+   "train": 19,
+   "heldout": 5,
+   "five": 1
+  },
+  "Pixilate": {
+   "train": 5,
+   "heldout": 1
+  },
+  "Poison Heal": {
+   "train": 25,
+   "heldout": 5
+  },
+  "Poison Touch": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Prankster": {
+   "train": 9,
+   "heldout": 6
+  },
+  "Pressure": {
+   "train": 19,
+   "heldout": 28,
+   "five": 1
+  },
+  "Protean": {
+   "train": 51,
+   "heldout": 41
+  },
+  "Psychic Surge": {
+   "train": 16,
+   "heldout": 4
+  },
+  "Purifying Salt": {
+   "heldout": 1
+  },
+  "Rain Dish": {
+   "heldout": 1
+  },
+  "Reckless": {
+   "train": 6,
+   "heldout": 2
+  },
+  "Regenerator": {
+   "train": 22,
+   "heldout": 8
+  },
+  "Rock Head": {
+   "train": 3,
+   "heldout": 2
+  },
+  "Rough Skin": {
+   "train": 106,
+   "heldout": 75,
+   "five": 1
+  },
+  "Sand Rush": {
+   "train": 3
+  },
+  "Sand Stream": {
+   "train": 64,
+   "heldout": 43
+  },
+  "Sand Veil": {
+   "five": 1
+  },
+  "Sap Sipper": {
+   "train": 3,
+   "heldout": 1
+  },
+  "Scrappy": {
+   "train": 5,
+   "heldout": 1,
+   "five": 1
+  },
+  "Sharpness": {
+   "train": 22,
+   "heldout": 7
+  },
+  "Sheer Force": {
+   "five": 1
+  },
+  "Shell Armor": {
+   "train": 1
+  },
+  "Snow Warning": {
+   "train": 13,
+   "heldout": 7
+  },
+  "Solar Power": {
+   "train": 2,
+   "heldout": 6
+  },
+  "Speed Boost": {
+   "train": 24,
+   "heldout": 12
+  },
+  "Stamina": {
+   "train": 27,
+   "heldout": 17,
+   "five": 1
+  },
+  "Stance Change": {
+   "train": 24,
+   "heldout": 16
+  },
+  "Static": {
+   "train": 9,
+   "heldout": 4
+  },
+  "Sturdy": {
+   "train": 28,
+   "heldout": 14
+  },
+  "Super Luck": {
+   "train": 2,
+   "heldout": 2
+  },
+  "Supreme Overlord": {
+   "train": 10,
+   "heldout": 10
+  },
+  "Swarm": {
+   "train": 8,
+   "heldout": 1
+  },
+  "Swift Swim": {
+   "heldout": 1
+  },
+  "Symbiosis": {
+   "train": 6,
+   "heldout": 3
+  },
+  "Synchronize": {
+   "train": 5,
+   "heldout": 2
+  },
+  "Technician": {
+   "train": 4,
+   "heldout": 12
+  },
+  "Telepathy": {
+   "train": 1
+  },
+  "Thermal Exchange": {
+   "train": 24,
+   "heldout": 15
+  },
+  "Thick Fat": {
+   "train": 5,
+   "heldout": 3
+  },
+  "Torrent": {
+   "train": 135,
+   "heldout": 79,
+   "five": 2
+  },
+  "Tough Claws": {
+   "train": 1
+  },
+  "Toxic Boost": {
+   "train": 21,
+   "heldout": 10
+  },
+  "Toxic Debris": {
+   "train": 14,
+   "heldout": 11
+  },
+  "Trace": {
+   "train": 3,
+   "heldout": 1
+  },
+  "Transistor": {
+   "train": 28,
+   "heldout": 12
+  },
+  "Unaware": {
+   "train": 39,
+   "heldout": 21,
+   "five": 1
+  },
+  "Unburden": {
+   "train": 12,
+   "heldout": 12,
+   "five": 1
+  },
+  "Unnerve": {
+   "heldout": 3
+  },
+  "Vital Spirit": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Water Bubble": {
+   "train": 4,
+   "heldout": 1
+  },
+  "Weak Armor": {
+   "train": 3,
+   "heldout": 6
+  },
+  "Zero to Hero": {
+   "train": 1,
+   "heldout": 1
+  }
+ },
+ "item": {
+  "Absolite Z": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Aerodactylite": {
+   "heldout": 1
+  },
+  "Air Balloon": {
+   "train": 51,
+   "heldout": 38,
+   "five": 1
+  },
+  "Assault Vest": {
+   "train": 125,
+   "heldout": 62
+  },
+  "Babiri Berry": {
+   "train": 2,
+   "heldout": 1
+  },
+  "Banettite": {
+   "train": 2,
+   "heldout": 6
+  },
+  "Barbaracite": {
+   "train": 1
+  },
+  "Baxcalibrite": {
+   "train": 7,
+   "heldout": 4
+  },
+  "Big Root": {
+   "heldout": 1
+  },
+  "Black Glasses": {
+   "train": 15,
+   "heldout": 6
+  },
+  "Blastoisinite": {
+   "train": 4,
+   "heldout": 4
+  },
+  "Blazikenite": {
+   "train": 14,
+   "heldout": 8
+  },
+  "Bright Powder": {
+   "train": 1,
+   "heldout": 1,
+   "five": 2
+  },
+  "Charcoal": {
+   "train": 1,
+   "five": 1
+  },
+  "Charizardite X": {
+   "train": 7,
+   "heldout": 8
+  },
+  "Charizardite Y": {
+   "train": 19,
+   "heldout": 11,
+   "five": 1
+  },
+  "Chesto Berry": {
+   "train": 7,
+   "heldout": 5
+  },
+  "Choice Band": {
+   "train": 66,
+   "heldout": 40
+  },
+  "Choice Scarf": {
+   "train": 122,
+   "heldout": 90,
+   "five": 4
+  },
+  "Choice Specs": {
+   "train": 117,
+   "heldout": 57
+  },
+  "Chople Berry": {
+   "train": 2,
+   "heldout": 3
+  },
+  "Clefablite": {
+   "train": 5,
+   "heldout": 7
+  },
+  "Colbur Berry": {
+   "train": 1,
+   "heldout": 3,
+   "five": 1
+  },
+  "Damp Rock": {
+   "train": 9,
+   "heldout": 1
+  },
+  "Delphoxite": {
+   "train": 2,
+   "heldout": 5,
+   "five": 2
+  },
+  "Dragalgite": {
+   "train": 1
+  },
+  "Dragon Fang": {
+   "heldout": 1
+  },
+  "Dragoninite": {
+   "train": 7,
+   "heldout": 6,
+   "five": 1
+  },
+  "Eject Button": {
+   "train": 1,
+   "heldout": 2
+  },
+  "Emboarite": {
+   "train": 4,
+   "heldout": 1
+  },
+  "Excadrite": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Expert Belt": {
+   "train": 6,
+   "heldout": 3,
+   "five": 1
+  },
+  "Fairy Feather": {
+   "train": 1
+  },
+  "Floettite": {
+   "train": 5,
+   "heldout": 5
+  },
+  "Focus Sash": {
+   "train": 111,
+   "heldout": 83,
+   "five": 1
+  },
+  "Garchompite Z": {
+   "train": 47,
+   "heldout": 15
+  },
+  "Gardevoirite": {
+   "train": 4,
+   "heldout": 1
+  },
+  "Gengarite": {
+   "train": 19,
+   "heldout": 10
+  },
+  "Glimmoranite": {
+   "heldout": 1
+  },
+  "Golisopite": {
+   "train": 46,
+   "heldout": 47
+  },
+  "Grassy Seed": {
+   "train": 1,
+   "heldout": 3
+  },
+  "Greninjite": {
+   "train": 9,
+   "heldout": 5,
+   "five": 1
+  },
+  "Gyaradosite": {
+   "train": 11,
+   "heldout": 7
+  },
+  "Heat Rock": {
+   "train": 6,
+   "heldout": 3
+  },
+  "Heatranite": {
+   "train": 2,
+   "heldout": 2
+  },
+  "Iron Ball": {
+   "heldout": 1
+  },
+  "Kangaskhanite": {
+   "train": 5,
+   "heldout": 1
+  },
+  "Kasib Berry": {
+   "train": 1,
+   "heldout": 1
+  },
+  "Latiasite": {
+   "train": 17,
+   "heldout": 10
+  },
+  "Latiosite": {
+   "train": 7,
+   "heldout": 5
+  },
+  "Leftovers": {
+   "train": 128,
+   "heldout": 68,
+   "five": 1
+  },
+  "Leppa Berry": {
+   "train": 2,
+   "heldout": 1
+  },
+  "Life Orb": {
+   "train": 98,
+   "heldout": 51,
+   "five": 4
+  },
+  "Light Clay": {
+   "train": 31,
+   "heldout": 14
+  },
+  "Lopunnite": {
+   "train": 5,
+   "heldout": 5
+  },
+  "Lucarionite": {
+   "train": 13,
+   "heldout": 8
+  },
+  "Lucarionite Z": {
+   "train": 28,
+   "heldout": 13
+  },
+  "Lum Berry": {
+   "train": 12,
+   "heldout": 8
+  },
+  "Mawilite": {
+   "train": 12,
+   "heldout": 6
+  },
+  "Meganiumite": {
+   "train": 23,
+   "heldout": 5
+  },
+  "Mental Herb": {
+   "train": 2,
+   "heldout": 2
+  },
+  "Metagrossite": {
+   "train": 27,
+   "heldout": 15,
+   "five": 3
+  },
+  "Miracle Seed": {
+   "heldout": 3
+  },
+  "Muscle Band": {
+   "heldout": 1
+  },
+  "Mystic Water": {
+   "heldout": 2
+  },
+  "Normal Gem": {
+   "train": 4,
+   "heldout": 3
+  },
+  "Occa Berry": {
+   "heldout": 1
+  },
+  "Passho Berry": {
+   "train": 2,
+   "heldout": 1
+  },
+  "Psychic Seed": {
+   "heldout": 2
+  },
+  "Pyroarite": {
+   "heldout": 2
+  },
+  "Quick Claw": {
+   "train": 1
+  },
+  "Raichunite X": {
+   "heldout": 1
+  },
+  "Raichunite Y": {
+   "train": 16,
+   "heldout": 11
+  },
+  "Red Card": {
+   "train": 3,
+   "heldout": 3
+  },
+  "Rocky Helmet": {
+   "train": 94,
+   "heldout": 60,
+   "five": 1
+  },
+  "Salamencite": {
+   "train": 55,
+   "heldout": 26
+  },
+  "Sceptilite": {
+   "five": 1
+  },
+  "Scizorite": {
+   "heldout": 7
+  },
+  "Scope Lens": {
+   "train": 6,
+   "heldout": 4
+  },
+  "Scovillainite": {
+   "train": 2,
+   "heldout": 2
+  },
+  "Shuca Berry": {
+   "train": 13,
+   "heldout": 5
+  },
+  "Silk Scarf": {
+   "heldout": 1,
+   "five": 1
+  },
+  "Sitrus Berry": {
+   "train": 122,
+   "heldout": 96,
+   "five": 3
+  },
+  "Slowbronite": {
+   "train": 1
+  },
+  "Spell Tag": {
+   "train": 8,
+   "heldout": 8
+  },
+  "Staraptite": {
+   "train": 5,
+   "heldout": 4
+  },
+  "Starminite": {
+   "train": 11,
+   "heldout": 5
+  },
+  "Swampertite": {
+   "train": 4,
+   "heldout": 4
+  },
+  "Terrain Extender": {
+   "train": 6,
+   "heldout": 2
+  },
+  "Toxic Orb": {
+   "train": 45,
+   "heldout": 15
+  },
+  "Twisted Spoon": {
+   "train": 1
+  },
+  "Tyranitarite": {
+   "train": 10,
+   "heldout": 1
+  },
+  "Venusaurite": {
+   "train": 5,
+   "heldout": 3
+  },
+  "Victreebelite": {
+   "train": 2,
+   "heldout": 2
+  },
+  "Wacan Berry": {
+   "train": 1
+  },
+  "Weakness Policy": {
+   "train": 37,
+   "heldout": 22
+  },
+  "White Herb": {
+   "train": 6,
+   "heldout": 8
+  },
+  "Wide Lens": {
+   "train": 8,
+   "heldout": 4
+  },
+  "Wise Glasses": {
+   "train": 1,
+   "heldout": 1
+  }
+ },
+ "_pools": {
+  "train": 300,
+  "heldout": 184,
+  "five": 5
+ }
+}

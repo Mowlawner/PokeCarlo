@@ -2,6 +2,7 @@
 
   fp_logs.py mega RUN.jsonl            # step 1: bring 3, Megas per side, games with two Mega Stones brought
   fp_logs.py moves RUN.jsonl [MOVE..]  # step 5: who uses MOVE (default Trick, Shed Tail), when, and what follows
+  fp_logs.py trickshed RESCORE.jsonl [TEAM]  # step 5: the team side's Trick / Shed Tail in an fp_rescore.py run
 """
 from __future__ import annotations
 
@@ -116,9 +117,71 @@ def moves(run: Path, names: list[str]):
     return out
 
 
+def trickshed(run: Path, team: str = "The Last in Line", show: int = 3):
+    """Step 5: Trick and Shed Tail by the team side in a rescore run (fp_rescore.py): uses, whether Trick swapped items
+    and what each side got, who received the Shed Tail substitute and what it did next. Prints a few example games."""
+    rows, logs = load(run)
+    st = Counter(); trick_res = Counter(); recv = Counter(); nxt = Counter(); examples = []
+    for job, r in rows.items():
+        if r["team"] != team or job not in logs:
+            continue
+        ts = r["team_side"]; log = logs[job]; won = r["outcome"] == "team_win"
+        brought = {m.split("|")[2].split(",")[0] for m in log if m.startswith(("switch|" + ts, "drag|" + ts))}
+        for mon in ("Rotom-Mow", "Orthworm"):
+            if mon in brought:
+                st[f"{mon} brought"] += 1; st[f"{mon} brought, won"] += won
+        turn = 0; used = Counter()
+        for i, m in enumerate(log):
+            if m.startswith("turn|"):
+                turn = int(m.split("|")[1])
+            if not m.startswith("move|" + ts):
+                continue
+            parts = m.split("|"); mv = parts[2]
+            if mv == "Trick":
+                used["Trick"] += 1
+                seg = []
+                for x in log[i + 1:]:
+                    if x.startswith(("move|", "turn|", "upkeep")):
+                        break
+                    seg.append(x)
+                items = [x for x in seg if x.startswith("-item|")]
+                if any(x.startswith("-fail") for x in seg) or not items:
+                    trick_res["no swap (" + ("fail" if any(x.startswith("-fail") for x in seg) else
+                                             "miss/immune/protect" if seg else "no effect") + ")"] += 1
+                else:
+                    got = [x.split("|")[2] for x in items if x.split("|")[1].startswith(ts)]
+                    gave = [x.split("|")[2] for x in items if not x.split("|")[1].startswith(ts)]
+                    trick_res[f"swap: foe got {gave[0] if gave else '?'}, we got {got[0] if got else '?'}"] += 1
+                if len(examples) < show:
+                    examples.append((job, turn, "Trick", seg[:6]))
+            elif mv == "Shed Tail":
+                used["Shed Tail"] += 1
+                seg = []
+                for x in log[i + 1:i + 12]:
+                    seg.append(x)
+                if any(x.startswith("-fail") for x in seg[:3]):
+                    recv["(failed)"] += 1; continue
+                sw = next((x for x in seg if x.startswith("switch|" + ts)), None)
+                who = sw.split("|")[2].split(",")[0] if sw else "(none)"
+                recv[who] += 1
+                if sw:
+                    k = log.index(sw, i)
+                    nm = next((x.split("|")[2] for x in log[k + 1:] if x.startswith("move|" + ts)), "(none)")
+                    nxt[f"{who}: {nm}"] += 1
+                if len(examples) < 2 * show:
+                    examples.append((job, turn, "Shed Tail", seg[:8]))
+        for mv, c in used.items():
+            st[f"games with {mv}"] += 1; st[f"{mv} uses"] += c; st[f"games with {mv}, won"] += won
+    print(dict(st)); print("Trick:", dict(trick_res)); print("Shed Tail sub to:", dict(recv)); print("then:", dict(nxt))
+    for e in examples:
+        print(e)
+
+
 if __name__ == "__main__":
     cmd, run = sys.argv[1], Path(sys.argv[2])
     if cmd == "mega":
         mega(run)
     elif cmd == "moves":
         moves(run, sys.argv[3:] or ["Trick", "Shed Tail"])
+    elif cmd == "trickshed":
+        trickshed(run, *(sys.argv[3:4] or []))

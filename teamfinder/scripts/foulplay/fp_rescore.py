@@ -4,6 +4,7 @@ benchmarks/preregistered/foul_play_singles_protocol.md), and the same games with
   fp_rescore.py fp MS OUT [--seeds S] [--first-seed K]     # Foul Play (MS ms) pilots both sides
   fp_rescore.py ours OUT [--seeds S] [--first-seed K]      # search-d1-allystay pilots both sides, same seeds
   fp_rescore.py report FP_OUT OURS_OUT
+  fp_rescore.py fp|ours ... --control   # seat-bias control: 184 held-out pairs x both seat orders, same seed (p1 rate)
 
 Game (team T, opponent O, seed k): the battle seed is sha256("fpduel|rescore|T|O|k"); T's side challenges and reseeds.
 2 games at a time, nice 19.
@@ -26,7 +27,19 @@ from md_inventory import five_teams                                             
 GAME_TIMEOUT = float(os.environ.get("FP_GAME_TIMEOUT", "900"))
 
 
-def jobs(seeds: int, first: int):
+def control_jobs(seeds: int, first: int):
+    """Seat-bias control: the 184 held-out duel pairs, each in both seat orders with the same seed. The team side is
+    always p1 (challenges, reseeds), as in the rescore, so the 'team' win rate pooled over both orders is the p1 rate."""
+    from fp_match import duel_jobs
+    out = []
+    for jid, x, y, s in duel_jobs(None, seeds, first):
+        out.append((f"ctl|{jid}", "control", x, y, s))
+    return out
+
+
+def jobs(seeds: int, first: int, control: bool = False):
+    if control:
+        return control_jobs(seeds, first)
     five = five_teams(); opps = heldout(); out = []
     for k in range(first, first + seeds):
         for short, t in five.items():
@@ -127,11 +140,11 @@ class OursPair:
         pass
 
 
-async def run(kind, ms, out: Path, seeds, first, limit=None):
+async def run(kind, ms, out: Path, seeds, first, limit=None, control=False):
     done = set()
     if out.exists():
         done = {json.loads(l)["job"] for l in out.read_text().splitlines()}
-    todo = [j for j in jobs(seeds, first) if j[0] not in done][:limit]
+    todo = [j for j in jobs(seeds, first, control) if j[0] not in done][:limit]
     print(f"{len(todo)} games to play ({kind})", flush=True)
     if not todo:
         return
@@ -199,6 +212,8 @@ if __name__ == "__main__":
     else:
         showdown.ensure_server()
         if a[0] == "fp":
-            asyncio.run(run("fp", int(a[1]), Path(a[2]), opt("--seeds", 1), opt("--first-seed", 0), opt("--limit", None)))
+            asyncio.run(run("fp", int(a[1]), Path(a[2]), opt("--seeds", 1), opt("--first-seed", 0), opt("--limit", None),
+                            "--control" in a))
         else:
-            asyncio.run(run("ours", 0, Path(a[1]), opt("--seeds", 1), opt("--first-seed", 0), opt("--limit", None)))
+            asyncio.run(run("ours", 0, Path(a[1]), opt("--seeds", 1), opt("--first-seed", 0), opt("--limit", None),
+                            "--control" in a))

@@ -1,0 +1,171 @@
+[
+ {
+  "file": "duel_100.jsonl",
+  "ms": 100,
+  "games": 368,
+  "outcomes": {
+   "fp_win": 192,
+   "our_win": 175,
+   "fp_crash": 1
+  },
+  "failed": 1,
+  "failed_pct": 0.2717391304347826,
+  "dropped_partner_games": 1,
+  "all": {
+   "pairs": 183,
+   "rate": 52.459016393442624,
+   "ci_adj": [
+    46.22921845761464,
+    58.6888143292706
+   ],
+   "ci95": [
+    47.371957922768345,
+    57.5460748641169
+   ]
+  },
+  "real": {
+   "pairs": 63,
+   "rate": 55.55555555555556,
+   "ci_adj": [
+    45.09745608444732,
+    66.0136550266638
+   ],
+   "ci95": [
+    47.05972052383894,
+    64.05139058727217
+   ]
+  },
+  "wilson_games": [
+   52.31607629427793,
+   47.20849674499096,
+   57.375670727050995
+  ],
+  "fp_illegal_games": 2,
+  "our_illegal_games": 2,
+  "fp_error_examples": [
+   "|error|[Invalid choice] Can't switch: You have to pass to a fainted Pok\u00e9mon",
+   "|error|[Invalid choice] Can't switch: You have to pass to a fainted Pok\u00e9mon"
+  ],
+  "our_error_examples": [
+   "[Unavailable choice] Can't switch: The active Pok\u00e9mon is trapped",
+   "[Unavailable choice] Can't switch: The active Pok\u00e9mon is trapped",
+   "[Unavailable choice] Can't switch: The active Pok\u00e9mon is trapped"
+  ],
+  "fp_s_per_decision": 0.24370842437484827,
+  "fp_max_think": 0.449,
+  "our_ms_per_decision": 0.614529280948851,
+  "turns_mean": 9.362397820163487,
+  "crashes": [
+   "^^^^^^\n  File \"/Users/elias/PycharmProjects/PokeCarlo/vendor/fp/foul-play/fp/battle/inference.py\", line 198, in check_speed_ranges\n    all_move_json[normalize_name(battle.user.last_selected_move.move)],\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'switchdelphox'\n"
+  ],
+  "minutes": 11.1,
+  "games_per_hour": 1989.1891891891892
+ },
+ {
+  "file": "duel_300.jsonl",
+  "ms": 300,
+  "games": 368,
+  "outcomes": {
+   "fp_win": 207,
+   "our_win": 161
+  },
+  "failed": 0,
+  "failed_pct": 0.0,
+  "dropped_partner_games": 0,
+  "all": {
+   "pairs": 184,
+   "rate": 56.25,
+   "ci_adj": [
+    50.35681241013182,
+    62.14318758986818
+   ],
+   "ci95": [
+    51.4377378586358,
+    61.0622621413642
+   ]
+  },
+  "real": {
+   "pairs": 63,
+   "rate": 54.761904761904766,
+   "ci_adj": [
+    44.451902536782484,
+    65.07190698702705
+   ],
+   "ci95": [
+    46.38637933080193,
+    63.1374301930076
+   ]
+  },
+  "wilson_games": [
+   56.25,
+   51.14273122808106,
+   61.22812776133808
+  ],
+  "fp_illegal_games": 0,
+  "our_illegal_games": 0,
+  "fp_error_examples": [],
+  "our_error_examples": [],
+  "fp_s_per_decision": 0.45059165357864034,
+  "fp_max_think": 0.615,
+  "our_ms_per_decision": 0.6144605621033545,
+  "turns_mean": 10.266304347826088,
+  "crashes": [],
+  "minutes": 20.016666666666666,
+  "games_per_hour": 1103.0807660283099
+ },
+ {
+  "file": "duel_1000.jsonl",
+  "ms": 1000,
+  "games": 368,
+  "outcomes": {
+   "fp_win": 203,
+   "our_win": 165
+  },
+  "failed": 0,
+  "failed_pct": 0.0,
+  "dropped_partner_games": 0,
+  "all": {
+   "pairs": 184,
+   "rate": 55.16304347826087,
+   "ci_adj": [
+    49.02088801866389,
+    61.30519893785784
+   ],
+   "ci95": [
+    50.14747902628096,
+    60.178607930240766
+   ]
+  },
+  "real": {
+   "pairs": 63,
+   "rate": 57.936507936507944,
+   "ci_adj": [
+    47.080137785091694,
+    68.7928780879242
+   ],
+   "ci95": [
+    49.1171301801104,
+    66.75588569290548
+   ]
+  },
+  "wilson_games": [
+   55.16304347826087,
+   50.054443362324804,
+   60.16496188980405
+  ],
+  "fp_illegal_games": 0,
+  "our_illegal_games": 1,
+  "fp_error_examples": [],
+  "our_error_examples": [
+   "[Unavailable choice] Can't switch: The active Pok\u00e9mon is trapped",
+   "[Unavailable choice] Can't switch: The active Pok\u00e9mon is trapped"
+  ],
+  "fp_s_per_decision": 1.10826157354618,
+  "fp_max_think": 1.457,
+  "our_ms_per_decision": 0.6264116155796267,
+  "turns_mean": 10.05163043478261,
+  "crashes": [],
+  "minutes": 48.516666666666666,
+  "games_per_hour": 455.10133974579185
+ }
+]
