@@ -118,6 +118,8 @@ async def timed_pick(battle):
         return await _orig_pick(battle)
     finally:
         dt = time.perf_counter() - t0
+        if DECISION_LOG and not battle.team_preview:
+            write_decision("move", battle, {"think_s": round(dt, 3)})
         STATS.decisions += 1
         STATS.think += dt
         STATS.max_think = max(STATS.max_think, dt)
@@ -156,6 +158,150 @@ _sb.adjust_probabilities_for_sampling = _adjust_floored
 for _cls in {BSSMode, _BaseMode}:
     if "opponent_possible_mega_evolutions" in _cls.__dict__:
         _cls.opponent_possible_mega_evolutions = _no_none_counts(_cls.__dict__["opponent_possible_mega_evolutions"])
+
+
+# --- decision log (Mega audit), off unless FP_DECISION_LOG=<dir>: one JSON line per decision with every sampled search's
+# per-option visits and mean score, the option Foul Play picked, the command it sent, and the request's canMegaEvo.
+# Team preview gets its own record (kind "preview"). Logging only: no decision changes.
+import fp.search.main as _search_main                                  # noqa: E402
+import fp.search.bss as _search_bss                                    # noqa: E402
+import fp.modes.bss as _modes_bss                                      # noqa: E402
+
+DECISION_LOG = os.environ.get("FP_DECISION_LOG")
+_LAST: dict = {}
+
+
+def _samples(mcts_results):
+    out = []
+    for res, chance, _ in mcts_results:
+        out.append({"total": res.total_visits, "chance": round(chance, 4),
+                    "opts": {o.move_choice: [o.visits, round(o.total_score / o.visits, 4) if o.visits else None]
+                             for o in res.side_one}})
+    return out
+
+
+def _wrap_select(orig):
+    def select(mcts_results):
+        choice = orig(mcts_results)
+        if DECISION_LOG:
+            _LAST["samples"] = _samples(mcts_results)
+            _LAST["choice"] = choice
+        return choice
+    return select
+
+
+# FIX 6 (Mega audit): Foul Play's search lists "move" and "move-mega" as separate options, so near-equal twins split
+# their visits: another option can come out on top although the move family had more visits, and between the twins
+# Foul Play picks at random (any option within 75% of the best). Here Foul Play's own pick rule (keep options within 75%
+# of the best, sample by share) is applied to move families (a move and its Mega twin) instead. Inside the chosen family
+# it Mega Evolves unless the search clearly prefers waiting: the plain move has >= 1.33x the Mega twin's share and a
+# mean score at least 0.02 higher (the same threshold the audit uses for "good reason to wait"). Switches and decisions
+# with no Mega option are unchanged. FP_MEGA_MERGE=0 turns this off.
+import random as _random                                               # noqa: E402
+
+MEGA_MERGE = os.environ.get("FP_MEGA_MERGE", "1") != "0"
+_orig_select_main = _search_main.select_move_from_mcts_results
+
+
+def _mean_score(mcts_results, opt):
+    num = den = 0.0
+    for res, _, _ in mcts_results:
+        for o in res.side_one:
+            if o.move_choice == opt and o.visits:
+                num += o.total_score; den += o.visits
+    return num / den if den else None
+
+
+def _mega_merged_select(mcts_results):
+    pol = {}
+    for res, chance, _ in mcts_results:
+        for o in res.side_one:
+            pol[o.move_choice] = pol.get(o.move_choice, 0.0) + chance * o.visits / res.total_visits
+    if not MEGA_MERGE or not any(k.endswith("-mega") for k in pol):
+        return _orig_select_main(mcts_results)
+    fam = {}
+    for k, v in pol.items():
+        fam[k.removesuffix("-mega")] = fam.get(k.removesuffix("-mega"), 0.0) + v
+    best = max(fam.values())
+    cands = [(k, v) for k, v in fam.items() if v >= 0.75 * best]
+    family = _random.choices(cands, weights=[v for _, v in cands])[0][0]
+    if family + "-mega" not in pol:
+        return family
+    if family not in pol:
+        return family + "-mega"
+    p_plain, p_mega = pol[family], pol[family + "-mega"]
+    s_plain, s_mega = _mean_score(mcts_results, family), _mean_score(mcts_results, family + "-mega")
+    wait = p_plain >= 1.33 * p_mega and s_plain is not None and (s_mega is None or s_plain >= s_mega + 0.02)
+    logging.getLogger(__name__).info(f"mega-merge: family {family} p={p_plain:.3f}/{p_mega:.3f} "
+                                     f"s={s_plain}/{s_mega} -> {'wait' if wait else 'mega'}")
+    return family if wait else family + "-mega"
+
+
+_search_main.select_move_from_mcts_results = _wrap_select(_mega_merged_select)
+_search_bss.select_move_from_mcts_results = _wrap_select(_search_bss.select_move_from_mcts_results)
+_orig_format = modes_base.format_decision
+
+
+def _format_logged(battle, decision):
+    msg = _orig_format(battle, decision)
+    _LAST["message"] = msg[0]
+    return msg
+
+
+modes_base.format_decision = _format_logged
+
+
+def _pkmn(p):
+    return {"name": p.name, "hp": p.hp, "maxhp": p.max_hp, "item": p.item, "ability": p.ability, "mega": p.is_mega,
+            "moves": [m.name for m in p.moves]}
+
+
+def write_decision(kind, battle, extra=None):
+    if not DECISION_LOG:
+        return
+    try:
+        req = getattr(battle, "request_json", None) or {}
+        active_req = (req.get("active") or [{}])[0] if isinstance(req, dict) else {}
+        rec = {"kind": kind, "tag": battle.battle_tag, "turn": battle.turn, "user": FoulPlayConfig.username,
+               "can_mega_req": bool(active_req.get("canMegaEvo")), "choice": _LAST.get("choice"),
+               "message": _LAST.get("message"), "samples": _LAST.get("samples"),
+               "active": _pkmn(battle.user.active) if battle.user.active else None,
+               "reserve": [_pkmn(p) for p in battle.user.reserve],
+               "opp_active": _pkmn(battle.opponent.active) if battle.opponent.active else None,
+               "opp_reserve": [_pkmn(p) for p in battle.opponent.reserve], **(extra or {})}
+        with open(Path(DECISION_LOG) / f"{FoulPlayConfig.username}.jsonl", "a") as fh:
+            fh.write(json.dumps(rec, default=str) + "\n")
+    except Exception:                                                  # noqa: BLE001  never break a game for logging
+        logging.getLogger(__name__).exception("decision log failed")
+    finally:
+        _LAST.clear()
+
+
+_orig_bss_preview = _modes_bss.bss_team_preview
+_orig_bss_state = _search_bss.battle_to_poke_engine_state
+
+
+def _bss_state_logged(b):
+    st = _orig_bss_state(b)
+    if DECISION_LOG:
+        _LAST.setdefault("preview_states", []).append(st.to_string())
+    return st
+
+
+_search_bss.battle_to_poke_engine_state = _bss_state_logged
+
+
+def _bss_preview_logged(battle):
+    out = _orig_bss_preview(battle)
+    if DECISION_LOG:
+        _LAST["choice"] = out[0]
+        write_decision("preview", battle, {"team": [_pkmn(p) for p in battle.user.reserve],
+                                           "opp_team": [p.name for p in battle.opponent.reserve],
+                                           "preview_states": _LAST.get("preview_states")})
+    return out
+
+
+_modes_bss.bss_team_preview = _bss_preview_logged
 
 
 async def main():

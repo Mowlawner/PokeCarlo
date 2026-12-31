@@ -106,3 +106,65 @@ smoke games and the two-Mega-Stone check (`data/runs/foulplay/smoke_*`, `megache
   - From the logs of its 184 games under each pilot: how often each move is used; whether Trick lands, and onto what; who
     receives the Shed Tail substitute and what it does next.
   - Key turns are quoted.
+
+## Addendum 2: Mega audit fixes and the overnight run (written before any overnight game)
+- **Why:** the 2026-12-31 results (stage A, step 5) were played with the old package. The Mega audit and the engine-gap
+  follow-up changed Foul Play, so the overnight run tests the **new package** from scratch. Stage A is not pooled with it.
+- **New package (frozen by the commit that adds this addendum):**
+  - Engine: poke-engine 61a305a + `scripts/foulplay/patch_engine.py` (the stage-A data fixes plus `followup()`), built
+    into `vendor/fp/.venv-md2` with `--features poke-engine/bss --no-default-features`.
+    - Aura Guard (Lucario-Mega-Z) halves contact damage taken, and Mold Breaker ignores it.
+    - Stance Change: Blade forme before a damaging move, Shield forme before King's Shield, and back to Shield on
+      switch-out. King's Shield now protects and lowers a contact attacker's Attack by 1.
+    - Shed Tail fails with no teammate able to switch in, needs HP > ceil(maxhp/2) and costs ceil(maxhp/2). A Shed
+      Tail that must fail is dropped from the move options.
+    - Tests: `scripts/foulplay/engine_followup_test.py`, 0 failures on .venv-md2. 14 of its checks fail on the stage-A build.
+  - Foul Play runtime fix 6 (`fp_worker.py`, `FP_MEGA_MERGE=1`): Foul Play's pick rule is applied to move families (a
+    move plus its Mega twin). Inside the chosen family it Mega Evolves unless the search clearly prefers waiting
+    (≥ 1.33× the twin's share and a mean score ≥ 0.02 higher).
+  - Our bot: `search-d1-allystay`, unchanged.
+- **Freeze:** `scripts/foulplay/fp_overnight.py` writes a manifest at the first start: git HEAD, hashes of
+  `scripts/foulplay/*.py`, the patch file, the protocol and the engine `.so`. A resume with different code is refused.
+  The full run refuses to start with uncommitted changes under `scripts/foulplay` or in this file.
+- **One command, in this order** (Foul Play at 300 ms only, since 1000 ms was no better in stage A; 2 games at a time;
+  nice 19):
+  - **a. Foul Play vs our bot:**
+    - The same 184 held-out pairs as stage A, **fresh seeds 1–4**, both seatings: 1,472 games, played seed by seed.
+    - Pass rule, unchanged:
+      - Foul Play's win rate is ≥ 55%, and the lower end of its pair-clustered 95% t CI is > 50%. There is one
+        thinking time, so no Bonferroni.
+      - At most 2% of games failed (a failed game is dropped with its partner seating).
+      - At least 1,000 games/h.
+    - Also reported: real-team pairs, Wilson over games, illegal choices per side, and Mega use.
+  - **b. Foul Play on both sides:**
+    - Takeout, The Last in Line, I2T1, I1T5 and I1T2 vs the 184 held-out teams, seeds 1..G, with G = B_GAMES. Then
+      our bot on both sides with the same seeds.
+    - Per team: win % (Wilson) under each pilot, and FP − ours paired by opponent.
+    - Paired differences between teams: for each of the 10 team pairs, the per-opponent difference of mean scores, t
+      over opponents, **Bonferroni over the 10 pairs** (two-sided 99.5%). Done on all 184 opponents and on the 34 real
+      teams, under each pilot.
+    - A pair "differs" when its corrected CI excludes 0.
+  - **c. Mixed pilots:**
+    - Seeds 1..C_GAMES (the same seeds as b). For each team T and opponent O, two games: Foul Play on T vs our bot on
+      O, and our bot on T vs Foul Play on O.
+    - Per (T, O), with cells FF and OO from b (means over all their games), and FO and OF from c (FO: Foul Play pilots
+      T; OF: our bot pilots T):
+      - opponent-pilot effect = ((FO − FF) + (OO − OF)) / 2. This is how much T gains when its opponent is our bot
+        instead of Foul Play.
+      - team-pilot effect = ((FO − OO) + (FF − OF)) / 2. This is how much T gains when Foul Play pilots it instead of
+        our bot.
+    - For a generic team, both effects equal Foul Play's edge from part a (e = win rate − 50%). **Excess** = effect − e.
+      Its 95% CI is normal, with the SE combining the t SE over opponents and part a's SE.
+    - Pooled over the four search teams (Takeout, I2T1, I1T5, I1T2; per-opponent average), and per team, with The Last
+      in Line as the non-search control.
+    - **"Tuned to beat our bot":** the pooled opponent-pilot excess is > 0, with the CI excluding 0.
+    - **"Foul Play doesn't know how to play them":** the pooled team-pilot excess is < 0, with the CI excluding 0.
+    - Both, either or neither can hold.
+- **Size and time:** B_GAMES and C_GAMES are fixed in `fp_overnight.py`. The estimate is from the quick test (below).
+  If the total is over 9 h, games are cut from b first.
+- **Quick test (pipeline check, outcomes unused):** `fp_overnight.py run --quick N` into `data/runs/overnight_quick`,
+  stopped once and resumed.
+- **Reported, not part of any rule:**
+  - Mega use per pilot (`mega_audit.py table`).
+  - Trick and Shed Tail use (`fp_logs.py trickshed`) in part b.
+  - The four abilities' activations (`ability_counts.py`).
