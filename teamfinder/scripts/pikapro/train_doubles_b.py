@@ -40,6 +40,8 @@ def parse():
     p.add_argument("--warmup-updates", type=int, default=60); p.add_argument("--kl-beta0", type=float, default=20.0); p.add_argument("--kl-beta-min", type=float, default=2.0); p.add_argument("--fade-updates", type=int, default=1500)
     p.add_argument("--kl-beta-end", type=float, default=0.2, help="second fade: after the stop-check is passed, beta goes from --kl-beta-min to this, then is held"); p.add_argument("--fade2-end-hours", type=float, default=5.0, help="training hour at which the second fade ends")
     p.add_argument("--plateau-after-fade2-checks", type=int, default=2, help="plateau rule is silent until this many checks have been made after the second fade ended")
+    p.add_argument("--lr-hours", type=float, default=None, help="horizon of the cosine learning-rate decay (default: the training cap); the A/B arms set 8 so that a 2-hour arm and its continuation to 8 hours follow one schedule")
+    p.add_argument("--no-stop-check", action="store_true", help="the 2-hour stop-check is off (an outer driver decides; the plateau rule still applies)"); p.add_argument("--stop-file", default=None, help="path of the file that stops the run (default <out>\\STOP)")
     p.add_argument("--force-pass-stop-check", action="store_true", help="TEST ONLY: treat the stop-check as passed (to test the second fade with short timings)")
     p.add_argument("--ent", type=float, default=0.01); p.add_argument("--aux-w", type=float, default=0.3); p.add_argument("--ko-weight", type=float, default=0.1)
     p.add_argument("--view", default="real", choices=["real", "human"]); p.add_argument("--seed", type=int, default=5_300_000); p.add_argument("--variants", type=int, default=20000)
@@ -57,7 +59,8 @@ def bar(x):
 
 def main():
     args = parse(); out = (REPO / args.out).resolve(); [(out / d).mkdir(parents=True, exist_ok=True) for d in ("", "pool", "evals", "weights")]
-    cap_s = (args.minutes * 60) if args.minutes is not None else args.hours * 3600
+    cap_s = (args.minutes * 60) if args.minutes is not None else args.hours * 3600; lr_cap_s = args.lr_hours * 3600 if args.lr_hours else cap_s
+    stop_path = Path(args.stop_file) if args.stop_file else None
     dev = torch.device(args.device); torch.manual_seed(args.seed); np.random.seed(args.seed); random.seed(args.seed)
     say = lambda *a: print(time.strftime("%H:%M:%S"), *a, flush=True)
     init = str((REPO / args.init).resolve()) if not Path(args.init).is_absolute() else args.init
@@ -79,6 +82,7 @@ def main():
     elif args.fresh:
         for f in list(out.glob("*.pt")) + list((out / "pool").glob("*.pt")) + list((out / "weights").glob("*.pt")): f.unlink()
     for f in ("STOP", "STOPPED.txt"): (out / f).unlink(missing_ok=True)
+    if args.no_stop_check: S["passed_stop_check"] = True
     w0 = wsum()
 
     def set_phase(v_phase):
@@ -115,7 +119,7 @@ def main():
         if f2 is None: return b1
         fr = min(1.0, max(0.0, (S["train_s"] - f2["start_s"]) / max(1.0, f2["end_s"] - f2["start_s"])))
         return b1 + (args.kl_beta_end - args.kl_beta_min) * fr
-    def lr_now(): return args.lr * (args.lr_final + (1 - args.lr_final) * 0.5 * (1 + math.cos(math.pi * min(1.0, S["train_s"] / cap_s))))
+    def lr_now(): return args.lr * (args.lr_final + (1 - args.lr_final) * 0.5 * (1 + math.cos(math.pi * min(1.0, S["train_s"] / lr_cap_s))))
 
     STAT = {}; RECENT = []                                                                                            # RECENT: the last 20 updates' STAT, for the failed-check log
 
@@ -182,19 +186,21 @@ def main():
         rows = json.loads(bo.read_text(encoding="utf-8")); per = {}
         for r in rows: a_ = per.setdefault(r["pair"], [0, 0]); a_[0] += r["wins"]; a_[1] += r["games"]
         rates = [a_[0] / a_[1] for a_ in per.values() if a_[1]]; m, lo, hi = P.pair_stats(rates)
-        return {"mean": m, "ci": [lo, hi], "pairs": len(rates), "games": sum(a_[1] for a_ in per.values())}
+        return {"mean": m, "ci": [lo, hi], "pairs": len(rates), "games": sum(a_[1] for a_ in per.values()), "per_pair": {str(k): a_[0] / a_[1] for k, a_ in per.items() if a_[1]}}
 
     def baseline():
         if S["base_val"] is None:
             say("baseline: Net 2 on the validation and hourly pairs (the same games every check uses)"); S["base_val"] = play_eval(human, VAL, args.val_games, 7001); S["base_hourly"] = play_eval(human, HOURLY, args.hourly_games, 7002)
+            (out / "evals" / "baseline.json").write_text(json.dumps(dict(validation=S["base_val"], hourly=S["base_hourly"], view=args.view, val_games=args.val_games, hourly_games=args.hourly_games)), encoding="utf-8")
             say(f"  Net 2 through the stage (b) code (view {args.view}): validation {bar(S['base_val']['mean'])}%, hourly {bar(S['base_hourly']['mean'])}%"); save_state()
 
     def check(idx):
         te = time.time(); ck = out / f"eval_{idx:02d}.pt"; save_model(ck, ema, "ema"); res = dict(check=idx, update=S["update"], train_min=S["train_s"] / 60)
         v = play_eval(ema, VAL, args.val_games, 7001); d = np.array(v["per_pair"]) - np.array(S["base_val"]["per_pair"]); m, lo, hi = P.pair_stats(d)
-        res["validation"] = {**{k: v[k] for k in v if k != "per_pair"}, "ci": list(P.pair_stats(v["per_pair"])[1:]), "vs_net2": {"mean": m, "ci": [lo, hi]}}
+        res["validation"] = {**{k: v[k] for k in v}, "ci": list(P.pair_stats(v["per_pair"])[1:]), "vs_net2": {"mean": m, "ci": [lo, hi]}}
         h = play_eval(ema, HOURLY, args.hourly_games, 7002); mh, loh, hih = P.pair_stats(h["per_pair"]); dh = P.pair_stats(np.array(h["per_pair"]) - np.array(S["base_hourly"]["per_pair"]))
-        res["hourly"] = {**{k: h[k] for k in h if k != "per_pair"}, "ci": [loh, hih], "vs_net2": {"mean": dh[0], "ci": list(dh[1:])}}
+        res["hourly"] = {**{k: h[k] for k in h}, "ci": [loh, hih], "vs_net2": {"mean": dh[0], "ci": list(dh[1:])}}
+        res["train"] = dict(beta=beta_now(), **({k: float(np.mean([r_[k] for r_ in RECENT])) for k in ("kl_human", "agree_human", "ent", "vloss", "ev", "clipfrac")} if RECENT else {}))     # training means over the last 20 updates
         try: res["vs_bot"] = run_bot(ck, idx, args.seed + 10_000 * (idx + 1)) if not args.no_bot else {"skipped": True}
         except Exception as e: res["vs_bot"] = {"error": repr(e)[:300]}
         res["seconds"] = time.time() - te; (out / "evals" / f"eval_{idx:02d}.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
@@ -251,7 +257,7 @@ def main():
     next_check = (S["checks"] + 1) * args.check_every_minutes * 60; proc = __import__("psutil").Process()
     try:
         while True:
-            if (out / "STOP").exists(): stop_reason = "STOP file"; break
+            if (stop_path or out / "STOP").exists(): stop_reason = "STOP file"; break
             if S["train_s"] >= cap_s:
                 if S["train_s"] - S["last_check_s"] > 120: S["checks"] += 1; check(S["checks"])
                 stop_reason = f"training cap {cap_s / 3600:.2f} h"; break
