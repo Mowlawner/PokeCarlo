@@ -160,10 +160,26 @@ smoke games and the two-Mega-Stone check (`data/runs/foulplay/smoke_*`, `megache
     - **"Tuned to beat our bot":** the pooled opponent-pilot excess is > 0, with the CI excluding 0.
     - **"Foul Play doesn't know how to play them":** the pooled team-pilot excess is < 0, with the CI excluding 0.
     - Both, either or neither can hold.
-- **Size and time:** B_GAMES and C_GAMES are fixed in `fp_overnight.py`. The estimate is from the quick test (below).
-  If the total is over 9 h, games are cut from b first.
-- **Quick test (pipeline check, outcomes unused):** `fp_overnight.py run --quick N` into `data/runs/overnight_quick`,
-  stopped once and resumed.
+- **Size and time:** B_GAMES = 6 and C_GAMES = 1, fixed in `fp_overnight.py`.
+  - Speeds on `.venv-md2`, 2 games at a time:
+    - Foul Play vs our bot: about 1,210 games/h (the two 120-game audit batches).
+    - Foul Play vs Foul Play: 1,109 games/h (a 50-game timing run, outcomes unused).
+  - Estimate with margin (1,200 / 1,000 / 1,200 games/h):
+    - a: 1,472 games, about 1.2 h.
+    - b: 5,520 games, about 5.5 h, plus our bot's arm in a few minutes.
+    - c: 1,840 games, about 1.5 h.
+    - Total about **8.3 h** (7.8 h at the measured speeds). That is under 9 h, so nothing is cut.
+  - C_GAMES = 2 would add 1.5 h and need b cut to 5 games, so c stays at 1 game per direction (the 2x2 contrasts are
+    still about ±4 points pooled over the four search teams).
+  - If the total were over 9 h, games would be cut from b first.
+- **Quick test (pipeline check, outcomes unused):** `fp_overnight.py run --quick 6` into `data/runs/overnight_quick`.
+  - Stopped with `fp_overnight.py stop` during part b; no worker was left running.
+  - Resumed with the same command: part a was skipped, part b was topped up from 2 to 6, and no job id repeated.
+  - A partial last line and a truncated gzip member (a kill mid-write) were repaired on the next start.
+  - The report ran on the partial data.
+  - Two harness bugs it found were fixed before any overnight game:
+    - the manifest check compared tuples with lists, so it refused every resume;
+    - the report hid the mixed-pilot table unless all four search teams had data.
 - **Reported, not part of any rule:**
   - Mega use per pilot (`mega_audit.py table`).
   - Trick and Shed Tail use (`fp_logs.py trickshed`) in part b.

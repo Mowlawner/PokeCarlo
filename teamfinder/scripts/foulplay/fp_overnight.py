@@ -223,7 +223,7 @@ def stop(d: Path):
     print(f"killed (process group {pg})"); log_event(d, event="killed")
 
 
-RATE = {"a": 1100, "b_fp": 950, "b_ours": 100000, "c": 1100}     # games/h, from stage A and step 5; status refines
+RATE = {"a": 1200, "b_fp": 1000, "b_ours": 100000, "c": 1200}    # games/h on .venv-md2 (quick test + timing); status refines
 
 
 def status(d: Path):

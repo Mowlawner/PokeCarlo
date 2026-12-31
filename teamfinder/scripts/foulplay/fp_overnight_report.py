@@ -275,7 +275,7 @@ def report(d: Path):
         L.append(f"| {pilot} | {t1} − {t2} | {ci_str(v['diff'], v['lo'], v['hi'], True)} | {'yes' if v['excludes_0'] else ''} "
                  f"| {ci_str(rv['diff'], rv['lo'], rv['hi'], True) if rv else '–'} | {'yes' if rv and rv['excludes_0'] else ''} |")
     L += ["", "## c. Mixed pilots", ""]
-    if C and C["search_pooled"].get("opp_pilot"):
+    if C and any(x.get("opp_pilot") for x in [C["search_pooled"], *C["teams"].values()]):
         L += [f"Generic edge from part a (Foul Play win % − 50): {100 * C['edge_a']:+.1f} (se {100 * C['se_edge_a']:.1f}). "
               "For a generic team, both effects below would equal this edge; the excess is effect − edge.", "",
               "| teams | opponents | cells FF / OO / FO / OF | opponent-pilot effect [95%] | excess [95%] | team-pilot effect [95%] | excess [95%] |",
