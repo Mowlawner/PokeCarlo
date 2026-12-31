@@ -141,7 +141,7 @@ def manifest() -> dict:
 
 
 def check_freeze(d: Path, quick: bool, force: bool):
-    m = manifest()
+    m = json.loads(json.dumps(manifest(), default=str))      # tuples -> lists, as read back from the file
     mp = d / "manifest.json"
     if not quick:
         dirty = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain", "--", *FREEZE_PATHS],
