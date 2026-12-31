@@ -40,7 +40,7 @@ def parse():
     p.add_argument("--warmup-updates", type=int, default=60); p.add_argument("--kl-beta0", type=float, default=20.0); p.add_argument("--kl-beta-min", type=float, default=2.0); p.add_argument("--fade-updates", type=int, default=1500)
     p.add_argument("--kl-beta-end", type=float, default=0.2, help="second fade: after the stop-check is passed, beta goes from --kl-beta-min to this, then is held"); p.add_argument("--fade2-end-hours", type=float, default=5.0, help="training hour at which the second fade ends")
     p.add_argument("--plateau-after-fade2-checks", type=int, default=2, help="plateau rule is silent until this many checks have been made after the second fade ended")
-    p.add_argument("--gamma", type=float, default=0.99); p.add_argument("--lam", type=float, default=0.95, help="GAE lambda; 1.0 = Monte-Carlo advantages (return minus value baseline): a biased value of the state after an action no longer enters that action's advantage")
+    p.add_argument("--temp", type=float, default=1.0, help="sampling temperature of the learner seats in self-play; the PPO loss uses the same tempered distribution (1 = as before)"); p.add_argument("--gamma", type=float, default=0.99); p.add_argument("--lam", type=float, default=0.95, help="GAE lambda; 1.0 = Monte-Carlo advantages (return minus value baseline): a biased value of the state after an action no longer enters that action's advantage")
     p.add_argument("--min-switches-at-stop-check", type=float, default=0.0, help="the stop-check also needs this many voluntary switches per game on the hourly teams (the habit the run is meant to keep alive)")
     p.add_argument("--lr-hours", type=float, default=None, help="horizon of the cosine learning-rate decay (default: the training cap); the A/B arms set 8 so that a 2-hour arm and its continuation to 8 hours follow one schedule")
     p.add_argument("--no-stop-check", action="store_true", help="the 2-hour stop-check is off (an outer driver decides; the plateau rule still applies)"); p.add_argument("--stop-file", default=None, help="path of the file that stops the run (default <out>\\STOP)")
@@ -111,7 +111,7 @@ def main():
                 try: f.unlink()
                 except OSError: pass
     shares = (args.share_live, args.share_frozen, args.share_past, args.share_heur)
-    cfg = dict(device=args.device, out=str(out), seed=args.seed, init=init, variants=args.variants, p_keep=0.2, max_swap=2, conc=args.conc, view=args.view, shares=shares, ko_weight=args.ko_weight, gamma=args.gamma, lam=args.lam, chunk=args.chunk, resample_every=20)
+    cfg = dict(device=args.device, out=str(out), seed=args.seed, init=init, variants=args.variants, p_keep=0.2, max_swap=2, conc=args.conc, view=args.view, shares=shares, ko_weight=args.ko_weight, gamma=args.gamma, lam=args.lam, temp=args.temp, chunk=args.chunk, resample_every=20)
 
     def beta_now():
         u = S["update"] - args.warmup_updates
@@ -136,6 +136,7 @@ def main():
                 x, ids, mem, prev, mask, res = fl(g["x"][mb]), g["ids"][mb].long(), fl(g["mem"][mb]), g["prev"][mb].long(), g["mask"][mb], fl(g["res"][mb])
                 act, logp0, adv, ret, opp = g["act"][mb], g["logp"][mb], g["adv"][mb], tgt[mb], g["opp"][mb].long(); m_ok = mask | ~mask.any(-1, keepdim=True)
                 dist, value, ol = agent(x, ids, mem, prev, m_ok, with_opp=True, res=res)                          # phase V: the trunk has no gradient, only the value head
+                dist = R.tempered(dist, m_ok, args.temp)                                                          # the loss is on the distribution the moves were sampled from
                 ratio = (dist.log_prob(act) - logp0).exp(); ent = dist.entropy().mean(); aux = x.new_zeros(()); acc = 0.0; k_ = 0
                 with torch.no_grad(): hl = human(x, ids, mem, prev, m_ok, res=res)[0].logits
                 lp = F.log_softmax(dist.logits, -1); lh = F.log_softmax(hl, -1); klh = (lp.exp() * (lp - lh) * m_ok).sum(-1).mean(); vl = 0.5 * (value - ret).pow(2).mean()

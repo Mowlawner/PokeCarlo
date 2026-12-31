@@ -30,11 +30,11 @@ class Pilot:
     def __init__(self, net, n, greedy, seed):
         self.net, self.mem, self.greedy = net, R.Mem(n), greedy; self.gen = torch.Generator().manual_seed(seed)
 
-    def peek(self, rows, obs, mask, res):
-        """probabilities and value of the net at these inputs, without touching the memory."""
+    def peek(self, rows, obs, mask, res, with_opp=False):
+        """probabilities and value of the net at these inputs, without touching the memory. with_opp: also its predicted distribution of the opponent's two slot choices [B, 2, 47] (its own prediction from its own inputs)."""
         x, ids = R.split_ids(obs); mem, prev = self.mem.inputs(rows); Tt = torch.as_tensor; m = Tt(mask, dtype=torch.bool); m = m | ~m.any(-1, keepdim=True)
-        with torch.no_grad(): dist, value, _ = self.net(Tt(x), Tt(ids, dtype=torch.long), Tt(mem), Tt(prev, dtype=torch.long), m, with_opp=True, res=Tt(res, dtype=torch.float32))
-        return dist.probs.numpy(), value.numpy()
+        with torch.no_grad(): dist, value, ol = self.net(Tt(x), Tt(ids, dtype=torch.long), Tt(mem), Tt(prev, dtype=torch.long), m, with_opp=True, res=Tt(res, dtype=torch.float32))
+        return (dist.probs.numpy(), value.numpy(), torch.softmax(ol, -1).numpy()) if with_opp else (dist.probs.numpy(), value.numpy())
 
     def commit(self, rows, obs, a):
         self.mem.commit(rows, obs, a)
@@ -68,8 +68,11 @@ def rollouts(snap, labels, m, seed, cfg, W, H, v1_only=False):
             b = snap["base"].fork(int(rng.integers(1 << 30)))
             seats = [D.Seat(b, 0, "richer", snap["teams"][0], view="real"), D.Seat(b, 1, "richer", snap["teams"][1], view="real")]
             for k in (0, 1): seats[k].win_lines = list(snap["win"][k])
-            games.append(dict(b=b, seats=seats, name=name, idx=idx, forced=False, v1=None, seed=int(rng.integers(1 << 30))))
-    n = len(games); net_p = (H, False) if cfg == "H" else (W, True); pilots = [Pilot(net_p[0], n, (not (cfg == "H")) and not (cfg == "Ws" and k != me), seed + 1 + k) for k in (0, 1)]       # Ws: the other seat is the winner SAMPLING (an opponent model that is not the real opponent)
+            g_ = dict(b=b, seats=seats, name=name, idx=idx, forced=False, v1=None, seed=int(rng.integers(1 << 30)), ofirst=False, oidx=None)
+            if cfg == "Wo":        # blind reply: the opponent's first choice is drawn from the mover's OWN opponent-prediction head (slot choices independently), not from a net that sees the opponent's private view
+                po = snap["opp_p"]; g_["oidx"] = int(rng.choice(po.shape[1], p=po[0] / po[0].sum())) * SLOT + int(rng.choice(po.shape[1], p=po[1] / po[1].sum()))
+            games.append(g_)
+    n = len(games); net_p = (H, False) if cfg == "H" else (W, True); pilots = [Pilot(net_p[0], n, (not (cfg == "H")) and not (cfg in ("Ws", "Wo") and k != me), seed + 1 + k) for k in (0, 1)]       # Ws: the other seat is the winner SAMPLING (an opponent model that is not the real opponent)
     for i in range(n):
         for k in (0, 1): set_mem(pilots[k], i, snap["mem"][k])
     rounds = 0
@@ -89,6 +92,12 @@ def rollouts(snap, labels, m, seed, cfg, W, H, v1_only=False):
                 continue
             rows = np.array(asked[k]); obs = np.stack([games[i]["seats"][k].s.obs for i in rows]); mask = np.stack([games[i]["seats"][k].s.mask for i in rows]); res = np.stack([games[i]["seats"][k].res for i in rows])
             forced = {int(i): games[i]["idx"] for i in rows if k == me and not games[i]["forced"] and games[i]["idx"] is not None}
+            if cfg == "Wo" and k != me:
+                for i in rows:
+                    g = games[int(i)]
+                    if not g["ofirst"]:
+                        g["ofirst"] = True
+                        if g["seats"][k].s.mask[g["oidx"]]: forced[int(i)] = g["oidx"]
             a, v, _ = pilots[k].act(rows, obs, mask, res, forced=forced)
             for t, i in enumerate(rows):
                 g = games[i]

@@ -50,10 +50,16 @@ class Mem:
         self.m2[rows] = self.m1[rows]; self.m1[rows] = mem_of(obs_rows); s0, s1 = slots_of(a); self.pa[rows, 0] = s0; self.pa[rows, 1] = s1
 
 
+def tempered(dist, mask, temp):
+    """The distribution actually sampled from at sampling temperature `temp` (probabilities proportional to p**(1/temp) over the legal moves). temp 1 returns `dist` unchanged. The PPO loss must use this same object, so that log-probabilities, ratio and entropy refer to the policy the moves came from."""
+    if temp == 1.0: return dist
+    return torch.distributions.Categorical(logits=dist.logits.masked_fill(~mask, -1e9) / temp)
+
+
 class Actor:
     """A Net2 acting for one seat of n environments (own memory). `act` returns the choices and everything the PPO update needs to recompute them."""
-    def __init__(self, net, n, dev, hide_ids=False, seed=0):
-        self.net, self.mem, self.dev, self.hide_ids = net, Mem(n), dev, hide_ids; self.rng = np.random.default_rng(seed)
+    def __init__(self, net, n, dev, hide_ids=False, seed=0, temp=1.0):
+        self.net, self.mem, self.dev, self.hide_ids, self.temp = net, Mem(n), dev, hide_ids, temp; self.rng = np.random.default_rng(seed)
 
     def act(self, rows, obs, mask, greedy=False, res=None):
         """rows: env indices that must act; obs/mask: their rows. Returns dict(a, logp, value, x, ids, mem, prev, opp_logits)."""
@@ -64,6 +70,7 @@ class Actor:
         with torch.no_grad():
             kw = dict(res=T(res, torch.float32)) if (res is not None and getattr(self.net, "use_res", False)) else {}
             dist, value, ol = self.net(T(x), T(ids, torch.long), T(mem), T(prev, torch.long), m, with_opp=True, **kw)
+            if not greedy: dist = tempered(dist, m, self.temp)
             a = dist.probs.argmax(-1) if greedy else dist.sample(); logp = dist.log_prob(a)
         a = a.cpu().numpy(); self.mem.commit(rows, obs, a)
         return dict(a=a, logp=logp.cpu().numpy(), value=value.cpu().numpy(), x=x, ids=ids, mem=mem, prev=prev)

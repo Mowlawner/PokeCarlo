@@ -27,12 +27,12 @@ def team_variants(n, seed, p_keep=0.2, max_swap=2):
 
 
 class Rollout:
-    def __init__(self, learner, dev, texts, conc=256, view="real", seed=0, shares=(0.35, 0.15, 0.25, 0.25), ko_weight=0.1, gamma=0.99, lam=0.95, hide_ids=True, max_turns=100, record=False):
+    def __init__(self, learner, dev, texts, conc=256, view="real", seed=0, shares=(0.35, 0.15, 0.25, 0.25), ko_weight=0.1, gamma=0.99, lam=0.95, hide_ids=True, max_turns=100, record=False, temp=1.0):
         """learner: the net that acts for the learner seats (weights may change between calls). shares: live self / frozen Net 2 / older checkpoints / simple_heuristics."""
         self.net, self.dev, self.texts, self.conc, self.view = learner, dev, texts, conc, view
         self.rng = np.random.default_rng(seed); self.pyrng = random.Random(seed); self.seed = seed; self.ko_weight, self.gamma, self.lam, self.max_turns = ko_weight, gamma, lam, max_turns
         self.shares = np.array(shares, float) / np.sum(shares)
-        self.actA = R.Actor(learner, conc, dev, hide_ids=hide_ids, seed=seed + 1); self.actB = R.Actor(learner, conc, dev, hide_ids=hide_ids, seed=seed + 2)
+        self.actA = R.Actor(learner, conc, dev, hide_ids=hide_ids, seed=seed + 1, temp=temp); self.actB = R.Actor(learner, conc, dev, hide_ids=hide_ids, seed=seed + 2, temp=temp)     # temp: sampling temperature of the learner seats (opponent nets sample at 1)
         self.frozen = None; self.past = []; self.opp_actors = {}            # group 1: frozen net; 2..: older checkpoints
         self.slots = [None] * conc; self.rounds = 0; self.games = 0; self.t0 = time.time(); self.counts = {}
         self.stats = {k: [0, 0] for k in ("live", "frozen", "older", "heur")}                  # [learner wins, games]
@@ -182,7 +182,7 @@ def worker_main(wid, cfg, q, stop_evt, ver):
     torch.set_num_threads(1); dev = torch.device(cfg["device"]); out = Path(cfg["out"]); seed = cfg["seed"] + 1000 * (wid + 1)
     net, _ = load_b(cfg["init"], dev, vmlp=True); frozen, _ = load_b(cfg["init"], dev, vmlp=False)
     texts, _ = team_variants_b(cfg["variants"], seed, cfg["p_keep"], cfg["max_swap"])
-    ro = Rollout(net, dev, texts, conc=cfg["conc"], view=cfg["view"], seed=seed, shares=cfg["shares"], ko_weight=cfg["ko_weight"], hide_ids=True, gamma=cfg.get("gamma", 0.99), lam=cfg.get("lam", 0.95))
+    ro = Rollout(net, dev, texts, conc=cfg["conc"], view=cfg["view"], seed=seed, shares=cfg["shares"], ko_weight=cfg["ko_weight"], hide_ids=True, gamma=cfg.get("gamma", 0.99), lam=cfg.get("lam", 0.95), temp=cfg.get("temp", 1.0))
     my_ver = -1; cache = {}; chunk_i = 0
     def refresh(v):
         for _try in range(50):
