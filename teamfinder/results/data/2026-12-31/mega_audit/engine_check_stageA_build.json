@@ -1,0 +1,5381 @@
+[
+ {
+  "mega": "Absol-Mega-Z",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "absolmegaz",
+   "types": [
+    "dark",
+    "ghost"
+   ],
+   "ability": "sharpness",
+   "stats": {
+    "hp": 147,
+    "atk": 187,
+    "def": 82,
+    "spa": 116,
+    "spd": 89,
+    "spe": 185
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 147,
+   "atk": 187,
+   "def": 82,
+   "spa": 116,
+   "spd": 89,
+   "spe": 185
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Absol-Mega-Z",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "absolmegaz",
+   "types": [
+    "dark",
+    "ghost"
+   ],
+   "ability": "sharpness",
+   "stats": {
+    "hp": 142,
+    "atk": 206,
+    "def": 80,
+    "spa": 85,
+    "spd": 80,
+    "spe": 223
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 142,
+   "atk": 206,
+   "def": 80,
+   "spa": 85,
+   "spd": 80,
+   "spe": 223
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Absol-Mega-Z",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "absolmegaz",
+   "types": [
+    "dark",
+    "ghost"
+   ],
+   "ability": "sharpness",
+   "stats": {
+    "hp": 172,
+    "atk": 226,
+    "def": 82,
+    "spa": 85,
+    "spd": 80,
+    "spe": 171
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 172,
+   "atk": 226,
+   "def": 82,
+   "spa": 85,
+   "spd": 80,
+   "spe": 171
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Aerodactyl-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "aerodactylmega",
+   "types": [
+    "rock",
+    "flying"
+   ],
+   "ability": "toughclaws",
+   "stats": {
+    "hp": 162,
+    "atk": 168,
+    "def": 107,
+    "spa": 111,
+    "spd": 124,
+    "spe": 184
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 162,
+   "atk": 168,
+   "def": 107,
+   "spa": 111,
+   "spd": 124,
+   "spe": 184
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Aerodactyl-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "aerodactylmega",
+   "types": [
+    "rock",
+    "flying"
+   ],
+   "ability": "toughclaws",
+   "stats": {
+    "hp": 157,
+    "atk": 187,
+    "def": 105,
+    "spa": 81,
+    "spd": 115,
+    "spe": 222
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 157,
+   "atk": 187,
+   "def": 105,
+   "spa": 81,
+   "spd": 115,
+   "spe": 222
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Aerodactyl-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "aerodactylmega",
+   "types": [
+    "rock",
+    "flying"
+   ],
+   "ability": "toughclaws",
+   "stats": {
+    "hp": 187,
+    "atk": 205,
+    "def": 107,
+    "spa": 81,
+    "spd": 115,
+    "spe": 170
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 187,
+   "atk": 205,
+   "def": 107,
+   "spa": 81,
+   "spd": 115,
+   "spe": 170
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Banette-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "banettemega",
+   "types": [
+    "ghost"
+   ],
+   "ability": "prankster",
+   "stats": {
+    "hp": 146,
+    "atk": 198,
+    "def": 97,
+    "spa": 134,
+    "spd": 112,
+    "spe": 109
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 146,
+   "atk": 198,
+   "def": 97,
+   "spa": 134,
+   "spd": 112,
+   "spe": 109
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Banette-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "banettemega",
+   "types": [
+    "ghost"
+   ],
+   "ability": "prankster",
+   "stats": {
+    "hp": 141,
+    "atk": 217,
+    "def": 95,
+    "spa": 101,
+    "spd": 103,
+    "spe": 139
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 141,
+   "atk": 217,
+   "def": 95,
+   "spa": 101,
+   "spd": 103,
+   "spe": 139
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Banette-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "banettemega",
+   "types": [
+    "ghost"
+   ],
+   "ability": "prankster",
+   "stats": {
+    "hp": 171,
+    "atk": 238,
+    "def": 97,
+    "spa": 101,
+    "spd": 103,
+    "spe": 95
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 171,
+   "atk": 238,
+   "def": 97,
+   "spa": 101,
+   "spd": 103,
+   "spe": 95
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Barbaracle-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "barbaraclemega",
+   "types": [
+    "rock",
+    "fighting"
+   ],
+   "ability": "toughclaws",
+   "stats": {
+    "hp": 154,
+    "atk": 173,
+    "def": 152,
+    "spa": 105,
+    "spd": 135,
+    "spe": 122
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 154,
+   "atk": 173,
+   "def": 152,
+   "spa": 105,
+   "spd": 135,
+   "spe": 122
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Barbaracle-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "barbaraclemega",
+   "types": [
+    "rock",
+    "fighting"
+   ],
+   "ability": "toughclaws",
+   "stats": {
+    "hp": 149,
+    "atk": 192,
+    "def": 150,
+    "spa": 75,
+    "spd": 126,
+    "spe": 154
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 149,
+   "atk": 192,
+   "def": 150,
+   "spa": 75,
+   "spd": 126,
+   "spe": 154
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Barbaracle-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "barbaraclemega",
+   "types": [
+    "rock",
+    "fighting"
+   ],
+   "ability": "toughclaws",
+   "stats": {
+    "hp": 179,
+    "atk": 211,
+    "def": 152,
+    "spa": 75,
+    "spd": 126,
+    "spe": 108
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 179,
+   "atk": 211,
+   "def": 152,
+   "spa": 75,
+   "spd": 126,
+   "spe": 108
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Baxcalibur-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "baxcaliburmega",
+   "types": [
+    "dragon",
+    "ice"
+   ],
+   "ability": "thermalexchange",
+   "stats": {
+    "hp": 197,
+    "atk": 208,
+    "def": 139,
+    "spa": 146,
+    "spd": 130,
+    "spe": 121
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 197,
+   "atk": 208,
+   "def": 139,
+   "spa": 146,
+   "spd": 130,
+   "spe": 121
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Baxcalibur-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "baxcaliburmega",
+   "types": [
+    "dragon",
+    "ice"
+   ],
+   "ability": "thermalexchange",
+   "stats": {
+    "hp": 192,
+    "atk": 227,
+    "def": 137,
+    "spa": 112,
+    "spd": 121,
+    "spe": 152
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 192,
+   "atk": 227,
+   "def": 137,
+   "spa": 112,
+   "spd": 121,
+   "spe": 152
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Baxcalibur-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "baxcaliburmega",
+   "types": [
+    "dragon",
+    "ice"
+   ],
+   "ability": "thermalexchange",
+   "stats": {
+    "hp": 222,
+    "atk": 249,
+    "def": 139,
+    "spa": 112,
+    "spd": 121,
+    "spe": 107
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 222,
+   "atk": 249,
+   "def": 139,
+   "spa": 112,
+   "spd": 121,
+   "spe": 107
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Blastoise-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "blastoisemega",
+   "types": [
+    "water"
+   ],
+   "ability": "megalauncher",
+   "stats": {
+    "hp": 161,
+    "atk": 136,
+    "def": 142,
+    "spa": 176,
+    "spd": 144,
+    "spe": 112
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 161,
+   "atk": 136,
+   "def": 142,
+   "spa": 176,
+   "spd": 144,
+   "spe": 112
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Blastoise-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "blastoisemega",
+   "types": [
+    "water"
+   ],
+   "ability": "megalauncher",
+   "stats": {
+    "hp": 156,
+    "atk": 139,
+    "def": 140,
+    "spa": 170,
+    "spd": 135,
+    "spe": 130
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 156,
+   "atk": 139,
+   "def": 140,
+   "spa": 170,
+   "spd": 135,
+   "spe": 130
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Blastoise-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "blastoisemega",
+   "types": [
+    "water"
+   ],
+   "ability": "megalauncher",
+   "stats": {
+    "hp": 186,
+    "atk": 139,
+    "def": 142,
+    "spa": 170,
+    "spd": 135,
+    "spe": 98
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 186,
+   "atk": 139,
+   "def": 142,
+   "spa": 170,
+   "spd": 135,
+   "spe": 98
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Blaziken-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "blazikenmega",
+   "types": [
+    "fire",
+    "fighting"
+   ],
+   "ability": "speedboost",
+   "stats": {
+    "hp": 162,
+    "atk": 193,
+    "def": 102,
+    "spa": 171,
+    "spd": 109,
+    "spe": 134
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 162,
+   "atk": 193,
+   "def": 102,
+   "spa": 171,
+   "spd": 109,
+   "spe": 134
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Blaziken-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "blazikenmega",
+   "types": [
+    "fire",
+    "fighting"
+   ],
+   "ability": "speedboost",
+   "stats": {
+    "hp": 157,
+    "atk": 212,
+    "def": 100,
+    "spa": 135,
+    "spd": 100,
+    "spe": 167
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 157,
+   "atk": 212,
+   "def": 100,
+   "spa": 135,
+   "spd": 100,
+   "spe": 167
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Blaziken-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "blazikenmega",
+   "types": [
+    "fire",
+    "fighting"
+   ],
+   "ability": "speedboost",
+   "stats": {
+    "hp": 187,
+    "atk": 233,
+    "def": 102,
+    "spa": 135,
+    "spd": 100,
+    "spe": 120
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 187,
+   "atk": 233,
+   "def": 102,
+   "spa": 135,
+   "spd": 100,
+   "spe": 120
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Charizard-Mega-X",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "charizardmegax",
+   "types": [
+    "fire",
+    "dragon"
+   ],
+   "ability": "toughclaws",
+   "stats": {
+    "hp": 160,
+    "atk": 163,
+    "def": 133,
+    "spa": 171,
+    "spd": 114,
+    "spe": 134
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 160,
+   "atk": 163,
+   "def": 133,
+   "spa": 171,
+   "spd": 114,
+   "spe": 134
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Charizard-Mega-X",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "charizardmegax",
+   "types": [
+    "fire",
+    "dragon"
+   ],
+   "ability": "toughclaws",
+   "stats": {
+    "hp": 155,
+    "atk": 182,
+    "def": 131,
+    "spa": 135,
+    "spd": 105,
+    "spe": 167
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 155,
+   "atk": 182,
+   "def": 131,
+   "spa": 135,
+   "spd": 105,
+   "spe": 167
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Charizard-Mega-X",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "charizardmegax",
+   "types": [
+    "fire",
+    "dragon"
+   ],
+   "ability": "toughclaws",
+   "stats": {
+    "hp": 185,
+    "atk": 200,
+    "def": 133,
+    "spa": 135,
+    "spd": 105,
+    "spe": 120
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 185,
+   "atk": 200,
+   "def": 133,
+   "spa": 135,
+   "spd": 105,
+   "spe": 120
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Charizard-Mega-Y",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "charizardmegay",
+   "types": [
+    "fire",
+    "flying"
+   ],
+   "ability": "drought",
+   "stats": {
+    "hp": 160,
+    "atk": 137,
+    "def": 100,
+    "spa": 200,
+    "spd": 144,
+    "spe": 134
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 160,
+   "atk": 137,
+   "def": 100,
+   "spa": 200,
+   "spd": 144,
+   "spe": 134
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Charizard-Mega-Y",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "charizardmegay",
+   "types": [
+    "fire",
+    "flying"
+   ],
+   "ability": "drought",
+   "stats": {
+    "hp": 155,
+    "atk": 140,
+    "def": 98,
+    "spa": 196,
+    "spd": 135,
+    "spe": 152
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 155,
+   "atk": 140,
+   "def": 98,
+   "spa": 196,
+   "spd": 135,
+   "spe": 152
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Charizard-Mega-Y",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "charizardmegay",
+   "types": [
+    "fire",
+    "flying"
+   ],
+   "ability": "drought",
+   "stats": {
+    "hp": 185,
+    "atk": 140,
+    "def": 100,
+    "spa": 196,
+    "spd": 135,
+    "spe": 120
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 185,
+   "atk": 140,
+   "def": 100,
+   "spa": 196,
+   "spd": 135,
+   "spe": 120
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Clefable-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "clefablemega",
+   "types": [
+    "fairy",
+    "flying"
+   ],
+   "ability": "magicbounce",
+   "stats": {
+    "hp": 177,
+    "atk": 113,
+    "def": 115,
+    "spa": 176,
+    "spd": 139,
+    "spe": 104
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 177,
+   "atk": 113,
+   "def": 115,
+   "spa": 176,
+   "spd": 139,
+   "spe": 104
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Clefable-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "clefablemega",
+   "types": [
+    "fairy",
+    "flying"
+   ],
+   "ability": "magicbounce",
+   "stats": {
+    "hp": 172,
+    "atk": 118,
+    "def": 113,
+    "spa": 170,
+    "spd": 130,
+    "spe": 122
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 172,
+   "atk": 118,
+   "def": 113,
+   "spa": 170,
+   "spd": 130,
+   "spe": 122
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Clefable-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "clefablemega",
+   "types": [
+    "fairy",
+    "flying"
+   ],
+   "ability": "magicbounce",
+   "stats": {
+    "hp": 202,
+    "atk": 118,
+    "def": 115,
+    "spa": 170,
+    "spd": 130,
+    "spe": 90
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 202,
+   "atk": 118,
+   "def": 115,
+   "spa": 170,
+   "spd": 130,
+   "spe": 90
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Delphox-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "delphoxmega",
+   "types": [
+    "fire",
+    "psychic"
+   ],
+   "ability": "levitate",
+   "stats": {
+    "hp": 157,
+    "atk": 102,
+    "def": 94,
+    "spa": 200,
+    "spd": 154,
+    "spe": 168
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 157,
+   "atk": 102,
+   "def": 94,
+   "spa": 200,
+   "spd": 154,
+   "spe": 168
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Delphox-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "delphoxmega",
+   "types": [
+    "fire",
+    "psychic"
+   ],
+   "ability": "levitate",
+   "stats": {
+    "hp": 152,
+    "atk": 108,
+    "def": 92,
+    "spa": 196,
+    "spd": 145,
+    "spe": 186
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 152,
+   "atk": 108,
+   "def": 92,
+   "spa": 196,
+   "spd": 145,
+   "spe": 186
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Delphox-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "delphoxmega",
+   "types": [
+    "fire",
+    "psychic"
+   ],
+   "ability": "levitate",
+   "stats": {
+    "hp": 182,
+    "atk": 108,
+    "def": 94,
+    "spa": 196,
+    "spd": 145,
+    "spe": 154
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 182,
+   "atk": 108,
+   "def": 94,
+   "spa": 196,
+   "spd": 145,
+   "spe": 154
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Dragalge-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "dragalgemega",
+   "types": [
+    "poison",
+    "dragon"
+   ],
+   "ability": "regenerator",
+   "stats": {
+    "hp": 147,
+    "atk": 118,
+    "def": 127,
+    "spa": 173,
+    "spd": 192,
+    "spe": 78
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 147,
+   "atk": 118,
+   "def": 127,
+   "spa": 173,
+   "spd": 192,
+   "spe": 78
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Dragalge-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "dragalgemega",
+   "types": [
+    "poison",
+    "dragon"
+   ],
+   "ability": "regenerator",
+   "stats": {
+    "hp": 142,
+    "atk": 123,
+    "def": 125,
+    "spa": 167,
+    "spd": 183,
+    "spe": 96
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 142,
+   "atk": 123,
+   "def": 125,
+   "spa": 167,
+   "spd": 183,
+   "spe": 96
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Dragalge-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "dragalgemega",
+   "types": [
+    "poison",
+    "dragon"
+   ],
+   "ability": "regenerator",
+   "stats": {
+    "hp": 172,
+    "atk": 123,
+    "def": 127,
+    "spa": 167,
+    "spd": 183,
+    "spe": 64
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 172,
+   "atk": 123,
+   "def": 127,
+   "spa": 167,
+   "spd": 183,
+   "spe": 64
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Dragonite-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "dragonitemega",
+   "types": [
+    "dragon",
+    "flying"
+   ],
+   "ability": "multiscale",
+   "stats": {
+    "hp": 173,
+    "atk": 157,
+    "def": 137,
+    "spa": 186,
+    "spd": 154,
+    "spe": 134
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 173,
+   "atk": 157,
+   "def": 137,
+   "spa": 186,
+   "spd": 154,
+   "spe": 134
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Dragonite-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "dragonitemega",
+   "types": [
+    "dragon",
+    "flying"
+   ],
+   "ability": "multiscale",
+   "stats": {
+    "hp": 168,
+    "atk": 158,
+    "def": 135,
+    "spa": 181,
+    "spd": 145,
+    "spe": 152
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 168,
+   "atk": 158,
+   "def": 135,
+   "spa": 181,
+   "spd": 145,
+   "spe": 152
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Dragonite-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "dragonitemega",
+   "types": [
+    "dragon",
+    "flying"
+   ],
+   "ability": "multiscale",
+   "stats": {
+    "hp": 198,
+    "atk": 158,
+    "def": 137,
+    "spa": 181,
+    "spd": 145,
+    "spe": 120
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 198,
+   "atk": 158,
+   "def": 137,
+   "spa": 181,
+   "spd": 145,
+   "spe": 120
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Emboar-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "emboarmega",
+   "types": [
+    "fire",
+    "fighting"
+   ],
+   "ability": "moldbreaker",
+   "stats": {
+    "hp": 192,
+    "atk": 181,
+    "def": 97,
+    "spa": 151,
+    "spd": 139,
+    "spe": 109
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 192,
+   "atk": 181,
+   "def": 97,
+   "spa": 151,
+   "spd": 139,
+   "spe": 109
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Emboar-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "emboarmega",
+   "types": [
+    "fire",
+    "fighting"
+   ],
+   "ability": "moldbreaker",
+   "stats": {
+    "hp": 187,
+    "atk": 200,
+    "def": 95,
+    "spa": 117,
+    "spd": 130,
+    "spe": 139
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 187,
+   "atk": 200,
+   "def": 95,
+   "spa": 117,
+   "spd": 130,
+   "spe": 139
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Emboar-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "emboarmega",
+   "types": [
+    "fire",
+    "fighting"
+   ],
+   "ability": "moldbreaker",
+   "stats": {
+    "hp": 217,
+    "atk": 220,
+    "def": 97,
+    "spa": 117,
+    "spd": 130,
+    "spe": 95
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 217,
+   "atk": 220,
+   "def": 97,
+   "spa": 117,
+   "spd": 130,
+   "spe": 95
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Excadrill-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "excadrillmega",
+   "types": [
+    "ground",
+    "steel"
+   ],
+   "ability": "piercingdrill",
+   "stats": {
+    "hp": 192,
+    "atk": 198,
+    "def": 122,
+    "spa": 106,
+    "spd": 94,
+    "spe": 137
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 192,
+   "atk": 198,
+   "def": 122,
+   "spa": 106,
+   "spd": 94,
+   "spe": 137
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Excadrill-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "excadrillmega",
+   "types": [
+    "ground",
+    "steel"
+   ],
+   "ability": "piercingdrill",
+   "stats": {
+    "hp": 187,
+    "atk": 217,
+    "def": 120,
+    "spa": 76,
+    "spd": 85,
+    "spe": 170
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 187,
+   "atk": 217,
+   "def": 120,
+   "spa": 76,
+   "spd": 85,
+   "spe": 170
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Excadrill-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "excadrillmega",
+   "types": [
+    "ground",
+    "steel"
+   ],
+   "ability": "piercingdrill",
+   "stats": {
+    "hp": 217,
+    "atk": 238,
+    "def": 122,
+    "spa": 76,
+    "spd": 85,
+    "spe": 123
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 217,
+   "atk": 238,
+   "def": 122,
+   "spa": 76,
+   "spd": 85,
+   "spe": 123
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Floette-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "floettemega",
+   "types": [
+    "fairy"
+   ],
+   "ability": "fairyaura",
+   "stats": {
+    "hp": 156,
+    "atk": 118,
+    "def": 109,
+    "spa": 196,
+    "spd": 177,
+    "spe": 136
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 156,
+   "atk": 118,
+   "def": 109,
+   "spa": 196,
+   "spd": 177,
+   "spe": 136
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Floette-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "floettemega",
+   "types": [
+    "fairy"
+   ],
+   "ability": "fairyaura",
+   "stats": {
+    "hp": 151,
+    "atk": 123,
+    "def": 107,
+    "spa": 192,
+    "spd": 168,
+    "spe": 154
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 151,
+   "atk": 123,
+   "def": 107,
+   "spa": 192,
+   "spd": 168,
+   "spe": 154
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Floette-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "floettemega",
+   "types": [
+    "fairy"
+   ],
+   "ability": "fairyaura",
+   "stats": {
+    "hp": 181,
+    "atk": 123,
+    "def": 109,
+    "spa": 192,
+    "spd": 168,
+    "spe": 122
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 181,
+   "atk": 123,
+   "def": 109,
+   "spa": 192,
+   "spd": 168,
+   "spe": 122
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Garchomp-Mega-Z",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "garchompmegaz",
+   "types": [
+    "dragon"
+   ],
+   "ability": "levitate",
+   "stats": {
+    "hp": 190,
+    "atk": 163,
+    "def": 107,
+    "spa": 182,
+    "spd": 114,
+    "spe": 185
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 190,
+   "atk": 163,
+   "def": 107,
+   "spa": 182,
+   "spd": 114,
+   "spe": 185
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Garchomp-Mega-Z",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "garchompmegaz",
+   "types": [
+    "dragon"
+   ],
+   "ability": "levitate",
+   "stats": {
+    "hp": 185,
+    "atk": 163,
+    "def": 105,
+    "spa": 177,
+    "spd": 105,
+    "spe": 203
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 185,
+   "atk": 163,
+   "def": 105,
+   "spa": 177,
+   "spd": 105,
+   "spe": 203
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Garchomp-Mega-Z",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "garchompmegaz",
+   "types": [
+    "dragon"
+   ],
+   "ability": "levitate",
+   "stats": {
+    "hp": 215,
+    "atk": 163,
+    "def": 107,
+    "spa": 177,
+    "spd": 105,
+    "spe": 171
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 215,
+   "atk": 163,
+   "def": 107,
+   "spa": 177,
+   "spd": 105,
+   "spe": 171
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Gardevoir-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "gardevoirmega",
+   "types": [
+    "psychic",
+    "fairy"
+   ],
+   "ability": "pixilate",
+   "stats": {
+    "hp": 150,
+    "atk": 118,
+    "def": 87,
+    "spa": 206,
+    "spd": 164,
+    "spe": 134
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 150,
+   "atk": 118,
+   "def": 87,
+   "spa": 206,
+   "spd": 164,
+   "spe": 134
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Gardevoir-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "gardevoirmega",
+   "types": [
+    "psychic",
+    "fairy"
+   ],
+   "ability": "pixilate",
+   "stats": {
+    "hp": 145,
+    "atk": 123,
+    "def": 85,
+    "spa": 203,
+    "spd": 155,
+    "spe": 152
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 145,
+   "atk": 123,
+   "def": 85,
+   "spa": 203,
+   "spd": 155,
+   "spe": 152
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Gardevoir-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "gardevoirmega",
+   "types": [
+    "psychic",
+    "fairy"
+   ],
+   "ability": "pixilate",
+   "stats": {
+    "hp": 175,
+    "atk": 123,
+    "def": 87,
+    "spa": 203,
+    "spd": 155,
+    "spe": 120
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 175,
+   "atk": 123,
+   "def": 87,
+   "spa": 203,
+   "spd": 155,
+   "spe": 120
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Gengar-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "gengarmega",
+   "types": [
+    "ghost",
+    "poison"
+   ],
+   "ability": "shadowtag",
+   "stats": {
+    "hp": 142,
+    "atk": 98,
+    "def": 102,
+    "spa": 211,
+    "spd": 124,
+    "spe": 164
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 142,
+   "atk": 98,
+   "def": 102,
+   "spa": 211,
+   "spd": 124,
+   "spe": 164
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Gengar-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "gengarmega",
+   "types": [
+    "ghost",
+    "poison"
+   ],
+   "ability": "shadowtag",
+   "stats": {
+    "hp": 137,
+    "atk": 105,
+    "def": 100,
+    "spa": 209,
+    "spd": 115,
+    "spe": 182
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 137,
+   "atk": 105,
+   "def": 100,
+   "spa": 209,
+   "spd": 115,
+   "spe": 182
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Gengar-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "gengarmega",
+   "types": [
+    "ghost",
+    "poison"
+   ],
+   "ability": "shadowtag",
+   "stats": {
+    "hp": 167,
+    "atk": 105,
+    "def": 102,
+    "spa": 209,
+    "spd": 115,
+    "spe": 150
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 167,
+   "atk": 105,
+   "def": 102,
+   "spa": 209,
+   "spd": 115,
+   "spe": 150
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Glimmora-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "glimmoramega",
+   "types": [
+    "rock",
+    "poison"
+   ],
+   "ability": "adaptability",
+   "stats": {
+    "hp": 165,
+    "atk": 123,
+    "def": 127,
+    "spa": 191,
+    "spd": 125,
+    "spe": 135
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 165,
+   "atk": 123,
+   "def": 127,
+   "spa": 191,
+   "spd": 125,
+   "spe": 135
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Glimmora-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "glimmoramega",
+   "types": [
+    "rock",
+    "poison"
+   ],
+   "ability": "adaptability",
+   "stats": {
+    "hp": 160,
+    "atk": 127,
+    "def": 125,
+    "spa": 187,
+    "spd": 116,
+    "spe": 153
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 160,
+   "atk": 127,
+   "def": 125,
+   "spa": 187,
+   "spd": 116,
+   "spe": 153
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Glimmora-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "glimmoramega",
+   "types": [
+    "rock",
+    "poison"
+   ],
+   "ability": "adaptability",
+   "stats": {
+    "hp": 190,
+    "atk": 127,
+    "def": 127,
+    "spa": 187,
+    "spd": 116,
+    "spe": 121
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 190,
+   "atk": 127,
+   "def": 127,
+   "spa": 187,
+   "spd": 116,
+   "spe": 121
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Golisopod-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "golisopodmega",
+   "types": [
+    "bug",
+    "steel"
+   ],
+   "ability": "toughclaws",
+   "stats": {
+    "hp": 157,
+    "atk": 183,
+    "def": 197,
+    "spa": 111,
+    "spd": 149,
+    "spe": 74
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 157,
+   "atk": 183,
+   "def": 197,
+   "spa": 111,
+   "spd": 149,
+   "spe": 74
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Golisopod-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "golisopodmega",
+   "types": [
+    "bug",
+    "steel"
+   ],
+   "ability": "toughclaws",
+   "stats": {
+    "hp": 152,
+    "atk": 202,
+    "def": 195,
+    "spa": 81,
+    "spd": 140,
+    "spe": 101
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 152,
+   "atk": 202,
+   "def": 195,
+   "spa": 81,
+   "spd": 140,
+   "spe": 101
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Golisopod-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "golisopodmega",
+   "types": [
+    "bug",
+    "steel"
+   ],
+   "ability": "toughclaws",
+   "stats": {
+    "hp": 182,
+    "atk": 222,
+    "def": 197,
+    "spa": 81,
+    "spd": 140,
+    "spe": 60
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 182,
+   "atk": 222,
+   "def": 197,
+   "spa": 81,
+   "spd": 140,
+   "spe": 60
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Greninja-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "greninjamega",
+   "types": [
+    "normal"
+   ],
+   "ability": "protean",
+   "stats": {
+    "hp": 154,
+    "atk": 158,
+    "def": 99,
+    "spa": 174,
+    "spd": 110,
+    "spe": 176
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 154,
+   "atk": 158,
+   "def": 99,
+   "spa": 174,
+   "spd": 110,
+   "spe": 176
+  },
+  "diffs": {
+   "types": [
+    [
+     "normal"
+    ],
+    [
+     "dark",
+     "water"
+    ]
+   ]
+  }
+ },
+ {
+  "mega": "Greninja-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "greninjamega",
+   "types": [
+    "normal"
+   ],
+   "ability": "protean",
+   "stats": {
+    "hp": 149,
+    "atk": 159,
+    "def": 97,
+    "spa": 168,
+    "spd": 101,
+    "spe": 194
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 149,
+   "atk": 159,
+   "def": 97,
+   "spa": 168,
+   "spd": 101,
+   "spe": 194
+  },
+  "diffs": {
+   "types": [
+    [
+     "normal"
+    ],
+    [
+     "dark",
+     "water"
+    ]
+   ]
+  }
+ },
+ {
+  "mega": "Greninja-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "greninjamega",
+   "types": [
+    "normal"
+   ],
+   "ability": "protean",
+   "stats": {
+    "hp": 179,
+    "atk": 159,
+    "def": 99,
+    "spa": 168,
+    "spd": 101,
+    "spe": 162
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 179,
+   "atk": 159,
+   "def": 99,
+   "spa": 168,
+   "spd": 101,
+   "spe": 162
+  },
+  "diffs": {
+   "types": [
+    [
+     "normal"
+    ],
+    [
+     "dark",
+     "water"
+    ]
+   ]
+  }
+ },
+ {
+  "mega": "Gyarados-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "gyaradosmega",
+   "types": [
+    "water",
+    "dark"
+   ],
+   "ability": "moldbreaker",
+   "stats": {
+    "hp": 177,
+    "atk": 188,
+    "def": 131,
+    "spa": 111,
+    "spd": 159,
+    "spe": 115
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 177,
+   "atk": 188,
+   "def": 131,
+   "spa": 111,
+   "spd": 159,
+   "spe": 115
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Gyarados-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "gyaradosmega",
+   "types": [
+    "water",
+    "dark"
+   ],
+   "ability": "moldbreaker",
+   "stats": {
+    "hp": 172,
+    "atk": 207,
+    "def": 129,
+    "spa": 81,
+    "spd": 150,
+    "spe": 146
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 172,
+   "atk": 207,
+   "def": 129,
+   "spa": 81,
+   "spd": 150,
+   "spe": 146
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Gyarados-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "gyaradosmega",
+   "types": [
+    "water",
+    "dark"
+   ],
+   "ability": "moldbreaker",
+   "stats": {
+    "hp": 202,
+    "atk": 227,
+    "def": 131,
+    "spa": 81,
+    "spd": 150,
+    "spe": 101
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 202,
+   "atk": 227,
+   "def": 131,
+   "spa": 81,
+   "spd": 150,
+   "spe": 101
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Heatran-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "heatranmega",
+   "types": [
+    "fire",
+    "steel"
+   ],
+   "ability": "watercompaction",
+   "stats": {
+    "hp": 173,
+    "atk": 153,
+    "def": 128,
+    "spa": 216,
+    "spd": 170,
+    "spe": 101
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 173,
+   "atk": 153,
+   "def": 128,
+   "spa": 216,
+   "spd": 170,
+   "spe": 101
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Heatran-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "heatranmega",
+   "types": [
+    "fire",
+    "steel"
+   ],
+   "ability": "watercompaction",
+   "stats": {
+    "hp": 168,
+    "atk": 154,
+    "def": 126,
+    "spa": 214,
+    "spd": 161,
+    "spe": 119
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 168,
+   "atk": 154,
+   "def": 126,
+   "spa": 214,
+   "spd": 161,
+   "spe": 119
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Heatran-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "heatranmega",
+   "types": [
+    "fire",
+    "steel"
+   ],
+   "ability": "watercompaction",
+   "stats": {
+    "hp": 198,
+    "atk": 154,
+    "def": 128,
+    "spa": 214,
+    "spd": 161,
+    "spe": 87
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 198,
+   "atk": 154,
+   "def": 128,
+   "spa": 214,
+   "spd": 161,
+   "spe": 87
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Kangaskhan-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "kangaskhanmega",
+   "types": [
+    "normal"
+   ],
+   "ability": "parentalbond",
+   "stats": {
+    "hp": 187,
+    "atk": 158,
+    "def": 122,
+    "spa": 101,
+    "spd": 129,
+    "spe": 134
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 187,
+   "atk": 158,
+   "def": 122,
+   "spa": 101,
+   "spd": 129,
+   "spe": 134
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Kangaskhan-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "kangaskhanmega",
+   "types": [
+    "normal"
+   ],
+   "ability": "parentalbond",
+   "stats": {
+    "hp": 182,
+    "atk": 177,
+    "def": 120,
+    "spa": 72,
+    "spd": 120,
+    "spe": 167
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 182,
+   "atk": 177,
+   "def": 120,
+   "spa": 72,
+   "spd": 120,
+   "spe": 167
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Kangaskhan-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "kangaskhanmega",
+   "types": [
+    "normal"
+   ],
+   "ability": "parentalbond",
+   "stats": {
+    "hp": 212,
+    "atk": 194,
+    "def": 122,
+    "spa": 72,
+    "spd": 120,
+    "spe": 120
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 212,
+   "atk": 194,
+   "def": 122,
+   "spa": 72,
+   "spd": 120,
+   "spe": 120
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Latias-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "latiasmega",
+   "types": [
+    "dragon",
+    "psychic"
+   ],
+   "ability": "levitate",
+   "stats": {
+    "hp": 162,
+    "atk": 133,
+    "def": 142,
+    "spa": 181,
+    "spd": 179,
+    "spe": 144
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 162,
+   "atk": 133,
+   "def": 142,
+   "spa": 181,
+   "spd": 179,
+   "spe": 144
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Latias-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "latiasmega",
+   "types": [
+    "dragon",
+    "psychic"
+   ],
+   "ability": "levitate",
+   "stats": {
+    "hp": 157,
+    "atk": 136,
+    "def": 140,
+    "spa": 176,
+    "spd": 170,
+    "spe": 162
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 157,
+   "atk": 136,
+   "def": 140,
+   "spa": 176,
+   "spd": 170,
+   "spe": 162
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Latias-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "latiasmega",
+   "types": [
+    "dragon",
+    "psychic"
+   ],
+   "ability": "levitate",
+   "stats": {
+    "hp": 187,
+    "atk": 136,
+    "def": 142,
+    "spa": 176,
+    "spd": 170,
+    "spe": 130
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 187,
+   "atk": 136,
+   "def": 142,
+   "spa": 176,
+   "spd": 170,
+   "spe": 130
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Latios-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "latiosmega",
+   "types": [
+    "dragon",
+    "psychic"
+   ],
+   "ability": "levitate",
+   "stats": {
+    "hp": 162,
+    "atk": 163,
+    "def": 122,
+    "spa": 201,
+    "spd": 149,
+    "spe": 144
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 162,
+   "atk": 163,
+   "def": 122,
+   "spa": 201,
+   "spd": 149,
+   "spe": 144
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Latios-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "latiosmega",
+   "types": [
+    "dragon",
+    "psychic"
+   ],
+   "ability": "levitate",
+   "stats": {
+    "hp": 157,
+    "atk": 163,
+    "def": 120,
+    "spa": 198,
+    "spd": 140,
+    "spe": 162
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 157,
+   "atk": 163,
+   "def": 120,
+   "spa": 198,
+   "spd": 140,
+   "spe": 162
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Latios-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "latiosmega",
+   "types": [
+    "dragon",
+    "psychic"
+   ],
+   "ability": "levitate",
+   "stats": {
+    "hp": 187,
+    "atk": 163,
+    "def": 122,
+    "spa": 198,
+    "spd": 140,
+    "spe": 130
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 187,
+   "atk": 163,
+   "def": 122,
+   "spa": 198,
+   "spd": 140,
+   "spe": 130
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Lopunny-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "lopunnymega",
+   "types": [
+    "normal",
+    "fighting"
+   ],
+   "ability": "scrappy",
+   "stats": {
+    "hp": 147,
+    "atk": 169,
+    "def": 116,
+    "spa": 95,
+    "spd": 125,
+    "spe": 169
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 147,
+   "atk": 169,
+   "def": 116,
+   "spa": 95,
+   "spd": 125,
+   "spe": 169
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Lopunny-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "lopunnymega",
+   "types": [
+    "normal",
+    "fighting"
+   ],
+   "ability": "scrappy",
+   "stats": {
+    "hp": 142,
+    "atk": 188,
+    "def": 114,
+    "spa": 66,
+    "spd": 116,
+    "spe": 205
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 142,
+   "atk": 188,
+   "def": 114,
+   "spa": 66,
+   "spd": 116,
+   "spe": 205
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Lopunny-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "lopunnymega",
+   "types": [
+    "normal",
+    "fighting"
+   ],
+   "ability": "scrappy",
+   "stats": {
+    "hp": 172,
+    "atk": 206,
+    "def": 116,
+    "spa": 66,
+    "spd": 116,
+    "spe": 155
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 172,
+   "atk": 206,
+   "def": 116,
+   "spa": 66,
+   "spd": 116,
+   "spe": 155
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Lucario-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "lucariomega",
+   "types": [
+    "fighting",
+    "steel"
+   ],
+   "ability": "adaptability",
+   "stats": {
+    "hp": 152,
+    "atk": 178,
+    "def": 110,
+    "spa": 181,
+    "spd": 99,
+    "spe": 146
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 152,
+   "atk": 178,
+   "def": 110,
+   "spa": 181,
+   "spd": 99,
+   "spe": 146
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Lucario-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "lucariomega",
+   "types": [
+    "fighting",
+    "steel"
+   ],
+   "ability": "adaptability",
+   "stats": {
+    "hp": 147,
+    "atk": 197,
+    "def": 108,
+    "spa": 144,
+    "spd": 90,
+    "spe": 180
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 147,
+   "atk": 197,
+   "def": 108,
+   "spa": 144,
+   "spd": 90,
+   "spe": 180
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Lucario-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "lucariomega",
+   "types": [
+    "fighting",
+    "steel"
+   ],
+   "ability": "adaptability",
+   "stats": {
+    "hp": 177,
+    "atk": 216,
+    "def": 110,
+    "spa": 144,
+    "spd": 90,
+    "spe": 132
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 177,
+   "atk": 216,
+   "def": 110,
+   "spa": 144,
+   "spd": 90,
+   "spe": 132
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Lucario-Mega-Z",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "lucariomegaz",
+   "types": [
+    "fighting",
+    "steel"
+   ],
+   "ability": "adaptability",
+   "stats": {
+    "hp": 152,
+    "atk": 133,
+    "def": 92,
+    "spa": 205,
+    "spd": 99,
+    "spe": 185
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 152,
+   "atk": 133,
+   "def": 92,
+   "spa": 205,
+   "spd": 99,
+   "spe": 185
+  },
+  "diffs": {
+   "ability": [
+    "adaptability",
+    "auraguard"
+   ]
+  }
+ },
+ {
+  "mega": "Lucario-Mega-Z",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "lucariomegaz",
+   "types": [
+    "fighting",
+    "steel"
+   ],
+   "ability": "adaptability",
+   "stats": {
+    "hp": 147,
+    "atk": 136,
+    "def": 90,
+    "spa": 202,
+    "spd": 90,
+    "spe": 203
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 147,
+   "atk": 136,
+   "def": 90,
+   "spa": 202,
+   "spd": 90,
+   "spe": 203
+  },
+  "diffs": {
+   "ability": [
+    "adaptability",
+    "auraguard"
+   ]
+  }
+ },
+ {
+  "mega": "Lucario-Mega-Z",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "lucariomegaz",
+   "types": [
+    "fighting",
+    "steel"
+   ],
+   "ability": "adaptability",
+   "stats": {
+    "hp": 177,
+    "atk": 136,
+    "def": 92,
+    "spa": 202,
+    "spd": 90,
+    "spe": 171
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 177,
+   "atk": 136,
+   "def": 92,
+   "spa": 202,
+   "spd": 90,
+   "spe": 171
+  },
+  "diffs": {
+   "ability": [
+    "adaptability",
+    "auraguard"
+   ]
+  }
+ },
+ {
+  "mega": "Mawile-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "mawilemega",
+   "types": [
+    "steel",
+    "fairy"
+   ],
+   "ability": "hugepower",
+   "stats": {
+    "hp": 132,
+    "atk": 138,
+    "def": 147,
+    "spa": 96,
+    "spd": 124,
+    "spe": 84
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 132,
+   "atk": 138,
+   "def": 147,
+   "spa": 96,
+   "spd": 124,
+   "spe": 84
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Mawile-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "mawilemega",
+   "types": [
+    "steel",
+    "fairy"
+   ],
+   "ability": "hugepower",
+   "stats": {
+    "hp": 127,
+    "atk": 157,
+    "def": 145,
+    "spa": 67,
+    "spd": 115,
+    "spe": 112
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 127,
+   "atk": 157,
+   "def": 145,
+   "spa": 67,
+   "spd": 115,
+   "spe": 112
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Mawile-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "mawilemega",
+   "types": [
+    "steel",
+    "fairy"
+   ],
+   "ability": "hugepower",
+   "stats": {
+    "hp": 157,
+    "atk": 172,
+    "def": 147,
+    "spa": 67,
+    "spd": 115,
+    "spe": 70
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 157,
+   "atk": 172,
+   "def": 147,
+   "spa": 67,
+   "spd": 115,
+   "spe": 70
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Meganium-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "meganiummega",
+   "types": [
+    "grass",
+    "fairy"
+   ],
+   "ability": "megasol",
+   "stats": {
+    "hp": 162,
+    "atk": 125,
+    "def": 137,
+    "spa": 184,
+    "spd": 144,
+    "spe": 114
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 162,
+   "atk": 125,
+   "def": 137,
+   "spa": 184,
+   "spd": 144,
+   "spe": 114
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Meganium-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "meganiummega",
+   "types": [
+    "grass",
+    "fairy"
+   ],
+   "ability": "megasol",
+   "stats": {
+    "hp": 157,
+    "atk": 129,
+    "def": 135,
+    "spa": 179,
+    "spd": 135,
+    "spe": 132
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 157,
+   "atk": 129,
+   "def": 135,
+   "spa": 179,
+   "spd": 135,
+   "spe": 132
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Meganium-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "meganiummega",
+   "types": [
+    "grass",
+    "fairy"
+   ],
+   "ability": "megasol",
+   "stats": {
+    "hp": 187,
+    "atk": 129,
+    "def": 137,
+    "spa": 179,
+    "spd": 135,
+    "spe": 100
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 187,
+   "atk": 129,
+   "def": 137,
+   "spa": 179,
+   "spd": 135,
+   "spe": 100
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Metagross-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "metagrossmega",
+   "types": [
+    "steel",
+    "psychic"
+   ],
+   "ability": "toughclaws",
+   "stats": {
+    "hp": 162,
+    "atk": 178,
+    "def": 172,
+    "spa": 146,
+    "spd": 139,
+    "spe": 144
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 162,
+   "atk": 178,
+   "def": 172,
+   "spa": 146,
+   "spd": 139,
+   "spe": 144
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Metagross-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "metagrossmega",
+   "types": [
+    "steel",
+    "psychic"
+   ],
+   "ability": "toughclaws",
+   "stats": {
+    "hp": 157,
+    "atk": 197,
+    "def": 170,
+    "spa": 112,
+    "spd": 130,
+    "spe": 178
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 157,
+   "atk": 197,
+   "def": 170,
+   "spa": 112,
+   "spd": 130,
+   "spe": 178
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Metagross-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "metagrossmega",
+   "types": [
+    "steel",
+    "psychic"
+   ],
+   "ability": "toughclaws",
+   "stats": {
+    "hp": 187,
+    "atk": 216,
+    "def": 172,
+    "spa": 112,
+    "spd": 130,
+    "spe": 130
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 187,
+   "atk": 216,
+   "def": 172,
+   "spa": 112,
+   "spd": 130,
+   "spe": 130
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Pyroar-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "pyroarmega",
+   "types": [
+    "fire",
+    "normal"
+   ],
+   "ability": "firemane",
+   "stats": {
+    "hp": 168,
+    "atk": 121,
+    "def": 114,
+    "spa": 170,
+    "spd": 115,
+    "spe": 160
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 168,
+   "atk": 121,
+   "def": 114,
+   "spa": 170,
+   "spd": 115,
+   "spe": 160
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Pyroar-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "pyroarmega",
+   "types": [
+    "fire",
+    "normal"
+   ],
+   "ability": "firemane",
+   "stats": {
+    "hp": 163,
+    "atk": 126,
+    "def": 112,
+    "spa": 163,
+    "spd": 106,
+    "spe": 178
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 163,
+   "atk": 126,
+   "def": 112,
+   "spa": 163,
+   "spd": 106,
+   "spe": 178
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Pyroar-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "pyroarmega",
+   "types": [
+    "fire",
+    "normal"
+   ],
+   "ability": "firemane",
+   "stats": {
+    "hp": 193,
+    "atk": 126,
+    "def": 114,
+    "spa": 163,
+    "spd": 106,
+    "spe": 146
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 193,
+   "atk": 126,
+   "def": 114,
+   "spa": 163,
+   "spd": 106,
+   "spe": 146
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Raichu-Mega-X",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "raichumegax",
+   "types": [
+    "electric"
+   ],
+   "ability": "electricsurge",
+   "stats": {
+    "hp": 142,
+    "atk": 168,
+    "def": 117,
+    "spa": 131,
+    "spd": 124,
+    "spe": 144
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 142,
+   "atk": 168,
+   "def": 117,
+   "spa": 131,
+   "spd": 124,
+   "spe": 144
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Raichu-Mega-X",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "raichumegax",
+   "types": [
+    "electric"
+   ],
+   "ability": "electricsurge",
+   "stats": {
+    "hp": 137,
+    "atk": 187,
+    "def": 115,
+    "spa": 99,
+    "spd": 115,
+    "spe": 178
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 137,
+   "atk": 187,
+   "def": 115,
+   "spa": 99,
+   "spd": 115,
+   "spe": 178
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Raichu-Mega-X",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "raichumegax",
+   "types": [
+    "electric"
+   ],
+   "ability": "electricsurge",
+   "stats": {
+    "hp": 167,
+    "atk": 205,
+    "def": 117,
+    "spa": 99,
+    "spd": 115,
+    "spe": 130
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 167,
+   "atk": 205,
+   "def": 117,
+   "spa": 99,
+   "spd": 115,
+   "spe": 130
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Raichu-Mega-Y",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "raichumegay",
+   "types": [
+    "electric"
+   ],
+   "ability": "noguard",
+   "stats": {
+    "hp": 142,
+    "atk": 133,
+    "def": 77,
+    "spa": 201,
+    "spd": 109,
+    "spe": 164
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 142,
+   "atk": 133,
+   "def": 77,
+   "spa": 201,
+   "spd": 109,
+   "spe": 164
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Raichu-Mega-Y",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "raichumegay",
+   "types": [
+    "electric"
+   ],
+   "ability": "noguard",
+   "stats": {
+    "hp": 137,
+    "atk": 136,
+    "def": 75,
+    "spa": 198,
+    "spd": 100,
+    "spe": 182
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 137,
+   "atk": 136,
+   "def": 75,
+   "spa": 198,
+   "spd": 100,
+   "spe": 182
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Raichu-Mega-Y",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "raichumegay",
+   "types": [
+    "electric"
+   ],
+   "ability": "noguard",
+   "stats": {
+    "hp": 167,
+    "atk": 136,
+    "def": 77,
+    "spa": 198,
+    "spd": 100,
+    "spe": 150
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 167,
+   "atk": 136,
+   "def": 77,
+   "spa": 198,
+   "spd": 100,
+   "spe": 150
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Salamence-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "salamencemega",
+   "types": [
+    "dragon",
+    "flying"
+   ],
+   "ability": "aerilate",
+   "stats": {
+    "hp": 177,
+    "atk": 178,
+    "def": 152,
+    "spa": 161,
+    "spd": 119,
+    "spe": 154
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 177,
+   "atk": 178,
+   "def": 152,
+   "spa": 161,
+   "spd": 119,
+   "spe": 154
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Salamence-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "salamencemega",
+   "types": [
+    "dragon",
+    "flying"
+   ],
+   "ability": "aerilate",
+   "stats": {
+    "hp": 172,
+    "atk": 197,
+    "def": 150,
+    "spa": 126,
+    "spd": 110,
+    "spe": 189
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 172,
+   "atk": 197,
+   "def": 150,
+   "spa": 126,
+   "spd": 110,
+   "spe": 189
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Salamence-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "salamencemega",
+   "types": [
+    "dragon",
+    "flying"
+   ],
+   "ability": "aerilate",
+   "stats": {
+    "hp": 202,
+    "atk": 216,
+    "def": 152,
+    "spa": 126,
+    "spd": 110,
+    "spe": 140
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 202,
+   "atk": 216,
+   "def": 152,
+   "spa": 126,
+   "spd": 110,
+   "spe": 140
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Sceptile-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "sceptilemega",
+   "types": [
+    "grass",
+    "dragon"
+   ],
+   "ability": "lightningrod",
+   "stats": {
+    "hp": 152,
+    "atk": 143,
+    "def": 97,
+    "spa": 186,
+    "spd": 114,
+    "spe": 179
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 152,
+   "atk": 143,
+   "def": 97,
+   "spa": 186,
+   "spd": 114,
+   "spe": 179
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Sceptile-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "sceptilemega",
+   "types": [
+    "grass",
+    "dragon"
+   ],
+   "ability": "lightningrod",
+   "stats": {
+    "hp": 147,
+    "atk": 145,
+    "def": 95,
+    "spa": 181,
+    "spd": 105,
+    "spe": 197
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 147,
+   "atk": 145,
+   "def": 95,
+   "spa": 181,
+   "spd": 105,
+   "spe": 197
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Sceptile-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "sceptilemega",
+   "types": [
+    "grass",
+    "dragon"
+   ],
+   "ability": "lightningrod",
+   "stats": {
+    "hp": 177,
+    "atk": 145,
+    "def": 97,
+    "spa": 181,
+    "spd": 105,
+    "spe": 165
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 177,
+   "atk": 145,
+   "def": 97,
+   "spa": 181,
+   "spd": 105,
+   "spe": 165
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Scizor-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "scizormega",
+   "types": [
+    "bug",
+    "steel"
+   ],
+   "ability": "technician",
+   "stats": {
+    "hp": 152,
+    "atk": 183,
+    "def": 162,
+    "spa": 106,
+    "spd": 129,
+    "spe": 109
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 152,
+   "atk": 183,
+   "def": 162,
+   "spa": 106,
+   "spd": 129,
+   "spe": 109
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Scizor-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "scizormega",
+   "types": [
+    "bug",
+    "steel"
+   ],
+   "ability": "technician",
+   "stats": {
+    "hp": 147,
+    "atk": 202,
+    "def": 160,
+    "spa": 76,
+    "spd": 120,
+    "spe": 139
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 147,
+   "atk": 202,
+   "def": 160,
+   "spa": 76,
+   "spd": 120,
+   "spe": 139
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Scizor-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "scizormega",
+   "types": [
+    "bug",
+    "steel"
+   ],
+   "ability": "technician",
+   "stats": {
+    "hp": 177,
+    "atk": 222,
+    "def": 162,
+    "spa": 76,
+    "spd": 120,
+    "spe": 95
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 177,
+   "atk": 222,
+   "def": 162,
+   "spa": 76,
+   "spd": 120,
+   "spe": 95
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Scovillain-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "scovillainmega",
+   "types": [
+    "grass",
+    "fire"
+   ],
+   "ability": "spicyspray",
+   "stats": {
+    "hp": 147,
+    "atk": 171,
+    "def": 107,
+    "spa": 179,
+    "spd": 114,
+    "spe": 109
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 147,
+   "atk": 171,
+   "def": 107,
+   "spa": 179,
+   "spd": 114,
+   "spe": 109
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Scovillain-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "scovillainmega",
+   "types": [
+    "grass",
+    "fire"
+   ],
+   "ability": "spicyspray",
+   "stats": {
+    "hp": 142,
+    "atk": 190,
+    "def": 105,
+    "spa": 142,
+    "spd": 105,
+    "spe": 139
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 142,
+   "atk": 190,
+   "def": 105,
+   "spa": 142,
+   "spd": 105,
+   "spe": 139
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Scovillain-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "scovillainmega",
+   "types": [
+    "grass",
+    "fire"
+   ],
+   "ability": "spicyspray",
+   "stats": {
+    "hp": 172,
+    "atk": 209,
+    "def": 107,
+    "spa": 142,
+    "spd": 105,
+    "spe": 95
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 172,
+   "atk": 209,
+   "def": 107,
+   "spa": 142,
+   "spd": 105,
+   "spe": 95
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Slowbro-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "slowbromega",
+   "types": [
+    "water",
+    "psychic"
+   ],
+   "ability": "shellarmor",
+   "stats": {
+    "hp": 177,
+    "atk": 108,
+    "def": 202,
+    "spa": 171,
+    "spd": 109,
+    "spe": 64
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 177,
+   "atk": 108,
+   "def": 202,
+   "spa": 171,
+   "spd": 109,
+   "spe": 64
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Slowbro-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "slowbromega",
+   "types": [
+    "water",
+    "psychic"
+   ],
+   "ability": "shellarmor",
+   "stats": {
+    "hp": 172,
+    "atk": 114,
+    "def": 200,
+    "spa": 165,
+    "spd": 100,
+    "spe": 82
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 172,
+   "atk": 114,
+   "def": 200,
+   "spa": 165,
+   "spd": 100,
+   "spe": 82
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Slowbro-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "slowbromega",
+   "types": [
+    "water",
+    "psychic"
+   ],
+   "ability": "shellarmor",
+   "stats": {
+    "hp": 202,
+    "atk": 114,
+    "def": 202,
+    "spa": 165,
+    "spd": 100,
+    "spe": 50
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 202,
+   "atk": 114,
+   "def": 202,
+   "spa": 165,
+   "spd": 100,
+   "spe": 50
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Staraptor-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "staraptormega",
+   "types": [
+    "fighting",
+    "flying"
+   ],
+   "ability": "contrary",
+   "stats": {
+    "hp": 167,
+    "atk": 173,
+    "def": 122,
+    "spa": 101,
+    "spd": 119,
+    "spe": 144
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 167,
+   "atk": 173,
+   "def": 122,
+   "spa": 101,
+   "spd": 119,
+   "spe": 144
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Staraptor-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "staraptormega",
+   "types": [
+    "fighting",
+    "flying"
+   ],
+   "ability": "contrary",
+   "stats": {
+    "hp": 162,
+    "atk": 192,
+    "def": 120,
+    "spa": 72,
+    "spd": 110,
+    "spe": 178
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 162,
+   "atk": 192,
+   "def": 120,
+   "spa": 72,
+   "spd": 110,
+   "spe": 178
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Staraptor-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "staraptormega",
+   "types": [
+    "fighting",
+    "flying"
+   ],
+   "ability": "contrary",
+   "stats": {
+    "hp": 192,
+    "atk": 211,
+    "def": 122,
+    "spa": 72,
+    "spd": 110,
+    "spe": 130
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 192,
+   "atk": 211,
+   "def": 122,
+   "spa": 72,
+   "spd": 110,
+   "spe": 130
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Starmie-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "starmiemega",
+   "types": [
+    "water",
+    "psychic"
+   ],
+   "ability": "hugepower",
+   "stats": {
+    "hp": 142,
+    "atk": 133,
+    "def": 127,
+    "spa": 171,
+    "spd": 134,
+    "spe": 154
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 142,
+   "atk": 133,
+   "def": 127,
+   "spa": 171,
+   "spd": 134,
+   "spe": 154
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Starmie-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "starmiemega",
+   "types": [
+    "water",
+    "psychic"
+   ],
+   "ability": "hugepower",
+   "stats": {
+    "hp": 137,
+    "atk": 136,
+    "def": 125,
+    "spa": 165,
+    "spd": 125,
+    "spe": 172
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 137,
+   "atk": 136,
+   "def": 125,
+   "spa": 165,
+   "spd": 125,
+   "spe": 172
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Starmie-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "starmiemega",
+   "types": [
+    "water",
+    "psychic"
+   ],
+   "ability": "hugepower",
+   "stats": {
+    "hp": 167,
+    "atk": 136,
+    "def": 127,
+    "spa": 165,
+    "spd": 125,
+    "spe": 140
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 167,
+   "atk": 136,
+   "def": 127,
+   "spa": 165,
+   "spd": 125,
+   "spe": 140
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Swampert-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "swampertmega",
+   "types": [
+    "water",
+    "ground"
+   ],
+   "ability": "swiftswim",
+   "stats": {
+    "hp": 182,
+    "atk": 183,
+    "def": 132,
+    "spa": 136,
+    "spd": 139,
+    "spe": 104
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 182,
+   "atk": 183,
+   "def": 132,
+   "spa": 136,
+   "spd": 139,
+   "spe": 104
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Swampert-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "swampertmega",
+   "types": [
+    "water",
+    "ground"
+   ],
+   "ability": "swiftswim",
+   "stats": {
+    "hp": 177,
+    "atk": 202,
+    "def": 130,
+    "spa": 103,
+    "spd": 130,
+    "spe": 134
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 177,
+   "atk": 202,
+   "def": 130,
+   "spa": 103,
+   "spd": 130,
+   "spe": 134
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Swampert-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "swampertmega",
+   "types": [
+    "water",
+    "ground"
+   ],
+   "ability": "swiftswim",
+   "stats": {
+    "hp": 207,
+    "atk": 222,
+    "def": 132,
+    "spa": 103,
+    "spd": 130,
+    "spe": 90
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 207,
+   "atk": 222,
+   "def": 132,
+   "spa": 103,
+   "spd": 130,
+   "spe": 90
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Tyranitar-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "tyranitarmega",
+   "types": [
+    "rock",
+    "dark"
+   ],
+   "ability": "sandstream",
+   "stats": {
+    "hp": 182,
+    "atk": 197,
+    "def": 172,
+    "spa": 136,
+    "spd": 149,
+    "spe": 105
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 182,
+   "atk": 197,
+   "def": 172,
+   "spa": 136,
+   "spd": 149,
+   "spe": 105
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Tyranitar-Mega",
+  "nature": "jolly",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "tyranitarmega",
+   "types": [
+    "rock",
+    "dark"
+   ],
+   "ability": "sandstream",
+   "stats": {
+    "hp": 177,
+    "atk": 216,
+    "def": 170,
+    "spa": 103,
+    "spd": 140,
+    "spe": 135
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 177,
+   "atk": 216,
+   "def": 170,
+   "spa": 103,
+   "spd": 140,
+   "spe": 135
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Tyranitar-Mega",
+  "nature": "adamant",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "tyranitarmega",
+   "types": [
+    "rock",
+    "dark"
+   ],
+   "ability": "sandstream",
+   "stats": {
+    "hp": 207,
+    "atk": 237,
+    "def": 172,
+    "spa": 103,
+    "spd": 140,
+    "spe": 91
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 207,
+   "atk": 237,
+   "def": 172,
+   "spa": 103,
+   "spd": 140,
+   "spe": 91
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Venusaur-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "venusaurmega",
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "ability": "thickfat",
+   "stats": {
+    "hp": 162,
+    "atk": 133,
+    "def": 145,
+    "spa": 163,
+    "spd": 149,
+    "spe": 114
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 162,
+   "atk": 133,
+   "def": 145,
+   "spa": 163,
+   "spd": 149,
+   "spe": 114
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Venusaur-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "venusaurmega",
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "ability": "thickfat",
+   "stats": {
+    "hp": 157,
+    "atk": 136,
+    "def": 143,
+    "spa": 156,
+    "spd": 140,
+    "spe": 132
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 157,
+   "atk": 136,
+   "def": 143,
+   "spa": 156,
+   "spd": 140,
+   "spe": 132
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Venusaur-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "venusaurmega",
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "ability": "thickfat",
+   "stats": {
+    "hp": 187,
+    "atk": 136,
+    "def": 145,
+    "spa": 156,
+    "spd": 140,
+    "spe": 100
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 187,
+   "atk": 136,
+   "def": 145,
+   "spa": 156,
+   "spd": 140,
+   "spe": 100
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Victreebel-Mega",
+  "nature": "hardy",
+  "sp": [
+   7,
+   13,
+   2,
+   21,
+   9,
+   14
+  ],
+  "engine": {
+   "id": "victreebelmega",
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "ability": "innardsout",
+   "stats": {
+    "hp": 162,
+    "atk": 158,
+    "def": 107,
+    "spa": 176,
+    "spd": 124,
+    "spe": 104
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 162,
+   "atk": 158,
+   "def": 107,
+   "spa": 176,
+   "spd": 124,
+   "spe": 104
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Victreebel-Mega",
+  "nature": "modest",
+  "sp": [
+   2,
+   32,
+   0,
+   0,
+   0,
+   32
+  ],
+  "engine": {
+   "id": "victreebelmega",
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "ability": "innardsout",
+   "stats": {
+    "hp": 157,
+    "atk": 159,
+    "def": 105,
+    "spa": 170,
+    "spd": 115,
+    "spe": 122
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 157,
+   "atk": 159,
+   "def": 105,
+   "spa": 170,
+   "spd": 115,
+   "spe": 122
+  },
+  "diffs": {}
+ },
+ {
+  "mega": "Victreebel-Mega",
+  "nature": "modest",
+  "sp": [
+   32,
+   32,
+   2,
+   0,
+   0,
+   0
+  ],
+  "engine": {
+   "id": "victreebelmega",
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "ability": "innardsout",
+   "stats": {
+    "hp": 187,
+    "atk": 159,
+    "def": 107,
+    "spa": 170,
+    "spd": 115,
+    "spe": 90
+   },
+   "mega_evolved": true
+  },
+  "showdown": {
+   "hp": 187,
+   "atk": 159,
+   "def": 107,
+   "spa": 170,
+   "spd": 115,
+   "spe": 90
+  },
+  "diffs": {}
+ }
+]

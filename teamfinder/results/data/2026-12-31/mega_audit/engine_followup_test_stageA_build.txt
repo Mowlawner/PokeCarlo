@@ -1,0 +1,27 @@
+FAIL Aura Guard halves contact damage  (56.2 vs 56.2)
+ok   Aura Guard leaves non-contact damage  (35.7 vs 35.7)
+ok   Mold Breaker ignores Aura Guard  (56.2 vs 56.2)
+FAIL Lucario-Mega-Z gets Aura Guard  (ADAPTABILITY)
+FAIL attacking turns Aegislash to Blade  (AEGISLASH)
+FAIL Blade stats after the change  ((112, 160) vs (211, 70))
+FAIL Shield-forme attack hits as hard as Blade forme  (129.4 vs 167.0)
+ok   Swords Dance keeps Shield forme  (AEGISLASH)
+FAIL King's Shield returns to Shield forme  (AEGISLASHBLADE)
+FAIL King's Shield blocks the hit
+FAIL blocked contact move: attacker Atk -1  ([0, 0, 0])
+ok   control: Crunch does hit Aegislash without King's Shield
+FAIL blocked non-contact move: no Atk drop, no damage
+FAIL switching out returns Aegislash to Shield  (AEGISLASHBLADE)
+ok   Shed Tail offered at full HP with a teammate  (['bodypress', 'irondefense', 'shedtail', 'stealthrock', 'switch skeledirge'])
+FAIL Shed Tail dropped with no teammate left  (['bodypress', 'irondefense', 'shedtail', 'stealthrock'])
+FAIL Shed Tail with no teammate: no HP cost, no Substitute
+FAIL HP exactly ceil(max/2): Shed Tail dropped  (hp 89/177)
+ok   HP ceil(max/2)+1: Shed Tail offered  (hp 90)
+FAIL Shed Tail costs ceil(maxhp/2)  (88 vs 89)
+ok   unmerged: twins lose to the switch  ({'switch garchomp': 153, 'icepunch': 125, 'icepunch-mega': 122})
+ok   merged: the Ice Punch family is picked, with Mega  ({'icepunch-mega': 400})
+ok   tie between twins (score within 0.02): Mega  ({'blazekick-mega': 400})
+ok   search clearly prefers waiting: waits  ({'powerwhip': 400})
+ok   more visits, score not 0.02 better: Mega  ({'dragondance-mega': 400})
+ok   no Mega option: identical to Foul Play's pick
+14 failures

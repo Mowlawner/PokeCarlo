@@ -189,3 +189,11 @@ The user cares about statistical honesty more than headline numbers:
   - With Foul Play piloting both sides, the five singles teams drop 20.7 points [16.1, 25.2] on held-out, and Takeout ranks first.
   - Out of the box it has no Reg M-D set data (Smogon 404s). `scripts/foulplay/fp_usage.py` feeds it our M-D usage.
     Engine gaps and fixes are in the note.
+  - Follow-up (same note):
+    - The Mega audit found that Foul Play's search splits visits between a move and its Mega twin (all 18 mistakes in 84
+      non-Mega decisions). Fix 6 picks by move family.
+    - Mega data (47 Megas), the search-to-Showdown path (142 of 142 Mega choices reached Showdown) and preview (neutral
+      to holders, not a horizon bug) are fine.
+    - Built: Stance Change + King's Shield, Aura Guard, Shed Tail fixes (`.venv-md2`). Listed: Emergency Exit (mid-turn
+      switch) and Cursed Body (Disable duration).
+    - Overnight re-test frozen (addendum 2): `fp_overnight.py run|status|stop|report`, about 8.3 h. Not run yet.

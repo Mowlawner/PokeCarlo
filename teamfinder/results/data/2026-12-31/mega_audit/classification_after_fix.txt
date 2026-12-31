@@ -1,0 +1,16 @@
+1415 move decisions; Mega available in 80; chose Mega 68; didn't 12; Mega chosen but missing from the command: 0; Mega available but no Mega option in the search: 0
+  good reason to wait: 12
+    good reason to wait / search prefers waiting: 1
+    good reason to wait / switch ahead of every move: 11
+- [good reason to wait / switch ahead of every move] battle-gen9championsbssregmd-3144595 t1 salamence vs salamence (171/171 vs 181.0/181): chose switch rotomwash p=0.979 s=0.645; Mega twin p=0 s=–; best family switch rotomwash p=0.979; top score 0.645
+- [good reason to wait / switch ahead of every move] battle-gen9championsbssregmd-3144633 t1 gyarados vs mawile (171/171 vs 136.0/136): chose switch heatran p=0.404 s=0.513; Mega twin p=0 s=–; best family switch primarina p=0.465; top score 0.514
+- [good reason to wait / switch ahead of every move] battle-gen9championsbssregmd-3144633 t4 gyarados vs gyarados (148/171 vs 181.0/181): chose switch primarina p=0.7 s=0.478; Mega twin p=0 s=–; best family switch primarina p=0.7; top score 0.478
+- [good reason to wait / switch ahead of every move] battle-gen9championsbssregmd-3144669 t5 scovillain vs venusaurmega (106/171 vs 166/166): chose switch aegislash p=0.685 s=0.248; Mega twin p=0 s=–; best family switch aegislash p=0.685; top score 0.248
+- [good reason to wait / search prefers waiting] battle-gen9championsbssregmd-3144678 t1 garchomp vs primarina (185/185 vs 166.0/166): chose earthquake p=0.476 s=0.660; Mega twin p=0.003 s=0.309; best family switch raichu p=0.498; top score 0.463
+- [good reason to wait / switch ahead of every move] battle-gen9championsbssregmd-3144681 t3 salamence vs rotomwash (171/171 vs 136.0/136): chose switch archaludon p=0.997 s=0.925; Mega twin p=0 s=–; best family switch archaludon p=0.997; top score 0.925
+- [good reason to wait / switch ahead of every move] battle-gen9championsbssregmd-3144690 t1 golisopod vs staraptor (181/181 vs 171.0/171): chose switch corviknight p=0.633 s=0.366; Mega twin p=0 s=–; best family switch corviknight p=0.633; top score 0.366
+- [good reason to wait / switch ahead of every move] battle-gen9championsbssregmd-3144594 t2 salamence vs salamencemega (48/172 vs 115.84/181): chose switch scizor p=0.646 s=0.208; Mega twin p=0 s=–; best family switch scizor p=0.646; top score 0.208
+- [good reason to wait / switch ahead of every move] battle-gen9championsbssregmd-3144611 t3 golisopod vs garchomp (182/182 vs 98.94/194): chose switch dragonite p=0.998 s=0.959; Mega twin p=0 s=–; best family switch dragonite p=0.998; top score 0.959
+- [good reason to wait / switch ahead of every move] battle-gen9championsbssregmd-3144634 t1 gyarados vs archaludon (171/171 vs 176.0/176): chose switch heatran p=0.91 s=0.567; Mega twin p=0 s=–; best family switch heatran p=0.91; top score 0.567
+- [good reason to wait / switch ahead of every move] battle-gen9championsbssregmd-3144637 t1 golisopod vs archaludon (182/182 vs 176.0/176): chose switch kingambit p=0.85 s=0.491; Mega twin p=0 s=–; best family switch kingambit p=0.85; top score 0.491
+- [good reason to wait / switch ahead of every move] battle-gen9championsbssregmd-3144688 t1 greninja vs golisopod (155/155 vs 161.0/161): chose switch corviknight p=0.962 s=0.485; Mega twin p=0 s=–; best family switch corviknight p=0.962; top score 0.485

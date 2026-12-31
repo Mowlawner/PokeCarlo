@@ -1,0 +1,7 @@
+4431 games
+| ability | activations | games with one | games with the holder on the field |
+|---|---|---|---|
+| Emergency Exit | 207 | 204 | 1227 |
+| Cursed Body | 77 | 74 | n/a (not visible) |
+| Aura Guard | 95 | 56 | 127 |
+| Stance Change | 188 | 147 | 165 |

@@ -16,6 +16,10 @@ first run (stage A, 368 games per thinking time). It passes by a thin margin, an
 can't run searches. Its first job should be re-checking finalists. I haven't changed any default or wired it into
 `teamfinder search`. See the verdict section.
 
+**Follow-up (same evening):** a Mega audit found and fixed a Mega-twin pick bug, built Stance Change, King's Shield,
+Aura Guard and Shed Tail fixes, and froze an overnight re-test of the new package. See the follow-up section; its
+results are not in yet.
+
 ## Setup and pins
 
 | component | version |
@@ -313,7 +317,168 @@ How to use it, given that:
 - **No default changed:** the search, judge and `my_teams.txt` names are untouched. Wiring Foul Play in as a
   `teamfinder` judge option is the next step if you want it.
 
-## Commands for the rest
+## Follow-up (same evening): Mega audit, engine gaps, overnight run
+
+The verdict above is for the **stage-A package**. The fixes below change Foul Play, so its strength is re-tested from
+scratch by the overnight run (protocol addendum 2, committed with the frozen code before any overnight game). The
+overnight run has not been played yet.
+
+### Mega audit
+
+**Per pilot and per Mega** (`mega_audit.py table`; stage A 300 ms + step 5 logs, 3,644 holder-games per pilot):
+- *brought* means sent out at least once.
+- A *chance* is the start of a turn with the holder active, not yet evolved, and no Mega used yet. Showdown offers Mega
+  Evolution at exactly these decisions.
+
+| | brought | games with a chance | evolved | at first chance | evolve turn (median) |
+| --- | --- | --- | --- | --- | --- |
+| Foul Play, all Megas | 40% | 1,273 | 89% | 74% | 2 |
+| our bot, all Megas | 70% | 1,930 | 99% | 97% | 3 |
+
+Largest per-Mega gaps:
+
+| Mega | Foul Play: brought / evolved / at first chance | Ours: brought / evolved / at first chance |
+| --- | --- | --- |
+| Garchomp | 37 / 56 / 37 | 78 / 100 / 100 |
+| Sceptile | 15 / 96 / 78 | 94 / 100 / 95 |
+| Metagross | 38 / 90 / 79 | 72 / 100 / 100 |
+| Gyarados | 94 / 84 / 56 | 96 / 95 / 92 |
+
+Every Mega is in `results/data/2026-12-31/mega_audit/`.
+
+**Why it doesn't evolve.**
+- I added an opt-in decision log to `fp_worker.py`. It records every search's per-option visits and mean scores, the pick,
+  the command sent and the request's `canMegaEvo`.
+- I played two 120-game diagnostic batches against our bot (first 60 held-out pairs, seeds 90 and 91, unused elsewhere).
+- They had **84 decisions where Foul Play could Mega Evolve and didn't**. I sorted them with rules fixed before reading
+  the results (`mega_audit.classify`):
+
+| category | n | cause |
+| --- | --- | --- |
+| good reason to wait | 59 | 37 switches the search preferred over every move; 16 where the search clearly prefers waiting (≥ 1.33× the Mega twin's share and a mean score ≥ 0.02 higher); 6 with a second Mega Stone holder alive in the back |
+| no real difference | 7 | game decided (best option's mean score ≥ 0.95 or ≤ 0.05) |
+| mistake | 18 | 13 random picks between near-equal twins; 5 where visits split between a move and its Mega twin, so another option won |
+
+Examples (logs in the data folder):
+- **Good wait.** Gyarados vs Meganium-Mega (battle 3144404, turn 2): Avalanche 93% of visits (score 0.69), its Mega twin
+  2% (0.55). Mega Gyarados becomes Water/Dark and loses the Flying type that makes it neutral to Grass.
+- **Split.** Metagross vs Latios-Mega (3144378, turn 7): switching to Garchomp won with 16% of visits, while Ice Punch
+  and Ice Punch-Mega together had 30%.
+- **Random pick between twins.** Staraptor vs Mimikyu-Busted (3144411, turn 3): Blaze Kick 71% (0.53) vs Blaze Kick-Mega
+  19% (0.52). Foul Play picks at random among options within 75% of the best, so near-equal twins split the choice.
+
+**Each suspected cause, checked:**
+1. **The search splitting its visits between a move and its Mega twin. Real.** It accounts for all 18 mistakes.
+   - Fixed by runtime fix 6 (`FP_MEGA_MERGE=1`): Foul Play's pick rule is applied to move families. Inside the chosen
+     family it evolves unless the search clearly prefers waiting, by the same threshold as above.
+   - Unit tests are in `engine_followup_test.py`.
+2. **The evolved form's stats, typing, ability or speed being wrong in the engine. Only Lucario-Mega-Z's ability (now fixed).**
+   - I Mega Evolved all 47 Megas in our pools inside the engine through Foul Play's own state conversion, with 3
+     spreads each, and compared them with Showdown (`mega_engine_check.py`).
+   - All stats including Speed, types and abilities match, except Lucario-Mega-Z's Aura Guard. That is now built
+     (below).
+   - Mega Greninja reads Normal-type, which is correct: Protean reacts to the Splash used in the test.
+   - Stat points reach the engine as stat points, and opponent spreads in the usage file are stat points too.
+3. **The Mega choice getting lost between the search and Showdown. No.**
+   - The search had Mega options in exactly the 226 decisions where the request said `canMegaEvo`, and in no others.
+   - All 142 Mega choices carried `mega` in the command, and Showdown showed `-mega` on that same turn 142 of 142 times.
+4. **Team preview undervaluing Mega holders. Not a bug.**
+   - Foul Play brings holders less (40% vs 70%) because its preview is neutral to them.
+   - On 36 logged preview states, a holder's bring probability is 0.50 at 300 ms (uniform for 3 of 6). At 3,000 ms it
+     is 0.48: change −0.03 (se 0.03). So a longer search doesn't value holders more.
+   - The engine's evaluation scores HP, status, items and Pokémon alive, with no stat or Mega term. Leaves are scored
+     by that evaluation directly, with no rollouts.
+   - Our bot's 80% is a design choice, not a measured optimum, so I left preview alone.
+
+**After fix 6** (batch 3: the same 60 pairs and seeds as batch 2, with the new engine build):
+
+| | Mega available | evolved | could but didn't | of which mistakes | at first chance | Mega chosen → `-mega` in Showdown |
+| --- | --- | --- | --- | --- | --- | --- |
+| before (batch 2) | 124 decisions | 71 | 53 | 11 | 67% | 71 / 71 |
+| after (batch 3) | 80 decisions | 68 | 12 (11 switches the search preferred, 1 clear wait) | 0 | 85% | 68 / 68 |
+
+Neither batch had a crash or an illegal Foul Play choice. Foul Play won 76 of 120 in batch 3 vs 65 of 120 in batch 2.
+That's too few games to read as a strength change; the overnight part a tests it.
+
+### Engine gaps: how often they come up, and what I built
+
+Activations in all 4,431 games played so far (`ability_counts.py`):
+
+| gap | activations | games with one | games with the holder out | done |
+| --- | --- | --- | --- | --- |
+| Emergency Exit | 207 | 204 | 1,227 (Golisopod, Mega or not) | **listed:** needs a mid-turn forced switch, which the engine's turn structure doesn't have |
+| Stance Change | 188 | 147 | 165 (Aegislash) | **built**, with King's Shield |
+| Aura Guard | 95 contact hits on Mega Lucario-Z | 56 | 127 | **built** |
+| Cursed Body | 77 | 74 | not visible in the log | **listed:** needs a 4-turn Disable on the attacker's move; the engine's Disable has no duration, so the move would stay disabled until a switch |
+
+Built, in `patch_engine.followup()` and the new build `vendor/fp/.venv-md2`:
+- **Stance Change:**
+  - Aegislash takes Blade forme before a damaging move and Shield forme before King's Shield, with stats recalculated.
+  - It returns to Shield forme on switch-out.
+  - The engine had no base stats for either forme. Before, it attacked with Shield-forme Attack: 129 vs 167 HP damage
+    in the test.
+- **King's Shield:** it was a volatile nothing read, so it didn't protect. Now it protects, and lowers a contact
+  attacker's Attack by 1.
+- **Aura Guard:** contact damage taken ×0.5, and Mold Breaker ignores it. Lucario-Mega-Z now gets it on Mega Evolution.
+- **Shed Tail:**
+  - It now fails with no teammate able to switch in, or with a Substitute already up.
+  - It needs HP > ceil(maxhp/2) and costs ceil(maxhp/2); the engine used floor.
+  - A Shed Tail that must fail is dropped from the move options (unless it is the only one), so neither side's search
+    picks it.
+- **Tests** (`engine_followup_test.py`):
+  - 20 engine checks plus 6 checks of fix 6.
+  - **0 failures** on the new build, and 14 failures on the stage-A build.
+  - Each Showdown rule is tested on both sides of its boundary, for example Shed Tail at HP exactly ceil(max/2) and one
+    above it.
+
+### Overnight run (protocol addendum 2)
+
+- **Package:**
+  - Foul Play at 300 ms, engine build `.venv-md2`, fix 6 on.
+  - Our bot `search-d1-allystay`, unchanged.
+  - `fp_overnight.py` refuses to start with uncommitted changes in the frozen code, and refuses to resume if the code
+    changed (manifest of file, engine and protocol hashes).
+- **a. Foul Play vs our bot:**
+  - The 184 held-out pairs, fresh seeds 1–4, both seatings: 1,472 games.
+  - Same pass rule: ≥ 55% and lower 95% CI end > 50%, at most 2% failed games, at least 1,000 games/h.
+- **b. Foul Play on both sides:**
+  - The five teams vs the 184 held-out teams, 6 games each (5,520 games), then our bot on both sides with the same seeds.
+  - Paired differences between teams, Bonferroni over the 10 pairs, on all opponents and on the 34 real teams.
+- **c. Mixed pilots,** 1 game per direction (1,840 games): Foul Play on the team vs our bot, and our bot on the team vs
+  Foul Play, with the same seeds as b.
+  - Two effects come out: what a team gains when its opponent is our bot, and what it gains when Foul Play pilots it.
+  - Each is compared with Foul Play's generic edge from part a.
+  - **"Tuned to beat our bot"** if the four search teams gain more than the generic edge when the opponent is our bot.
+  - **"Foul Play doesn't know how to play them"** if they gain less than the generic edge when Foul Play pilots them.
+  - Both are judged on 95% CIs.
+- **Quick test, 6 games per part (pipeline check):**
+  - Stopped during part b: no worker was left running.
+  - Resumed with the same command: part a was skipped, part b was topped up, and no job ran twice.
+  - A partial line and a truncated log member were repaired.
+  - The report ran on the partial data.
+  - It found two harness bugs, both fixed before freezing: the resume check refused every resume, and the report hid the
+    mixed-pilot table.
+- **Expected time:**
+  - a about 1.2 h, b about 5.5 h (plus about 3 min for our bot's arm), c about 1.5 h.
+  - **Total about 8.3 h** with margin, 7.8 h at the measured speeds (Foul Play vs our bot about 1,210 games/h; Foul
+    Play vs Foul Play 1,109 games/h on the new build).
+  - Under 9 h, so nothing is cut.
+
+Commands (from `teamfinder/`):
+
+```bash
+# start (and resume: the same command continues where it stopped); caffeinate keeps the Mac awake
+nohup caffeinate -i nice -n 19 .venv/bin/python -u scripts/foulplay/fp_overnight.py run > data/runs/overnight.out 2>&1 &
+.venv/bin/python scripts/foulplay/fp_overnight.py status    # games per part and hours left
+.venv/bin/python scripts/foulplay/fp_overnight.py stop      # stops the driver and every Foul Play worker
+.venv/bin/python scripts/foulplay/fp_overnight.py report    # the pre-registered analysis -> data/runs/overnight/report.md
+```
+
+- The Showdown server should already be running on port 8000. If it isn't, the driver starts it inside its own process
+  group, so `stop` stops it too.
+- This replaces the stage-B and judge-sized step-5 commands below for the new package.
+
+## Commands for the rest (stage-A package; superseded by the overnight run above)
 
 - **Stage B** (seeds 1–3; the rest of the pre-registered 4-seed comparison): about 1 h per 1,104 games at 300 ms, so
   about 4 h for all three times (100 ms about 35 min, 300 ms about 1 h, 1000 ms about 2.4 h):
@@ -348,3 +513,5 @@ How to use it, given that:
 - Step 1: `megacheck_100{,_latest}.jsonl.gz`.
 - Step 2: `engine_gaps.json`, `md_inventory.json`.
 - Not committed (size): the other logs, which stay in `data/runs/foulplay/`.
+- Follow-up: `mega_audit/`: per-Mega tables, the 84 + 12 classified decisions, decision-log extracts (decisions with
+  Mega available), the 47-Mega engine check on both builds, the preview-horizon run, ability counts, and engine test outputs.
