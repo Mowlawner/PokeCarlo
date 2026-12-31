@@ -5,6 +5,7 @@ Runs under Foul Play's own venv (vendor/fp/.venv), never the teamfinder venv:
 
 Protocol (one JSON object per line):
   stdin : {"team": "<Showdown export>"}           -> sets the team, then waits for ONE challenge in FORMAT and plays it
+          {"team": ..., "challenge": USER, "seed": S} -> sets the team, challenges USER, reseeds the battle with S, plays it
   stdout: {"ready": true}                          after /utm, before waiting for the challenge
           {"tag": ..., "winner": ..., "decisions": n, "think_s": t, "max_think_s": t, "errors": n, "error_lines": [...]}
           {"crash": "<traceback>"}                 a Python exception inside Foul Play during the battle
@@ -14,7 +15,7 @@ server. Only ws://localhost:8000 is used.
 """
 from __future__ import annotations
 
-import asyncio, faulthandler, json, logging, os, signal, sys, time, traceback
+import asyncio, faulthandler, hashlib, json, logging, os, signal, sys, time, traceback
 from pathlib import Path
 
 FP_DIR = Path(__file__).resolve().parents[3] / "vendor" / "fp" / "foul-play"
@@ -103,6 +104,7 @@ class Stats:
         self.think = 0.0
         self.max_think = 0.0
         self.errors = []
+        self.log = []
 
 
 STATS = Stats()
@@ -165,11 +167,23 @@ async def main():
     ws = await PSWebsocketClient.create(username, None, LOCAL_WS)
     orig_recv = ws.receive_message
 
+    reseed = {"seed": None, "done": set()}
+
     async def recv():
         msg = await orig_recv()
         for line in msg.split("\n"):
             if line.startswith("|error|"):
                 STATS.errors.append(line[:300])
+        # Foul Play vs Foul Play (step 5): the challenging worker resets the battle PRNG on the first message of the room,
+        # exactly as our poke-env player does (sha256("battle<seed>")), so the same game seed gives the same dice.
+        if msg.startswith(">battle-"):
+            STATS.log.extend(l for l in msg.split("\n")[1:] if l.startswith("|") and not l.startswith("|request|"))
+        if reseed["seed"] is not None and msg.startswith(">battle-"):
+            tag = msg.split("\n")[0][1:].strip()
+            if tag not in reseed["done"]:
+                reseed["done"].add(tag)
+                digest = hashlib.sha256(f"battle{reseed['seed']}".encode()).hexdigest()
+                await ws.send_message(tag, [f"/editbattle reseed sodium,{digest}"])
         return msg
     ws.receive_message = recv
     await ws.get_id_and_challstr()
@@ -191,10 +205,16 @@ async def main():
         STATS.reset()
         emit({"ready": True})
         try:
-            await ws.accept_challenge(fmt, None)
+            if job.get("challenge"):
+                reseed["seed"] = job.get("seed")
+                await ws.challenge_user(job["challenge"], fmt)
+            else:
+                reseed["seed"] = None
+                await ws.accept_challenge(fmt, None)
             winner = await run_battle.pokemon_battle(ws, fmt, export_to_dict(team))
             emit({"winner": winner, "decisions": STATS.decisions, "think_s": round(STATS.think, 3),
-                  "max_think_s": round(STATS.max_think, 3), "errors": len(STATS.errors), "error_lines": STATS.errors[:5]})
+                  "max_think_s": round(STATS.max_think, 3), "errors": len(STATS.errors), "error_lines": STATS.errors[:5],
+                  **({"log": STATS.log} if job.get("want_log") else {})})
         except Exception:
             emit({"crash": traceback.format_exc()[-3000:], "decisions": STATS.decisions,
                   "errors": len(STATS.errors), "error_lines": STATS.errors[:5]})

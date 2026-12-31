@@ -75,3 +75,34 @@ smoke games and the two-Mega-Stone check (`data/runs/foulplay/smoke_*`, `megache
   - It uses the fastest passing T.
   - Its design is fixed in an addendum before its games.
 - Reported but not part of the rule: Foul Play's Mega use, and Trick / Shed Tail use (from logs), on both sides.
+
+## Addendum 1: step 5 design (written after stage A at 100 and 300 ms, before any step-5 game)
+- **Trigger:** 300 ms passed the strength part (56.2% [51.4, 61.1], adjusted CI [50.4, 62.1], 0 failures, 1,103 games/h).
+  - 100 ms did not pass.
+  - 1000 ms was still running when this addendum was written; per the protocol, step 5 uses the fastest passing time, 300 ms.
+  - The 1000 ms run finished before this commit: 55.2% [50.1, 60.2], adjusted CI [49.0, 61.3], 455 games/h. It did not
+    pass and does not change the choice of 300 ms.
+  - Pipeline check (4 games per arm, `rescore_pipecheck_*`, not used): Foul Play vs Foul Play runs at about 900 games/h.
+- **Teams:** Takeout (`Search Singles/Island 2 Top 4 (g6-42)`), The Last in Line (`User Singles/The Last in Line`), I2T1
+  (`Island 2 Top 1 (g6-36)`), I1T5 (`Island 1 Top 5 (g6-92)`) and I1T2 (`Island 1 Top 2 (g6-70)`), each from `my_teams.txt`.
+- **Games:** each team plays all 184 held-out teams, 1 game each (seed k = 0), so 920 games per pilot.
+  - **Arm FP:** Foul Play at 300 ms pilots both sides.
+  - **Arm ours:** `search-d1-allystay` pilots both sides.
+  - Both arms use the same battle seed per game, sha256 of (team, opponent, k), sent as the reseed by the team's side.
+  - Script: `scripts/foulplay/fp_rescore.py`. 2 games at a time, nice 19.
+- **Timing:** estimated at 1 h for arm FP and a few minutes for arm ours. A judge-sized run (20 games per opponent, 18,400
+  games per pilot) would take about 20 h, so this is the smaller first run. The command for the rest goes in the results note.
+- **Reported (descriptive, no pass rule):**
+  - per-team win % with Wilson CIs under each pilot;
+  - the paired difference FP − ours per team (t over 184 opponents);
+  - the rank order of the five teams under each pilot;
+  - the real-34 split;
+  - comparison with our bot's 20-game held-out judge numbers.
+- **What counts as a changed ranking:** a team pair whose order differs between the pilots *and* whose
+  difference-in-differences (team A's FP − ours minus team B's FP − ours) has a 95% CI excluding 0. Any other order change is
+  reported as within noise.
+- **Trick and Shed Tail:**
+  - The Last in Line carries both (Orthworm: Shed Tail; Rotom-Mow: Choice Scarf Trick).
+  - From the logs of its 184 games under each pilot: how often each move is used; whether Trick lands, and onto what; who
+    receives the Shed Tail substitute and what it does next.
+  - Key turns are quoted.
