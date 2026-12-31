@@ -40,6 +40,8 @@ def parse():
     p.add_argument("--warmup-updates", type=int, default=60); p.add_argument("--kl-beta0", type=float, default=20.0); p.add_argument("--kl-beta-min", type=float, default=2.0); p.add_argument("--fade-updates", type=int, default=1500)
     p.add_argument("--kl-beta-end", type=float, default=0.2, help="second fade: after the stop-check is passed, beta goes from --kl-beta-min to this, then is held"); p.add_argument("--fade2-end-hours", type=float, default=5.0, help="training hour at which the second fade ends")
     p.add_argument("--plateau-after-fade2-checks", type=int, default=2, help="plateau rule is silent until this many checks have been made after the second fade ended")
+    p.add_argument("--gamma", type=float, default=0.99); p.add_argument("--lam", type=float, default=0.95, help="GAE lambda; 1.0 = Monte-Carlo advantages (return minus value baseline): a biased value of the state after an action no longer enters that action's advantage")
+    p.add_argument("--min-switches-at-stop-check", type=float, default=0.0, help="the stop-check also needs this many voluntary switches per game on the hourly teams (the habit the run is meant to keep alive)")
     p.add_argument("--lr-hours", type=float, default=None, help="horizon of the cosine learning-rate decay (default: the training cap); the A/B arms set 8 so that a 2-hour arm and its continuation to 8 hours follow one schedule")
     p.add_argument("--no-stop-check", action="store_true", help="the 2-hour stop-check is off (an outer driver decides; the plateau rule still applies)"); p.add_argument("--stop-file", default=None, help="path of the file that stops the run (default <out>\\STOP)")
     p.add_argument("--force-pass-stop-check", action="store_true", help="TEST ONLY: treat the stop-check as passed (to test the second fade with short timings)")
@@ -109,7 +111,7 @@ def main():
                 try: f.unlink()
                 except OSError: pass
     shares = (args.share_live, args.share_frozen, args.share_past, args.share_heur)
-    cfg = dict(device=args.device, out=str(out), seed=args.seed, init=init, variants=args.variants, p_keep=0.2, max_swap=2, conc=args.conc, view=args.view, shares=shares, ko_weight=args.ko_weight, chunk=args.chunk, resample_every=20)
+    cfg = dict(device=args.device, out=str(out), seed=args.seed, init=init, variants=args.variants, p_keep=0.2, max_swap=2, conc=args.conc, view=args.view, shares=shares, ko_weight=args.ko_weight, gamma=args.gamma, lam=args.lam, chunk=args.chunk, resample_every=20)
 
     def beta_now():
         u = S["update"] - args.warmup_updates
@@ -214,6 +216,7 @@ def main():
         S["last_check_s"] = S["train_s"]; reason = None
         if S["train_s"] >= args.stop_check_hours * 3600 and not S["passed_stop_check"]:
             if args.force_pass_stop_check and not lo > 0: say("  (TEST ONLY: stop-check forced to pass)"); lo = 1e-9
+            if lo > 0 and h["vol_switches_per_game"] < args.min_switches_at_stop_check: lo = -1.0; say(f"  stop-check: win-rate gain passed but voluntary switches {h['vol_switches_per_game']:.2f} per game < {args.min_switches_at_stop_check}")
             if lo > 0:
                 S["passed_stop_check"] = True; S["fade2"] = dict(start_s=S["train_s"], end_s=max(args.fade2_end_hours * 3600, S["train_s"] + 60), check=idx, update=S["update"])
                 say(f"  second fade: beta {args.kl_beta_min} -> {args.kl_beta_end} from {S['train_s'] / 3600:.2f} h to {S['fade2']['end_s'] / 3600:.2f} h of training, then held"); say(f"  stop-check passed: paired difference to Net 2 {100 * m:+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}]")

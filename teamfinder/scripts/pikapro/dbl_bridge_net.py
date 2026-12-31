@@ -80,6 +80,7 @@ async def main():
     ap.add_argument("--games", type=int, default=10); ap.add_argument("--concurrent", type=int, default=1)
     ap.add_argument("--out", required=True); ap.add_argument("--random", action="store_true", help="play the 'random' built-in instead of the net")
     ap.add_argument("--builtin", default=None, help="play a built-in policy by name instead of the net")
+    ap.add_argument("--preview-order", default=None, help="'/team 3412': at team preview play this bring and lead order (our bot's choice) instead of the net's own; the net plays the rest")
     a = ap.parse_args()
     torch.set_num_threads(1)
     ck = torch.load(a.checkpoint, map_location="cpu", weights_only=False) if not a.builtin else None
@@ -115,7 +116,13 @@ async def main():
             mk = np.asarray(mask).astype(bool)[None]
             if not mk[0, :SLOT * SLOT].any(): actor.reset(np.array([0]))
             res_ = None if handler.cur_res is None else np.asarray(handler.cur_res, np.float32)[None]
-            r = actor.act(np.array([0]), np.asarray(obs, np.float32)[None], mk, greedy=not sample, res=res_); return int(r["a"][0])
+            r = actor.act(np.array([0]), np.asarray(obs, np.float32)[None], mk, greedy=not sample, res=res_); pick = int(r["a"][0])
+            if a.preview_order and not mk[0, :SLOT * SLOT].any():           # team preview: the order of the 4 own Pokemon (first two lead); index = 2209 + rank among the 360 ordered picks (lexicographic)
+                import itertools
+                digs = tuple(int(c) for c in a.preview_order.split()[-1]); idx = 2209 + list(itertools.permutations(range(1, 7), 4)).index(digs)
+                if mk[0, idx]: pick = idx; handler.diag["preview_forced"] = handler.diag.get("preview_forced", 0) + 1
+                else: handler.diag["preview_forced_illegal"] = handler.diag.get("preview_forced_illegal", 0) + 1
+            return pick
         with torch.no_grad():
             m = torch.as_tensor(np.asarray(mask)).bool()[None]
             dist, _ = net(torch.as_tensor(np.asarray(obs), dtype=torch.float32)[None], m | ~m.any(-1, keepdim=True))

@@ -182,7 +182,7 @@ def worker_main(wid, cfg, q, stop_evt, ver):
     torch.set_num_threads(1); dev = torch.device(cfg["device"]); out = Path(cfg["out"]); seed = cfg["seed"] + 1000 * (wid + 1)
     net, _ = load_b(cfg["init"], dev, vmlp=True); frozen, _ = load_b(cfg["init"], dev, vmlp=False)
     texts, _ = team_variants_b(cfg["variants"], seed, cfg["p_keep"], cfg["max_swap"])
-    ro = Rollout(net, dev, texts, conc=cfg["conc"], view=cfg["view"], seed=seed, shares=cfg["shares"], ko_weight=cfg["ko_weight"], hide_ids=True)
+    ro = Rollout(net, dev, texts, conc=cfg["conc"], view=cfg["view"], seed=seed, shares=cfg["shares"], ko_weight=cfg["ko_weight"], hide_ids=True, gamma=cfg.get("gamma", 0.99), lam=cfg.get("lam", 0.95))
     my_ver = -1; cache = {}; chunk_i = 0
     def refresh(v):
         for _try in range(50):

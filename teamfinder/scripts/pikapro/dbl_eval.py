@@ -36,9 +36,10 @@ async def main():
     ap.add_argument("--games", type=int, default=1, help="per direction per orientation"); ap.add_argument("--jobs", type=int, default=8)
     ap.add_argument("--concurrent", type=int, default=1); ap.add_argument("--policy", default="search-d1-allystay"); ap.add_argument("--builtin", default=None)
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", required=True)
+    ap.add_argument("--preview-file", default=None, help="JSON {'NETTEAM|BOTTEAM': '/team 3412'}: the net brings and leads as given (our bot's choice), instead of its own")
     ap.add_argument("--worker", default=None, help="internal: 'PAIR_INDEX,ORIENT,DIRECTION'")
     args = ap.parse_args()
-    pairs = P.pair_set(args.pair_set)
+    pairs = P.pair_set(args.pair_set); args.preview_map = json.loads(Path(args.preview_file).read_text(encoding="utf-8")) if args.preview_file else None
     if args.pairs: pairs = pairs[:args.pairs]
     if args.worker:
         i, o, d = args.worker.split(","); i, o = int(i), int(o)
@@ -49,6 +50,7 @@ async def main():
     base = [sys.executable, "-u", str(Path(__file__).resolve()), "--checkpoint", str(Path(args.checkpoint).resolve()), "--pair-set", args.pair_set, "--games", str(args.games),
             "--concurrent", str(args.concurrent), "--policy", args.policy, "--seed", str(args.seed)]
     if args.pairs: base += ["--pairs", str(args.pairs)]
+    if args.preview_file: base += ["--preview-file", args.preview_file]
     if args.builtin: base += ["--builtin", args.builtin]
 
     async def run(i, o, d):
