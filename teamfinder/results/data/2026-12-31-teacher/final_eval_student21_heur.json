@@ -1,0 +1,47 @@
+{
+ "checkpoint": "vendor/pikapro/work/teacher/pilot_student/epoch_021.pt",
+ "vs_heuristics": {
+  "net": [
+   0.40812501311302185,
+   0.38087189197540283,
+   0.4360000193119049
+  ],
+  "net2": [
+   0.4255000352859497,
+   0.4022500216960907,
+   0.44850003719329834
+  ],
+  "paired_vs_net2": [
+   -0.017374997958540916,
+   -0.03662499785423279,
+   0.0020000000949949026
+  ],
+  "games": 8000,
+  "overnight_native_env_reference": 0.421
+ },
+ "rates_net": {
+  "vol_switches_per_game": 0.448375,
+  "repeated_protect": 0.1373643173826632,
+  "partner_single": 0.0,
+  "partner_spread": 0.008992948260835116
+ },
+ "rates_net2": {
+  "vol_switches_per_game": 0.048375,
+  "repeated_protect": 0.11001273122144836,
+  "partner_single": 0.0,
+  "partner_spread": 0.01073280016672311
+ },
+ "rates_humans": {
+  "player_games": 19966,
+  "games": 9983,
+  "vol_switches_per_game": 1.3184413502955024,
+  "repeated_protect": 0.1367593103282895,
+  "partner_single": 0.0014132191017913983,
+  "partner_spread": 0.0004270475167407029,
+  "protects_per_game": 2.088600621055795,
+  "moves_per_game": 11.376389862766704,
+  "source": "vendor\\pikapro\\work\\human\\regmd_bo3\\replays"
+ },
+ "test_options": null,
+ "seconds": 120.254647731781
+}

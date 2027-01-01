@@ -28,28 +28,28 @@ NET2 = str(REPO / "vendor/pikapro/work/net2/stage_a.pt")
 class Pilot:
     """A Net2 acting for one seat of n battles (own memory rows). forced: {row: joint idx}. Returns actions, values, probabilities."""
     def __init__(self, net, n, greedy, seed):
-        self.net, self.mem, self.greedy = net, R.Mem(n), greedy; self.gen = torch.Generator().manual_seed(seed)
+        self.net, self.mem, self.greedy = net, R.Mem(n), greedy; self.dev = next(net.parameters()).device; self.gen = torch.Generator().manual_seed(seed)
 
     def peek(self, rows, obs, mask, res, with_opp=False):
         """probabilities and value of the net at these inputs, without touching the memory. with_opp: also its predicted distribution of the opponent's two slot choices [B, 2, 47] (its own prediction from its own inputs)."""
-        x, ids = R.split_ids(obs); mem, prev = self.mem.inputs(rows); Tt = torch.as_tensor; m = Tt(mask, dtype=torch.bool); m = m | ~m.any(-1, keepdim=True)
+        x, ids = R.split_ids(obs); mem, prev = self.mem.inputs(rows); Tt = lambda z, dtype=None: torch.as_tensor(z, dtype=dtype).to(self.dev); m = Tt(mask, dtype=torch.bool); m = m | ~m.any(-1, keepdim=True)
         with torch.no_grad(): dist, value, ol = self.net(Tt(x), Tt(ids, dtype=torch.long), Tt(mem), Tt(prev, dtype=torch.long), m, with_opp=True, res=Tt(res, dtype=torch.float32))
-        return (dist.probs.numpy(), value.numpy(), torch.softmax(ol, -1).numpy()) if with_opp else (dist.probs.numpy(), value.numpy())
+        return (dist.probs.cpu().numpy(), value.cpu().numpy(), torch.softmax(ol, -1).cpu().numpy()) if with_opp else (dist.probs.cpu().numpy(), value.cpu().numpy())
 
     def commit(self, rows, obs, a):
         self.mem.commit(rows, obs, a)
 
     def act(self, rows, obs, mask, res, forced=None, want_probs=False):
-        x, ids = R.split_ids(obs); mem, prev = self.mem.inputs(rows); Tt = torch.as_tensor
+        x, ids = R.split_ids(obs); mem, prev = self.mem.inputs(rows); Tt = lambda z, dtype=None: torch.as_tensor(z, dtype=dtype).to(self.dev)
         m = Tt(mask, dtype=torch.bool); m = m | ~m.any(-1, keepdim=True)
         with torch.no_grad():
             dist, value, _ = self.net(Tt(x), Tt(ids, dtype=torch.long), Tt(mem), Tt(prev, dtype=torch.long), m, with_opp=True, res=Tt(res, dtype=torch.float32))
-            a = (dist.probs.argmax(-1) if self.greedy else torch.multinomial(dist.probs, 1, generator=self.gen)[:, 0]).numpy().copy()
+            pc = dist.probs.cpu(); a = (pc.argmax(-1) if self.greedy else torch.multinomial(pc, 1, generator=self.gen)[:, 0]).numpy().copy()
         if forced:
             for i, r in enumerate(rows):
                 if int(r) in forced: a[i] = forced[int(r)]
         self.mem.commit(rows, obs, a)
-        return a, value.numpy(), (dist.probs.numpy() if want_probs else None)
+        return a, value.cpu().numpy(), (pc.numpy() if want_probs else None)
 
 
 def snap_mem(p, row):

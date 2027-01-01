@@ -88,8 +88,8 @@ def team_source(kind, seed):
 
 
 def gen_worker(a):
-    wid, ck, out, deadline, seed, K, Rn, model, teams_kind, mix = a
-    torch.set_num_threads(1); W, _ = SB.load_b(ck, "cpu"); H, _ = SB.load_b(NET2, "cpu"); rng = np.random.default_rng([seed, wid]); src = team_source(teams_kind, seed + wid)
+    wid, ck, out, deadline, seed, K, Rn, model, teams_kind, mix, dev = a
+    torch.set_num_threads(1); W, _ = SB.load_b(ck, dev); H, _ = SB.load_b(NET2, dev); rng = np.random.default_rng([seed, wid]); src = team_source(teams_kind, seed + wid)
     shard = []; n_sh = 0; games = 0; wins = []; secs = []
     def flush():
         nonlocal shard, n_sh
@@ -110,9 +110,9 @@ def gen(a):
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True); deadline = time.time() + a.minutes * 60; mix = [float(x) for x in a.opp_mix.split(",")]; mix = [m / sum(mix) for m in mix]
     import multiprocessing as mp; t0 = time.time()
     with mp.get_context("spawn").Pool(a.workers) as p:
-        res = p.map(gen_worker, [(w, a.checkpoint, str(out), deadline, a.seed, a.k, a.replies, a.model, a.teams, mix) for w in range(a.workers)])
+        res = p.map(gen_worker, [(w, a.checkpoint, str(out), deadline, a.seed, a.k, a.replies, a.model, a.teams, mix, a.device) for w in range(a.workers)])
     el = time.time() - t0; nl = sum(r["labels"] for r in res); summ = dict(seconds=el, workers=a.workers, labels=nl, labels_per_hour=nl / el * 3600, games=sum(r["games"] for r in res), search_seconds_per_label=sum(r["search_seconds"] for r in res) / max(nl, 1),
-                                                                         k=a.k, replies=a.replies, model=a.model, teams=a.teams, opp_mix=mix, per_worker=res)
+                                                                         k=a.k, replies=a.replies, model=a.model, device=a.device, teams=a.teams, opp_mix=mix, per_worker=res)
     (out / "gen_summary.json").write_text(json.dumps(summ, indent=1)); print(json.dumps({k: v for k, v in summ.items() if k != "per_worker"}, indent=1))
 
 
@@ -185,7 +185,7 @@ def agree(a):
 
 
 def cheap_worker(a):
-    wid, ck, n_games, seed, cfgs, gold = a; torch.set_num_threads(1); W, _ = SB.load_b(ck, "cpu"); H, _ = SB.load_b(NET2, "cpu"); rng = np.random.default_rng([seed, wid]); src = team_source("train", seed + wid); out = []
+    wid, ck, n_games, seed, cfgs, gold = a; torch.set_num_threads(1); W, _ = SB.load_b(ck, "cuda"); H, _ = SB.load_b(NET2, "cuda"); rng = np.random.default_rng([seed, wid]); src = team_source("train", seed + wid); out = []
     for gi in range(n_games):
         ta, tb = src[int(rng.integers(len(src)))], src[int(rng.integers(len(src)))]; me = int(rng.integers(2)); bs = int(rng.integers(1 << 30)); bt = pikapro.Battle(D.FMT, [ta, tb], bs, log=True); op = 1 - me
         seats = [D.Seat(bt, 0, "richer", ta, view="real"), D.Seat(bt, 1, "richer", tb, view="real")]; pil = PB.Pilot(W, 1, True, bs); oppil = PB.Pilot(W, 1, False, bs + 1); rows = np.array([0]); rounds = 0; side_s = "p1" if me == 0 else "p2"
@@ -225,12 +225,22 @@ def cheap(a):
     Path(a.out).write_text(json.dumps(dict(summary=res, rows=rows), indent=1)); print(json.dumps(res, indent=1))
 
 
+def val(a):
+    """the net (greedy, no search) vs simple_heuristics on the 100 validation pairs (text channel, the code that trained it): per-pair rates, switches per game, repeated Protect."""
+    import dbl_seat_eval as DS
+    dev = torch.device(a.device); net, _ = SB.load_b(a.checkpoint, dev, vmlp=True); w, ties, st, fb, dt = DS.play(net, dev, "real", SB.val_pairs(), a.games, a.seed, conc=400, greedy=True, log=lambda *x: None)
+    tot = {k: sum(s_[k] for s_ in st) for k in st[0]}; ng = len(st)
+    r = dict(per_pair=[float(v) for v in w.mean(1)], mean=float(w.mean()), games=int(w.size), vol_switches_per_game=tot["vol_switches"] / max(ng, 1), repeated_protect=tot["protect_repeats"] / max(tot["protects"], 1), seconds=dt)
+    Path(a.out).write_text(json.dumps(r)); print(json.dumps({k: v for k, v in r.items() if k != "per_pair"}))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
     g = sp.add_parser("gen"); g.add_argument("out"); g.add_argument("--checkpoint", required=True); g.add_argument("--minutes", type=float, default=45); g.add_argument("--workers", type=int, default=22); g.add_argument("--teams", default="train", choices=["train", "hourly"])
-    g.add_argument("--k", type=int, default=4); g.add_argument("--replies", type=int, default=4); g.add_argument("--model", default="Ws", choices=["Ws", "Wo"]); g.add_argument("--seed", type=int, default=1); g.add_argument("--opp-mix", default="0.45,0.3,0.25", help="opponent of the student seat: winner sampling, Net 2 sampling, simple_heuristics")
+    g.add_argument("--k", type=int, default=4); g.add_argument("--replies", type=int, default=4); g.add_argument("--model", default="Ws", choices=["Ws", "Wo"]); g.add_argument("--seed", type=int, default=1); g.add_argument("--device", default="cpu", help="net inference device of the label workers (cuda: the forward passes are 87% of the search time)"); g.add_argument("--opp-mix", default="0.45,0.3,0.25", help="opponent of the student seat: winner sampling, Net 2 sampling, simple_heuristics")
     t = sp.add_parser("train"); t.add_argument("out"); t.add_argument("--checkpoint", required=True); t.add_argument("--labels", required=True); t.add_argument("--minutes", type=float, default=14); t.add_argument("--tau", type=float, default=0.1)
     t.add_argument("--lr", type=float, default=5e-5); t.add_argument("--batch", type=int, default=512); t.add_argument("--device", default="cuda"); t.add_argument("--seed", type=int, default=1)
     c = sp.add_parser("agree"); c.add_argument("--checkpoint", required=True); c.add_argument("--reference", default=None); c.add_argument("--labels", required=True); c.add_argument("--out", default=None)
     h = sp.add_parser("cheap"); h.add_argument("out"); h.add_argument("--checkpoint", required=True); h.add_argument("--workers", type=int, default=22); h.add_argument("--games", type=int, default=12); h.add_argument("--seed", type=int, default=5)
-    a = ap.parse_args(); {"gen": gen, "train": train, "agree": agree, "cheap": cheap}[a.cmd](a)
+    v = sp.add_parser("val"); v.add_argument("out"); v.add_argument("--checkpoint", required=True); v.add_argument("--games", type=int, default=8); v.add_argument("--seed", type=int, default=7001); v.add_argument("--device", default="cuda")
+    a = ap.parse_args(); {"gen": gen, "train": train, "agree": agree, "cheap": cheap, "val": val}[a.cmd](a)

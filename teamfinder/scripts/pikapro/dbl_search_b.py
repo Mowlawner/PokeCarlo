@@ -17,6 +17,7 @@ import pikapro
 import dbl_pairs as P, dbl_playout as D, stage_b_rollout as SB, dbl_probe_b as PB, dbl_switch_test as T, dbl_seat_eval as DS
 
 SLOT, SW0 = T.SLOT, T.SW0
+DEV = os.environ.get("SEARCH_DEVICE", "cpu")             # SEARCH_DEVICE=cuda: the net forward passes are 87% of the search time
 
 
 def play_one(W, job, seed, K, Rn, searcher=True, model="Wh"):
@@ -33,6 +34,7 @@ def play_one(W, job, seed, K, Rn, searcher=True, model="Wh"):
                 cands = list(dict.fromkeys(top + sw))
                 if len(cands) > 1:
                     t0 = time.time(); snap = dict(base=bt.fork(int(rng.integers(1 << 30))), side=0, teams=(ta, tb), win=[list(seats[0].win_lines), list(seats[1].win_lines)], mem=[PB.snap_mem(pil, 0), PB.snap_mem(pil, 0)], turn=bt.turn)
+                    if model == "Wo": snap["opp_p"] = pil.peek(np.array([0]), obs, mask, res, with_opp=True)[2][0]
                     sc = PB.rollouts(snap, [(str(c), c) for c in cands], Rn, int(rng.integers(1 << 30)), model, W, None, v1_only=True); best = max(cands, key=lambda c: (sc[str(c)]["val"], c == chosen))
                     t_search += time.time() - t0; n_search += 1; n_changed += int(best != chosen); chosen = best
             pil.commit(np.array([0]), obs, np.array([chosen])); seats[0].act(chosen)
@@ -44,7 +46,7 @@ def play_one(W, job, seed, K, Rn, searcher=True, model="Wh"):
 
 
 def worker(args):
-    wid, ck, jobs, seed, K, Rn, searcher, model = args; torch.set_num_threads(1); W, _ = SB.load_b(ck, "cpu"); out = []
+    wid, ck, jobs, seed, K, Rn, searcher, model = args; torch.set_num_threads(1); W, _ = SB.load_b(ck, DEV); out = []
     for k, job in enumerate(jobs):
         try: out.append(play_one(W, job, seed, K, Rn, searcher, model))
         except Exception as e: out.append(dict(pair=job[0], swap=job[1], g=job[2], error=f"{type(e).__name__}: {e}"))
@@ -54,7 +56,7 @@ def worker(args):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("ck"); ap.add_argument("out"); ap.add_argument("--games", type=int, default=2); ap.add_argument("--workers", type=int, default=11); ap.add_argument("--k", type=int, default=4)
-    ap.add_argument("--replies", type=int, default=3); ap.add_argument("--seed", type=int, default=31); ap.add_argument("--pairs", type=int, default=100); ap.add_argument("--model", default="Wh", help="opponent reply model in the lookahead: Wh = the real opponent policy (simple_heuristics), Ws = the winner net sampling (not the real opponent)"); a = ap.parse_args()
+    ap.add_argument("--replies", type=int, default=3); ap.add_argument("--seed", type=int, default=31); ap.add_argument("--pairs", type=int, default=100); ap.add_argument("--model", default="Wh", help="opponent reply model in the lookahead: Wh = the real opponent policy (simple_heuristics), Ws = the winner net sampling (not the real opponent), Wo = the opponent's first choice drawn from the searcher's own opponent-prediction head (no access to the opponent's private view)"); a = ap.parse_args()
     pairs = SB.val_pairs()[:a.pairs]; pool = {t["id"]: t["text"] for t in P.load_pool()}; jobs = []
     for pi, (x, y) in enumerate(pairs):
         for swap in (0, 1):

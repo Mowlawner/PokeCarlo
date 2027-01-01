@@ -64,7 +64,7 @@ Caveat: the three 14-minute tests are single runs of 200 updates; arm B's decay 
 
 **The one change to test first:** roll out training games with a lower sampling temperature (for example 0.5) so that the continuation after a switch resembles the greedy pilot that is evaluated. This needs a small code change in `stage_b_rollout.py` (temperature in the actor); I did not build it, because the ask was to find the limit, and I would pre-register the rule below.
 
-Pre-registered rule for that 14-minute test: switch mass at update 200 at least 1.5x the control's 10.1% (so at least 15.1%), at least 12%, and validation win rate vs heuristics not more than 2 points below the control's 27.6%.
+**Follow-up (`2026-12-31-pikapro-temperature-and-teacher.md`): the temperature change was built and tested; it passed (switch mass 23.4% at update 200 vs 10.1% for the control).** Pre-registered rule for that 14-minute test: switch mass at update 200 at least 1.5x the control's 10.1% (so at least 15.1%), at least 12%, and validation win rate vs heuristics not more than 2 points below the control's 27.6%.
 
 ## 4. Team preview or play?
 
