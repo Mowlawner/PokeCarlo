@@ -1,0 +1,2 @@
+stop rule: at 2.0 h the net does not beat Net 2 against simple_heuristics on validation teams (paired +12.9 [-100.0, +16.0]) | klHuman 1.6207, agree 0.268, beta 0.00; checkpoint failed_2h_check.pt
+update 1670 train_min 120.0 checks 2 best_val {'val': 0.382916659116745, 'check': 2, 'update': 1670}

@@ -217,12 +217,13 @@ def main():
         S["last_check_s"] = S["train_s"]; reason = None
         if S["train_s"] >= args.stop_check_hours * 3600 and not S["passed_stop_check"]:
             if args.force_pass_stop_check and not lo > 0: say("  (TEST ONLY: stop-check forced to pass)"); lo = 1e-9
-            if lo > 0 and h["vol_switches_per_game"] < args.min_switches_at_stop_check: lo = -1.0; say(f"  stop-check: win-rate gain passed but voluntary switches {h['vol_switches_per_game']:.2f} per game < {args.min_switches_at_stop_check}")
-            if lo > 0:
+            sw_fail = lo > 0 and h["vol_switches_per_game"] < args.min_switches_at_stop_check
+            if sw_fail: say(f"  stop-check: win-rate gain passed but voluntary switches {h['vol_switches_per_game']:.2f} per game < {args.min_switches_at_stop_check}")
+            if lo > 0 and not sw_fail:
                 S["passed_stop_check"] = True; S["fade2"] = dict(start_s=S["train_s"], end_s=max(args.fade2_end_hours * 3600, S["train_s"] + 60), check=idx, update=S["update"])
                 say(f"  second fade: beta {args.kl_beta_min} -> {args.kl_beta_end} from {S['train_s'] / 3600:.2f} h to {S['fade2']['end_s'] / 3600:.2f} h of training, then held"); say(f"  stop-check passed: paired difference to Net 2 {100 * m:+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}]")
             else:
-                reason = f"stop rule: at {S['train_s'] / 3600:.1f} h the net does not beat Net 2 against simple_heuristics on validation teams (paired {100 * m:+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}])"
+                reason = f"stop rule: at {S['train_s'] / 3600:.1f} h " + (f"the win-rate gain passed but voluntary switches per game are {h['vol_switches_per_game']:.2f} < {args.min_switches_at_stop_check}" if sw_fail else "the net does not beat Net 2 against simple_heuristics on validation teams") + f" (paired {100 * m:+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}])"
                 # to tell "held too close to Net 2" (klHuman small, agree high, no gain) from "not learning" (klHuman large or training stats flat): save the checkpoint and the numbers
                 rc = {k: float(np.mean([r_[k] for r_ in RECENT])) for k in ("kl_human", "agree_human", "ent", "vloss", "ev", "clipfrac")} if RECENT else {}
                 fc = dict(check=idx, update=S["update"], train_min=S["train_s"] / 60, beta=beta_now(), recent_training_stats_mean_last_20_updates=rc, last_update_stat=dict(STAT), validation_paired_vs_net2=dict(mean=m, ci=[lo, hi]), validation_win_rate=v["mean"], net2_validation_win_rate=S["base_val"]["mean"], hourly_paired_vs_net2=dict(mean=dh[0], ci=list(dh[1:])), best=S["best"])

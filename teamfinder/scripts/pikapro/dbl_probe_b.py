@@ -63,11 +63,13 @@ def set_mem(p, row, s):
 def rollouts(snap, labels, m, seed, cfg, W, H, v1_only=False):
     """labels: [(name, joint idx or None)]. Returns {name: dict(score=mean, v1=mean next-decision value or nan)}. The mover's first choice is the forced label; None = the winner's own greedy choice (idx given by snap)."""
     me = snap["side"]; rng = np.random.default_rng(seed); games = []
+    bases = snap.get("bases") or [(snap["base"], snap["teams"], snap["win"])]             # "bases": several sampled worlds [(battle, (team0, team1), (win0, win1))] (the open-sheet lookahead); m games per label and world
     for name, idx in labels:
-        for _ in range(m):
-            b = snap["base"].fork(int(rng.integers(1 << 30)))
-            seats = [D.Seat(b, 0, "richer", snap["teams"][0], view="real"), D.Seat(b, 1, "richer", snap["teams"][1], view="real")]
-            for k in (0, 1): seats[k].win_lines = list(snap["win"][k])
+        for bb, tt, ww in bases:
+          for _ in range(m):
+            b = bb.fork(int(rng.integers(1 << 30)))
+            seats = [D.Seat(b, 0, "richer", tt[0], view="real"), D.Seat(b, 1, "richer", tt[1], view="real")]
+            for k in (0, 1): seats[k].win_lines = list(ww[k])
             g_ = dict(b=b, seats=seats, name=name, idx=idx, forced=False, v1=None, seed=int(rng.integers(1 << 30)), ofirst=False, oidx=None)
             if cfg == "Wo":        # blind reply: the opponent's first choice is drawn from the mover's OWN opponent-prediction head (slot choices independently), not from a net that sees the opponent's private view
                 po = snap["opp_p"]; g_["oidx"] = int(rng.choice(po.shape[1], p=po[0] / po[0].sum())) * SLOT + int(rng.choice(po.shape[1], p=po[1] / po[1].sum()))
