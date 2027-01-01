@@ -58,9 +58,9 @@ def takeout():
 
 
 def load_teams(finalists: str | None, names: str | None):
-    from teamfinder.teamfile import TeamFile
+    from teamfinder.teams import TeamFile
     if finalists:
-        tf = TeamFile.load(str(finalists)); teams = list(tf.teams) if hasattr(tf, "teams") else [tf.get(n) for n in tf.names()]
+        teams = list(TeamFile.load(str(finalists)).teams)
     else:
         tf = TeamFile.load(str(ROOT / "my_teams.txt"))
         teams = [tf.get(n.strip()) for n in names.split(";") if n.strip()]
@@ -74,9 +74,8 @@ def load_teams(finalists: str | None, names: str | None):
 def real_pool():
     if not REAL_POOL.exists():
         return []
-    from teamfinder.teamfile import TeamFile
-    tf = TeamFile.load(str(REAL_POOL))
-    return list(tf.teams) if hasattr(tf, "teams") else [tf.get(n) for n in tf.names()]
+    from teamfinder.teams import TeamFile
+    return list(TeamFile.load(str(REAL_POOL)).teams)
 
 
 def opponents():
