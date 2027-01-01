@@ -13,7 +13,7 @@ Design (pre-registered):
     team and both pilots, so the teams are compared on the same opponents and seeds.
   - Main score of T against O = (mean of the FF games + mean of the OF games) / 2.
   - Opponents: the 184 held-out teams (150 generated + the 34 real pkmn/teams teams) plus the extra real held-out pool
-    benchmarks/real_bss/teams.txt if it exists. "Real" = the 34 plus that pool.
+    benchmarks/real_bss/teams.json (complete teams only) if it exists. "Real" = the 34 plus that pool.
   - Work is done in opponent blocks in a fixed shuffled order (FF jobs, then OF jobs per block), so a stopped run
     covers a random, balanced subset of opponents. Every job resumes by id; a run refuses to resume if the code,
     teams, opponents or settings differ from its manifest (--force skips the check).
@@ -38,10 +38,10 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts" / "experiments"), str(HERE)]
 from fp_overnight import read_rows, repair, stop as _stop, log_event              # noqa: E402
 
 MS = 300
-DEFAULT_GAMES = 6
+DEFAULT_GAMES = 3                # 3 finalists + Takeout vs 317 opponents (with the real pool): about 6.7 h
 BLOCK = 23                       # opponents per block (184 / 8)
 DEFAULT_DIR = ROOT / "data" / "runs" / "recheck"
-REAL_POOL = ROOT / "benchmarks" / "real_bss" / "teams.txt"
+REAL_POOL = ROOT / "benchmarks" / "real_bss" / "teams.json"
 PROTOCOL = ROOT / "benchmarks" / "preregistered" / "singles_recheck_protocol.md"
 FREEZE_PATHS = ["teamfinder/scripts/foulplay", "teamfinder/benchmarks/preregistered/singles_recheck_protocol.md",
                 "teamfinder/benchmarks/real_bss"]
@@ -74,8 +74,9 @@ def load_teams(finalists: str | None, names: str | None):
 def real_pool():
     if not REAL_POOL.exists():
         return []
-    from teamfinder.teams import TeamFile
-    return list(TeamFile.load(str(REAL_POOL)).teams)
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from import_real_bss import load_real_bss
+    return load_real_bss(include_filled=False)
 
 
 def opponents():

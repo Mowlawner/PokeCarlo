@@ -1,0 +1,7 @@
+{"t": "2027-01-01T09:25:53", "event": "start", "quick": 24, "pid": 51893, "teams": 3, "opponents": 184, "games": 1}
+{"t": "2027-01-01T09:25:53", "event": "block_start", "block": 0, "ff": 12, "of": 12}
+{"t": "2027-01-01T09:26:54", "event": "stopped"}
+{"t": "2027-01-01T09:27:06", "event": "start", "quick": 24, "pid": 52595, "teams": 3, "opponents": 184, "games": 1}
+{"t": "2027-01-01T09:27:06", "event": "block_start", "block": 0, "ff": 12, "of": 12}
+{"t": "2027-01-01T09:28:31", "event": "block_end", "block": 0, "ff": 12, "of": 12, "seconds": 85}
+{"t": "2027-01-01T09:28:31", "event": "end"}

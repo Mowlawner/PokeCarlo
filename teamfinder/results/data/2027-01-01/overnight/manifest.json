@@ -1,0 +1,33 @@
+{
+ "git_head": "2c0159893d9b77c3e1297d2ac96d692bf21571e3",
+ "files": {
+  "ability_counts.py": "707717abb6f16684",
+  "engine_followup_test.py": "369bd9e829addaf5",
+  "engine_gaps.py": "2f0d1c1067ea0581",
+  "fp_analyse.py": "76ee754219bf2c88",
+  "fp_logs.py": "b17c39402c9d4c95",
+  "fp_match.py": "bee4b4078a31cac8",
+  "fp_overnight.py": "3ae4612e4dd39c4d",
+  "fp_overnight_report.py": "fd2ea05ea50dc99e",
+  "fp_rescore.py": "3656e2de70b0d623",
+  "fp_usage.py": "cd6729302f6aeae6",
+  "fp_worker.py": "ce30782ae822dbf1",
+  "md_inventory.py": "0707a2f1bddcb12f",
+  "mega_audit.py": "07fbfb20a4a5133f",
+  "mega_engine_check.py": "be366f148d77ecec",
+  "patch_engine.py": "811fa19facbc0093",
+  "preview_horizon.py": "fa898e7afb32fd48",
+  "engine_md_fixes.patch": "e005ada3320ca501"
+ },
+ "protocol": "2b38b73ba6e354e3",
+ "engine_so": "836365070ce5f5a1",
+ "venv": ".venv-md2",
+ "mega_merge": "1",
+ "ms": 300,
+ "a_seeds": [
+  1,
+  4
+ ],
+ "b_games": 6,
+ "c_games": 1
+}

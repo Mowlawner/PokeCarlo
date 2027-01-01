@@ -196,4 +196,15 @@ The user cares about statistical honesty more than headline numbers:
       to holders, not a horizon bug) are fine.
     - Built: Stance Change + King's Shield, Aura Guard, Shed Tail fixes (`.venv-md2`). Listed: Emergency Exit (mid-turn
       switch) and Cursed Body (Disable duration).
-    - Overnight re-test frozen (addendum 2): `fp_overnight.py run|status|stop|report`, about 8.3 h. Not run yet.
+    - Overnight re-test (addendum 2) done 2027-01-01. Part a passes again: 55.9% [53.1, 58.7]. Part c, pooled over the
+      search teams: tuned to beat our bot (+9.1 excess) and misplayed by Foul Play (−14.2). Under Foul Play, Takeout is
+      first but not separated from I1T2 or I2T1.
+  - Follow-up 2 (same note):
+    - Fix 7 guards a Foul Play crash on Zoroark Illusion + Mega.
+    - `fp_brings.py`: brings explain Takeout's drop vs our bot, not vs Foul Play.
+    - New real held-out pool: 133 BSS teams in `benchmarks/real_bss/` (held-out only; `scripts/import_real_bss.py`).
+    - Finalist re-check: `fp_recheck.py plan|run|status|stop|report`, pre-registered in
+      `benchmarks/preregistered/singles_recheck_protocol.md`; default 3 finalists + Takeout at G = 3, about 6.7 h.
+      Not run on any finalists yet.
+    - Search plan (proposal only): leader checks against Foul Play every 10 generations, plus a finalist pre-screen,
+      about +4 h.

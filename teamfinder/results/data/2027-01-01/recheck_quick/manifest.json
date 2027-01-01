@@ -1,0 +1,40 @@
+{
+ "git_head": "eb957acf9b267571b80e3a3c1269f61f0397b106",
+ "files": {
+  "ability_counts.py": "707717abb6f16684",
+  "engine_followup_test.py": "99d7b3bbba6cdb45",
+  "engine_gaps.py": "2f0d1c1067ea0581",
+  "fp_analyse.py": "76ee754219bf2c88",
+  "fp_brings.py": "86e5ebba646f434e",
+  "fp_logs.py": "b17c39402c9d4c95",
+  "fp_match.py": "bee4b4078a31cac8",
+  "fp_overnight.py": "3ae4612e4dd39c4d",
+  "fp_overnight_report.py": "fd2ea05ea50dc99e",
+  "fp_recheck.py": "841400547c29a897",
+  "fp_recheck_report.py": "9628cd7d096e72e3",
+  "fp_rescore.py": "3656e2de70b0d623",
+  "fp_usage.py": "cd6729302f6aeae6",
+  "fp_worker.py": "a0202a539d612465",
+  "md_inventory.py": "0707a2f1bddcb12f",
+  "mega_audit.py": "07fbfb20a4a5133f",
+  "mega_engine_check.py": "be366f148d77ecec",
+  "patch_engine.py": "811fa19facbc0093",
+  "preview_horizon.py": "fa898e7afb32fd48",
+  "engine_md_fixes.patch": "e005ada3320ca501"
+ },
+ "protocol": "52c38d47353a4861",
+ "engine_so": "836365070ce5f5a1",
+ "venv": ".venv-md2",
+ "mega_merge": "1",
+ "ms": 300,
+ "games": 1,
+ "teams": [
+  "Island 2 Top 4 (g6-42) (19-opp held-out 82%)",
+  "Island 2 Top 1 (g6-36) (19-opp held-out 79%)",
+  "Island 1 Top 2 (g6-70) (19-opp held-out 68%)"
+ ],
+ "teams_hash": "4c9113071afa6b2b",
+ "opponents": 184,
+ "real": 34,
+ "opponents_hash": "a062645f5ce34de1"
+}

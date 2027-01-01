@@ -17,8 +17,14 @@ can't run searches. Its first job should be re-checking finalists. I haven't cha
 `teamfinder search`. See the verdict section.
 
 **Follow-up (same evening):** a Mega audit found and fixed a Mega-twin pick bug, built Stance Change, King's Shield,
-Aura Guard and Shed Tail fixes, and froze an overnight re-test of the new package. See the follow-up section; its
-results are not in yet.
+Aura Guard and Shed Tail fixes, and froze an overnight re-test of the new package. See the follow-up section.
+
+**Follow-up 2 (2027-01-01), the overnight results:**
+- Part a passed again with the new package: 55.9% [53.1, 58.7] vs our bot.
+- Part c says the search teams were both tuned to beat our bot and misplayed by Foul Play.
+- Brings explain part of Takeout's drop against our bot, but not against Foul Play.
+- The section also covers the real-team pool, the new `fp_recheck.py` tool (pre-registered) and a search plan. See
+  "Follow-up 2".
 
 ## Setup and pins
 
@@ -478,6 +484,302 @@ nohup caffeinate -i nice -n 19 .venv/bin/python -u scripts/foulplay/fp_overnight
   group, so `stop` stops it too.
 - This replaces the stage-B and judge-sized step-5 commands below for the new package.
 
+## Follow-up 2 (2027-01-01): overnight results, brings, real teams, re-check tool, search plan
+
+The user started the overnight run, and it finished in 8.0 h (a 1.19 h, b 5.40 h, c 1.43 h). The pre-registered report is
+`results/data/2027-01-01/overnight/report.md`; its numbers are repeated here. Everything after it is new analysis of the
+saved games, plus new tools. No new search was run.
+
+### 1. Overnight results
+
+**a. Foul Play vs our bot (new package): passes.**
+
+| games | failed | Foul Play win % [95%, pair-clustered] | real-team pairs (63) | games/h | passes |
+|---|---|---|---|---|---|
+| 1,472 | 1 (0.1%) | **55.9 [53.1, 58.7]** | 59.5 [54.6, 64.3] | 1,234 | **yes** |
+
+- This is a fresh replication on seeds 1–4 with the fixed engine and fix 6. It is tighter than stage A's
+  56.2 [51.4, 61.1], and Foul Play's edge is, if anything, larger on the real teams.
+- **The failed game** (and a second one in part b, I1T5 vs md-held-107, which dropped I1T5's count to 1,103) was a crash
+  inside Foul Play, not in the harness. Both came from the same bug:
+  - Both opponents carried Zoroark-Hisui, and in both games the opponent's Illusion broke while Zoroark was disguised as
+    a teammate that had already Mega-evolved (Golisopod-Mega in part a, Salamence-Mega in part b). The worker logs show
+    Foul Play's Illusion handler resetting "golisopodmega" / "salamencemega".
+  - Foul Play then acted as if no opposing Mega had been seen: on its next decision it sampled a second Mega ("Sampled
+    mega evolution clefable->clefablemega" / "meganium->meganiummega") and marked that Pokémon as revealed.
+  - The opponent then had more "revealed" Pokémon than a bring of 3 allows. Foul Play's sampler
+    (`fp/search/bss.py: sample_pkmn_to_remove`) found no unrevealed Pokémon to drop and raised IndexError.
+  - 3 Illusion breaks on a Mega disguise appear in the overnight logs, and 2 of them crashed.
+  - Under the pre-registered rule, the part-a game and its partner seating were dropped.
+  - **Fixed for future runs (fix 7, `FP_ILLUSION_GUARD`):** when no unrevealed candidate is left, Foul Play samples
+    from all reserve Pokémon with the same weights. Otherwise its behaviour is unchanged (3 new tests in
+    `engine_followup_test.py`, 0 failures). The overnight run itself used the code without fix 7, as frozen.
+
+**b. Foul Play on both sides (6 games × 184 opponents per team):**
+
+| team | Foul Play both sides | our bot both sides | FP − ours [95%] | real 34: FP / ours |
+|---|---|---|---|---|
+| Takeout | **50.1** [47.1, 53.0] | 69.7 | −19.6 [−24.4, −14.7] | 46.6 / 73.0 |
+| I1T2 | 48.8 [45.9, 51.8] | 67.8 | −18.9 [−23.7, −14.1] | 48.5 / 77.9 |
+| I2T1 | 45.2 [42.3, 48.1] | 70.0 | −24.8 [−29.8, −19.8] | 40.7 / 76.0 |
+| I1T5 | 39.2 [36.3, 42.1] | 69.2 | −30.0 [−34.8, −25.2] | 35.3 / 74.0 |
+| The Last in Line | 36.2 [33.4, 39.1] | 51.1 | −14.9 [−20.2, −9.5] | 45.1 / 44.1 |
+
+- **Rankings.** Under Foul Play the order is Takeout > I1T2 > I2T1 > I1T5 > The Last in Line. Under our bot it is
+  I2T1 > Takeout > I1T5 > I1T2 > The Last in Line.
+- **All opponents, Foul Play, Bonferroni over 10 pairs:** Takeout beats The Last in Line (+13.9) and I1T5 (+10.9).
+  I1T2 beats The Last in Line and I1T5, and I2T1 beats The Last in Line. **Takeout vs I1T2 (+1.3 [−6.2, +8.7]) and
+  Takeout vs I2T1 (+4.9 [−2.5, +12.3]) are not separated.**
+- **Real 34 only:** no pair is separated under Foul Play (half-widths 13–20 points). That is why part 3 looks for more
+  real teams.
+
+**c. Mixed pilots (1 game per direction per opponent).** Cells: FF = Foul Play pilots both sides, OO = our bot pilots
+both, FO = Foul Play on the team vs our bot, OF = our bot on the team vs Foul Play. The two effects are measured
+against Foul Play's generic edge from part a (+5.9, se 1.4), giving an "excess" for each:
+- **opponent-pilot excess:** how much more the team gains from facing our bot instead of Foul Play than a generic team
+  would. Positive means tuned to beat our bot.
+- **team-pilot excess:** how much more the team gains from Foul Play piloting it instead of our bot than a generic team
+  would. Negative means Foul Play misplays it.
+
+| team | FF / OO / FO / OF | opponent-pilot excess [95%] | team-pilot excess [95%] | reading (uncorrected 95%) |
+|---|---|---|---|---|
+| 4 search teams pooled | 45.8 / 69.2 / 59.0 / 52.3 | **+9.1 [+4.8, +13.4]** | **−14.2 [−18.1, −10.3]** | pre-registered: **both yes** |
+| Takeout | 50.1 / 69.7 / 60.9 / 57.6 | +5.5 [−0.7, +11.8] | −14.0 [−20.0, −8.1] | misplayed; tuning not shown |
+| The Last in Line | 36.2 / 51.1 / 42.9 / 36.4 | +4.8 [−1.3, +10.9] | −10.1 [−16.7, −3.4] | misplayed; tuning not shown |
+| I2T1 | 45.2 / 70.0 / 53.8 / 51.1 | +7.9 [+1.4, +14.3] | −16.9 [−22.8, −11.1] | both |
+| I1T5 | 39.2 / 69.2 / 60.3 / 49.5 | +14.5 [+8.1, +20.9] | −15.5 [−21.3, −9.6] | both |
+| I1T2 | 48.8 / 67.8 / 60.9 / 51.1 | +8.5 [+2.0, +14.9] | −10.5 [−16.8, −4.1] | both |
+
+The saved data agrees with the user's reading: I2T1, I1T5 and I1T2 were both tuned to beat our bot and misplayed by
+Foul Play, while Takeout and The Last in Line were misplayed with tuning not shown. Three caveats:
+- **Only the pooled verdict was pre-registered.** The per-team rows are descriptive and uncorrected. With a correction
+  for 5 teams (99% intervals), misplay still holds for all five teams (upper ends −6.2 to −1.3). On tuning, only I1T5
+  holds clearly, at +6.1 to +23.0. I1T2 sits exactly at 0 (+0.0 to +16.9), and I2T1 crosses it (−0.6 to +16.4).
+- **"Tuning not shown" doesn't mean "not tuned".** Takeout's +5.5 and The Last in Line's +4.8 are not significantly
+  smaller than I2T1's +7.9 or I1T2's +8.5. Only I1T5 stands out.
+- **The two readings are not exclusive, and both point the same way:** scores from our bot overrate the search teams
+  relative to what a stronger pilot gets out of them.
+
+### 2. Brings and leads by pilot (saved games only; a hint, not proof)
+
+`scripts/foulplay/fp_brings.py` needs no new games.
+- **Our bot:** its exact three come from its own `|request|` lines in the saved logs.
+- **Foul Play:** its preview pick comes from its worker log, matched to the game by worker name and start time. All
+  5,519 part-b games and all 920 part-c Foul Play games matched, and every pick contains every Pokémon that
+  side showed.
+- **Opponent pilot held fixed:** both pilots are compared with the same kind of opponent:
+  - against our bot: FO (part c) vs OO (part b);
+  - against Foul Play: FF (part b) vs OF (part c).
+- **Confounding:** brings are chosen per opponent, so a bring's win rate mixes bring quality with matchup.
+
+Full tables: `results/data/2027-01-01/brings/brings.md`.
+
+**The pilots bring very differently:**
+
+| team | Foul Play: distinct brings, top lead | our bot: distinct brings, top lead | FP uses our bot's top-3 brings | games with ≥ 1 Mega holder: FP / ours |
+|---|---|---|---|---|
+| Takeout | 20, Charizard 57–61% | 3–5, Mimikyu 78–79% | 21–22% | 91–95% / 100% |
+| The Last in Line | 18–20, Chandelure/Skeledirge ~35% | 9–10, Sceptile 65–68% | 5–9% | 15–21% / 100% |
+| I2T1 | 15–20, Basculegion 75–77% | 6–10, Mimikyu 79–80% | 6% | 55–59% / 100% |
+| I1T5 | 19–20, Mimikyu 63–64% | 8–10, Mimikyu 73–74% | 12–26% | 58–63% / 100% |
+| I1T2 | 19–20, Mimikyu 49–51% | 9–11, Mimikyu 77–79% | 15–17% | 52–53% / 100% |
+
+- Our bot always brings a Mega holder, as designed. Foul Play leaves every holder at home in 5–85% of games.
+- Leaving the holders home isn't clearly costly under Foul Play:
+  - I2T1 against Foul Play wins 50.0% with a holder vs 39.4% without;
+  - I1T5 and I1T2 do slightly better without (43.0 vs 36.9, 49.6 vs 48.1).
+
+**Takeout.** The gap is split into two parts:
+- **play:** the same bring played differently;
+- **bring mix:** how often each bring is chosen.
+The play part reweights Foul Play's per-bring win rates to our bot's bring mix.
+
+| opponent | Takeout: FP on team vs ours on team | play (same bring) | bring mix | same opponent + same bring, matched cells |
+|---|---|---|---|---|
+| our bot | 60.9 vs 69.7 = −8.8 | +0.0 | **−8.8** | −11.8 [−34.3, +10.7] (27 cells) |
+| Foul Play | 50.1 vs 57.6 = −7.5 | **−8.3** | +0.8 | +12.4 [−4.5, +29.2] (62 cells) |
+
+- **Against our bot,** the whole hint is in the brings.
+  - Our bot always brings Charizard plus two of Mimikyu, Metagross and Sneasler: Charizard/Mimikyu/Sneasler 43%
+    (71.8% wins), Charizard/Metagross/Mimikyu 39% (68.0%), Charizard/Metagross/Sneasler 18% (67.9%).
+  - Foul Play picks those three only 22% of the time. It often brings Primarina and Quaquaval instead, and it leads
+    Charizard instead of Mimikyu.
+  - When it does use our bot's brings, it wins about as often.
+- **Against Foul Play,** the brings don't explain it.
+  - With the same brings, Foul Play does worse, mainly with Charizard/Metagross/Mimikyu: 41.7% (n = 144) vs 59.2%
+    (n = 71).
+  - The opponent-matched comparison points the other way, with a wide CI, so the "play" part isn't robust either.
+- **Conclusion:** brings explain part of why Foul Play does worse with Takeout when our bot is the opponent, but not
+  when Foul Play is. Part of the drop is in-game play, and these data can't pin down how much.
+
+**Takeout against Foul Play opponents, both pilots pooled (1,288 games):**
+
+| bring | n | win % [Wilson] | | lead | n | win % [Wilson] |
+|---|---|---|---|---|---|---|
+| **Charizard / Mimikyu / Sneasler** | 127 | **58.3** [49.6, 66.5] | | **Metagross** | 148 | **60.1** [52.1, 67.7] |
+| Metagross / Mimikyu / Primarina | 74 | 56.8 [45.4, 67.4] | | Quaquaval | 47 | 55.3 [41.2, 68.6] |
+| Charizard / Metagross / Primarina | 101 | 51.5 [41.9, 61.0] | | Primarina | 90 | 54.4 [44.2, 64.3] |
+| Charizard / Mimikyu / Primarina | 233 | 51.1 [44.7, 57.4] | | Charizard | 652 | 49.8 [46.0, 53.7] |
+| Charizard / Metagross / Mimikyu | 215 | 47.4 [40.9, 54.1] | | Mimikyu | 345 | 48.7 [43.5, 54.0] |
+
+- **Best bring:** Charizard / Mimikyu / Sneasler looks best. It is the only bring that does about equally well under
+  both pilots (Foul Play 58% of 52, our bot 59% of 75), and Foul Play rarely picks it (5%).
+- **Best lead:** Metagross looks best, though almost all of those games are Foul Play's.
+- **Caveat:** every CI overlaps 50–55%, and the brings were picked per matchup. Treat these as leads for a designed
+  test (force each bring against the same opponents), not as findings.
+
+### 3. More real singles teams
+
+**Found: 133 complete, legal, non-duplicate real Champions BSS teams,** which quadruples the real pool from 34 to 167.
+Another 10 teams are kept but flagged because a field had to be filled in.
+- **Where the teams are:** `benchmarks/real_bss/teams.json`, with names `rbss-*`. Each team records its source URL,
+  author, date, regulation label, context (ladder rank or event placing) and any fields that were filled in.
+- **Who reads them:** `benchmarks/real_bss/import_report.json` lists every rejection with its reason. The pool is
+  held-out only: `teamfinder search` never reads `benchmarks/real_bss`, and only `fp_recheck.py` loads it, as opponents.
+
+**Sources** (collected by a helper agent; the scrapers are in the gitignored `data/runs/realbss/tools/`):
+- **pokesol.app (Japanese team-report site), 166 collected:**
+  - Found through the champs.pokedb.tokyo index of 2,487 singles team reports.
+  - Each Pokémon is stored as structured data (species, item, ability, moves, nature, stat points). The helper converted
+    it to Showdown format, translating names with PokeAPI's name tables and Showdown's Champions dex.
+  - The top 16 by final rank per ladder season (M-1 to M-8), plus top Monthly Challenge finishes.
+  - So the teams are transcriptions, not verbatim pastes. One spot check (rank #22, August Monthly Challenge) matched the
+    article's text on every move and teammate it names.
+- **Japanese blogs, 7 Reg M-D teams:** the December Monthly Challenge reports, transcribed by hand. The other 7 reports
+  had their sets only in images. 1 of the 7 survived the checks.
+- **Smogon:** 3 pastes from a "rate my team" thread, all dropped because they were a rater's suggestions, not played
+  teams. Also the one new pkmn/teams file, dropped as a near-duplicate of a team already in the 34.
+- **Dead ends:** Reddit (403), yakkun (Cloudflare), pokechamp.gg (loaded by browser script only), pokechamdb (usage
+  only). No Champions OU/UU teams were found.
+
+**Checks (`scripts/import_real_bss.py`):**
+
+| step | rule | removed |
+|---|---|---|
+| collected | 177 teams, all with stat-point spreads | — |
+| played teams only | a rater's suggestions are not real teams | 3 |
+| legality | Showdown's validator for Reg M-D (pinned checkout). M-A/M-B teams are checked against M-D, since the rules only added things | 3 (Archaludon with Mirror Coat ×2; a Corviknight with no spread and 1 move) |
+| near-duplicates | shares ≥ 5 of 6 species with an earlier kept team (16), a **training-pool** team (7), one of the 34 pkmn/teams real teams (3) or a generated held-out team (2) | 28 |
+| completeness | item, ability, 4 moves, nature and spread for all 6 sets | 10 flagged (kept separately, not used by default) |
+| **kept** | | **133** (M-A 25, M-B 47, M-C 52, M-D 9; 92 ladder finishes, 41 event finishes) |
+
+**What counts as filled in:**
+- Posts often give only a Mega's ability. The species' first ability is filled in and marked, e.g. Mawile "Hyper
+  Cutter", Lucario "Steadfast". Those teams go to the flagged list.
+- A species with only one possible ability (Gengar: Cursed Body) counts as complete, and so does a Ditto with only
+  Transform.
+- The other flags are 4 teams with an item left blank, 2 blog teams with a move missing, and one blog team with natures
+  missing.
+- **Caveat:** the regulation label on pokesol is chosen by the author.
+
+**How many real teams are needed to separate two teams by 7 points?**
+- **Noise model:** from part b, the per-opponent matchup variance of a team difference is 286 pct² on the 34 real teams
+  (noisy, since it comes from only 34) and 472 on all opponents, plus 2,139 pct² per game.
+- **Design:** the re-check's main score, with G games per pilot per opponent, 80% power, two-sided 5%.
+
+| games per pilot per opponent | 1 comparison | corrected for 4 finalists |
+|---|---|---|
+| 2 | 220–250 | 310–350 |
+| 3 | 160–190 | 230–270 |
+| 4 | 130–160 | 190–230 |
+| 6 | 100–130 | 150–190 |
+| unlimited | 50–75 | 65–110 |
+
+- **Roughly 130–190 real teams** at 3–4 games per opponent for a single comparison. More games per opponent only help
+  down to a floor of about 50–75 teams, because matchups differ between opponents.
+- **Where that leaves us:** with 167 real teams now, a one-night re-check of 3 finalists at G = 3 can detect about
+  7.9 points on the real teams alone (section 4). That is close to the target, but not there. Reaching it needs about
+  60–100 more real teams, or fewer finalists per night.
+
+### 4. Re-check tool for singles finalists (`fp_recheck.py`, pre-registered)
+
+- **Protocol:** `benchmarks/preregistered/singles_recheck_protocol.md`, committed in eb957ac before any re-check game.
+  Changed before any real run: the real pool is stored as JSON, and amendment 1 sets G = 3 for the 317-opponent pool.
+- **Design:**
+  - Foul Play at 300 ms always pilots the opponents.
+  - Each team plays every opponent G times with Foul Play piloting it (FF), and G times with our bot piloting it (OF).
+  - Main score = (FF + OF) / 2 per opponent.
+  - Takeout is always included, on the same opponents and the same seeds (seed = sha256("recheck|opponent|k"), shared
+    by all teams and both pilots).
+  - Opponents: the 184 held-out teams plus the new real pool. Real teams are reported separately.
+- **Pass rule:** a finalist passes if all three hold:
+  1. its main-score difference vs Takeout, paired over opponents, has its lower end above 0, using a two-sided t
+     interval corrected for the N finalists (level 1 − 0.05/N);
+  2. its real-team point estimate isn't below Takeout's;
+  3. at most 2% of games failed.
+- **Output:** the report shows all opponents, generated only and real only, with the FF-only and OF-only differences
+  alongside.
+- **Resumable:**
+  - Opponents run in blocks of 23, in a fixed shuffled order, so a stopped run covers a balanced subset.
+  - Job ids make the resume exact.
+  - A manifest of code, engine, protocol, teams and opponents blocks resuming with changed settings.
+  - `stop` kills the whole process group.
+- **Quick test** (2 finalists, 24 + 24 games):
+  - Stopped mid-block: no Foul Play worker left.
+  - Resumed with the same command: it topped up the block with no duplicate job ids, and repaired a deliberately broken
+    last line.
+  - A resume with different teams was refused.
+  - `status` and `report` ran on the partial data. 0 failed games. Report: `results/data/2027-01-01/recheck_quick/`.
+- **Real pool check:** 5 direct games each way against new `rbss` teams played cleanly (0 errors).
+- **One night (about 8.5 h) at the measured speeds:** 1,029 FF and 1,286 OF games/h, so one team × opponent × k costs
+  6.3 s. The noise model comes from part b: matchup variance of a team difference 472 pct² on all opponents and 286 on
+  real ones; 2,139 pct² per game. **With the real pool there are 317 opponents (167 real):**
+
+| finalists (+ Takeout) | games per pilot per opponent | hours | gap detectable, all opponents (80% power, corrected) | real 167 only |
+|---|---|---|---|---|
+| 1 | 7 | 7.8 | 4.4 | 5.3 |
+| 2 | 5 | 8.3 | 5.2 | 6.4 |
+| **3** | **3** | **6.7** | **6.3** | **7.9** |
+| 4 | 3 | 8.3 | 6.5 | 8.2 |
+| 5 | 2 | 6.7 | 7.5 | 9.7 |
+
+**Recommendation: 3 finalists plus Takeout, 3 games per pilot per opponent** (the default, about 6.7 h). This was
+recorded as protocol amendment 1 before any real run. Without the real pool (184 opponents), the same 3 finalists would
+need G = 6 for 7.7 h and detect 6.9 points, but only 14.1 points on the 34 real teams.
+
+### 5. Search plan (proposal only, not built)
+
+The aim is to stop a search from tuning teams to our bot as cheaply as possible.
+- **Cost of the last search:** 4 islands × 50 generations × 4,480 games, 11.8 h.
+- **Why not during every game:** Foul Play is about 100× slower, so even 1% of the search's games piloted by Foul Play
+  would add about 7 h.
+- **Which games to use:** part c shows the tuning is on the opponent side: the teams gain most when our bot pilots the
+  opponent. The cheapest signal is therefore **our bot on the team vs Foul Play on the opponent** (OF, 1,286 games/h),
+  played against *training-pool* opponents. The held-out and real pools stay untouched.
+- **A. Leader check (main proposal).**
+  - Every 10 generations, take each island's top 4 by search score.
+  - Play each against 32 fresh training opponents, with Foul Play piloting the opponent: 512 games, 0.4 h per checkpoint.
+  - Carry a leader's Foul Play games forward while it survives.
+  - Rank elites and migrants by the mean of the search score and the accumulated Foul Play score.
+  - 5 checkpoints add **about 2.0 h**; every 5 generations would add 4.0 h.
+- **B. Finalist pre-screen (cheapest).**
+  - At the end, re-score the top 20 candidates against 64 training opponents × 2 games (OF).
+  - Pick the 3 finalists for `fp_recheck` by that score instead of by search score.
+  - 2,560 games add **about 2.0 h**. This removes tuning from the final pick, but not from evolution.
+- **Recommendation: A + B, about 4 h on top of an 11.8 h search (+34%),** then the 6.7 h re-check night.
+- **Not the two-worker rule:** the Foul Play games must run serially with the search (no concurrent games), so these
+  are added hours, not overlapped ones.
+- **Open question:** A uses our bot to pilot the team, so it does nothing about Foul Play misplaying the teams. If the
+  team-pilot gap matters for the real game, B could use the main score (FF + OF), which doubles its cost to about 4 h.
+
+### Commands (from `teamfinder/`)
+
+```bash
+# plan: games per opponent that fit a night, and the detectable gap
+.venv/bin/python scripts/foulplay/fp_recheck.py plan --finalists 3 --hours 8.5
+# start; resume after a stop with the same command (it continues where it stopped); ~6.7 h for 3 finalists + Takeout at G = 3
+nohup caffeinate -i nice -n 19 .venv/bin/python -u scripts/foulplay/fp_recheck.py run --finalists data/runs/<search-run>/finalists.txt > data/runs/recheck.out 2>&1 &
+#   (or --names "Name A;Name B;Name C" from my_teams.txt; Takeout is added automatically)
+.venv/bin/python scripts/foulplay/fp_recheck.py status    # games done and hours left
+.venv/bin/python scripts/foulplay/fp_recheck.py stop      # stops the driver and every Foul Play worker
+.venv/bin/python scripts/foulplay/fp_recheck.py report    # pre-registered analysis -> data/runs/recheck/report.md
+.venv/bin/python scripts/foulplay/fp_brings.py            # brings/leads from a run's saved games (overnight by default)
+```
+
+- A full run refuses to start with uncommitted changes under `scripts/foulplay`, the protocol or `benchmarks/real_bss`.
+- `finalists.txt` is what `teamfinder search` writes into its run folder.
+- The tool plays every team in the file, so trim `finalists.txt` (or use `--names`) to the 3 you want.
+
 ## Commands for the rest (stage-A package; superseded by the overnight run above)
 
 - **Stage B** (seeds 1–3; the rest of the pre-registered 4-seed comparison): about 1 h per 1,104 games at 300 ms, so
@@ -504,7 +806,14 @@ nohup caffeinate -i nice -n 19 .venv/bin/python -u scripts/foulplay/fp_overnight
 
   The runs resume by job id. Both commands append to the existing files.
 
-## Data (`results/data/2026-12-31/`)
+## Data (`results/data/2026-12-31/` and `results/data/2027-01-01/`)
+
+- `2027-01-01/overnight/`: the overnight run's rows (gzipped), report, manifest and events. The full game logs stay in
+  the gitignored `data/runs/overnight/`.
+- `2027-01-01/brings/`: `brings.md` and the per-game bring records (`brings_games.jsonl.gz`).
+- `2027-01-01/recheck_quick/`: the re-check tool's quick-test report, manifest and events.
+- `benchmarks/real_bss/`: the real held-out pool (`teams.json`) and its import report.
+
 
 - Run files are gzipped (`*.jsonl.gz`); gunzip them into `data/runs/foulplay/` to rerun the analysis scripts.
 - Stage A: `duel_{100,300,1000}.jsonl.gz`, the 300 ms logs (`duel_300.jsonl.logs.gz`), and `stageA_analysis.json`.

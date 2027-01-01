@@ -14,7 +14,8 @@ are therefore re-checked with Foul Play always piloting the opponents. Takeout i
 - **Teams:** the finalists of one singles search (its `finalists.txt` or a list of names in `my_teams.txt`) plus
   Takeout (`Search Singles/Island 2 Top 4 (g6-42) (19-opp held-out 82%)`), which is always included.
 - **Opponents:** the 184 held-out singles teams (150 generated plus the 34 real pkmn/teams teams). If the file exists,
-  the separate real held-out pool `benchmarks/real_bss/teams.txt` (names `rbss-*`) is added. "Real" means the 34 plus
+  the separate real held-out pool `benchmarks/real_bss/teams.json` (complete teams only, names `rbss-*`; built by
+  `scripts/import_real_bss.py`) is added. (Amended before any real run: the pool is stored as JSON, not as a team file.) "Real" means the 34 plus
   that pool. None of these teams are ever used for training or search.
 - **Pilots:** Foul Play at 300 ms per decision (build `vendor/fp/.venv-md2` with engine fixes, runtime fix 6) always
   pilots the opponent. Each team plays every opponent in G games with Foul Play piloting the team (**FF**) and G games
@@ -63,3 +64,19 @@ power after correction, at 184 opponents and about 8.5 h (`fp_recheck.py plan`):
 
 **Recommendation:** 3 finalists plus Takeout, with 6 games per pilot per opponent (the tool's default, about 7.7 h). If
 a real pool is added, the opponent count grows; re-run `plan` and lower G so the total stays within one night.
+
+### Amendment 1 (2027-01-01, before any real run): with the real pool
+
+`benchmarks/real_bss/teams.json` now holds 133 complete real teams, so there are 317 opponents (167 real). Re-running
+`plan` (same rates and noise model) gives:
+
+| finalists (+Takeout) | games per pilot per opponent | hours | detectable gap, all opponents | real only (167) |
+|---|---|---|---|---|
+| 1 | 7 | 7.8 | 4.4 | 5.3 |
+| 2 | 5 | 8.3 | 5.2 | 6.4 |
+| **3** | **3** | **6.7** | **6.3** | **7.9** |
+| 4 | 3 | 8.3 | 6.5 | 8.2 |
+| 5 | 2 | 6.7 | 7.5 | 9.7 |
+
+**Recommendation:** 3 finalists plus Takeout at G = 3 (the tool's default is now 3; about 6.7 h). The pass rule is
+unchanged.

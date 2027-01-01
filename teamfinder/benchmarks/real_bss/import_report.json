@@ -1,0 +1,230 @@
+{
+ "collected": 174,
+ "kept_complete": 133,
+ "kept_filled": 10,
+ "rejected": {
+  "not a played team (rater suggestion)": 3,
+  "near-duplicate": 28,
+  "illegal": 3
+ },
+ "rejections": [
+  {
+   "id": "smogon-rmt3785744-a",
+   "reason": "not a played team (rater suggestion)",
+   "url": "https://www.smogon.com/forums/threads/this-is-my-bss-champions-team.3785744/"
+  },
+  {
+   "id": "smogon-rmt3785744-b",
+   "reason": "not a played team (rater suggestion)",
+   "url": "https://www.smogon.com/forums/threads/this-is-my-bss-champions-team.3785744/"
+  },
+  {
+   "id": "smogon-rmt3785744-c",
+   "reason": "not a played team (rater suggestion)",
+   "url": "https://www.smogon.com/forums/threads/this-is-my-bss-champions-team.3785744/"
+  },
+  {
+   "id": "jpblog-pkmnys1224-20261221",
+   "reason": "near-duplicate",
+   "detail": "generated held-out: md-held-126",
+   "url": "https://pkmn-ys1224.hatenablog.com/entry/2026/12/21/221209"
+  },
+  {
+   "id": "pkmn-regmc-82f57ce432f1",
+   "reason": "near-duplicate",
+   "detail": "pkmn/teams real: pkmn-1003e14a",
+   "url": "https://www.smogon.com/forums/threads/angelicide-bss-reg-mc.3793334/"
+  },
+  {
+   "id": "pokesol-149d4027a6fc47aa",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: pokesol-0ae17fb7bf804539",
+   "url": "https://pokesol.app/u/tatsu3_poke/articles/149d4027a6fc47aa"
+  },
+  {
+   "id": "pokesol-28ed232f92a735a3",
+   "reason": "near-duplicate",
+   "detail": "generated held-out: md-held-020",
+   "url": "https://pokesol.app/u/preknows/articles/28ed232f92a735a3"
+  },
+  {
+   "id": "pokesol-3bfc0db37d673322",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: pokesol-052c710f7b5d0f14",
+   "url": "https://pokesol.app/u/takepoketake/articles/3bfc0db37d673322"
+  },
+  {
+   "id": "pokesol-3df9d041d516e45f",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: pokesol-0153a8bf6385be94",
+   "url": "https://pokesol.app/u/soko_306/articles/3df9d041d516e45f"
+  },
+  {
+   "id": "pokesol-44275d32e4384896",
+   "reason": "near-duplicate",
+   "detail": "training pool: md-train-068",
+   "url": "https://pokesol.app/u/noivern_0710/articles/44275d32e4384896"
+  },
+  {
+   "id": "pokesol-5cae71c0568cf832",
+   "reason": "near-duplicate",
+   "detail": "training pool: md-train-160",
+   "url": "https://pokesol.app/u/ken48poke/articles/5cae71c0568cf832"
+  },
+  {
+   "id": "pokesol-6edcaea677a69b2f",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: jpblog-wing-20261221",
+   "url": "https://pokesol.app/u/trygle_kaminari/articles/6edcaea677a69b2f"
+  },
+  {
+   "id": "pokesol-709b7b5a3d5f7fb3",
+   "reason": "illegal",
+   "detail": [
+    "Corviknight has exactly 0 Stat Points - did you forget to invest it? (If this was intentional, change your Nature to a different neutral Nature, which won't change its stats but will tell us that it wasn't a mistake)."
+   ],
+   "url": "https://pokesol.app/u/srgb_pokemon/articles/709b7b5a3d5f7fb3"
+  },
+  {
+   "id": "pokesol-7b7c6125956683a4",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: pokesol-0ae17fb7bf804539",
+   "url": "https://pokesol.app/u/7mi_pk/articles/7b7c6125956683a4"
+  },
+  {
+   "id": "pokesol-8bbf87c82f383ea3",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: pokesol-0ae17fb7bf804539",
+   "url": "https://pokesol.app/u/preknows/articles/8bbf87c82f383ea3"
+  },
+  {
+   "id": "pokesol-941a2f3a4d8d4639",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: pokesol-72d859dc14c11c1f",
+   "url": "https://pokesol.app/u/ken48poke/articles/941a2f3a4d8d4639"
+  },
+  {
+   "id": "pokesol-9464daa7ed6f7979",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: pokesol-72d859dc14c11c1f",
+   "url": "https://pokesol.app/u/kohalvi_poke/articles/9464daa7ed6f7979"
+  },
+  {
+   "id": "pokesol-94c66bb5bf722890",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: pokesol-1e1ecbc7b6d2bad7",
+   "url": "https://pokesol.app/u/takkunn/articles/94c66bb5bf722890"
+  },
+  {
+   "id": "pokesol-96073793b397a61e",
+   "reason": "near-duplicate",
+   "detail": "training pool: md-train-068",
+   "url": "https://pokesol.app/u/m0r1min_poke/articles/96073793b397a61e"
+  },
+  {
+   "id": "pokesol-9b968745bebc4782",
+   "reason": "near-duplicate",
+   "detail": "training pool: md-train-104",
+   "url": "https://pokesol.app/u/rariru_3382/articles/9b968745bebc4782"
+  },
+  {
+   "id": "pokesol-a32380f806218ae3",
+   "reason": "near-duplicate",
+   "detail": "pkmn/teams real: pkmn-edc7b5c8",
+   "url": "https://pokesol.app/u/glass_325/articles/a32380f806218ae3"
+  },
+  {
+   "id": "pokesol-bbe27ed18e7cccb3",
+   "reason": "near-duplicate",
+   "detail": "pkmn/teams real: pkmn-31032a75",
+   "url": "https://pokesol.app/u/sigma573/articles/bbe27ed18e7cccb3"
+  },
+  {
+   "id": "pokesol-bc5b86cdb42b7f4b",
+   "reason": "near-duplicate",
+   "detail": "training pool: md-train-059",
+   "url": "https://pokesol.app/u/ftn_poke/articles/bc5b86cdb42b7f4b"
+  },
+  {
+   "id": "pokesol-c4a77158d9662fc1",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: pokesol-0ae17fb7bf804539",
+   "url": "https://pokesol.app/u/shiruku222ss/articles/c4a77158d9662fc1"
+  },
+  {
+   "id": "pokesol-d79d902ca619bfc8",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: pokesol-0aaddbd8935de5df",
+   "url": "https://pokesol.app/u/amiral_mer/articles/d79d902ca619bfc8"
+  },
+  {
+   "id": "pokesol-e74e068449bec8e6",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: pokesol-8cfae5073138dec9",
+   "url": "https://pokesol.app/u/heresome_nico2/articles/e74e068449bec8e6"
+  },
+  {
+   "id": "pokesol-f0efa7d4831c0d73",
+   "reason": "illegal",
+   "detail": [
+    "Archaludon can't learn Mirror Coat."
+   ],
+   "url": "https://pokesol.app/u/mw0_d4/articles/f0efa7d4831c0d73"
+  },
+  {
+   "id": "pokesol-f1947677dbd966b8",
+   "reason": "illegal",
+   "detail": [
+    "Archaludon can't learn Mirror Coat."
+   ],
+   "url": "https://pokesol.app/u/fuyu_pkm/articles/f1947677dbd966b8"
+  },
+  {
+   "id": "pokesol-f25bce6a20fe66fe",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: pokesol-c58da7481e2f1eb2",
+   "url": "https://pokesol.app/u/astel/articles/f25bce6a20fe66fe"
+  },
+  {
+   "id": "pokesol-f4f7545a6a570b34",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: pokesol-86ab9c0078fd7b09",
+   "url": "https://pokesol.app/u/rakuda_poke/articles/f4f7545a6a570b34"
+  },
+  {
+   "id": "pokesol-f769845af909b72f",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: pokesol-03642942dd99387d",
+   "url": "https://pokesol.app/u/noivern_0710/articles/f769845af909b72f"
+  },
+  {
+   "id": "pokesol-fb2b5f164522f549",
+   "reason": "near-duplicate",
+   "detail": "training pool: md-train-068",
+   "url": "https://pokesol.app/u/glaceon__rei/articles/fb2b5f164522f549"
+  },
+  {
+   "id": "pokesol-fc79a2c272f85520",
+   "reason": "near-duplicate",
+   "detail": "earlier collected team: pokesol-86ab9c0078fd7b09",
+   "url": "https://pokesol.app/u/sahararara_1010/articles/fc79a2c272f85520"
+  },
+  {
+   "id": "pokesol-fc7ef3fe85b395c2",
+   "reason": "near-duplicate",
+   "detail": "training pool: md-train-129",
+   "url": "https://pokesol.app/u/ajimu_pokemon/articles/fc7ef3fe85b395c2"
+  }
+ ],
+ "by_regulation": {
+  "M-D": 9,
+  "M-B": 47,
+  "M-C": 52,
+  "M-A": 25
+ },
+ "by_context": {
+  "Monthly": 1,
+  "official": 40,
+  "ladder": 92
+ }
+}

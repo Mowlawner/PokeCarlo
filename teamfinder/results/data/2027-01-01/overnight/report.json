@@ -1,0 +1,650 @@
+{
+ "a": {
+  "games": 1472,
+  "failed": 1,
+  "fail_rate": 0.0006793478260869565,
+  "pairs": 184,
+  "fp_win": 0.5588768115942029,
+  "lo": 0.5311705765657044,
+  "hi": 0.5865830466227013,
+  "se": 0.01404260907699048,
+  "real_pairs": 63,
+  "real": [
+   0.5945767195767195,
+   0.5464813179468948,
+   0.6426721212065443
+  ],
+  "wilson": [
+   0.5591836734693878,
+   0.5336818165197867,
+   0.5843770146736804
+  ],
+  "fp_illegal_games": 0,
+  "our_illegal_games": 0,
+  "games_per_hour": 1233.8067520372526,
+  "strength_passes": true,
+  "passes": true,
+  "speed_usable": true,
+  "failures": [
+   {
+    "job": "p125-s4-fpY",
+    "outcome": "fp_crash",
+    "crash": "Traceback (most recent call last):\n  File \"/Users/elias/PycharmProjects/PokeCarlo/teamfinder/scripts/foulplay/fp_worker.py\", line 360, in main\n    winner = await run_battle.pokemon_battle(ws, fmt, export_to_dict(team))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/elias/PycharmProjects/PokeCarlo/vendor/fp/foul-play/fp/run_battle.py\", line 62, in pokemon_battle\n    best_move = await async_pick_move(battle)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/elias/PycharmProjects/PokeCarlo/teamfinder/scripts/foulplay/fp_worker.py\", line 118, in timed_pick\n    return await _orig_pick(battle)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/elias/PycharmProjects/PokeCarlo/vendor/fp/foul-play/fp/modes/base.py\", line 206, in async_pick_move\n    best_move = await loop.run_in_executor(pool, find_best_move, battle_copy)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"/Users/elias/PycharmProjects/PokeCarlo/vendor/fp/foul-play/fp/search/main.py\", line 65, in find_best_move\n    battles = battle.mode.prepare_battles(battle, num_battles)\n  File \"/Users/elias/PycharmProjects/PokeCarlo/vendor/fp/foul-play/fp/modes/bss.py\", line 96, in prepare_battles\n    return prepare_post_team_preview_bss_battles(battle, num_battles)\n  File \"/Users/elias/PycharmProjects/PokeCarlo/vendor/fp/foul-play/fp/search/bss.py\", line 59, in prepare_post_team_preview_bss_battles\n    pkmn = sample_pkmn_to_remove(\n        battle_copy.opponent, battle.opponent_team_preview_affinities\n    )\n  File \"/Users/elias/PycharmProjects/PokeCarlo/vendor/fp/foul-play/fp/search/bss.py\", line 46, in sample_pkmn_to_remove\n    return random.choices(pkmn_to_sample_from, weights=weights, k=1)[0]\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/random.py\", line 485, in choices\n    total = cum_weights[-1] + 0.0   # convert to float\n            ~~~~~~~~~~~^^^^\nIndexError: list index out of range\n",
+    "error": null
+   }
+  ]
+ },
+ "b": {
+  "games_fp": 5520,
+  "games_ours": 5520,
+  "failed_fp": 1,
+  "teams": {
+   "Takeout": {
+    "fp": [
+     0.5009057971014492,
+     0.471459891973681,
+     0.5303454204958664
+    ],
+    "n_fp": 1104,
+    "ours": [
+     0.6965579710144928,
+     0.6687954852949487,
+     0.7229573205968398
+    ],
+    "n_ours": 1104,
+    "fp_minus_ours": [
+     -0.1956521739130435,
+     -0.24434893470546865,
+     -0.14695541312061833
+    ],
+    "real_fp": 0.46568627450980393,
+    "real_ours": 0.7303921568627451,
+    "real_fp_minus_ours": [
+     -0.2647058823529412,
+     -0.365039634956275,
+     -0.16437212974960735
+    ]
+   },
+   "The Last in Line": {
+    "fp": [
+     0.36231884057971014,
+     0.33448765780196843,
+     0.391104846826825
+    ],
+    "n_fp": 1104,
+    "ours": [
+     0.5108695652173914,
+     0.4813959962884994,
+     0.5402677533460697
+    ],
+    "n_ours": 1104,
+    "fp_minus_ours": [
+     -0.14855072463768115,
+     -0.20206677911331172,
+     -0.0950346701620506
+    ],
+    "real_fp": 0.45098039215686275,
+    "real_ours": 0.4411764705882353,
+    "real_fp_minus_ours": [
+     0.009803921568627447,
+     -0.1236837122758567,
+     0.1432915554131116
+    ]
+   },
+   "I2T1": {
+    "fp": [
+     0.4519927536231884,
+     0.42285196205536524,
+     0.481466477058622
+    ],
+    "n_fp": 1104,
+    "ours": [
+     0.7001811594202898,
+     0.6724979751872977,
+     0.7264760805826802
+    ],
+    "n_ours": 1104,
+    "fp_minus_ours": [
+     -0.24818840579710147,
+     -0.2981720287772162,
+     -0.19820478281698675
+    ],
+    "real_fp": 0.4068627450980392,
+    "real_ours": 0.7598039215686274,
+    "real_fp_minus_ours": [
+     -0.35294117647058826,
+     -0.46080292955259106,
+     -0.24507942338858546
+    ]
+   },
+   "I1T5": {
+    "fp": [
+     0.3916591115140526,
+     0.36327636648749195,
+     0.4207938830660787
+    ],
+    "n_fp": 1103,
+    "ours": [
+     0.6920289855072463,
+     0.6641701550451209,
+     0.7185560884989304
+    ],
+    "n_ours": 1104,
+    "fp_minus_ours": [
+     -0.3,
+     -0.34806102110210535,
+     -0.2519389788978946
+    ],
+    "real_fp": 0.35294117647058826,
+    "real_ours": 0.7401960784313726,
+    "real_fp_minus_ours": [
+     -0.3872549019607843,
+     -0.4931567788879532,
+     -0.2813530250336155
+    ]
+   },
+   "I1T2": {
+    "fp": [
+     0.4882246376811594,
+     0.4588307943839312,
+     0.5177001435119524
+    ],
+    "n_fp": 1104,
+    "ours": [
+     0.677536231884058,
+     0.6493894556469868,
+     0.704451788384306
+    ],
+    "n_ours": 1104,
+    "fp_minus_ours": [
+     -0.18931159420289856,
+     -0.23718258477136817,
+     -0.14144060363442895
+    ],
+    "real_fp": 0.4852941176470588,
+    "real_ours": 0.7794117647058824,
+    "real_fp_minus_ours": [
+     -0.29411764705882354,
+     -0.3880595511291154,
+     -0.20017574298853172
+    ]
+   }
+  },
+  "pairs": {
+   "fp|Takeout|The Last in Line": {
+    "diff": 0.13858695652173914,
+    "lo": 0.05854922217096284,
+    "hi": 0.21862469087251543,
+    "n_opp": 184,
+    "excludes_0": true
+   },
+   "fp|Takeout|I2T1": {
+    "diff": 0.04891304347826087,
+    "lo": -0.025267084562747878,
+    "hi": 0.12309317151926963,
+    "n_opp": 184,
+    "excludes_0": false
+   },
+   "fp|Takeout|I1T5": {
+    "diff": 0.1088768115942029,
+    "lo": 0.04219781460752797,
+    "hi": 0.17555580858087783,
+    "n_opp": 184,
+    "excludes_0": true
+   },
+   "fp|Takeout|I1T2": {
+    "diff": 0.012681159420289861,
+    "lo": -0.06207064044806907,
+    "hi": 0.08743295928864879,
+    "n_opp": 184,
+    "excludes_0": false
+   },
+   "fp|The Last in Line|I2T1": {
+    "diff": -0.08967391304347826,
+    "lo": -0.1659603086851576,
+    "hi": -0.013387517401798915,
+    "n_opp": 184,
+    "excludes_0": true
+   },
+   "fp|The Last in Line|I1T5": {
+    "diff": -0.029710144927536233,
+    "lo": -0.10659919554593114,
+    "hi": 0.04717890569085867,
+    "n_opp": 184,
+    "excludes_0": false
+   },
+   "fp|The Last in Line|I1T2": {
+    "diff": -0.12590579710144928,
+    "lo": -0.19515617740120925,
+    "hi": -0.05665541680168931,
+    "n_opp": 184,
+    "excludes_0": true
+   },
+   "fp|I2T1|I1T5": {
+    "diff": 0.05996376811594203,
+    "lo": -0.006590465642226699,
+    "hi": 0.12651800187411075,
+    "n_opp": 184,
+    "excludes_0": false
+   },
+   "fp|I2T1|I1T2": {
+    "diff": -0.036231884057971016,
+    "lo": -0.10506307521361771,
+    "hi": 0.03259930709767569,
+    "n_opp": 184,
+    "excludes_0": false
+   },
+   "fp|I1T5|I1T2": {
+    "diff": -0.09619565217391304,
+    "lo": -0.16201130085937732,
+    "hi": -0.030380003488448756,
+    "n_opp": 184,
+    "excludes_0": true
+   },
+   "ours|Takeout|The Last in Line": {
+    "diff": 0.18568840579710147,
+    "lo": 0.10348199621725547,
+    "hi": 0.2678948153769475,
+    "n_opp": 184,
+    "excludes_0": true
+   },
+   "ours|Takeout|I2T1": {
+    "diff": -0.003623188405797104,
+    "lo": -0.07209582641041928,
+    "hi": 0.06484944959882508,
+    "n_opp": 184,
+    "excludes_0": false
+   },
+   "ours|Takeout|I1T5": {
+    "diff": 0.004528985507246377,
+    "lo": -0.07276058271646656,
+    "hi": 0.08181855373095932,
+    "n_opp": 184,
+    "excludes_0": false
+   },
+   "ours|Takeout|I1T2": {
+    "diff": 0.019021739130434784,
+    "lo": -0.05187347072909622,
+    "hi": 0.08991694898996579,
+    "n_opp": 184,
+    "excludes_0": false
+   },
+   "ours|The Last in Line|I2T1": {
+    "diff": -0.18931159420289856,
+    "lo": -0.26799920751775397,
+    "hi": -0.11062398088804316,
+    "n_opp": 184,
+    "excludes_0": true
+   },
+   "ours|The Last in Line|I1T5": {
+    "diff": -0.18115942028985507,
+    "lo": -0.25308091062458976,
+    "hi": -0.1092379299551204,
+    "n_opp": 184,
+    "excludes_0": true
+   },
+   "ours|The Last in Line|I1T2": {
+    "diff": -0.16666666666666669,
+    "lo": -0.2396632523609506,
+    "hi": -0.09367008097238276,
+    "n_opp": 184,
+    "excludes_0": true
+   },
+   "ours|I2T1|I1T5": {
+    "diff": 0.008152173913043478,
+    "lo": -0.06441244389128935,
+    "hi": 0.0807167917173763,
+    "n_opp": 184,
+    "excludes_0": false
+   },
+   "ours|I2T1|I1T2": {
+    "diff": 0.022644927536231887,
+    "lo": -0.04697040019139513,
+    "hi": 0.0922602552638589,
+    "n_opp": 184,
+    "excludes_0": false
+   },
+   "ours|I1T5|I1T2": {
+    "diff": 0.014492753623188404,
+    "lo": -0.046613754710647354,
+    "hi": 0.07559926195702416,
+    "n_opp": 184,
+    "excludes_0": false
+   }
+  },
+  "pairs_real": {
+   "fp|Takeout|The Last in Line": {
+    "diff": 0.01470588235294117,
+    "lo": -0.1909265682864733,
+    "hi": 0.22033833299235567,
+    "n_opp": 34,
+    "excludes_0": false
+   },
+   "fp|Takeout|I2T1": {
+    "diff": 0.05882352941176471,
+    "lo": -0.1036088723912936,
+    "hi": 0.22125593121482304,
+    "n_opp": 34,
+    "excludes_0": false
+   },
+   "fp|Takeout|I1T5": {
+    "diff": 0.11274509803921569,
+    "lo": -0.013769135584413353,
+    "hi": 0.23925933166284474,
+    "n_opp": 34,
+    "excludes_0": false
+   },
+   "fp|Takeout|I1T2": {
+    "diff": -0.019607843137254895,
+    "lo": -0.1748210690126604,
+    "hi": 0.13560538273815062,
+    "n_opp": 34,
+    "excludes_0": false
+   },
+   "fp|The Last in Line|I2T1": {
+    "diff": 0.04411764705882354,
+    "lo": -0.1502466994657771,
+    "hi": 0.23848199358342417,
+    "n_opp": 34,
+    "excludes_0": false
+   },
+   "fp|The Last in Line|I1T5": {
+    "diff": 0.09803921568627451,
+    "lo": -0.10290939593801084,
+    "hi": 0.29898782731055984,
+    "n_opp": 34,
+    "excludes_0": false
+   },
+   "fp|The Last in Line|I1T2": {
+    "diff": -0.03431372549019607,
+    "lo": -0.18215590876023838,
+    "hi": 0.11352845777984624,
+    "n_opp": 34,
+    "excludes_0": false
+   },
+   "fp|I2T1|I1T5": {
+    "diff": 0.053921568627450976,
+    "lo": -0.09831248641762383,
+    "hi": 0.2061556236725258,
+    "n_opp": 34,
+    "excludes_0": false
+   },
+   "fp|I2T1|I1T2": {
+    "diff": -0.0784313725490196,
+    "lo": -0.2208014748828621,
+    "hi": 0.06393872978482287,
+    "n_opp": 34,
+    "excludes_0": false
+   },
+   "fp|I1T5|I1T2": {
+    "diff": -0.1323529411764706,
+    "lo": -0.2831955103663858,
+    "hi": 0.018489628013444614,
+    "n_opp": 34,
+    "excludes_0": false
+   },
+   "ours|Takeout|The Last in Line": {
+    "diff": 0.28921568627450983,
+    "lo": 0.08364733552774978,
+    "hi": 0.4947840370212699,
+    "n_opp": 34,
+    "excludes_0": true
+   },
+   "ours|Takeout|I2T1": {
+    "diff": -0.029411764705882366,
+    "lo": -0.15898799572228278,
+    "hi": 0.10016446631051806,
+    "n_opp": 34,
+    "excludes_0": false
+   },
+   "ours|Takeout|I1T5": {
+    "diff": -0.009803921568627453,
+    "lo": -0.1880948642362458,
+    "hi": 0.1684870210989909,
+    "n_opp": 34,
+    "excludes_0": false
+   },
+   "ours|Takeout|I1T2": {
+    "diff": -0.04901960784313725,
+    "lo": -0.2067595308287217,
+    "hi": 0.1087203151424472,
+    "n_opp": 34,
+    "excludes_0": false
+   },
+   "ours|The Last in Line|I2T1": {
+    "diff": -0.3186274509803922,
+    "lo": -0.5253465587543279,
+    "hi": -0.11190834320645651,
+    "n_opp": 34,
+    "excludes_0": true
+   },
+   "ours|The Last in Line|I1T5": {
+    "diff": -0.29901960784313725,
+    "lo": -0.4599235357628121,
+    "hi": -0.13811567992346244,
+    "n_opp": 34,
+    "excludes_0": true
+   },
+   "ours|The Last in Line|I1T2": {
+    "diff": -0.3382352941176471,
+    "lo": -0.5068970650117156,
+    "hi": -0.16957352322357858,
+    "n_opp": 34,
+    "excludes_0": true
+   },
+   "ours|I2T1|I1T5": {
+    "diff": 0.019607843137254912,
+    "lo": -0.1384659213286148,
+    "hi": 0.17768160760312462,
+    "n_opp": 34,
+    "excludes_0": false
+   },
+   "ours|I2T1|I1T2": {
+    "diff": -0.019607843137254888,
+    "lo": -0.1925709819966661,
+    "hi": 0.15335529572215634,
+    "n_opp": 34,
+    "excludes_0": false
+   },
+   "ours|I1T5|I1T2": {
+    "diff": -0.0392156862745098,
+    "lo": -0.18287590004208265,
+    "hi": 0.10444452749306304,
+    "n_opp": 34,
+    "excludes_0": false
+   }
+  },
+  "rank_fp": [
+   "Takeout",
+   "I1T2",
+   "I2T1",
+   "I1T5",
+   "The Last in Line"
+  ],
+  "rank_ours": [
+   "I2T1",
+   "Takeout",
+   "I1T5",
+   "I1T2",
+   "The Last in Line"
+  ]
+ },
+ "c": {
+  "games": 1840,
+  "failed": 0,
+  "edge_a": 0.05887681159420288,
+  "se_edge_a": 0.01404260907699048,
+  "teams": {
+   "Takeout": {
+    "n_opp": 184,
+    "cells": {
+     "ff": 0.5009057971014492,
+     "oo": 0.6965579710144928,
+     "fo": 0.6086956521739131,
+     "of": 0.5760869565217391
+    },
+    "opp_pilot": {
+     "effect": 0.1141304347826087,
+     "lo": 0.057583112084042855,
+     "hi": 0.17067775748117456,
+     "excess": 0.05525362318840582,
+     "excess_lo": -0.007300056349170331,
+     "excess_hi": 0.11780730272598197
+    },
+    "team_pilot": {
+     "effect": -0.08152173913043478,
+     "lo": -0.13474150279045397,
+     "hi": -0.028301975470415602,
+     "excess": -0.14039855072463767,
+     "excess_lo": -0.20000158264786638,
+     "excess_hi": -0.08079551880140895
+    }
+   },
+   "The Last in Line": {
+    "n_opp": 184,
+    "cells": {
+     "ff": 0.36231884057971014,
+     "oo": 0.5108695652173914,
+     "fo": 0.42934782608695654,
+     "of": 0.3641304347826087
+    },
+    "opp_pilot": {
+     "effect": 0.1068840579710145,
+     "lo": 0.05238687708255091,
+     "hi": 0.16138123885947808,
+     "excess": 0.04800724637681161,
+     "excess_lo": -0.012724186738746437,
+     "excess_hi": 0.10873867949236966
+    },
+    "team_pilot": {
+     "effect": -0.04166666666666667,
+     "lo": -0.10277970256461783,
+     "hi": 0.019446369231284483,
+     "excess": -0.10054347826086955,
+     "excess_lo": -0.16719994461217885,
+     "excess_hi": -0.03388701190956024
+    }
+   },
+   "I2T1": {
+    "n_opp": 184,
+    "cells": {
+     "ff": 0.4519927536231884,
+     "oo": 0.7001811594202899,
+     "fo": 0.5380434782608695,
+     "of": 0.5108695652173914
+    },
+    "opp_pilot": {
+     "effect": 0.13768115942028986,
+     "lo": 0.07879099514044852,
+     "hi": 0.1965713237001312,
+     "excess": 0.07880434782608697,
+     "excess_lo": 0.014152593825959403,
+     "excess_hi": 0.14345610182621454
+    },
+    "team_pilot": {
+     "effect": -0.1105072463768116,
+     "lo": -0.16234010824622758,
+     "hi": -0.05867438450739561,
+     "excess": -0.16938405797101447,
+     "excess_lo": -0.22776851157504088,
+     "excess_hi": -0.11099960436698805
+    }
+   },
+   "I1T5": {
+    "n_opp": 184,
+    "cells": {
+     "ff": 0.39202898550724635,
+     "oo": 0.6920289855072463,
+     "fo": 0.6032608695652174,
+     "of": 0.4945652173913043
+    },
+    "opp_pilot": {
+     "effect": 0.20434782608695654,
+     "lo": 0.14616205538389726,
+     "hi": 0.2625335967900158,
+     "excess": 0.14547101449275365,
+     "excess_lo": 0.08145172911679092,
+     "excess_hi": 0.20949029986871637
+    },
+    "team_pilot": {
+     "effect": -0.09565217391304348,
+     "lo": -0.14790605383955133,
+     "hi": -0.04339829398653563,
+     "excess": -0.15452898550724636,
+     "excess_lo": -0.21328261624395672,
+     "excess_hi": -0.095775354770536
+    }
+   },
+   "I1T2": {
+    "n_opp": 184,
+    "cells": {
+     "ff": 0.4882246376811594,
+     "oo": 0.677536231884058,
+     "fo": 0.6086956521739131,
+     "of": 0.5108695652173914
+    },
+    "opp_pilot": {
+     "effect": 0.14356884057971014,
+     "lo": 0.08494426284022458,
+     "hi": 0.2021934183191957,
+     "excess": 0.08469202898550726,
+     "excess_lo": 0.02027890612467985,
+     "excess_hi": 0.14910515184633466
+    },
+    "team_pilot": {
+     "effect": -0.045742753623188415,
+     "lo": -0.10294428287442722,
+     "hi": 0.011458775628050387,
+     "excess": -0.1046195652173913,
+     "excess_lo": -0.167757486289108,
+     "excess_hi": -0.041481644145674595
+    }
+   }
+  },
+  "search_pooled": {
+   "n_opp": 184,
+   "cells": {
+    "ff": 0.45828804347826085,
+    "oo": 0.6915760869565217,
+    "fo": 0.5896739130434783,
+    "of": 0.5230978260869565
+   },
+   "opp_pilot": {
+    "effect": 0.1499320652173913,
+    "lo": 0.116224758914432,
+    "hi": 0.1836393715203506,
+    "excess": 0.09105525362318842,
+    "excess_lo": 0.04771104321274891,
+    "excess_hi": 0.13439946403362793
+   },
+   "team_pilot": {
+    "effect": -0.08335597826086957,
+    "lo": -0.11149315623630811,
+    "hi": -0.05521880028543104,
+    "excess": -0.14223278985507246,
+    "excess_lo": -0.18146007687621118,
+    "excess_hi": -0.10300550283393373
+   }
+  },
+  "tuned_to_our_bot": true,
+  "fp_cannot_play_them": true
+ },
+ "hours": {
+  "a": [
+   1472,
+   1.1930555555555555
+  ],
+  "b_fp": [
+   5520,
+   5.3630555555555555
+  ],
+  "b_ours": [
+   5520,
+   0.035
+  ],
+  "c": [
+   1840,
+   1.4305555555555556
+  ]
+ }
+}
