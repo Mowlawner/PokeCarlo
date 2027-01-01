@@ -239,6 +239,28 @@ def _mega_merged_select(mcts_results):
 
 _search_main.select_move_from_mcts_results = _wrap_select(_mega_merged_select)
 _search_bss.select_move_from_mcts_results = _wrap_select(_search_bss.select_move_from_mcts_results)
+
+# FIX 7 (overnight crash, 2 of 8,832 Foul Play games): when an opposing Zoroark's Illusion breaks while it is disguised as
+# an already Mega-evolved teammate, Foul Play forgets that the opponent's Mega was revealed. It then samples a second Mega
+# onto an unseen Pokemon and marks it revealed. The opponent then has more "revealed" Pokemon than a bring of 3 allows,
+# and sample_pkmn_to_remove raises IndexError (random.choices on an empty list). Fallback: only when no unrevealed
+# candidate is left, sample from all reserve Pokemon with the same 1/affinity weights. Otherwise Foul Play is unchanged.
+# FP_ILLUSION_GUARD=0 turns this off.
+_orig_sample_remove = _search_bss.sample_pkmn_to_remove
+
+
+def _sample_remove_guarded(battler, affinities):
+    if any(not p.revealed for p in battler.reserve):
+        return _orig_sample_remove(battler, affinities)
+    import random as _r
+    pool = list(battler.reserve)
+    logging.getLogger(__name__).warning(f"illusion-guard: no unrevealed reserve left ({[p.name for p in pool]}); "
+                                        "sampling from all reserve Pokemon")
+    return _r.choices(pool, weights=[1 / affinities.get(p.name, 1.0) for p in pool], k=1)[0]
+
+
+if os.environ.get("FP_ILLUSION_GUARD", "1") != "0":
+    _search_bss.sample_pkmn_to_remove = _sample_remove_guarded
 _orig_format = modes_base.format_decision
 
 

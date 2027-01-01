@@ -190,7 +190,33 @@ def mega_merge():
     check("no Mega option: identical to Foul Play's pick", a == b)
 
 
+# ---------------- FIX 7: Illusion guard (fp_worker._sample_remove_guarded)
+def illusion_guard():
+    from fp.battle.state import Battler, Pokemon
+    import fp.search.bss as SB
+    import random
+    b = Battler()
+    b.active = Pokemon("zoroarkhisui", 50); b.active.revealed = True
+    names = ["heatran", "golisopod", "clefable"]
+    b.reserve = [Pokemon(n, 50) for n in names]
+    aff = {n: 1.0 for n in names}
+    for p in b.reserve:
+        p.revealed = True
+    try:
+        W._orig_sample_remove(b, aff); crashed = False
+    except IndexError:
+        crashed = True
+    check("unguarded: all reserve revealed -> IndexError", crashed)
+    random.seed(2)
+    got = {SB.sample_pkmn_to_remove(b, aff).name for _ in range(60)}
+    check("guarded: samples from the reserve instead", got == set(names), str(got))
+    b.reserve[2].revealed = False
+    random.seed(3); a = [W._orig_sample_remove(b, aff).name for _ in range(50)]
+    random.seed(3); c = [SB.sample_pkmn_to_remove(b, aff).name for _ in range(50)]
+    check("guarded: identical to Foul Play when an unrevealed Pokemon is left", a == c and set(a) == {"clefable"}, str(set(a)))
+
+
 if __name__ == "__main__":
-    aura_guard(); stance_change(); shed_tail(); mega_merge()
+    aura_guard(); stance_change(); shed_tail(); mega_merge(); illusion_guard()
     print(f"{len(FAILS)} failures")
     sys.exit(1 if FAILS else 0)
