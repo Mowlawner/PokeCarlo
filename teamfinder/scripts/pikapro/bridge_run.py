@@ -78,6 +78,7 @@ async def run_direction(args, team_name: str, mode: str, n: int, tag: str, bot_t
            "--user", net_name, "--mode", net_mode, "--opponent", bot_name, "--games", str(n), "--concurrent", str(args.concurrent), "--out", str(out_file)]
     if args.builtin:
         cmd += ["--builtin", args.builtin]
+    if getattr(args, "net_extra", None): cmd += list(args.net_extra) + ["--opp-team", str(team_dir / f"{bot_team_name}.txt")]      # the open-sheet lookahead pilot (dbl_bridge_ots.py) also gets the opponent's team: its open sheet
     pm = getattr(args, "preview_map", None)                 # stage (b) bring test: our bot's team preview for the net's team ("NETTEAM|BOTTEAM" -> "/team 3412")
     if pm and pm.get(f"{team_name}|{bot_team_name}"): cmd += ["--preview-order", pm[f"{team_name}|{bot_team_name}"]]
     env = {k: v for k, v in os.environ.items() if k not in ("PYTHONHOME", "PYTHONPATH", "VIRTUAL_ENV", "__PYVENV_LAUNCHER__")}

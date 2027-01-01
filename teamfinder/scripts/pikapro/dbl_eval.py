@@ -19,7 +19,8 @@ import dbl_pairs as P                           # noqa: E402
 async def job(args, pair_i, a, b, orient, direction):
     net_team, bot_team = (a, b) if orient == 0 else (b, a)
     mode = "net_challenges" if direction == "net_challenges" else "bot_challenges"
-    args.spec, args.fmt, args.team_dir, args.net_script = "doubles-md", "gen9championsvgc2026regmd", str(P.TEAM_DIR), "dbl_bridge_net.py"
+    args.spec, args.fmt, args.team_dir, args.net_script = "doubles-md", "gen9championsvgc2026regmd", str(P.TEAM_DIR), ("dbl_bridge_ots.py" if args.search else "dbl_bridge_net.py")
+    args.net_extra = ["--mode-search", args.search, "--k", str(args.k), "--worlds", str(args.worlds), "--particles", str(args.particles)] if args.search else None
     r = await br.run_direction(args, net_team, mode, args.games, "a" if mode == "net_challenges" else "b", bot_team_name=bot_team)
     g = r["net"]["games"]
     return {"pair": pair_i, "a": a, "b": b, "orient": orient, "dir": direction, "asked": args.games, "games": len(g), "wins": sum(x["won"] is True for x in g),
@@ -37,6 +38,8 @@ async def main():
     ap.add_argument("--concurrent", type=int, default=1); ap.add_argument("--policy", default="search-d1-allystay"); ap.add_argument("--builtin", default=None)
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", required=True)
     ap.add_argument("--preview-file", default=None, help="JSON {'NETTEAM|BOTTEAM': '/team 3412'}: the net brings and leads as given (our bot's choice), instead of its own")
+    ap.add_argument("--search", default=None, choices=["ots", "plain"], help="play with the open-sheet lookahead pilot (dbl_bridge_ots.py); plain = the same code path without search"); ap.add_argument("--k", type=int, default=4); ap.add_argument("--worlds", type=int, default=8); ap.add_argument("--particles", type=int, default=64)
+    ap.add_argument("--stop-file", default=None, help="if this file exists, no new jobs are started (finished jobs are kept; rerun to resume)")
     ap.add_argument("--worker", default=None, help="internal: 'PAIR_INDEX,ORIENT,DIRECTION'")
     args = ap.parse_args()
     pairs = P.pair_set(args.pair_set); args.preview_map = json.loads(Path(args.preview_file).read_text(encoding="utf-8")) if args.preview_file else None
@@ -52,10 +55,17 @@ async def main():
     if args.pairs: base += ["--pairs", str(args.pairs)]
     if args.preview_file: base += ["--preview-file", args.preview_file]
     if args.builtin: base += ["--builtin", args.builtin]
+    if args.search: base += ["--search", args.search, "--k", str(args.k), "--worlds", str(args.worlds), "--particles", str(args.particles)]
 
     async def run(i, o, d):
         jf = jobs_dir / f"{i}.{o}.{d}.json"
+        if jf.exists():                                         # resume: a finished job file is reused
+            try:
+                r0 = json.loads(jf.read_text(encoding="utf-8"))
+                if r0.get("games", 0) > 0 and "error" not in r0: rows.append(r0); out.write_text(json.dumps(rows), encoding="utf-8"); return
+            except Exception: pass
         async with sem:
+            if args.stop_file and Path(args.stop_file).exists(): return     # stop requested: start no new jobs
             proc = await asyncio.create_subprocess_exec(*base, "--worker", f"{i},{o},{d}", "--out", str(jf), stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT)
             try:
                 txt, _ = await asyncio.wait_for(proc.communicate(), 120 + 60 * args.games)
@@ -68,6 +78,7 @@ async def main():
             print(f"{len(rows)}/{total} jobs, {sum(x['wins'] for x in rows)}/{sum(x['games'] for x in rows)} wins, {time.perf_counter() - t0:.0f}s", flush=True)
 
     await asyncio.gather(*[run(i, o, d) for i in range(len(pairs)) for o in (0, 1) for d in ("net_challenges", "bot_challenges")])
+    if args.stop_file and Path(args.stop_file).exists(): print(f"STOPPED with {len(rows)}/{total} jobs finished", flush=True); return
     w, g = sum(x["wins"] for x in rows), sum(x["games"] for x in rows)
     print(f"DONE pairs={len(pairs)} games={g} net wins={w} ({w / max(1, g):.3f}) in {time.perf_counter() - t0:.0f}s; jobs with problems: {sum('error' in x for x in rows)}", flush=True)
 
