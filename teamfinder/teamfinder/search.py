@@ -75,6 +75,7 @@ class SearchConfig:
     dead_member_rate: float = 0.10    # members our scorer brings in fewer than this share of games are flagged (notes, finalists)
     dead_member_penalty: float = 0.0  # score points (0-100 scale) subtracted per flagged member once a team has dead_member_min_games
     dead_member_min_games: int = 32
+    seed_mutants: bool = False        # fill the initial population with one-step mutations of the seed teams (not random teams)
 
     @property
     def our_policy(self) -> str:
@@ -106,10 +107,35 @@ class Record:
     brought: dict = field(default_factory=dict)    # species id -> games brought (our side, during the search)
     fired: dict = field(default_factory=dict)      # species id -> games its item did something (itemuse.py)
     penalty: float = 0.0                           # dead-member penalty (share units), see SearchConfig.dead_member_penalty
+    ext_wins: float = 0.0                          # external check games (e.g. Foul Play on the opponent), see shrunk_score
+    ext_games: int = 0
+    ext_offset: float = 0.0                        # mean (search score - external score) over the checked teams
 
     @property
     def score(self) -> float:
-        return (self.wins + 1) / (self.games + 2) - getattr(self, "penalty", 0.0)    # Beta(1,1) posterior mean, minus the penalty
+        base = (self.wins + 1) / (self.games + 2)  # Beta(1,1) posterior mean
+        eg = getattr(self, "ext_games", 0)
+        if eg:
+            base = shrunk_score(self.wins, self.games, self.ext_wins, eg, self.ext_offset)
+        return base - getattr(self, "penalty", 0.0)    # minus the dead-member penalty
+
+
+EXT_SD = 0.05     # prior sd (share units) of how much more a team is tuned to our bot than the average checked team
+
+
+def shrunk_score(wins: float, games: int, ext_wins: float, ext_games: int, offset: float, sd: float = EXT_SD) -> float:
+    """Search score corrected by an external check (scripts/foulplay/fp_safeguard.py explains it).
+
+    s_o = (wins + 1) / (games + 2); s_f = ext_wins / ext_games. b = s_o - s_f - offset estimates how much more this team is
+    tuned to our bot than the average checked team; it is shrunk toward 0 with w = sd^2 / (sd^2 + 0.25/ext_games +
+    0.25/(games + 2)), and the score is s_o - w * b.
+    """
+    so = (wins + 1) / (games + 2)
+    if not ext_games:
+        return so
+    sf = ext_wins / ext_games
+    w = sd ** 2 / (sd ** 2 + 0.25 / ext_games + 0.25 / (games + 2))
+    return so - w * (so - sf - offset)
 
 
 def dead_member_penalty(rec: "Record", sc: "SearchConfig") -> float:
@@ -243,7 +269,10 @@ def batch_evaluate(bp: ProcessBattlePool, teams: list[Team], opponents: list[Tea
 
 def checkpoint_key(cfg: RunConfig, sc: SearchConfig, seeds) -> str:
     """What a checkpoint must match to be resumed: the configuration, the seed teams and the Showdown/stats inputs."""
-    return hashlib.sha1(repr((asdict(sc), repr(cfg), [t.key() for t in seeds])).encode()).hexdigest()[:16]
+    d = asdict(sc)
+    if not d.get("seed_mutants"):
+        d.pop("seed_mutants", None)    # added 2027-01-01: checkpoints of earlier runs keep their key
+    return hashlib.sha1(repr((d, repr(cfg), [t.key() for t in seeds])).encode()).hexdigest()[:16]
 
 
 def save_checkpoint(path: Path, state: dict) -> None:
@@ -263,7 +292,10 @@ def load_checkpoint(path: Path, key: str) -> dict | None:
 
 
 def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), baselines: list[Team] = (),
-               log=print, run_dir: Path | None = None, cache: ResultCache | None = None) -> SearchResult:
+               log=print, run_dir: Path | None = None, cache: ResultCache | None = None,
+               after_generation=None) -> SearchResult:
+    """after_generation(gen, population, records, log): optional check run after each generation (and saved in the
+    checkpoint with it); it may set Record.ext_* to change scores. A kill during it re-runs it on resume."""
     t_start = time.perf_counter()
     spec = cfg.spec
     showdown.ensure_server()
@@ -301,6 +333,17 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
             population.append(add(s, 0, "seed"))
         else:
             log(f"seed {s.name!r} skipped: {sampler.is_legal(s)[:2]}")
+    seed_recs = list(population)
+    tries = 0
+    while sc.seed_mutants and seed_recs and len(population) < sc.population and tries < sc.population * 20:
+        tries += 1
+        parent = rng.choice(seed_recs)
+        try:
+            child, desc = sampler.mutate(parent.team, rng, name=f"g0-m{len(population)}")
+        except GenerationError:
+            continue
+        if child.key() not in records:
+            population.append(add(child, 0, f"seed mutant {desc} of {parent.team.name}"))
     while len(population) < sc.population:
         population.append(add(sampler.sample(rng, name=f"g0-{len(population)}"), 0, "init"))
 
@@ -321,6 +364,11 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
         stream.exclude, stream.drawn, stream.counts = state["stream_exclude"], state["stream_drawn"], state["stream_counts"]
         history, search_games, failed_jobs = state["history"], state["search_games"], state["failed_jobs"]
         start_gen = state["generation"] + 1
+        if after_generation and state.get("ext_done", state["generation"]) < state["generation"]:
+            log(f"generation {state['generation']}: its check did not finish, running it again")
+            after_generation(state["generation"], population, records, log)
+            state["ext_done"] = state["generation"]
+            save_checkpoint(ckpt_path, state)
         log(f"resumed from {ckpt_path}: generations 1-{state['generation']} are done ({search_games:,} games), "
             f"continuing at {start_gen}" if start_gen <= sc.generations else
             f"resumed from {ckpt_path}: all {sc.generations} generations done, going to the held-out evaluation")
@@ -396,13 +444,18 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
                 f"mean {h['mean_score']:.3f} | {h['new_in_population']} new | {len(species)} species, "
                 f"{h['cores']} cores | "
                 f"{h['seconds']}s" + (f" | {failed_jobs} failed jobs so far" if failed_jobs else ""))
-            if ckpt_path:
-                save_checkpoint(ckpt_path, {"key": ckey, "generation": gen, "records": records,
-                                            "population": [r.team.key() for r in population], "rng": rng.getstate(),
-                                            "stream_rng": stream.rng.getstate(), "stream_exclude": stream.exclude,
-                                            "stream_drawn": stream.drawn, "stream_counts": stream.counts,
-                                            "history": history, "search_games": search_games,
-                                            "failed_jobs": failed_jobs})
+            def ckpt(ext_done):
+                if ckpt_path:
+                    save_checkpoint(ckpt_path, {"key": ckey, "generation": gen, "records": records,
+                                                "population": [r.team.key() for r in population], "rng": rng.getstate(),
+                                                "stream_rng": stream.rng.getstate(), "stream_exclude": stream.exclude,
+                                                "stream_drawn": stream.drawn, "stream_counts": stream.counts,
+                                                "history": history, "search_games": search_games,
+                                                "failed_jobs": failed_jobs, "ext_done": ext_done})
+            ckpt(gen if after_generation is None else gen - 1)
+            if after_generation:
+                after_generation(gen, population, records, log)
+                ckpt(gen)
 
         # finalists: best by score among teams with a meaningful number of games
         min_games = sc.opponents_per_round * sc.games * 2
@@ -416,10 +469,14 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
                 f"(share >= {sc.diversity_overlap} species = same core)")
         named = [Team(t.sets, name=f"Top {i + 1} ({t.name})", format=spec.sim_format, folder="Search")
                  for i, t in enumerate(finalists)]
-        log(f"held-out evaluation: {len(named)} finalists + {len(baselines)} baselines x "
-            f"{sc.heldout_opponents} opponents x {sc.heldout_games} games")
-        evals, new = batch_evaluate(bp, named + list(baselines), heldout.teams, sc.heldout_games,
-                                    spec.sim_format, policy_id, cache)
+        if sc.heldout_games > 0:
+            log(f"held-out evaluation: {len(named)} finalists + {len(baselines)} baselines x "
+                f"{sc.heldout_opponents} opponents x {sc.heldout_games} games")
+            evals, new = batch_evaluate(bp, named + list(baselines), heldout.teams, sc.heldout_games,
+                                        spec.sim_format, policy_id, cache)
+        else:
+            log("held-out evaluation skipped (heldout_games = 0)")
+            evals, new = [], 0
     notes = []
     for nt, orig in zip(named, finalists):
         rec = records[orig.key()]
@@ -431,7 +488,7 @@ def run_search(cfg: RunConfig, sc: SearchConfig, *, seeds: list[Team] = (), base
                                                      if observable(s.item, dex) and rec.brought.get(to_id(s.species)) else None)
                                          for s in nt.sets},
                       "unusable_items": [list(x) for x in unusable_items(nt, dex)]})
-    result = SearchResult(evals[:len(named)], evals[len(named):], history, search_games, new,
+    result = SearchResult(evals[:len(named)] if evals else [], evals[len(named):] if evals else [], history, search_games, new,
                           time.perf_counter() - t_start, records, notes)
     if run_dir:
         save_run(run_dir, cfg, sc, result)

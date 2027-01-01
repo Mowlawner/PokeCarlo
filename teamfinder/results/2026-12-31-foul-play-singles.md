@@ -26,6 +26,13 @@ Aura Guard and Shed Tail fixes, and froze an overnight re-test of the new packag
 - The section also covers the real-team pool, the new `fp_recheck.py` tool (pre-registered) and a search plan. See
   "Follow-up 2".
 
+**Follow-up 3 (2027-01-01 evening):** the re-check found no finalist passing; Takeout stays first.
+- The Last in Line is clearly behind Takeout on real teams: −18.7 [−24.7, −12.7].
+- I1T2 vs Takeout is unresolved: −4.0 [−8.3, +0.3].
+- The Foul Play safeguard is built, but a short training-pool check found its score no better than our bot's at
+  ordering the four teams (four teams is a sanity check only), so the new search was not set up.
+- The re-check needs a true gap of about +5.9 points vs Takeout for an 80% chance to pass.
+
 ## Setup and pins
 
 | component | version |
@@ -780,6 +787,118 @@ nohup caffeinate -i nice -n 19 .venv/bin/python -u scripts/foulplay/fp_recheck.p
 - `finalists.txt` is what `teamfinder search` writes into its run folder.
 - The tool plays every team in the file, so trim `finalists.txt` (or use `--names`) to the 3 you want.
 
+## Follow-up 3 (2027-01-01 evening): re-check result, search safeguard, new search set up
+
+### 1. Re-check of The Last in Line, I1T2 and I2T1 against Takeout (pre-registered, done)
+
+- **Run:** `fp_recheck.py`, protocol `benchmarks/preregistered/singles_recheck_protocol.md` with amendment 1. 3 finalists +
+  Takeout × 317 held-out opponents (150 generated, 167 real: the 34 pkmn teams + the 133 real_bss teams) × 3 games per
+  pilot = 7,608 games in 7.3 h (1,040 games/h; the plan said 6.7 h). Report and rows: `results/data/2027-01-01/recheck/`.
+- **Verdict: no finalist passes. Takeout stays first.**
+
+| team | main score, all (95%) | main, real 167 | Foul Play on team | our bot on team |
+|---|---|---|---|---|
+| Takeout | 52.2 [49.5, 54.9] | 50.0 [46.2, 53.7] | 52.6 | 51.9 |
+| I1T2 | 48.3 [45.6, 51.0] | 46.8 [43.1, 50.5] | 48.7 | 47.8 |
+| I2T1 | 44.7 [42.0, 47.4] | 43.0 [39.6, 46.5] | 42.9 | 46.5 |
+| The Last in Line | 34.2 [31.6, 36.8] | 31.2 [27.8, 34.7] | 33.2 | 35.1 |
+
+Finalist − Takeout, paired over opponents, main score, corrected two-sided 98.33% (N = 3):
+
+| finalist | all 317 | generated 150 | real 167 | FF only (95%) | OF only (95%) | pass |
+|---|---|---|---|---|---|---|
+| The Last in Line | −18.1 [−22.5, −13.6] | −17.3 [−24.0, −10.7] | **−18.7 [−24.7, −12.7]** | −19.3 | −16.8 | no |
+| I1T2 | −4.0 [−8.3, +0.3] | −4.9 [−11.4, +1.6] | −3.1 [−8.9, +2.6] | −3.9 | −4.0 | no |
+| I2T1 | −7.5 [−12.0, −3.1] | −8.2 [−15.0, −1.4] | −6.9 [−12.8, −1.1] | −9.7 | −5.4 | no |
+
+- **The Last in Line is clearly behind Takeout on real teams: −18.7 [−24.7, −12.7]** (and on all opponents). The
+  overnight run's "can't tell on the 34 real teams" is settled by the 167-team real pool.
+- **I1T2 vs Takeout is unresolved:** −4.0 [−8.3, +0.3] on all opponents and −3.1 [−8.9, +2.6] on real teams. The data
+  can't separate it from Takeout, and can't rule out a gap of about 8 points in Takeout's favour.
+- **I2T1 is behind Takeout** (−7.5 [−12.0, −3.1], real −6.9 [−12.8, −1.1]).
+- Both pilots agree: the FF-only and OF-only differences put the three teams in the same order.
+- **One failed game (0.01%):** `Takeout | rbss-80939e29 | 2 | OF` (our bot on Takeout, Foul Play on a real Mawile /
+  Salamence / Pawmot / Mimikyu / Glimmora / Hydreigon team). Pawmot used **Revival Blessing**; on the next decision (pick
+  the fainted ally to revive) Foul Play's search returned an option with 0 visits and Foul Play's own log line divided by
+  zero (`ZeroDivisionError` in `select_move_from_mcts_results`). It is the only Revival Blessing choice in the run's
+  worker logs, so this is an engine gap (the revive choice isn't modelled), not a recurring crash. Dropped as the
+  protocol says; listed, not fixed.
+
+### 2. Search safeguard (score and checks built in `fp_safeguard.py` and `teamfinder.search`; the driver that runs them is a draft, see 4)
+
+- **Checks during the search:** after generations 10, 20, 30 and 40, each island's top 4 by current score play 32 fresh
+  TRAINING opponents with Foul Play (300 ms) piloting the opponent and our bot on our team (OF), 1 game each, shared
+  seeds. Foul Play games accumulate while a team stays in the top 4.
+- **How it is combined with our bot's score.** s_o = search score (our bot), s_f = Foul Play win share. Every team
+  scores lower against Foul Play, so only the excess counts: offset = mean of s_o − s_f over the island's checked teams
+  (weighted by Foul Play games), and b = s_o − s_f − offset is the team's extra tuning to our bot. It is shrunk for noise:
+  w = 0.05² / (0.05² + 0.25/n_f + 0.25/(n_o + 2)), **score = s_o − w·b**. w = 0.24 after one check (32 games), 0.39
+  after two, 0.55 at 128. A team with no Foul Play games keeps s_o (treated as average). This score is the search score
+  everywhere: parent tournaments, halving survivors, the population and the islands' top lists. The 5-point prior sd is
+  fixed in the protocol (the five overnight teams' our-bot − re-check spread is about 4 points sd including noise).
+  A plain mean of the two scores (the Follow-up 2 sketch) was dropped: it would mostly add the pilot offset and the
+  noise of 32 games.
+- **Pre-screen:** top 5 of each island (20, Takeout itself excluded) + Takeout as reference, 64 training opponents × 2
+  games, OF, shared seeds. Ranked by the same combined score over all their Foul Play games; keep the best 3 that share
+  at most 3 species with each other, at most one of them a Takeout variant (shares ≥ 4 species with Takeout). The
+  paired gap vs Takeout is reported but does not decide.
+- **Pilot:** OF (our bot on our team) in both steps. The re-check doesn't show a better setup: FF-only and OF-only
+  give the same order of the three teams, and OF games are about 25% cheaper.
+- **Held-out teams are never used:** all Foul Play opponents come from `mdusage.load_pool("train")`, and the search's own
+  held-out evaluation is switched off (`--heldout-games 0`).
+
+### 3. Does the new score order the four re-checked teams more like the re-check? (short run; sanity check only)
+
+- **Run:** `fp_safeguard.py check`. Takeout, I1T2, I2T1 and The Last in Line each played the same 64 TRAINING
+  opponents × 2 games with our bot on the team and Foul Play (300 ms) on the opponent (the pre-screen's setup). That is
+  512 games in about 29 min (~1,050 games/h), 0 failed. Our bot's score is the search's: all 300 training opponents × 4
+  games, our singles blend on both sides. "Combined" is the new search score (shrinkage above, w ≈ 0.55 here). Data:
+  `results/data/2027-01-01/fpsafe_check/`.
+
+| team | re-check main gap vs Takeout | our bot's score (gap) | Foul Play score (gap) [95%] | combined (gap) |
+|---|---|---|---|---|
+| Takeout | 0 | 66.7 | 56.2 | 64.4 |
+| I1T2 | −4.0 | 59.7 (−7.0) | 53.9 (−2.3) [−17.0, +12.3] | 59.9 (−4.5) |
+| I2T1 | −7.5 | 64.1 (−2.6) | 60.2 (+3.9) [−8.8, +16.6] | 65.3 (+0.9) |
+| The Last in Line | −18.1 | 47.1 (−19.6) | 43.0 (−13.3) [−26.5, −0.1] | 48.2 (−16.2) |
+
+| score | Kendall tau with the re-check order | RMS error of the gaps vs Takeout |
+|---|---|---|
+| our bot's score | **+0.67** | **3.4 points** |
+| Foul Play score alone | +0.33 | 7.2 |
+| combined (new) | +0.33 | 5.0 |
+
+- **The new score is no better. On both measures it is worse than our bot's score.** Our bot's score gets the
+  re-check order right except for swapping I1T2 and I2T1, and the re-check doesn't separate those two anyway. The Foul
+  Play score puts I2T1 above Takeout (+3.9), where the re-check has it 7.5 points below. That pulls the combined score the
+  same way.
+- **Four teams is only a sanity check.** Each team's Foul Play gap has a 95% interval about ±13 points wide at
+  64 × 2 games, so this can't show the new score is worse either. What it does show is that, on these four teams, the
+  Foul Play signal at pre-screen size is too noisy to improve on our bot's score on training opponents.
+- Our bot's score on training opponents orders these teams fairly well. The overnight run found the tuning mostly on
+  held-out opponents (our bot piloting the *opponent*), and on training opponents it shows less here.
+- **Per the instruction, I stopped here, before part 4.**
+
+### 4. The new search: not set up (stopped after part 3)
+
+- No search settings were committed and no search was started. Drafts of the driver (`fp_search.py`: islands with the
+  checks, pre-screen and finalist pick as one resumable command; island 1 seeded from Takeout plus one-step mutations)
+  and of its protocol are kept outside git in `data/runs/fpsearch_draft/`. They have **not** been quick-tested, and the
+  search.py hook has not run inside a real search yet.
+- Planned size, for when it's decided: search 896,000 games (about 4.2 h at 75 s per generation), Foul Play checks
+  2,048 games (1.9 h) and pre-screen 2,688 games (2.4 h), about 8.5 h in all.
+- `teamfinder/search.py` has the opt-in pieces only: `Record.ext_*` + `shrunk_score`, `run_search(after_generation=...)`
+  (checkpointed, re-run on resume), `SearchConfig.seed_mutants`, and `heldout_games = 0` skipping the held-out step.
+  Defaults and existing checkpoint keys are unchanged; 443 tests pass.
+
+### 5. What the re-check can detect
+
+Using the re-check's actual spread (per-opponent sd of the finalist − Takeout main-score difference 31.8–32.9 points,
+pooled 32.5; se 1.82 on 317 opponents, 2.43 on the 167 real ones), a finalist must really be **about 5.9 points better
+than Takeout** to have an 80% chance of passing with 3 finalists (simulated with both conditions; the real-team
+condition costs almost nothing). Chance of passing at a true +3: 22%; +5: 63%; +7: 92%. With 1 finalist the bar is
+5.1 points, with 5 it is 6.3. The Follow-up 2 plan's 6.3 used a slightly larger variance than the re-check showed.
+
 ## Commands for the rest (stage-A package; superseded by the overnight run above)
 
 - **Stage B** (seeds 1–3; the rest of the pre-registered 4-seed comparison): about 1 h per 1,104 games at 300 ms, so
@@ -812,6 +931,9 @@ nohup caffeinate -i nice -n 19 .venv/bin/python -u scripts/foulplay/fp_recheck.p
   the gitignored `data/runs/overnight/`.
 - `2027-01-01/brings/`: `brings.md` and the per-game bring records (`brings_games.jsonl.gz`).
 - `2027-01-01/recheck_quick/`: the re-check tool's quick-test report, manifest and events.
+- `2027-01-01/recheck/`: the finalist re-check (report, manifest, events, rows gzipped; `power.py` for part 5). Game
+  logs stay in `data/runs/recheck/`.
+- `2027-01-01/fpsafe_check/`: the part-3 check (table, JSON, our-bot scores, Foul Play rows).
 - `benchmarks/real_bss/`: the real held-out pool (`teams.json`) and its import report.
 
 

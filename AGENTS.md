@@ -208,3 +208,10 @@ The user cares about statistical honesty more than headline numbers:
       Not run on any finalists yet.
     - Search plan (proposal only): leader checks against Foul Play every 10 generations, plus a finalist pre-screen,
       about +4 h.
+  - Follow-up 3 (same note): the re-check (7,608 games, 1 failed: a Revival Blessing engine gap) passes no finalist, so
+    Takeout stays first.
+    - The Last in Line is behind Takeout on real teams: −18.7 [−24.7, −12.7]. I1T2 is unresolved: −4.0 [−8.3, +0.3].
+    - The safeguard score is built and opt-in (`search.shrunk_score`, `run_search(after_generation=)`, `seed_mutants`;
+      `scripts/foulplay/fp_safeguard.py`). Its training-pool check on the four teams was no better than our bot's score
+      (tau 0.33 vs 0.67), so the new search was not set up. Drafts are in `data/runs/fpsearch_draft/`.
+    - The re-check needs a true +5.9 points vs Takeout for 80% power (3 finalists).

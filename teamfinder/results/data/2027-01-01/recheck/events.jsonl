@@ -1,0 +1,30 @@
+{"t": "2027-01-01T09:53:21", "event": "start", "quick": null, "pid": 61765, "teams": 4, "opponents": 317, "games": 3}
+{"t": "2027-01-01T09:53:21", "event": "block_start", "block": 0, "ff": 276, "of": 276}
+{"t": "2027-01-01T10:22:58", "event": "block_end", "block": 0, "ff": 276, "of": 276, "seconds": 1776}
+{"t": "2027-01-01T10:22:58", "event": "block_start", "block": 1, "ff": 276, "of": 276}
+{"t": "2027-01-01T10:55:25", "event": "block_end", "block": 1, "ff": 276, "of": 276, "seconds": 1947}
+{"t": "2027-01-01T10:55:25", "event": "block_start", "block": 2, "ff": 276, "of": 276}
+{"t": "2027-01-01T11:28:26", "event": "block_end", "block": 2, "ff": 276, "of": 276, "seconds": 1981}
+{"t": "2027-01-01T11:28:26", "event": "block_start", "block": 3, "ff": 276, "of": 276}
+{"t": "2027-01-01T12:00:57", "event": "block_end", "block": 3, "ff": 276, "of": 276, "seconds": 1951}
+{"t": "2027-01-01T12:00:57", "event": "block_start", "block": 4, "ff": 276, "of": 276}
+{"t": "2027-01-01T12:34:56", "event": "block_end", "block": 4, "ff": 276, "of": 276, "seconds": 2040}
+{"t": "2027-01-01T12:34:56", "event": "block_start", "block": 5, "ff": 276, "of": 276}
+{"t": "2027-01-01T13:06:26", "event": "block_end", "block": 5, "ff": 276, "of": 276, "seconds": 1890}
+{"t": "2027-01-01T13:06:26", "event": "block_start", "block": 6, "ff": 276, "of": 276}
+{"t": "2027-01-01T13:37:35", "event": "block_end", "block": 6, "ff": 276, "of": 276, "seconds": 1869}
+{"t": "2027-01-01T13:37:35", "event": "block_start", "block": 7, "ff": 276, "of": 276}
+{"t": "2027-01-01T14:10:05", "event": "block_end", "block": 7, "ff": 276, "of": 276, "seconds": 1949}
+{"t": "2027-01-01T14:10:05", "event": "block_start", "block": 8, "ff": 276, "of": 276}
+{"t": "2027-01-01T14:41:31", "event": "block_end", "block": 8, "ff": 276, "of": 276, "seconds": 1886}
+{"t": "2027-01-01T14:41:31", "event": "block_start", "block": 9, "ff": 276, "of": 276}
+{"t": "2027-01-01T15:12:37", "event": "block_end", "block": 9, "ff": 276, "of": 276, "seconds": 1866}
+{"t": "2027-01-01T15:12:37", "event": "block_start", "block": 10, "ff": 276, "of": 276}
+{"t": "2027-01-01T15:44:04", "event": "block_end", "block": 10, "ff": 276, "of": 276, "seconds": 1888}
+{"t": "2027-01-01T15:44:04", "event": "block_start", "block": 11, "ff": 276, "of": 276}
+{"t": "2027-01-01T16:17:13", "event": "block_end", "block": 11, "ff": 276, "of": 276, "seconds": 1988}
+{"t": "2027-01-01T16:17:13", "event": "block_start", "block": 12, "ff": 276, "of": 276}
+{"t": "2027-01-01T16:47:50", "event": "block_end", "block": 12, "ff": 276, "of": 276, "seconds": 1837}
+{"t": "2027-01-01T16:47:50", "event": "block_start", "block": 13, "ff": 216, "of": 216}
+{"t": "2027-01-01T17:12:16", "event": "block_end", "block": 13, "ff": 216, "of": 216, "seconds": 1466}
+{"t": "2027-01-01T17:12:16", "event": "end"}
