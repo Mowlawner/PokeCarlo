@@ -1,0 +1,661 @@
+# Local Simulation results
+
+- Completed: 2026-12-26T15:36:26.801Z
+- Your team: heist crew
+- Roster: Sneasler, Indeedee, Clefable, Grapploct, Heatran, Rotom-Wash
+- Overall record: 418 wins, 3 draws, 779 losses / 1200 battles
+
+## Opponent 1 · Regidrago Sun Offense
+
+- Your matchup record: 25 wins, 0 draws, 75 losses / 100 battles
+- Your team on side A: 13 wins, 0 draws, 37 losses / 50 battles
+- Your team on side B: 12 wins, 0 draws, 38 losses / 50 battles
+- Opponent player: LpZ (placed #1)
+- Opponent roster: Charizard, Metagross, Regidrago, Sneasler, Indeedee-Female, Whimsicott
+- Best recorded lead: Heatran, Indeedee · 18 wins, 0 draws, 32 losses / 50 battles
+- Best recorded lineup: Sneasler, Indeedee, Clefable, Heatran · 18 wins, 0 draws, 32 losses / 50 battles
+- Your team contribution · Sneasler: 100/100 battles brought, 50/100 led, 17/100 survived, 69 credited KOs, 7060.93% HP direct damage, 0 successful support actions
+- Your team contribution · Clefable: 100/100 battles brought, 50/100 led, 17/100 survived, 17 credited KOs, 4239.8% HP direct damage, 2 successful support actions
+- Your team contribution · Heatran: 100/100 battles brought, 50/100 led, 9/100 survived, 55 credited KOs, 6433.88% HP direct damage, 0 successful support actions
+- Your team contribution · Indeedee: 50/100 battles brought, 50/100 led, 13/50 survived, 19 credited KOs, 4078.24% HP direct damage, 0 successful support actions
+- Your team contribution · Grapploct: 50/100 battles brought, 0/100 led, 5/50 survived, 3 credited KOs, 624.08% HP direct damage, 0 successful support actions
+- Your team contribution · Rotom-Wash: 0/100 battles brought, 0/100 led, survival unavailable, 0 credited KOs, 0% HP direct damage, 0 successful support actions
+- Opponent contribution · Metagross: 100/100 battles brought, 33/100 led, 71/100 survived, 218 credited KOs, 19658.08% HP direct damage, 1 successful support actions
+- Opponent contribution · Sneasler: 33/100 battles brought, 33/100 led, 14/33 survived, 27 credited KOs, 3983.87% HP direct damage, 3 successful support actions
+- Opponent contribution · Charizard: 67/100 battles brought, 0/100 led, 40/67 survived, 43 credited KOs, 4712.49% HP direct damage, 0 successful support actions
+- Opponent contribution · Regidrago: 100/100 battles brought, 67/100 led, 35/100 survived, 32 credited KOs, 4986.53% HP direct damage, 0 successful support actions
+- Opponent contribution · Whimsicott: 34/100 battles brought, 34/100 led, 17/34 survived, 2 credited KOs, 1768.31% HP direct damage, 2 successful support actions
+- Opponent contribution · Indeedee-Female: 66/100 battles brought, 33/100 led, 43/66 survived, 14 credited KOs, 1342.22% HP direct damage, 0 successful support actions
+- Your team recurring move · Close Combat: 144 uses, 63 Pokémon appearances with the move, your record 21 wins, 0 draws, 42 losses / 63 appearances, 5257.51% HP direct damage, 57 credited KOs, 0 successful support actions
+- Your team recurring move · Heat Wave: 74 uses, 33 Pokémon appearances with the move, your record 10 wins, 0 draws, 23 losses / 33 appearances, 4456.13% HP direct damage, 36 credited KOs, 0 successful support actions
+- Your team recurring move · Moonblast: 151 uses, 61 Pokémon appearances with the move, your record 10 wins, 0 draws, 51 losses / 61 appearances, 4239.8% HP direct damage, 17 credited KOs, 0 successful support actions
+- Your team recurring move · Expanding Force: 118 uses, 23 Pokémon appearances with the move, your record 18 wins, 0 draws, 5 losses / 23 appearances, 4076.24% HP direct damage, 18 credited KOs, 0 successful support actions
+- Your team recurring move · Earth Power: 16 uses, 16 Pokémon appearances with the move, your record 0 wins, 0 draws, 16 losses / 16 appearances, 1510.82% HP direct damage, 16 credited KOs, 0 successful support actions
+- Your team recurring move · Dire Claw: 29 uses, 16 Pokémon appearances with the move, your record 7 wins, 0 draws, 9 losses / 16 appearances, 929.04% HP direct damage, 7 credited KOs, 0 successful support actions
+- Your team recurring move · Throat Chop: 35 uses, 19 Pokémon appearances with the move, your record 16 wins, 0 draws, 3 losses / 19 appearances, 874.38% HP direct damage, 5 credited KOs, 0 successful support actions
+- Your team recurring move · Storm Throw: 18 uses, 15 Pokémon appearances with the move, your record 1 wins, 0 draws, 14 losses / 15 appearances, 624.08% HP direct damage, 3 credited KOs, 0 successful support actions
+- Your team recurring move · Flash Cannon: 10 uses, 9 Pokémon appearances with the move, your record 2 wins, 0 draws, 7 losses / 9 appearances, 466.93% HP direct damage, 3 credited KOs, 0 successful support actions
+- Your team recurring move · Life Dew: 11 uses, 10 Pokémon appearances with the move, your record 2 wins, 0 draws, 8 losses / 10 appearances, 0% HP direct damage, 0 credited KOs, 2 successful support actions
+- Your team recurring move · Follow Me: 67 uses, 56 Pokémon appearances with the move, your record 9 wins, 0 draws, 47 losses / 56 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Protect: 422 uses, 208 Pokémon appearances with the move, your record 35 wins, 0 draws, 173 losses / 208 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Psychic Fangs: 215 uses, 75 Pokémon appearances with the move, your record 4 wins, 0 draws, 71 losses / 75 appearances, 9333.49% HP direct damage, 106 credited KOs, 0 successful support actions
+- Opponent recurring move · Stomping Tantrum: 105 uses, 71 Pokémon appearances with the move, your record 8 wins, 0 draws, 63 losses / 71 appearances, 6259.91% HP direct damage, 61 credited KOs, 0 successful support actions
+- Opponent recurring move · Heat Wave: 143 uses, 45 Pokémon appearances with the move, your record 11 wins, 0 draws, 34 losses / 45 appearances, 4647.46% HP direct damage, 39 credited KOs, 0 successful support actions
+- Opponent recurring move · Iron Head: 89 uses, 57 Pokémon appearances with the move, your record 5 wins, 0 draws, 52 losses / 57 appearances, 4064.68% HP direct damage, 51 credited KOs, 1 successful support actions
+- Opponent recurring move · Close Combat: 58 uses, 27 Pokémon appearances with the move, your record 0 wins, 0 draws, 27 losses / 27 appearances, 2709.9% HP direct damage, 27 credited KOs, 0 successful support actions
+- Opponent recurring move · Earth Power: 35 uses, 33 Pokémon appearances with the move, your record 19 wins, 0 draws, 14 losses / 33 appearances, 2099.43% HP direct damage, 7 credited KOs, 0 successful support actions
+- Opponent recurring move · Moonblast: 65 uses, 28 Pokémon appearances with the move, your record 8 wins, 0 draws, 20 losses / 28 appearances, 1768.31% HP direct damage, 2 credited KOs, 0 successful support actions
+- Opponent recurring move · Dragon Energy: 34 uses, 31 Pokémon appearances with the move, your record 6 wins, 0 draws, 25 losses / 31 appearances, 1609.77% HP direct damage, 12 credited KOs, 0 successful support actions
+- Opponent recurring move · Psychic: 73 uses, 41 Pokémon appearances with the move, your record 10 wins, 0 draws, 31 losses / 41 appearances, 1342.22% HP direct damage, 14 credited KOs, 0 successful support actions
+- Opponent recurring move · Draco Meteor: 50 uses, 42 Pokémon appearances with the move, your record 8 wins, 0 draws, 34 losses / 42 appearances, 1277.33% HP direct damage, 13 credited KOs, 0 successful support actions
+- Opponent recurring move · Dire Claw: 26 uses, 21 Pokémon appearances with the move, your record 0 wins, 0 draws, 21 losses / 21 appearances, 1214.66% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Rock Tomb: 3 uses, 3 Pokémon appearances with the move, your record 0 wins, 0 draws, 3 losses / 3 appearances, 59.31% HP direct damage, 0 credited KOs, 3 successful support actions
+- Opponent recurring move · Weather Ball: 7 uses, 7 Pokémon appearances with the move, your record 0 wins, 0 draws, 7 losses / 7 appearances, 34.89% HP direct damage, 2 credited KOs, 0 successful support actions
+- Opponent recurring move · Solar Beam: 4 uses, 4 Pokémon appearances with the move, your record 2 wins, 0 draws, 2 losses / 4 appearances, 30.14% HP direct damage, 2 credited KOs, 0 successful support actions
+- Opponent recurring move · Encore: 2 uses, 2 Pokémon appearances with the move, your record 2 wins, 0 draws, 0 losses / 2 appearances, 0% HP direct damage, 0 credited KOs, 2 successful support actions
+- Opponent recurring move · Helping Hand: 9 uses, 8 Pokémon appearances with the move, your record 7 wins, 0 draws, 1 losses / 8 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Protect: 256 uses, 167 Pokémon appearances with the move, your record 76 wins, 0 draws, 91 losses / 167 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Tailwind: 47 uses, 31 Pokémon appearances with the move, your record 7 wins, 0 draws, 24 losses / 31 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+
+## Opponent 2 · Gardevoir Psychic Terrain
+
+- Your matchup record: 50 wins, 0 draws, 50 losses / 100 battles
+- Your team on side A: 29 wins, 0 draws, 21 losses / 50 battles
+- Your team on side B: 21 wins, 0 draws, 29 losses / 50 battles
+- Opponent player: AdityaKS (placed #1)
+- Opponent roster: Regidrago, Indeedee-Female, Gardevoir, Talonflame, Terrakion, Gengar
+- Best recorded lead: Heatran, Indeedee · 23 wins, 0 draws, 10 losses / 33 battles
+- Best recorded lineup: Sneasler, Indeedee, Clefable, Heatran · 23 wins, 0 draws, 10 losses / 33 battles
+- Your team contribution · Heatran: 67/100 battles brought, 33/100 led, 30/67 survived, 77 credited KOs, 7930.91% HP direct damage, 0 successful support actions
+- Your team contribution · Rotom-Wash: 67/100 battles brought, 33/100 led, 15/67 survived, 27 credited KOs, 3091.16% HP direct damage, 40 successful support actions
+- Your team contribution · Sneasler: 100/100 battles brought, 67/100 led, 17/100 survived, 63 credited KOs, 8231.93% HP direct damage, 0 successful support actions
+- Your team contribution · Indeedee: 66/100 battles brought, 33/100 led, 14/66 survived, 36 credited KOs, 7498.37% HP direct damage, 0 successful support actions
+- Your team contribution · Clefable: 100/100 battles brought, 34/100 led, 31/100 survived, 53 credited KOs, 4553.7% HP direct damage, 5 successful support actions
+- Your team contribution · Grapploct: 0/100 battles brought, 0/100 led, survival unavailable, 0 credited KOs, 0% HP direct damage, 0 successful support actions
+- Opponent contribution · Gardevoir: 33/100 battles brought, 33/100 led, 12/33 survived, 60 credited KOs, 8406.84% HP direct damage, 0 successful support actions
+- Opponent contribution · Gengar: 33/100 battles brought, 0/100 led, 16/33 survived, 25 credited KOs, 3295.84% HP direct damage, 7 successful support actions
+- Opponent contribution · Indeedee-Female: 100/100 battles brought, 66/100 led, 31/100 survived, 58 credited KOs, 6311.64% HP direct damage, 0 successful support actions
+- Opponent contribution · Regidrago: 67/100 battles brought, 67/100 led, 11/67 survived, 56 credited KOs, 7717.91% HP direct damage, 0 successful support actions
+- Opponent contribution · Terrakion: 67/100 battles brought, 0/100 led, 21/67 survived, 52 credited KOs, 3943.36% HP direct damage, 2 successful support actions
+- Opponent contribution · Talonflame: 100/100 battles brought, 34/100 led, 34/100 survived, 37 credited KOs, 4918.89% HP direct damage, 0 successful support actions
+- Your team recurring move · Moonblast: 174 uses, 70 Pokémon appearances with the move, your record 38 wins, 0 draws, 32 losses / 70 appearances, 4553.7% HP direct damage, 53 credited KOs, 0 successful support actions
+- Your team recurring move · Heat Wave: 122 uses, 47 Pokémon appearances with the move, your record 35 wins, 0 draws, 12 losses / 47 appearances, 4330.05% HP direct damage, 50 credited KOs, 0 successful support actions
+- Your team recurring move · Expanding Force: 87 uses, 26 Pokémon appearances with the move, your record 17 wins, 0 draws, 9 losses / 26 appearances, 4117.22% HP direct damage, 25 credited KOs, 0 successful support actions
+- Your team recurring move · Close Combat: 75 uses, 51 Pokémon appearances with the move, your record 33 wins, 0 draws, 18 losses / 51 appearances, 3767.22% HP direct damage, 30 credited KOs, 0 successful support actions
+- Your team recurring move · Hyper Voice: 89 uses, 30 Pokémon appearances with the move, your record 10 wins, 0 draws, 20 losses / 30 appearances, 3254.35% HP direct damage, 11 credited KOs, 0 successful support actions
+- Your team recurring move · Flash Cannon: 54 uses, 35 Pokémon appearances with the move, your record 20 wins, 0 draws, 15 losses / 35 appearances, 3009.83% HP direct damage, 19 credited KOs, 0 successful support actions
+- Your team recurring move · Dire Claw: 85 uses, 55 Pokémon appearances with the move, your record 28 wins, 0 draws, 27 losses / 55 appearances, 2930.35% HP direct damage, 15 credited KOs, 0 successful support actions
+- Your team recurring move · Throat Chop: 39 uses, 16 Pokémon appearances with the move, your record 12 wins, 0 draws, 4 losses / 16 appearances, 1534.36% HP direct damage, 18 credited KOs, 0 successful support actions
+- Your team recurring move · Electroweb: 43 uses, 25 Pokémon appearances with the move, your record 14 wins, 0 draws, 11 losses / 25 appearances, 1484.95% HP direct damage, 18 credited KOs, 40 successful support actions
+- Your team recurring move · Volt Switch: 26 uses, 23 Pokémon appearances with the move, your record 8 wins, 0 draws, 15 losses / 23 appearances, 1013.74% HP direct damage, 7 credited KOs, 0 successful support actions
+- Your team recurring move · Hydro Pump: 15 uses, 12 Pokémon appearances with the move, your record 8 wins, 0 draws, 4 losses / 12 appearances, 592.47% HP direct damage, 2 credited KOs, 0 successful support actions
+- Your team recurring move · Earth Power: 16 uses, 12 Pokémon appearances with the move, your record 9 wins, 0 draws, 3 losses / 12 appearances, 591.03% HP direct damage, 8 credited KOs, 0 successful support actions
+- Your team recurring move · Life Dew: 17 uses, 7 Pokémon appearances with the move, your record 5 wins, 0 draws, 2 losses / 7 appearances, 0% HP direct damage, 0 credited KOs, 5 successful support actions
+- Your team recurring move · Follow Me: 95 uses, 57 Pokémon appearances with the move, your record 33 wins, 0 draws, 24 losses / 57 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Protect: 319 uses, 157 Pokémon appearances with the move, your record 82 wins, 0 draws, 75 losses / 157 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Expanding Force: 74 uses, 33 Pokémon appearances with the move, your record 11 wins, 0 draws, 22 losses / 33 appearances, 7145.37% HP direct damage, 47 credited KOs, 0 successful support actions
+- Opponent recurring move · Psychic: 239 uses, 83 Pokémon appearances with the move, your record 45 wins, 0 draws, 38 losses / 83 appearances, 6311.64% HP direct damage, 58 credited KOs, 0 successful support actions
+- Opponent recurring move · Flare Blitz: 126 uses, 69 Pokémon appearances with the move, your record 40 wins, 0 draws, 29 losses / 69 appearances, 3733.09% HP direct damage, 25 credited KOs, 0 successful support actions
+- Opponent recurring move · Draco Meteor: 54 uses, 42 Pokémon appearances with the move, your record 24 wins, 0 draws, 18 losses / 42 appearances, 2973.29% HP direct damage, 27 credited KOs, 0 successful support actions
+- Opponent recurring move · Sludge Bomb: 65 uses, 28 Pokémon appearances with the move, your record 12 wins, 0 draws, 16 losses / 28 appearances, 2781.92% HP direct damage, 23 credited KOs, 7 successful support actions
+- Opponent recurring move · Dragon Energy: 42 uses, 35 Pokémon appearances with the move, your record 22 wins, 0 draws, 13 losses / 35 appearances, 2562.47% HP direct damage, 16 credited KOs, 0 successful support actions
+- Opponent recurring move · Earth Power: 44 uses, 33 Pokémon appearances with the move, your record 16 wins, 0 draws, 17 losses / 33 appearances, 2182.15% HP direct damage, 13 credited KOs, 0 successful support actions
+- Opponent recurring move · Close Combat: 58 uses, 40 Pokémon appearances with the move, your record 25 wins, 0 draws, 15 losses / 40 appearances, 1975.44% HP direct damage, 27 credited KOs, 0 successful support actions
+- Opponent recurring move · Hyper Voice: 30 uses, 14 Pokémon appearances with the move, your record 2 wins, 0 draws, 12 losses / 14 appearances, 1261.47% HP direct damage, 13 credited KOs, 0 successful support actions
+- Opponent recurring move · Dual Wingbeat: 43 uses, 31 Pokémon appearances with the move, your record 21 wins, 0 draws, 10 losses / 31 appearances, 1185.8% HP direct damage, 12 credited KOs, 0 successful support actions
+- Opponent recurring move · High Horsepower: 32 uses, 22 Pokémon appearances with the move, your record 17 wins, 0 draws, 5 losses / 22 appearances, 992.58% HP direct damage, 8 credited KOs, 0 successful support actions
+- Opponent recurring move · Rock Slide: 50 uses, 23 Pokémon appearances with the move, your record 9 wins, 0 draws, 14 losses / 23 appearances, 975.34% HP direct damage, 17 credited KOs, 2 successful support actions
+- Opponent recurring move · Shadow Ball: 16 uses, 10 Pokémon appearances with the move, your record 4 wins, 0 draws, 6 losses / 10 appearances, 377.55% HP direct damage, 1 credited KOs, 0 successful support actions
+- Opponent recurring move · Focus Blast: 4 uses, 4 Pokémon appearances with the move, your record 3 wins, 0 draws, 1 losses / 4 appearances, 136.37% HP direct damage, 1 credited KOs, 0 successful support actions
+- Opponent recurring move · Follow Me: 65 uses, 49 Pokémon appearances with the move, your record 19 wins, 0 draws, 30 losses / 49 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Helping Hand: 13 uses, 13 Pokémon appearances with the move, your record 3 wins, 0 draws, 10 losses / 13 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Protect: 321 uses, 188 Pokémon appearances with the move, your record 125 wins, 0 draws, 63 losses / 188 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Tailwind: 72 uses, 60 Pokémon appearances with the move, your record 34 wins, 0 draws, 26 losses / 60 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+
+## Opponent 3 · Camerupt Trick Room
+
+- Your matchup record: 79 wins, 0 draws, 21 losses / 100 battles
+- Your team on side A: 39 wins, 0 draws, 11 losses / 50 battles
+- Your team on side B: 40 wins, 0 draws, 10 losses / 50 battles
+- Opponent player: Hyera (placed #3)
+- Opponent roster: Raichu, Rillaboom, Farigiraf, Incineroar, Primarina, Camerupt
+- Best recorded lead: Heatran, Sneasler · 58 wins, 0 draws, 8 losses / 66 battles
+- Best recorded lineup: Sneasler, Indeedee, Clefable, Heatran · 30 wins, 0 draws, 3 losses / 33 battles
+- Your team contribution · Heatran: 100/100 battles brought, 66/100 led, 74/100 survived, 197 credited KOs, 22330.99% HP direct damage, 0 successful support actions
+- Your team contribution · Rotom-Wash: 33/100 battles brought, 0/100 led, 19/33 survived, 28 credited KOs, 3252.3% HP direct damage, 33 successful support actions
+- Your team contribution · Indeedee: 33/100 battles brought, 0/100 led, 22/33 survived, 25 credited KOs, 4971.71% HP direct damage, 0 successful support actions
+- Your team contribution · Clefable: 100/100 battles brought, 0/100 led, 56/100 survived, 60 credited KOs, 2608.15% HP direct damage, 6 successful support actions
+- Your team contribution · Sneasler: 100/100 battles brought, 100/100 led, 2/100 survived, 9 credited KOs, 4679.5% HP direct damage, 0 successful support actions
+- Your team contribution · Grapploct: 34/100 battles brought, 34/100 led, 4/34 survived, 23 credited KOs, 2239.77% HP direct damage, 1 successful support actions
+- Opponent contribution · Farigiraf: 100/100 battles brought, 100/100 led, 18/100 survived, 122 credited KOs, 15401.06% HP direct damage, 30 successful support actions
+- Opponent contribution · Incineroar: 100/100 battles brought, 66/100 led, 7/100 survived, 24 credited KOs, 3220.23% HP direct damage, 95 successful support actions
+- Opponent contribution · Rillaboom: 34/100 battles brought, 34/100 led, 0/34 survived, 9 credited KOs, 1928.77% HP direct damage, 34 successful support actions
+- Opponent contribution · Camerupt: 100/100 battles brought, 0/100 led, 12/100 survived, 43 credited KOs, 4474.84% HP direct damage, 0 successful support actions
+- Opponent contribution · Raichu: 33/100 battles brought, 0/100 led, 3/33 survived, 6 credited KOs, 1124.66% HP direct damage, 18 successful support actions
+- Opponent contribution · Primarina: 33/100 battles brought, 0/100 led, 3/33 survived, 12 credited KOs, 1675.57% HP direct damage, 0 successful support actions
+- Your team recurring move · Heat Wave: 319 uses, 96 Pokémon appearances with the move, your record 78 wins, 0 draws, 18 losses / 96 appearances, 11073.42% HP direct damage, 112 credited KOs, 0 successful support actions
+- Your team recurring move · Earth Power: 183 uses, 90 Pokémon appearances with the move, your record 72 wins, 0 draws, 18 losses / 90 appearances, 9705.59% HP direct damage, 64 credited KOs, 0 successful support actions
+- Your team recurring move · Hyper Voice: 142 uses, 32 Pokémon appearances with the move, your record 29 wins, 0 draws, 3 losses / 32 appearances, 4971.71% HP direct damage, 25 credited KOs, 0 successful support actions
+- Your team recurring move · Moonblast: 179 uses, 66 Pokémon appearances with the move, your record 51 wins, 0 draws, 15 losses / 66 appearances, 2608.15% HP direct damage, 60 credited KOs, 0 successful support actions
+- Your team recurring move · Storm Throw: 48 uses, 29 Pokémon appearances with the move, your record 17 wins, 0 draws, 12 losses / 29 appearances, 2239.77% HP direct damage, 23 credited KOs, 0 successful support actions
+- Your team recurring move · Hydro Pump: 61 uses, 26 Pokémon appearances with the move, your record 22 wins, 0 draws, 4 losses / 26 appearances, 2203.6% HP direct damage, 24 credited KOs, 0 successful support actions
+- Your team recurring move · Dire Claw: 41 uses, 35 Pokémon appearances with the move, your record 27 wins, 0 draws, 8 losses / 35 appearances, 2056.96% HP direct damage, 4 credited KOs, 0 successful support actions
+- Your team recurring move · Close Combat: 33 uses, 28 Pokémon appearances with the move, your record 25 wins, 0 draws, 3 losses / 28 appearances, 2022.93% HP direct damage, 5 credited KOs, 0 successful support actions
+- Your team recurring move · Flash Cannon: 48 uses, 33 Pokémon appearances with the move, your record 27 wins, 0 draws, 6 losses / 33 appearances, 1551.98% HP direct damage, 21 credited KOs, 0 successful support actions
+- Your team recurring move · Electroweb: 36 uses, 21 Pokémon appearances with the move, your record 18 wins, 0 draws, 3 losses / 21 appearances, 777.8% HP direct damage, 2 credited KOs, 33 successful support actions
+- Your team recurring move · Throat Chop: 18 uses, 16 Pokémon appearances with the move, your record 11 wins, 0 draws, 5 losses / 16 appearances, 599.61% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Volt Switch: 12 uses, 8 Pokémon appearances with the move, your record 8 wins, 0 draws, 0 losses / 8 appearances, 270.9% HP direct damage, 2 credited KOs, 0 successful support actions
+- Your team recurring move · Life Dew: 18 uses, 14 Pokémon appearances with the move, your record 8 wins, 0 draws, 6 losses / 14 appearances, 0% HP direct damage, 0 credited KOs, 6 successful support actions
+- Your team recurring move · Follow Me: 30 uses, 27 Pokémon appearances with the move, your record 18 wins, 0 draws, 9 losses / 27 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Protect: 207 uses, 116 Pokémon appearances with the move, your record 79 wins, 0 draws, 37 losses / 116 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Psychic Noise: 410 uses, 99 Pokémon appearances with the move, your record 78 wins, 0 draws, 21 losses / 99 appearances, 15401.06% HP direct damage, 122 credited KOs, 0 successful support actions
+- Opponent recurring move · Earth Power: 58 uses, 37 Pokémon appearances with the move, your record 21 wins, 0 draws, 16 losses / 37 appearances, 3001.19% HP direct damage, 27 credited KOs, 0 successful support actions
+- Opponent recurring move · Flare Blitz: 47 uses, 40 Pokémon appearances with the move, your record 24 wins, 0 draws, 16 losses / 40 appearances, 1762.69% HP direct damage, 18 credited KOs, 0 successful support actions
+- Opponent recurring move · Fake Out: 149 uses, 113 Pokémon appearances with the move, your record 90 wins, 0 draws, 23 losses / 113 appearances, 1623.36% HP direct damage, 3 credited KOs, 134 successful support actions
+- Opponent recurring move · Heat Wave: 38 uses, 20 Pokémon appearances with the move, your record 10 wins, 0 draws, 10 losses / 20 appearances, 1447.41% HP direct damage, 16 credited KOs, 0 successful support actions
+- Opponent recurring move · Hyper Voice: 20 uses, 10 Pokémon appearances with the move, your record 5 wins, 0 draws, 5 losses / 10 appearances, 1202.35% HP direct damage, 10 credited KOs, 0 successful support actions
+- Opponent recurring move · Wood Hammer: 27 uses, 22 Pokémon appearances with the move, your record 14 wins, 0 draws, 8 losses / 22 appearances, 1037.68% HP direct damage, 5 credited KOs, 0 successful support actions
+- Opponent recurring move · Zap Cannon: 24 uses, 21 Pokémon appearances with the move, your record 17 wins, 0 draws, 4 losses / 21 appearances, 840.65% HP direct damage, 2 credited KOs, 13 successful support actions
+- Opponent recurring move · Moonblast: 16 uses, 11 Pokémon appearances with the move, your record 8 wins, 0 draws, 3 losses / 11 appearances, 473.22% HP direct damage, 2 credited KOs, 0 successful support actions
+- Opponent recurring move · Throat Chop: 12 uses, 11 Pokémon appearances with the move, your record 8 wins, 0 draws, 3 losses / 11 appearances, 428.87% HP direct damage, 5 credited KOs, 0 successful support actions
+- Opponent recurring move · Focus Blast: 9 uses, 6 Pokémon appearances with the move, your record 4 wins, 0 draws, 2 losses / 6 appearances, 256.55% HP direct damage, 3 credited KOs, 0 successful support actions
+- Opponent recurring move · Grassy Glide: 5 uses, 5 Pokémon appearances with the move, your record 5 wins, 0 draws, 0 losses / 5 appearances, 228.63% HP direct damage, 2 credited KOs, 0 successful support actions
+- Opponent recurring move · Trick Room: 31 uses, 27 Pokémon appearances with the move, your record 19 wins, 0 draws, 8 losses / 27 appearances, 0% HP direct damage, 0 credited KOs, 30 successful support actions
+- Opponent recurring move · Helping Hand: 14 uses, 12 Pokémon appearances with the move, your record 9 wins, 0 draws, 3 losses / 12 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Protect: 387 uses, 176 Pokémon appearances with the move, your record 150 wins, 0 draws, 26 losses / 176 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+
+## Opponent 4 · Tyranitar Sand Rush
+
+- Your matchup record: 18 wins, 0 draws, 82 losses / 100 battles
+- Your team on side A: 8 wins, 0 draws, 42 losses / 50 battles
+- Your team on side B: 10 wins, 0 draws, 40 losses / 50 battles
+- Opponent player: AKImain (placed #1)
+- Opponent roster: Tyranitar, Excadrill, Gholdengo, Milotic, Sinistcha, Staraptor
+- Best recorded lead: Heatran, Sneasler · 6 wins, 0 draws, 27 losses / 33 battles
+- Best recorded lineup: Clefable, Grapploct, Heatran, Rotom-Wash · 10 wins, 0 draws, 23 losses / 33 battles
+- Your team contribution · Rotom-Wash: 100/100 battles brought, 67/100 led, 6/100 survived, 19 credited KOs, 6267.27% HP direct damage, 34 successful support actions
+- Your team contribution · Heatran: 100/100 battles brought, 100/100 led, 5/100 survived, 54 credited KOs, 6762.49% HP direct damage, 0 successful support actions
+- Your team contribution · Grapploct: 67/100 battles brought, 0/100 led, 7/67 survived, 35 credited KOs, 3125.97% HP direct damage, 3 successful support actions
+- Your team contribution · Clefable: 66/100 battles brought, 0/100 led, 11/66 survived, 25 credited KOs, 1990.02% HP direct damage, 13 successful support actions
+- Your team contribution · Sneasler: 67/100 battles brought, 33/100 led, 3/67 survived, 13 credited KOs, 2180.99% HP direct damage, 0 successful support actions
+- Your team contribution · Indeedee: 0/100 battles brought, 0/100 led, survival unavailable, 0 credited KOs, 0% HP direct damage, 0 successful support actions
+- Opponent contribution · Staraptor: 100/100 battles brought, 33/100 led, 52/100 survived, 135 credited KOs, 14043.52% HP direct damage, 0 successful support actions
+- Opponent contribution · Gholdengo: 100/100 battles brought, 100/100 led, 51/100 survived, 109 credited KOs, 12949.26% HP direct damage, 0 successful support actions
+- Opponent contribution · Milotic: 100/100 battles brought, 0/100 led, 58/100 survived, 31 credited KOs, 3554.02% HP direct damage, 98 successful support actions
+- Opponent contribution · Excadrill: 34/100 battles brought, 34/100 led, 16/34 survived, 46 credited KOs, 4421.66% HP direct damage, 2 successful support actions
+- Opponent contribution · Tyranitar: 33/100 battles brought, 33/100 led, 7/33 survived, 19 credited KOs, 3363.44% HP direct damage, 13 successful support actions
+- Opponent contribution · Sinistcha: 33/100 battles brought, 0/100 led, 23/33 survived, 15 credited KOs, 1157.41% HP direct damage, 19 successful support actions
+- Your team recurring move · Heat Wave: 93 uses, 45 Pokémon appearances with the move, your record 18 wins, 0 draws, 27 losses / 45 appearances, 6019.66% HP direct damage, 45 credited KOs, 0 successful support actions
+- Your team recurring move · Hydro Pump: 66 uses, 51 Pokémon appearances with the move, your record 4 wins, 0 draws, 47 losses / 51 appearances, 3378.62% HP direct damage, 9 credited KOs, 0 successful support actions
+- Your team recurring move · Storm Throw: 92 uses, 37 Pokémon appearances with the move, your record 9 wins, 0 draws, 28 losses / 37 appearances, 3125.97% HP direct damage, 35 credited KOs, 0 successful support actions
+- Your team recurring move · Moonblast: 77 uses, 29 Pokémon appearances with the move, your record 11 wins, 0 draws, 18 losses / 29 appearances, 1990.02% HP direct damage, 25 credited KOs, 0 successful support actions
+- Your team recurring move · Volt Switch: 41 uses, 31 Pokémon appearances with the move, your record 4 wins, 0 draws, 27 losses / 31 appearances, 1659.74% HP direct damage, 7 credited KOs, 0 successful support actions
+- Your team recurring move · Electroweb: 36 uses, 33 Pokémon appearances with the move, your record 3 wins, 0 draws, 30 losses / 33 appearances, 1228.91% HP direct damage, 3 credited KOs, 34 successful support actions
+- Your team recurring move · Close Combat: 34 uses, 20 Pokémon appearances with the move, your record 5 wins, 0 draws, 15 losses / 20 appearances, 1162.15% HP direct damage, 7 credited KOs, 0 successful support actions
+- Your team recurring move · Throat Chop: 22 uses, 18 Pokémon appearances with the move, your record 0 wins, 0 draws, 18 losses / 18 appearances, 946% HP direct damage, 6 credited KOs, 0 successful support actions
+- Your team recurring move · Flash Cannon: 15 uses, 11 Pokémon appearances with the move, your record 8 wins, 0 draws, 3 losses / 11 appearances, 502.52% HP direct damage, 7 credited KOs, 0 successful support actions
+- Your team recurring move · Earth Power: 7 uses, 7 Pokémon appearances with the move, your record 5 wins, 0 draws, 2 losses / 7 appearances, 240.31% HP direct damage, 2 credited KOs, 0 successful support actions
+- Your team recurring move · Dire Claw: 4 uses, 4 Pokémon appearances with the move, your record 0 wins, 0 draws, 4 losses / 4 appearances, 72.84% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Life Dew: 34 uses, 16 Pokémon appearances with the move, your record 10 wins, 0 draws, 6 losses / 16 appearances, 0% HP direct damage, 0 credited KOs, 13 successful support actions
+- Your team recurring move · Topsy-Turvy: 4 uses, 4 Pokémon appearances with the move, your record 0 wins, 0 draws, 4 losses / 4 appearances, 0% HP direct damage, 0 credited KOs, 3 successful support actions
+- Your team recurring move · Follow Me: 36 uses, 26 Pokémon appearances with the move, your record 7 wins, 0 draws, 19 losses / 26 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Protect: 403 uses, 183 Pokémon appearances with the move, your record 27 wins, 0 draws, 156 losses / 183 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Close Combat: 162 uses, 77 Pokémon appearances with the move, your record 15 wins, 0 draws, 62 losses / 77 appearances, 8683.11% HP direct damage, 79 credited KOs, 0 successful support actions
+- Opponent recurring move · Shadow Ball: 134 uses, 81 Pokémon appearances with the move, your record 12 wins, 0 draws, 69 losses / 81 appearances, 6561.99% HP direct damage, 43 credited KOs, 0 successful support actions
+- Opponent recurring move · Make It Rain: 166 uses, 70 Pokémon appearances with the move, your record 6 wins, 0 draws, 64 losses / 70 appearances, 6387.27% HP direct damage, 66 credited KOs, 0 successful support actions
+- Opponent recurring move · Brave Bird: 103 uses, 69 Pokémon appearances with the move, your record 9 wins, 0 draws, 60 losses / 69 appearances, 5360.41% HP direct damage, 56 credited KOs, 0 successful support actions
+- Opponent recurring move · High Horsepower: 89 uses, 34 Pokémon appearances with the move, your record 1 wins, 0 draws, 33 losses / 34 appearances, 3552.56% HP direct damage, 31 credited KOs, 0 successful support actions
+- Opponent recurring move · Rock Slide: 93 uses, 44 Pokémon appearances with the move, your record 15 wins, 0 draws, 29 losses / 44 appearances, 2894.07% HP direct damage, 20 credited KOs, 15 successful support actions
+- Opponent recurring move · Scald: 104 uses, 40 Pokémon appearances with the move, your record 16 wins, 0 draws, 24 losses / 40 appearances, 2159.66% HP direct damage, 20 credited KOs, 16 successful support actions
+- Opponent recurring move · Matcha Gotcha: 52 uses, 13 Pokémon appearances with the move, your record 1 wins, 0 draws, 12 losses / 13 appearances, 1157.41% HP direct damage, 15 credited KOs, 7 successful support actions
+- Opponent recurring move · Icy Wind: 116 uses, 41 Pokémon appearances with the move, your record 16 wins, 0 draws, 25 losses / 41 appearances, 1054.62% HP direct damage, 5 credited KOs, 82 successful support actions
+- Opponent recurring move · Knock Off: 23 uses, 21 Pokémon appearances with the move, your record 10 wins, 0 draws, 11 losses / 21 appearances, 906.41% HP direct damage, 8 credited KOs, 0 successful support actions
+- Opponent recurring move · Iron Head: 23 uses, 14 Pokémon appearances with the move, your record 1 wins, 0 draws, 13 losses / 14 appearances, 432.06% HP direct damage, 6 credited KOs, 0 successful support actions
+- Opponent recurring move · Ice Beam: 25 uses, 17 Pokémon appearances with the move, your record 9 wins, 0 draws, 8 losses / 17 appearances, 339.74% HP direct damage, 6 credited KOs, 0 successful support actions
+- Opponent recurring move · Nasty Plot: 12 uses, 12 Pokémon appearances with the move, your record 2 wins, 0 draws, 10 losses / 12 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Protect: 130 uses, 89 Pokémon appearances with the move, your record 34 wins, 0 draws, 55 losses / 89 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Tailwind: 27 uses, 26 Pokémon appearances with the move, your record 3 wins, 0 draws, 23 losses / 26 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+
+## Opponent 5 · Sylveon Tailwind
+
+- Your matchup record: 31 wins, 0 draws, 69 losses / 100 battles
+- Your team on side A: 16 wins, 0 draws, 34 losses / 50 battles
+- Your team on side B: 15 wins, 0 draws, 35 losses / 50 battles
+- Opponent player: tryyourbest 1 (placed #1)
+- Opponent roster: Rillaboom, Heatran, Raichu, Staraptor, Sylveon, Basculegion-Male
+- Best recorded lead: Rotom-Wash, Sneasler · 17 wins, 0 draws, 16 losses / 33 battles
+- Best recorded lineup: Sneasler, Indeedee, Clefable, Rotom-Wash · 17 wins, 0 draws, 16 losses / 33 battles
+- Your team contribution · Sneasler: 66/100 battles brought, 66/100 led, 13/66 survived, 50 credited KOs, 9507% HP direct damage, 0 successful support actions
+- Your team contribution · Indeedee: 66/100 battles brought, 33/100 led, 19/66 survived, 71 credited KOs, 6486.34% HP direct damage, 0 successful support actions
+- Your team contribution · Rotom-Wash: 67/100 battles brought, 67/100 led, 3/67 survived, 11 credited KOs, 1972.04% HP direct damage, 33 successful support actions
+- Your team contribution · Grapploct: 67/100 battles brought, 0/100 led, 13/67 survived, 42 credited KOs, 4195.28% HP direct damage, 0 successful support actions
+- Your team contribution · Clefable: 100/100 battles brought, 34/100 led, 19/100 survived, 31 credited KOs, 2772.28% HP direct damage, 11 successful support actions
+- Your team contribution · Heatran: 34/100 battles brought, 0/100 led, 2/34 survived, 24 credited KOs, 2782.86% HP direct damage, 0 successful support actions
+- Opponent contribution · Rillaboom: 100/100 battles brought, 100/100 led, 29/100 survived, 106 credited KOs, 10827.07% HP direct damage, 29 successful support actions
+- Opponent contribution · Basculegion-Male: 67/100 battles brought, 0/100 led, 44/67 survived, 68 credited KOs, 8421.87% HP direct damage, 0 successful support actions
+- Opponent contribution · Heatran: 100/100 battles brought, 0/100 led, 53/100 survived, 89 credited KOs, 8759.32% HP direct damage, 0 successful support actions
+- Opponent contribution · Staraptor: 66/100 battles brought, 66/100 led, 6/66 survived, 36 credited KOs, 7591.02% HP direct damage, 0 successful support actions
+- Opponent contribution · Raichu: 33/100 battles brought, 0/100 led, 16/33 survived, 4 credited KOs, 718.92% HP direct damage, 10 successful support actions
+- Opponent contribution · Sylveon: 34/100 battles brought, 34/100 led, 5/34 survived, 26 credited KOs, 1749.05% HP direct damage, 0 successful support actions
+- Your team recurring move · Dire Claw: 116 uses, 64 Pokémon appearances with the move, your record 29 wins, 0 draws, 35 losses / 64 appearances, 6560.48% HP direct damage, 25 credited KOs, 0 successful support actions
+- Your team recurring move · Expanding Force: 151 uses, 62 Pokémon appearances with the move, your record 27 wins, 0 draws, 35 losses / 62 appearances, 6273.54% HP direct damage, 60 credited KOs, 0 successful support actions
+- Your team recurring move · Storm Throw: 104 uses, 49 Pokémon appearances with the move, your record 9 wins, 0 draws, 40 losses / 49 appearances, 4195.28% HP direct damage, 42 credited KOs, 0 successful support actions
+- Your team recurring move · Moonblast: 88 uses, 45 Pokémon appearances with the move, your record 8 wins, 0 draws, 37 losses / 45 appearances, 2772.28% HP direct damage, 31 credited KOs, 0 successful support actions
+- Your team recurring move · Close Combat: 54 uses, 29 Pokémon appearances with the move, your record 22 wins, 0 draws, 7 losses / 29 appearances, 2575.6% HP direct damage, 18 credited KOs, 0 successful support actions
+- Your team recurring move · Heat Wave: 25 uses, 20 Pokémon appearances with the move, your record 2 wins, 0 draws, 18 losses / 20 appearances, 1523.35% HP direct damage, 8 credited KOs, 0 successful support actions
+- Your team recurring move · Volt Switch: 32 uses, 25 Pokémon appearances with the move, your record 6 wins, 0 draws, 19 losses / 25 appearances, 1014% HP direct damage, 4 credited KOs, 0 successful support actions
+- Your team recurring move · Flash Cannon: 14 uses, 12 Pokémon appearances with the move, your record 0 wins, 0 draws, 12 losses / 12 appearances, 760.12% HP direct damage, 12 credited KOs, 0 successful support actions
+- Your team recurring move · Electroweb: 22 uses, 16 Pokémon appearances with the move, your record 3 wins, 0 draws, 13 losses / 16 appearances, 541.57% HP direct damage, 3 credited KOs, 33 successful support actions
+- Your team recurring move · Earth Power: 7 uses, 5 Pokémon appearances with the move, your record 2 wins, 0 draws, 3 losses / 5 appearances, 499.39% HP direct damage, 4 credited KOs, 0 successful support actions
+- Your team recurring move · Hydro Pump: 12 uses, 8 Pokémon appearances with the move, your record 2 wins, 0 draws, 6 losses / 8 appearances, 416.47% HP direct damage, 4 credited KOs, 0 successful support actions
+- Your team recurring move · Throat Chop: 11 uses, 9 Pokémon appearances with the move, your record 7 wins, 0 draws, 2 losses / 9 appearances, 370.92% HP direct damage, 7 credited KOs, 0 successful support actions
+- Your team recurring move · Hyper Voice: 23 uses, 13 Pokémon appearances with the move, your record 8 wins, 0 draws, 5 losses / 13 appearances, 145.45% HP direct damage, 10 credited KOs, 0 successful support actions
+- Your team recurring move · Life Dew: 19 uses, 14 Pokémon appearances with the move, your record 6 wins, 0 draws, 8 losses / 14 appearances, 0% HP direct damage, 0 credited KOs, 11 successful support actions
+- Your team recurring move · Follow Me: 56 uses, 41 Pokémon appearances with the move, your record 5 wins, 0 draws, 36 losses / 41 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Protect: 340 uses, 175 Pokémon appearances with the move, your record 42 wins, 0 draws, 133 losses / 175 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Wood Hammer: 152 uses, 79 Pokémon appearances with the move, your record 20 wins, 0 draws, 59 losses / 79 appearances, 6789.47% HP direct damage, 77 credited KOs, 0 successful support actions
+- Opponent recurring move · Last Respects: 99 uses, 41 Pokémon appearances with the move, your record 11 wins, 0 draws, 30 losses / 41 appearances, 4763.94% HP direct damage, 38 credited KOs, 0 successful support actions
+- Opponent recurring move · Heat Wave: 129 uses, 66 Pokémon appearances with the move, your record 15 wins, 0 draws, 51 losses / 66 appearances, 4481.67% HP direct damage, 46 credited KOs, 0 successful support actions
+- Opponent recurring move · Brave Bird: 64 uses, 42 Pokémon appearances with the move, your record 7 wins, 0 draws, 35 losses / 42 appearances, 3836.55% HP direct damage, 32 credited KOs, 0 successful support actions
+- Opponent recurring move · Close Combat: 79 uses, 50 Pokémon appearances with the move, your record 16 wins, 0 draws, 34 losses / 50 appearances, 3754.47% HP direct damage, 4 credited KOs, 0 successful support actions
+- Opponent recurring move · Liquidation: 80 uses, 37 Pokémon appearances with the move, your record 5 wins, 0 draws, 32 losses / 37 appearances, 3539.57% HP direct damage, 27 credited KOs, 0 successful support actions
+- Opponent recurring move · Flash Cannon: 70 uses, 42 Pokémon appearances with the move, your record 6 wins, 0 draws, 36 losses / 42 appearances, 2772.07% HP direct damage, 28 credited KOs, 0 successful support actions
+- Opponent recurring move · High Horsepower: 71 uses, 39 Pokémon appearances with the move, your record 5 wins, 0 draws, 34 losses / 39 appearances, 2530.93% HP direct damage, 18 credited KOs, 0 successful support actions
+- Opponent recurring move · Earth Power: 32 uses, 21 Pokémon appearances with the move, your record 8 wins, 0 draws, 13 losses / 21 appearances, 1505.58% HP direct damage, 15 credited KOs, 0 successful support actions
+- Opponent recurring move · Hyper Beam: 16 uses, 15 Pokémon appearances with the move, your record 0 wins, 0 draws, 15 losses / 15 appearances, 1259.11% HP direct damage, 13 credited KOs, 0 successful support actions
+- Opponent recurring move · Fake Out: 39 uses, 38 Pokémon appearances with the move, your record 12 wins, 0 draws, 26 losses / 38 appearances, 778.94% HP direct damage, 0 credited KOs, 33 successful support actions
+- Opponent recurring move · Grassy Glide: 34 uses, 27 Pokémon appearances with the move, your record 4 wins, 0 draws, 23 losses / 27 appearances, 770.04% HP direct damage, 11 credited KOs, 0 successful support actions
+- Opponent recurring move · Hyper Voice: 19 uses, 16 Pokémon appearances with the move, your record 0 wins, 0 draws, 16 losses / 16 appearances, 411.31% HP direct damage, 9 credited KOs, 0 successful support actions
+- Opponent recurring move · Focus Blast: 21 uses, 10 Pokémon appearances with the move, your record 0 wins, 0 draws, 10 losses / 10 appearances, 338.86% HP direct damage, 4 credited KOs, 0 successful support actions
+- Opponent recurring move · Zap Cannon: 19 uses, 12 Pokémon appearances with the move, your record 3 wins, 0 draws, 9 losses / 12 appearances, 337.75% HP direct damage, 0 credited KOs, 6 successful support actions
+- Opponent recurring move · Aqua Jet: 8 uses, 7 Pokémon appearances with the move, your record 5 wins, 0 draws, 2 losses / 7 appearances, 118.36% HP direct damage, 3 credited KOs, 0 successful support actions
+- Opponent recurring move · Quick Attack: 8 uses, 6 Pokémon appearances with the move, your record 1 wins, 0 draws, 5 losses / 6 appearances, 78.63% HP direct damage, 4 credited KOs, 0 successful support actions
+- Opponent recurring move · Detect: 34 uses, 24 Pokémon appearances with the move, your record 12 wins, 0 draws, 12 losses / 24 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Protect: 187 uses, 114 Pokémon appearances with the move, your record 56 wins, 0 draws, 58 losses / 114 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Tailwind: 3 uses, 3 Pokémon appearances with the move, your record 0 wins, 0 draws, 3 losses / 3 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+
+## Opponent 6 · Salamence Priority Balance
+
+- Your matchup record: 15 wins, 0 draws, 85 losses / 100 battles
+- Your team on side A: 6 wins, 0 draws, 44 losses / 50 battles
+- Your team on side B: 9 wins, 0 draws, 41 losses / 50 battles
+- Opponent player: Fizzy14 (placed #4)
+- Opponent roster: Heatran, Sneasler, Rillaboom, Basculegion-Male, Salamence, Kingambit
+- Best recorded lead: Indeedee, Sneasler · 6 wins, 0 draws, 27 losses / 33 battles
+- Best recorded lineup: Sneasler, Indeedee, Clefable, Grapploct · 6 wins, 0 draws, 27 losses / 33 battles
+- Your team contribution · Clefable: 100/100 battles brought, 0/100 led, 11/100 survived, 27 credited KOs, 3688.44% HP direct damage, 8 successful support actions
+- Your team contribution · Sneasler: 66/100 battles brought, 66/100 led, 3/66 survived, 27 credited KOs, 5888.14% HP direct damage, 0 successful support actions
+- Your team contribution · Grapploct: 100/100 battles brought, 67/100 led, 8/100 survived, 38 credited KOs, 4740.98% HP direct damage, 1 successful support actions
+- Your team contribution · Heatran: 67/100 battles brought, 0/100 led, 5/67 survived, 28 credited KOs, 2904.52% HP direct damage, 0 successful support actions
+- Your team contribution · Indeedee: 67/100 battles brought, 67/100 led, 0/67 survived, 11 credited KOs, 3453.98% HP direct damage, 0 successful support actions
+- Your team contribution · Rotom-Wash: 0/100 battles brought, 0/100 led, survival unavailable, 0 credited KOs, 0% HP direct damage, 0 successful support actions
+- Opponent contribution · Salamence: 100/100 battles brought, 100/100 led, 71/100 survived, 103 credited KOs, 20914.93% HP direct damage, 0 successful support actions
+- Opponent contribution · Basculegion-Male: 67/100 battles brought, 33/100 led, 46/67 survived, 120 credited KOs, 9652.21% HP direct damage, 0 successful support actions
+- Opponent contribution · Rillaboom: 100/100 battles brought, 67/100 led, 34/100 survived, 70 credited KOs, 6797.79% HP direct damage, 5 successful support actions
+- Opponent contribution · Sneasler: 33/100 battles brought, 0/100 led, 19/33 survived, 10 credited KOs, 664.93% HP direct damage, 4 successful support actions
+- Opponent contribution · Heatran: 67/100 battles brought, 0/100 led, 32/67 survived, 56 credited KOs, 5161.33% HP direct damage, 0 successful support actions
+- Opponent contribution · Kingambit: 33/100 battles brought, 0/100 led, 16/33 survived, 13 credited KOs, 1124.42% HP direct damage, 0 successful support actions
+- Your team recurring move · Storm Throw: 139 uses, 79 Pokémon appearances with the move, your record 11 wins, 0 draws, 68 losses / 79 appearances, 4740.98% HP direct damage, 38 credited KOs, 0 successful support actions
+- Your team recurring move · Moonblast: 92 uses, 49 Pokémon appearances with the move, your record 15 wins, 0 draws, 34 losses / 49 appearances, 3688.44% HP direct damage, 27 credited KOs, 0 successful support actions
+- Your team recurring move · Dire Claw: 77 uses, 52 Pokémon appearances with the move, your record 11 wins, 0 draws, 41 losses / 52 appearances, 3434.52% HP direct damage, 15 credited KOs, 0 successful support actions
+- Your team recurring move · Expanding Force: 36 uses, 29 Pokémon appearances with the move, your record 0 wins, 0 draws, 29 losses / 29 appearances, 2284.19% HP direct damage, 7 credited KOs, 0 successful support actions
+- Your team recurring move · Close Combat: 33 uses, 21 Pokémon appearances with the move, your record 7 wins, 0 draws, 14 losses / 21 appearances, 1429.89% HP direct damage, 7 credited KOs, 0 successful support actions
+- Your team recurring move · Heat Wave: 28 uses, 13 Pokémon appearances with the move, your record 7 wins, 0 draws, 6 losses / 13 appearances, 1404.37% HP direct damage, 13 credited KOs, 0 successful support actions
+- Your team recurring move · Earth Power: 20 uses, 16 Pokémon appearances with the move, your record 5 wins, 0 draws, 11 losses / 16 appearances, 1377.29% HP direct damage, 13 credited KOs, 0 successful support actions
+- Your team recurring move · Throat Chop: 19 uses, 15 Pokémon appearances with the move, your record 2 wins, 0 draws, 13 losses / 15 appearances, 1023.73% HP direct damage, 5 credited KOs, 0 successful support actions
+- Your team recurring move · Hyper Voice: 16 uses, 14 Pokémon appearances with the move, your record 3 wins, 0 draws, 11 losses / 14 appearances, 767.44% HP direct damage, 1 credited KOs, 0 successful support actions
+- Your team recurring move · Dazzling Gleam: 10 uses, 6 Pokémon appearances with the move, your record 4 wins, 0 draws, 2 losses / 6 appearances, 347.33% HP direct damage, 2 credited KOs, 0 successful support actions
+- Your team recurring move · Flash Cannon: 3 uses, 3 Pokémon appearances with the move, your record 2 wins, 0 draws, 1 losses / 3 appearances, 122.86% HP direct damage, 2 credited KOs, 0 successful support actions
+- Your team recurring move · Life Dew: 12 uses, 10 Pokémon appearances with the move, your record 4 wins, 0 draws, 6 losses / 10 appearances, 0% HP direct damage, 0 credited KOs, 8 successful support actions
+- Your team recurring move · Follow Me: 55 uses, 44 Pokémon appearances with the move, your record 9 wins, 0 draws, 35 losses / 44 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Protect: 518 uses, 246 Pokémon appearances with the move, your record 33 wins, 0 draws, 213 losses / 246 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Hyper Voice: 319 uses, 98 Pokémon appearances with the move, your record 15 wins, 0 draws, 83 losses / 98 appearances, 18160.67% HP direct damage, 90 credited KOs, 0 successful support actions
+- Opponent recurring move · Wave Crash: 214 uses, 59 Pokémon appearances with the move, your record 1 wins, 0 draws, 58 losses / 59 appearances, 9020.09% HP direct damage, 109 credited KOs, 0 successful support actions
+- Opponent recurring move · Wood Hammer: 106 uses, 69 Pokémon appearances with the move, your record 14 wins, 0 draws, 55 losses / 69 appearances, 5353.39% HP direct damage, 51 credited KOs, 0 successful support actions
+- Opponent recurring move · Draco Meteor: 88 uses, 58 Pokémon appearances with the move, your record 8 wins, 0 draws, 50 losses / 58 appearances, 2754.26% HP direct damage, 13 credited KOs, 0 successful support actions
+- Opponent recurring move · Heat Wave: 75 uses, 34 Pokémon appearances with the move, your record 7 wins, 0 draws, 27 losses / 34 appearances, 2151.29% HP direct damage, 28 credited KOs, 0 successful support actions
+- Opponent recurring move · Flash Cannon: 42 uses, 27 Pokémon appearances with the move, your record 7 wins, 0 draws, 20 losses / 27 appearances, 1508.15% HP direct damage, 14 credited KOs, 0 successful support actions
+- Opponent recurring move · Earth Power: 34 uses, 25 Pokémon appearances with the move, your record 7 wins, 0 draws, 18 losses / 25 appearances, 1501.89% HP direct damage, 14 credited KOs, 0 successful support actions
+- Opponent recurring move · High Horsepower: 46 uses, 26 Pokémon appearances with the move, your record 4 wins, 0 draws, 22 losses / 26 appearances, 1210.07% HP direct damage, 16 credited KOs, 0 successful support actions
+- Opponent recurring move · Last Respects: 20 uses, 14 Pokémon appearances with the move, your record 1 wins, 0 draws, 13 losses / 14 appearances, 626.13% HP direct damage, 10 credited KOs, 0 successful support actions
+- Opponent recurring move · Kowtow Cleave: 29 uses, 18 Pokémon appearances with the move, your record 8 wins, 0 draws, 10 losses / 18 appearances, 538.6% HP direct damage, 8 credited KOs, 0 successful support actions
+- Opponent recurring move · Low Kick: 12 uses, 9 Pokémon appearances with the move, your record 5 wins, 0 draws, 4 losses / 9 appearances, 521.65% HP direct damage, 4 credited KOs, 0 successful support actions
+- Opponent recurring move · Poison Jab: 10 uses, 6 Pokémon appearances with the move, your record 1 wins, 0 draws, 5 losses / 6 appearances, 369.21% HP direct damage, 2 credited KOs, 3 successful support actions
+- Opponent recurring move · Close Combat: 21 uses, 12 Pokémon appearances with the move, your record 1 wins, 0 draws, 11 losses / 12 appearances, 261.31% HP direct damage, 7 credited KOs, 0 successful support actions
+- Opponent recurring move · Fake Out: 9 uses, 9 Pokémon appearances with the move, your record 1 wins, 0 draws, 8 losses / 9 appearances, 140.49% HP direct damage, 1 credited KOs, 6 successful support actions
+- Opponent recurring move · Grassy Glide: 5 uses, 4 Pokémon appearances with the move, your record 0 wins, 0 draws, 4 losses / 4 appearances, 128.25% HP direct damage, 3 credited KOs, 0 successful support actions
+- Opponent recurring move · Sucker Punch: 13 uses, 9 Pokémon appearances with the move, your record 5 wins, 0 draws, 4 losses / 9 appearances, 64.17% HP direct damage, 1 credited KOs, 0 successful support actions
+- Opponent recurring move · Aqua Jet: 6 uses, 6 Pokémon appearances with the move, your record 0 wins, 0 draws, 6 losses / 6 appearances, 5.99% HP direct damage, 1 credited KOs, 0 successful support actions
+- Opponent recurring move · Protect: 120 uses, 76 Pokémon appearances with the move, your record 26 wins, 0 draws, 50 losses / 76 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Tailwind: 89 uses, 73 Pokémon appearances with the move, your record 10 wins, 0 draws, 63 losses / 73 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+
+## Opponent 7 · Regieleki Rain
+
+- Your matchup record: 5 wins, 0 draws, 95 losses / 100 battles
+- Your team on side A: 3 wins, 0 draws, 47 losses / 50 battles
+- Your team on side B: 2 wins, 0 draws, 48 losses / 50 battles
+- Opponent player: Suruga (placed #7)
+- Opponent roster: Regieleki, Basculegion-Male, Golisopod, Archaludon, Pelipper, Sneasler
+- Best recorded lead: Grapploct, Rotom-Wash · 2 wins, 0 draws, 31 losses / 33 battles
+- Best recorded lineup: Sneasler, Clefable, Heatran, Rotom-Wash · 3 wins, 0 draws, 31 losses / 34 battles
+- Your team contribution · Rotom-Wash: 100/100 battles brought, 100/100 led, 3/100 survived, 33 credited KOs, 5323.82% HP direct damage, 33 successful support actions
+- Your team contribution · Grapploct: 33/100 battles brought, 33/100 led, 1/33 survived, 19 credited KOs, 3621.16% HP direct damage, 0 successful support actions
+- Your team contribution · Sneasler: 67/100 battles brought, 67/100 led, 0/67 survived, 23 credited KOs, 4246.59% HP direct damage, 0 successful support actions
+- Your team contribution · Heatran: 67/100 battles brought, 0/100 led, 2/67 survived, 25 credited KOs, 2493.19% HP direct damage, 0 successful support actions
+- Your team contribution · Clefable: 100/100 battles brought, 0/100 led, 3/100 survived, 12 credited KOs, 1096.2% HP direct damage, 7 successful support actions
+- Your team contribution · Indeedee: 33/100 battles brought, 0/100 led, 0/33 survived, 11 credited KOs, 1703.3% HP direct damage, 0 successful support actions
+- Opponent contribution · Sneasler: 66/100 battles brought, 66/100 led, 29/66 survived, 74 credited KOs, 12163.54% HP direct damage, 20 successful support actions
+- Opponent contribution · Basculegion-Male: 100/100 battles brought, 66/100 led, 55/100 survived, 141 credited KOs, 11037.8% HP direct damage, 0 successful support actions
+- Opponent contribution · Golisopod: 100/100 battles brought, 34/100 led, 76/100 survived, 117 credited KOs, 10659.63% HP direct damage, 1 successful support actions
+- Opponent contribution · Regieleki: 33/100 battles brought, 0/100 led, 26/33 survived, 9 credited KOs, 1613.65% HP direct damage, 37 successful support actions
+- Opponent contribution · Archaludon: 34/100 battles brought, 34/100 led, 12/34 survived, 19 credited KOs, 2433.05% HP direct damage, 14 successful support actions
+- Opponent contribution · Pelipper: 67/100 battles brought, 0/100 led, 41/67 survived, 30 credited KOs, 3027.57% HP direct damage, 7 successful support actions
+- Your team recurring move · Volt Switch: 64 uses, 42 Pokémon appearances with the move, your record 5 wins, 0 draws, 37 losses / 42 appearances, 3757.56% HP direct damage, 25 credited KOs, 0 successful support actions
+- Your team recurring move · Storm Throw: 91 uses, 33 Pokémon appearances with the move, your record 2 wins, 0 draws, 31 losses / 33 appearances, 3621.16% HP direct damage, 19 credited KOs, 0 successful support actions
+- Your team recurring move · Close Combat: 49 uses, 37 Pokémon appearances with the move, your record 3 wins, 0 draws, 34 losses / 37 appearances, 2547.84% HP direct damage, 10 credited KOs, 0 successful support actions
+- Your team recurring move · Expanding Force: 27 uses, 13 Pokémon appearances with the move, your record 0 wins, 0 draws, 13 losses / 13 appearances, 1454.22% HP direct damage, 10 credited KOs, 0 successful support actions
+- Your team recurring move · Heat Wave: 31 uses, 22 Pokémon appearances with the move, your record 5 wins, 0 draws, 17 losses / 22 appearances, 1377.43% HP direct damage, 13 credited KOs, 0 successful support actions
+- Your team recurring move · Throat Chop: 21 uses, 21 Pokémon appearances with the move, your record 2 wins, 0 draws, 19 losses / 21 appearances, 1173.37% HP direct damage, 9 credited KOs, 0 successful support actions
+- Your team recurring move · Moonblast: 34 uses, 26 Pokémon appearances with the move, your record 3 wins, 0 draws, 23 losses / 26 appearances, 1096.2% HP direct damage, 12 credited KOs, 0 successful support actions
+- Your team recurring move · Earth Power: 16 uses, 14 Pokémon appearances with the move, your record 2 wins, 0 draws, 12 losses / 14 appearances, 1011.56% HP direct damage, 10 credited KOs, 0 successful support actions
+- Your team recurring move · Electroweb: 31 uses, 19 Pokémon appearances with the move, your record 3 wins, 0 draws, 16 losses / 19 appearances, 946.75% HP direct damage, 7 credited KOs, 31 successful support actions
+- Your team recurring move · Hydro Pump: 22 uses, 16 Pokémon appearances with the move, your record 0 wins, 0 draws, 16 losses / 16 appearances, 619.51% HP direct damage, 1 credited KOs, 0 successful support actions
+- Your team recurring move · Dire Claw: 14 uses, 11 Pokémon appearances with the move, your record 0 wins, 0 draws, 11 losses / 11 appearances, 525.38% HP direct damage, 4 credited KOs, 0 successful support actions
+- Your team recurring move · Hyper Voice: 5 uses, 3 Pokémon appearances with the move, your record 0 wins, 0 draws, 3 losses / 3 appearances, 179.5% HP direct damage, 1 credited KOs, 0 successful support actions
+- Your team recurring move · Flash Cannon: 3 uses, 2 Pokémon appearances with the move, your record 1 wins, 0 draws, 1 losses / 2 appearances, 104.2% HP direct damage, 2 credited KOs, 0 successful support actions
+- Your team recurring move · Life Dew: 9 uses, 7 Pokémon appearances with the move, your record 1 wins, 0 draws, 6 losses / 7 appearances, 0% HP direct damage, 0 credited KOs, 7 successful support actions
+- Your team recurring move · Will-O-Wisp: 2 uses, 2 Pokémon appearances with the move, your record 0 wins, 0 draws, 2 losses / 2 appearances, 0% HP direct damage, 0 credited KOs, 2 successful support actions
+- Your team recurring move · Follow Me: 75 uses, 50 Pokémon appearances with the move, your record 2 wins, 0 draws, 48 losses / 50 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Protect: 438 uses, 216 Pokémon appearances with the move, your record 13 wins, 0 draws, 203 losses / 216 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Close Combat: 169 uses, 65 Pokémon appearances with the move, your record 0 wins, 0 draws, 65 losses / 65 appearances, 8655.92% HP direct damage, 43 credited KOs, 0 successful support actions
+- Opponent recurring move · Wave Crash: 200 uses, 64 Pokémon appearances with the move, your record 5 wins, 0 draws, 59 losses / 64 appearances, 8108.19% HP direct damage, 98 credited KOs, 0 successful support actions
+- Opponent recurring move · Leech Life: 89 uses, 45 Pokémon appearances with the move, your record 3 wins, 0 draws, 42 losses / 45 appearances, 3824.89% HP direct damage, 43 credited KOs, 0 successful support actions
+- Opponent recurring move · Iron Head: 100 uses, 47 Pokémon appearances with the move, your record 3 wins, 0 draws, 44 losses / 47 appearances, 3473.15% HP direct damage, 41 credited KOs, 1 successful support actions
+- Opponent recurring move · Drill Run: 59 uses, 41 Pokémon appearances with the move, your record 2 wins, 0 draws, 39 losses / 41 appearances, 3361.59% HP direct damage, 33 credited KOs, 0 successful support actions
+- Opponent recurring move · Gunk Shot: 83 uses, 46 Pokémon appearances with the move, your record 0 wins, 0 draws, 46 losses / 46 appearances, 3202.1% HP direct damage, 31 credited KOs, 2 successful support actions
+- Opponent recurring move · Hurricane: 50 uses, 27 Pokémon appearances with the move, your record 3 wins, 0 draws, 24 losses / 27 appearances, 2554.43% HP direct damage, 26 credited KOs, 3 successful support actions
+- Opponent recurring move · Last Respects: 78 uses, 32 Pokémon appearances with the move, your record 0 wins, 0 draws, 32 losses / 32 appearances, 2443.64% HP direct damage, 35 credited KOs, 0 successful support actions
+- Opponent recurring move · Electro Shot: 48 uses, 21 Pokémon appearances with the move, your record 3 wins, 0 draws, 18 losses / 21 appearances, 1619.56% HP direct damage, 14 credited KOs, 0 successful support actions
+- Opponent recurring move · Electroweb: 51 uses, 21 Pokémon appearances with the move, your record 0 wins, 0 draws, 21 losses / 21 appearances, 1148.58% HP direct damage, 8 credited KOs, 37 successful support actions
+- Opponent recurring move · Weather Ball: 17 uses, 12 Pokémon appearances with the move, your record 2 wins, 0 draws, 10 losses / 12 appearances, 473.14% HP direct damage, 4 credited KOs, 0 successful support actions
+- Opponent recurring move · Volt Switch: 18 uses, 14 Pokémon appearances with the move, your record 0 wins, 0 draws, 14 losses / 14 appearances, 465.07% HP direct damage, 1 credited KOs, 0 successful support actions
+- Opponent recurring move · Flip Turn: 10 uses, 5 Pokémon appearances with the move, your record 0 wins, 0 draws, 5 losses / 5 appearances, 429.11% HP direct damage, 6 credited KOs, 0 successful support actions
+- Opponent recurring move · Fake Out: 18 uses, 18 Pokémon appearances with the move, your record 0 wins, 0 draws, 18 losses / 18 appearances, 305.52% HP direct damage, 0 credited KOs, 18 successful support actions
+- Opponent recurring move · Dragon Pulse: 8 uses, 8 Pokémon appearances with the move, your record 0 wins, 0 draws, 8 losses / 8 appearances, 303.54% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Snarl: 13 uses, 11 Pokémon appearances with the move, your record 3 wins, 0 draws, 8 losses / 11 appearances, 257.33% HP direct damage, 3 credited KOs, 14 successful support actions
+- Opponent recurring move · Flash Cannon: 12 uses, 9 Pokémon appearances with the move, your record 3 wins, 0 draws, 6 losses / 9 appearances, 252.62% HP direct damage, 2 credited KOs, 0 successful support actions
+- Opponent recurring move · Aqua Jet: 6 uses, 6 Pokémon appearances with the move, your record 0 wins, 0 draws, 6 losses / 6 appearances, 56.86% HP direct damage, 2 credited KOs, 0 successful support actions
+- Opponent recurring move · Tailwind: 22 uses, 21 Pokémon appearances with the move, your record 2 wins, 0 draws, 19 losses / 21 appearances, 0% HP direct damage, 0 credited KOs, 4 successful support actions
+- Opponent recurring move · Protect: 72 uses, 43 Pokémon appearances with the move, your record 3 wins, 0 draws, 40 losses / 43 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Wide Guard: 41 uses, 28 Pokémon appearances with the move, your record 5 wins, 0 draws, 23 losses / 28 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+
+## Opponent 8 · Froslass Aurora Veil
+
+- Your matchup record: 57 wins, 0 draws, 43 losses / 100 battles
+- Your team on side A: 30 wins, 0 draws, 20 losses / 50 battles
+- Your team on side B: 27 wins, 0 draws, 23 losses / 50 battles
+- Opponent player: Laxus\_777 (placed #7)
+- Opponent roster: Sneasler, Froslass, Heatran, Regieleki, Garchomp, Primarina
+- Best recorded lead: Heatran, Indeedee · 22 wins, 0 draws, 11 losses / 33 battles
+- Best recorded lineup: Indeedee, Clefable, Heatran, Rotom-Wash · 22 wins, 0 draws, 11 losses / 33 battles
+- Your team contribution · Rotom-Wash: 66/100 battles brought, 33/100 led, 19/66 survived, 44 credited KOs, 4083.36% HP direct damage, 37 successful support actions
+- Your team contribution · Sneasler: 67/100 battles brought, 33/100 led, 22/67 survived, 71 credited KOs, 7563.39% HP direct damage, 0 successful support actions
+- Your team contribution · Indeedee: 100/100 battles brought, 67/100 led, 9/100 survived, 66 credited KOs, 12850.06% HP direct damage, 0 successful support actions
+- Your team contribution · Clefable: 100/100 battles brought, 34/100 led, 44/100 survived, 69 credited KOs, 2831.03% HP direct damage, 10 successful support actions
+- Your team contribution · Heatran: 67/100 battles brought, 33/100 led, 35/67 survived, 49 credited KOs, 3557.91% HP direct damage, 0 successful support actions
+- Your team contribution · Grapploct: 0/100 battles brought, 0/100 led, survival unavailable, 0 credited KOs, 0% HP direct damage, 0 successful support actions
+- Opponent contribution · Regieleki: 67/100 battles brought, 0/100 led, 21/67 survived, 45 credited KOs, 6480.84% HP direct damage, 60 successful support actions
+- Opponent contribution · Froslass: 100/100 battles brought, 67/100 led, 17/100 survived, 61 credited KOs, 9084.09% HP direct damage, 11 successful support actions
+- Opponent contribution · Garchomp: 100/100 battles brought, 100/100 led, 7/100 survived, 82 credited KOs, 8094.68% HP direct damage, 2 successful support actions
+- Opponent contribution · Sneasler: 67/100 battles brought, 33/100 led, 17/67 survived, 42 credited KOs, 6520.24% HP direct damage, 0 successful support actions
+- Opponent contribution · Heatran: 33/100 battles brought, 0/100 led, 14/33 survived, 25 credited KOs, 1787.69% HP direct damage, 0 successful support actions
+- Opponent contribution · Primarina: 33/100 battles brought, 0/100 led, 8/33 survived, 13 credited KOs, 1200.88% HP direct damage, 0 successful support actions
+- Your team recurring move · Expanding Force: 172 uses, 85 Pokémon appearances with the move, your record 55 wins, 0 draws, 30 losses / 85 appearances, 12530.73% HP direct damage, 64 credited KOs, 0 successful support actions
+- Your team recurring move · Close Combat: 88 uses, 43 Pokémon appearances with the move, your record 23 wins, 0 draws, 20 losses / 43 appearances, 4197.23% HP direct damage, 29 credited KOs, 0 successful support actions
+- Your team recurring move · Hydro Pump: 71 uses, 41 Pokémon appearances with the move, your record 22 wins, 0 draws, 19 losses / 41 appearances, 2932.38% HP direct damage, 20 credited KOs, 0 successful support actions
+- Your team recurring move · Moonblast: 138 uses, 77 Pokémon appearances with the move, your record 44 wins, 0 draws, 33 losses / 77 appearances, 2831.03% HP direct damage, 69 credited KOs, 0 successful support actions
+- Your team recurring move · Heat Wave: 72 uses, 32 Pokémon appearances with the move, your record 24 wins, 0 draws, 8 losses / 32 appearances, 2071.61% HP direct damage, 31 credited KOs, 0 successful support actions
+- Your team recurring move · Dire Claw: 50 uses, 28 Pokémon appearances with the move, your record 18 wins, 0 draws, 10 losses / 28 appearances, 2052.85% HP direct damage, 15 credited KOs, 0 successful support actions
+- Your team recurring move · Earth Power: 25 uses, 17 Pokémon appearances with the move, your record 16 wins, 0 draws, 1 losses / 17 appearances, 1436.3% HP direct damage, 17 credited KOs, 0 successful support actions
+- Your team recurring move · Throat Chop: 40 uses, 31 Pokémon appearances with the move, your record 20 wins, 0 draws, 11 losses / 31 appearances, 1313.31% HP direct damage, 27 credited KOs, 0 successful support actions
+- Your team recurring move · Electroweb: 53 uses, 33 Pokémon appearances with the move, your record 21 wins, 0 draws, 12 losses / 33 appearances, 962.38% HP direct damage, 18 credited KOs, 37 successful support actions
+- Your team recurring move · Volt Switch: 8 uses, 6 Pokémon appearances with the move, your record 5 wins, 0 draws, 1 losses / 6 appearances, 188.6% HP direct damage, 6 credited KOs, 0 successful support actions
+- Your team recurring move · Dazzling Gleam: 3 uses, 3 Pokémon appearances with the move, your record 0 wins, 0 draws, 3 losses / 3 appearances, 134.3% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Shadow Ball: 5 uses, 2 Pokémon appearances with the move, your record 1 wins, 0 draws, 1 losses / 2 appearances, 116.98% HP direct damage, 2 credited KOs, 0 successful support actions
+- Your team recurring move · Hyper Voice: 3 uses, 3 Pokémon appearances with the move, your record 1 wins, 0 draws, 2 losses / 3 appearances, 68.05% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Life Dew: 7 uses, 7 Pokémon appearances with the move, your record 5 wins, 0 draws, 2 losses / 7 appearances, 0% HP direct damage, 0 credited KOs, 10 successful support actions
+- Your team recurring move · Follow Me: 70 uses, 48 Pokémon appearances with the move, your record 27 wins, 0 draws, 21 losses / 48 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Protect: 278 uses, 158 Pokémon appearances with the move, your record 74 wins, 0 draws, 84 losses / 158 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Blizzard: 146 uses, 85 Pokémon appearances with the move, your record 47 wins, 0 draws, 38 losses / 85 appearances, 7453.43% HP direct damage, 45 credited KOs, 0 successful support actions
+- Opponent recurring move · Earthquake: 96 uses, 62 Pokémon appearances with the move, your record 34 wins, 0 draws, 28 losses / 62 appearances, 5191.05% HP direct damage, 38 credited KOs, 0 successful support actions
+- Opponent recurring move · Thunderbolt: 91 uses, 50 Pokémon appearances with the move, your record 24 wins, 0 draws, 26 losses / 50 appearances, 4360.69% HP direct damage, 27 credited KOs, 0 successful support actions
+- Opponent recurring move · Close Combat: 95 uses, 49 Pokémon appearances with the move, your record 26 wins, 0 draws, 23 losses / 49 appearances, 3742.05% HP direct damage, 21 credited KOs, 0 successful support actions
+- Opponent recurring move · Dragon Claw: 55 uses, 47 Pokémon appearances with the move, your record 21 wins, 0 draws, 26 losses / 47 appearances, 2175.64% HP direct damage, 38 credited KOs, 0 successful support actions
+- Opponent recurring move · Electroweb: 61 uses, 36 Pokémon appearances with the move, your record 15 wins, 0 draws, 21 losses / 36 appearances, 1636.57% HP direct damage, 16 credited KOs, 60 successful support actions
+- Opponent recurring move · Shadow Ball: 52 uses, 39 Pokémon appearances with the move, your record 22 wins, 0 draws, 17 losses / 39 appearances, 1630.66% HP direct damage, 16 credited KOs, 0 successful support actions
+- Opponent recurring move · Acrobatics: 29 uses, 23 Pokémon appearances with the move, your record 8 wins, 0 draws, 15 losses / 23 appearances, 1441.58% HP direct damage, 11 credited KOs, 0 successful support actions
+- Opponent recurring move · Dire Claw: 40 uses, 27 Pokémon appearances with the move, your record 13 wins, 0 draws, 14 losses / 27 appearances, 1336.61% HP direct damage, 10 credited KOs, 0 successful support actions
+- Opponent recurring move · Earth Power: 19 uses, 15 Pokémon appearances with the move, your record 7 wins, 0 draws, 8 losses / 15 appearances, 931.79% HP direct damage, 9 credited KOs, 0 successful support actions
+- Opponent recurring move · Rock Slide: 18 uses, 16 Pokémon appearances with the move, your record 8 wins, 0 draws, 8 losses / 16 appearances, 727.99% HP direct damage, 6 credited KOs, 2 successful support actions
+- Opponent recurring move · Moonblast: 13 uses, 9 Pokémon appearances with the move, your record 3 wins, 0 draws, 6 losses / 9 appearances, 590.78% HP direct damage, 8 credited KOs, 0 successful support actions
+- Opponent recurring move · Hyper Voice: 15 uses, 12 Pokémon appearances with the move, your record 7 wins, 0 draws, 5 losses / 12 appearances, 581.73% HP direct damage, 5 credited KOs, 0 successful support actions
+- Opponent recurring move · Flash Cannon: 21 uses, 16 Pokémon appearances with the move, your record 6 wins, 0 draws, 10 losses / 16 appearances, 565.39% HP direct damage, 9 credited KOs, 0 successful support actions
+- Opponent recurring move · Volt Switch: 14 uses, 13 Pokémon appearances with the move, your record 8 wins, 0 draws, 5 losses / 13 appearances, 483.58% HP direct damage, 2 credited KOs, 0 successful support actions
+- Opponent recurring move · Heat Wave: 17 uses, 13 Pokémon appearances with the move, your record 3 wins, 0 draws, 10 losses / 13 appearances, 290.51% HP direct damage, 7 credited KOs, 0 successful support actions
+- Opponent recurring move · Aqua Jet: 4 uses, 4 Pokémon appearances with the move, your record 2 wins, 0 draws, 2 losses / 4 appearances, 28.37% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Aurora Veil: 39 uses, 39 Pokémon appearances with the move, your record 21 wins, 0 draws, 18 losses / 39 appearances, 0% HP direct damage, 0 credited KOs, 11 successful support actions
+- Opponent recurring move · Protect: 292 uses, 182 Pokémon appearances with the move, your record 127 wins, 0 draws, 55 losses / 182 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+
+## Opponent 9 · Cobalion Snow Setup
+
+- Your matchup record: 29 wins, 3 draws, 68 losses / 100 battles
+- Your team on side A: 9 wins, 1 draws, 40 losses / 50 battles
+- Your team on side B: 20 wins, 2 draws, 28 losses / 50 battles
+- Opponent player: Cima93 (placed #4)
+- Opponent roster: Volcarona, Cobalion, Rillaboom, Raichu, Incineroar, Ninetales-Alola
+- Best recorded lead: Grapploct, Sneasler · 18 wins, 3 draws, 30 losses / 51 battles
+- Best recorded lineup: Sneasler, Clefable, Grapploct, Rotom-Wash · 18 wins, 3 draws, 30 losses / 51 battles
+- Your team contribution · Grapploct: 100/100 battles brought, 100/100 led, 18/100 survived, 94 credited KOs, 13436.76% HP direct damage, 29 successful support actions
+- Your team contribution · Rotom-Wash: 100/100 battles brought, 0/100 led, 20/100 survived, 34 credited KOs, 3566.68% HP direct damage, 35 successful support actions
+- Your team contribution · Clefable: 100/100 battles brought, 0/100 led, 23/100 survived, 18 credited KOs, 3224.32% HP direct damage, 40 successful support actions
+- Your team contribution · Heatran: 49/100 battles brought, 49/100 led, 9/49 survived, 38 credited KOs, 6350.95% HP direct damage, 0 successful support actions
+- Your team contribution · Sneasler: 51/100 battles brought, 51/100 led, 4/51 survived, 11 credited KOs, 4946.14% HP direct damage, 0 successful support actions
+- Your team contribution · Indeedee: 0/100 battles brought, 0/100 led, survival unavailable, 0 credited KOs, 0% HP direct damage, 0 successful support actions
+- Opponent contribution · Volcarona: 100/100 battles brought, 100/100 led, 66/100 survived, 102 credited KOs, 16588.47% HP direct damage, 214 successful support actions
+- Opponent contribution · Cobalion: 67/100 battles brought, 67/100 led, 29/67 survived, 72 credited KOs, 8999.73% HP direct damage, 2 successful support actions
+- Opponent contribution · Rillaboom: 100/100 battles brought, 33/100 led, 34/100 survived, 88 credited KOs, 8572.09% HP direct damage, 13 successful support actions
+- Opponent contribution · Ninetales-Alola: 66/100 battles brought, 0/100 led, 27/66 survived, 26 credited KOs, 5063.06% HP direct damage, 0 successful support actions
+- Opponent contribution · Incineroar: 67/100 battles brought, 0/100 led, 25/67 survived, 28 credited KOs, 2898.27% HP direct damage, 10 successful support actions
+- Your team recurring move · Storm Throw: 354 uses, 94 Pokémon appearances with the move, your record 29 wins, 3 draws, 62 losses / 94 appearances, 13436.76% HP direct damage, 94 credited KOs, 0 successful support actions
+- Your team recurring move · Heat Wave: 98 uses, 19 Pokémon appearances with the move, your record 10 wins, 0 draws, 9 losses / 19 appearances, 5275.01% HP direct damage, 30 credited KOs, 0 successful support actions
+- Your team recurring move · Dire Claw: 68 uses, 44 Pokémon appearances with the move, your record 17 wins, 3 draws, 24 losses / 44 appearances, 3906.04% HP direct damage, 4 credited KOs, 0 successful support actions
+- Your team recurring move · Moonblast: 180 uses, 65 Pokémon appearances with the move, your record 15 wins, 3 draws, 47 losses / 65 appearances, 3224.32% HP direct damage, 18 credited KOs, 0 successful support actions
+- Your team recurring move · Hydro Pump: 92 uses, 50 Pokémon appearances with the move, your record 18 wins, 1 draws, 31 losses / 50 appearances, 3000.2% HP direct damage, 22 credited KOs, 0 successful support actions
+- Your team recurring move · Close Combat: 26 uses, 22 Pokémon appearances with the move, your record 11 wins, 1 draws, 10 losses / 22 appearances, 1015.1% HP direct damage, 7 credited KOs, 0 successful support actions
+- Your team recurring move · Earth Power: 18 uses, 12 Pokémon appearances with the move, your record 4 wins, 0 draws, 8 losses / 12 appearances, 797.94% HP direct damage, 4 credited KOs, 0 successful support actions
+- Your team recurring move · Electroweb: 35 uses, 24 Pokémon appearances with the move, your record 10 wins, 1 draws, 13 losses / 24 appearances, 490.32% HP direct damage, 8 credited KOs, 35 successful support actions
+- Your team recurring move · Flash Cannon: 4 uses, 4 Pokémon appearances with the move, your record 1 wins, 0 draws, 3 losses / 4 appearances, 278% HP direct damage, 4 credited KOs, 0 successful support actions
+- Your team recurring move · Volt Switch: 7 uses, 6 Pokémon appearances with the move, your record 2 wins, 0 draws, 4 losses / 6 appearances, 76.16% HP direct damage, 4 credited KOs, 0 successful support actions
+- Your team recurring move · Life Dew: 90 uses, 30 Pokémon appearances with the move, your record 8 wins, 3 draws, 19 losses / 30 appearances, 0% HP direct damage, 0 credited KOs, 40 successful support actions
+- Your team recurring move · Topsy-Turvy: 18 uses, 9 Pokémon appearances with the move, your record 5 wins, 1 draws, 3 losses / 9 appearances, 0% HP direct damage, 0 credited KOs, 20 successful support actions
+- Your team recurring move · Octolock: 10 uses, 3 Pokémon appearances with the move, your record 1 wins, 1 draws, 1 losses / 3 appearances, 0% HP direct damage, 0 credited KOs, 9 successful support actions
+- Your team recurring move · Follow Me: 93 uses, 49 Pokémon appearances with the move, your record 12 wins, 1 draws, 36 losses / 49 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Protect: 626 uses, 209 Pokémon appearances with the move, your record 54 wins, 9 draws, 146 losses / 209 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Fiery Dance: 460 uses, 83 Pokémon appearances with the move, your record 28 wins, 3 draws, 52 losses / 83 appearances, 12562.39% HP direct damage, 72 credited KOs, 0 successful support actions
+- Opponent recurring move · Wood Hammer: 221 uses, 89 Pokémon appearances with the move, your record 23 wins, 3 draws, 63 losses / 89 appearances, 7515.74% HP direct damage, 84 credited KOs, 0 successful support actions
+- Opponent recurring move · Body Press: 166 uses, 48 Pokémon appearances with the move, your record 10 wins, 1 draws, 37 losses / 48 appearances, 6846.71% HP direct damage, 57 credited KOs, 0 successful support actions
+- Opponent recurring move · Struggle Bug: 219 uses, 59 Pokémon appearances with the move, your record 14 wins, 3 draws, 42 losses / 59 appearances, 4026.08% HP direct damage, 30 credited KOs, 212 successful support actions
+- Opponent recurring move · Blizzard: 130 uses, 45 Pokémon appearances with the move, your record 13 wins, 1 draws, 31 losses / 45 appearances, 3820.31% HP direct damage, 17 credited KOs, 0 successful support actions
+- Opponent recurring move · Flare Blitz: 114 uses, 53 Pokémon appearances with the move, your record 18 wins, 2 draws, 33 losses / 53 appearances, 2247.21% HP direct damage, 22 credited KOs, 0 successful support actions
+- Opponent recurring move · Iron Head: 114 uses, 54 Pokémon appearances with the move, your record 9 wins, 1 draws, 44 losses / 54 appearances, 2153.02% HP direct damage, 15 credited KOs, 1 successful support actions
+- Opponent recurring move · Freeze-Dry: 35 uses, 22 Pokémon appearances with the move, your record 5 wins, 0 draws, 17 losses / 22 appearances, 1242.75% HP direct damage, 9 credited KOs, 0 successful support actions
+- Opponent recurring move · Grassy Glide: 30 uses, 28 Pokémon appearances with the move, your record 3 wins, 1 draws, 24 losses / 28 appearances, 836.33% HP direct damage, 3 credited KOs, 0 successful support actions
+- Opponent recurring move · Throat Chop: 23 uses, 13 Pokémon appearances with the move, your record 6 wins, 0 draws, 7 losses / 13 appearances, 513.14% HP direct damage, 4 credited KOs, 0 successful support actions
+- Opponent recurring move · Fake Out: 35 uses, 33 Pokémon appearances with the move, your record 12 wins, 4 draws, 17 losses / 33 appearances, 338.94% HP direct damage, 2 credited KOs, 23 successful support actions
+- Opponent recurring move · Quiver Dance: 110 uses, 50 Pokémon appearances with the move, your record 14 wins, 3 draws, 33 losses / 50 appearances, 0% HP direct damage, 0 credited KOs, 2 successful support actions
+- Opponent recurring move · Iron Defense: 19 uses, 14 Pokémon appearances with the move, your record 0 wins, 0 draws, 14 losses / 14 appearances, 0% HP direct damage, 0 credited KOs, 1 successful support actions
+- Opponent recurring move · Aurora Veil: 21 uses, 21 Pokémon appearances with the move, your record 9 wins, 0 draws, 12 losses / 21 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Protect: 156 uses, 92 Pokémon appearances with the move, your record 40 wins, 4 draws, 48 losses / 92 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+
+## Opponent 10 · Swampert Rain Tailroom
+
+- Your matchup record: 17 wins, 0 draws, 83 losses / 100 battles
+- Your team on side A: 10 wins, 0 draws, 40 losses / 50 battles
+- Your team on side B: 7 wins, 0 draws, 43 losses / 50 battles
+- Opponent player: RelentlessRogue (placed #5)
+- Opponent roster: Swampert, Pelipper, Archaludon, Sinistcha, Staraptor, Gholdengo
+- Best recorded lead: Indeedee, Rotom-Wash · 16 wins, 0 draws, 18 losses / 34 battles
+- Best recorded lineup: Indeedee, Clefable, Heatran, Rotom-Wash · 16 wins, 0 draws, 18 losses / 34 battles
+- Your team contribution · Rotom-Wash: 100/100 battles brought, 100/100 led, 11/100 survived, 66 credited KOs, 10124.56% HP direct damage, 83 successful support actions
+- Your team contribution · Heatran: 67/100 battles brought, 33/100 led, 14/67 survived, 39 credited KOs, 3811.56% HP direct damage, 0 successful support actions
+- Your team contribution · Clefable: 67/100 battles brought, 0/100 led, 10/67 survived, 31 credited KOs, 2230.08% HP direct damage, 5 successful support actions
+- Your team contribution · Grapploct: 66/100 battles brought, 0/100 led, 0/66 survived, 6 credited KOs, 936.86% HP direct damage, 2 successful support actions
+- Your team contribution · Sneasler: 66/100 battles brought, 33/100 led, 1/66 survived, 3 credited KOs, 1194.75% HP direct damage, 0 successful support actions
+- Your team contribution · Indeedee: 34/100 battles brought, 34/100 led, 0/34 survived, 0 credited KOs, 1095.59% HP direct damage, 0 successful support actions
+- Opponent contribution · Swampert: 100/100 battles brought, 100/100 led, 45/100 survived, 170 credited KOs, 19063.56% HP direct damage, 0 successful support actions
+- Opponent contribution · Sinistcha: 100/100 battles brought, 0/100 led, 69/100 survived, 66 credited KOs, 5534.12% HP direct damage, 70 successful support actions
+- Opponent contribution · Staraptor: 66/100 battles brought, 66/100 led, 27/66 survived, 45 credited KOs, 7203.34% HP direct damage, 0 successful support actions
+- Opponent contribution · Pelipper: 67/100 battles brought, 34/100 led, 38/67 survived, 38 credited KOs, 3980.44% HP direct damage, 2 successful support actions
+- Opponent contribution · Gholdengo: 67/100 battles brought, 0/100 led, 34/67 survived, 41 credited KOs, 3722.38% HP direct damage, 0 successful support actions
+- Your team recurring move · Electroweb: 168 uses, 91 Pokémon appearances with the move, your record 16 wins, 0 draws, 75 losses / 91 appearances, 4861.61% HP direct damage, 18 credited KOs, 83 successful support actions
+- Your team recurring move · Hydro Pump: 115 uses, 66 Pokémon appearances with the move, your record 16 wins, 0 draws, 50 losses / 66 appearances, 3690.02% HP direct damage, 38 credited KOs, 0 successful support actions
+- Your team recurring move · Heat Wave: 68 uses, 23 Pokémon appearances with the move, your record 13 wins, 0 draws, 10 losses / 23 appearances, 2764.92% HP direct damage, 31 credited KOs, 0 successful support actions
+- Your team recurring move · Moonblast: 83 uses, 41 Pokémon appearances with the move, your record 11 wins, 0 draws, 30 losses / 41 appearances, 2230.08% HP direct damage, 31 credited KOs, 0 successful support actions
+- Your team recurring move · Volt Switch: 51 uses, 36 Pokémon appearances with the move, your record 8 wins, 0 draws, 28 losses / 36 appearances, 1572.93% HP direct damage, 10 credited KOs, 0 successful support actions
+- Your team recurring move · Storm Throw: 38 uses, 26 Pokémon appearances with the move, your record 0 wins, 0 draws, 26 losses / 26 appearances, 936.86% HP direct damage, 6 credited KOs, 0 successful support actions
+- Your team recurring move · Flash Cannon: 20 uses, 13 Pokémon appearances with the move, your record 7 wins, 0 draws, 6 losses / 13 appearances, 845.64% HP direct damage, 5 credited KOs, 0 successful support actions
+- Your team recurring move · Expanding Force: 13 uses, 13 Pokémon appearances with the move, your record 8 wins, 0 draws, 5 losses / 13 appearances, 776.8% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Throat Chop: 14 uses, 10 Pokémon appearances with the move, your record 1 wins, 0 draws, 9 losses / 10 appearances, 466.21% HP direct damage, 2 credited KOs, 0 successful support actions
+- Your team recurring move · Close Combat: 27 uses, 25 Pokémon appearances with the move, your record 0 wins, 0 draws, 25 losses / 25 appearances, 365.51% HP direct damage, 1 credited KOs, 0 successful support actions
+- Your team recurring move · Dire Claw: 12 uses, 8 Pokémon appearances with the move, your record 1 wins, 0 draws, 7 losses / 8 appearances, 363.03% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Hyper Voice: 8 uses, 6 Pokémon appearances with the move, your record 3 wins, 0 draws, 3 losses / 6 appearances, 318.79% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Earth Power: 3 uses, 2 Pokémon appearances with the move, your record 2 wins, 0 draws, 0 losses / 2 appearances, 201% HP direct damage, 3 credited KOs, 0 successful support actions
+- Your team recurring move · Life Dew: 24 uses, 9 Pokémon appearances with the move, your record 2 wins, 0 draws, 7 losses / 9 appearances, 0% HP direct damage, 0 credited KOs, 5 successful support actions
+- Your team recurring move · Topsy-Turvy: 2 uses, 2 Pokémon appearances with the move, your record 0 wins, 0 draws, 2 losses / 2 appearances, 0% HP direct damage, 0 credited KOs, 2 successful support actions
+- Your team recurring move · Follow Me: 13 uses, 12 Pokémon appearances with the move, your record 1 wins, 0 draws, 11 losses / 12 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Protect: 347 uses, 151 Pokémon appearances with the move, your record 18 wins, 0 draws, 133 losses / 151 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Wave Crash: 196 uses, 93 Pokémon appearances with the move, your record 17 wins, 0 draws, 76 losses / 93 appearances, 10601.42% HP direct damage, 90 credited KOs, 0 successful support actions
+- Opponent recurring move · Earthquake: 153 uses, 66 Pokémon appearances with the move, your record 3 wins, 0 draws, 63 losses / 66 appearances, 8359.02% HP direct damage, 79 credited KOs, 0 successful support actions
+- Opponent recurring move · Matcha Gotcha: 234 uses, 63 Pokémon appearances with the move, your record 11 wins, 0 draws, 52 losses / 63 appearances, 5534.12% HP direct damage, 66 credited KOs, 20 successful support actions
+- Opponent recurring move · Close Combat: 85 uses, 47 Pokémon appearances with the move, your record 6 wins, 0 draws, 41 losses / 47 appearances, 4423.06% HP direct damage, 26 credited KOs, 0 successful support actions
+- Opponent recurring move · Make It Rain: 83 uses, 38 Pokémon appearances with the move, your record 7 wins, 0 draws, 31 losses / 38 appearances, 3437.2% HP direct damage, 36 credited KOs, 0 successful support actions
+- Opponent recurring move · Brave Bird: 52 uses, 41 Pokémon appearances with the move, your record 5 wins, 0 draws, 36 losses / 41 appearances, 2780.28% HP direct damage, 19 credited KOs, 0 successful support actions
+- Opponent recurring move · Hurricane: 72 uses, 36 Pokémon appearances with the move, your record 3 wins, 0 draws, 33 losses / 36 appearances, 2384.75% HP direct damage, 28 credited KOs, 2 successful support actions
+- Opponent recurring move · Weather Ball: 37 uses, 24 Pokémon appearances with the move, your record 6 wins, 0 draws, 18 losses / 24 appearances, 1595.69% HP direct damage, 10 credited KOs, 0 successful support actions
+- Opponent recurring move · Shadow Ball: 10 uses, 9 Pokémon appearances with the move, your record 3 wins, 0 draws, 6 losses / 9 appearances, 248.61% HP direct damage, 3 credited KOs, 0 successful support actions
+- Opponent recurring move · Ice Punch: 6 uses, 6 Pokémon appearances with the move, your record 0 wins, 0 draws, 6 losses / 6 appearances, 103.12% HP direct damage, 1 credited KOs, 0 successful support actions
+- Opponent recurring move · Power Gem: 4 uses, 4 Pokémon appearances with the move, your record 1 wins, 0 draws, 3 losses / 4 appearances, 36.57% HP direct damage, 2 credited KOs, 0 successful support actions
+- Opponent recurring move · Trick Room: 4 uses, 1 Pokémon appearances with the move, your record 1 wins, 0 draws, 0 losses / 1 appearances, 0% HP direct damage, 0 credited KOs, 2 successful support actions
+- Opponent recurring move · Protect: 203 uses, 132 Pokémon appearances with the move, your record 41 wins, 0 draws, 91 losses / 132 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Rage Powder: 24 uses, 21 Pokémon appearances with the move, your record 4 wins, 0 draws, 17 losses / 21 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Tailwind: 19 uses, 16 Pokémon appearances with the move, your record 0 wins, 0 draws, 16 losses / 16 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Wide Guard: 20 uses, 8 Pokémon appearances with the move, your record 5 wins, 0 draws, 3 losses / 8 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+
+## Opponent 11 · Dondozo Psychic Terrain
+
+- Your matchup record: 41 wins, 0 draws, 59 losses / 100 battles
+- Your team on side A: 19 wins, 0 draws, 31 losses / 50 battles
+- Your team on side B: 22 wins, 0 draws, 28 losses / 50 battles
+- Opponent player: tenki (placed #2)
+- Opponent roster: Armarouge, Primarina, Indeedee-Female, Dondozo, Tatsugiri, Beedrill
+- Best recorded lead: Indeedee, Rotom-Wash · 19 wins, 0 draws, 13 losses / 32 battles
+- Best recorded lineup: Indeedee, Clefable, Heatran, Rotom-Wash · 19 wins, 0 draws, 13 losses / 32 battles
+- Your team contribution · Indeedee: 66/100 battles brought, 66/100 led, 11/66 survived, 54 credited KOs, 9591.03% HP direct damage, 0 successful support actions
+- Your team contribution · Rotom-Wash: 66/100 battles brought, 66/100 led, 8/66 survived, 33 credited KOs, 4725.55% HP direct damage, 79 successful support actions
+- Your team contribution · Clefable: 100/100 battles brought, 34/100 led, 30/100 survived, 61 credited KOs, 6989.77% HP direct damage, 4 successful support actions
+- Your team contribution · Heatran: 100/100 battles brought, 34/100 led, 21/100 survived, 56 credited KOs, 6778.68% HP direct damage, 0 successful support actions
+- Your team contribution · Sneasler: 68/100 battles brought, 0/100 led, 11/68 survived, 41 credited KOs, 3271.3% HP direct damage, 0 successful support actions
+- Your team contribution · Grapploct: 0/100 battles brought, 0/100 led, survival unavailable, 0 credited KOs, 0% HP direct damage, 0 successful support actions
+- Opponent contribution · Tatsugiri: 100/100 battles brought, 0/100 led, 49/100 survived, 74 credited KOs, 9305.66% HP direct damage, 25 successful support actions
+- Opponent contribution · Dondozo: 100/100 battles brought, 50/100 led, 11/100 survived, 129 credited KOs, 14642.35% HP direct damage, 0 successful support actions
+- Opponent contribution · Indeedee-Female: 100/100 battles brought, 100/100 led, 52/100 survived, 36 credited KOs, 5523.53% HP direct damage, 3 successful support actions
+- Opponent contribution · Armarouge: 50/100 battles brought, 0/100 led, 27/50 survived, 40 credited KOs, 3603.91% HP direct damage, 0 successful support actions
+- Opponent contribution · Beedrill: 50/100 battles brought, 50/100 led, 8/50 survived, 34 credited KOs, 3108.18% HP direct damage, 0 successful support actions
+- Your team recurring move · Expanding Force: 231 uses, 65 Pokémon appearances with the move, your record 36 wins, 0 draws, 29 losses / 65 appearances, 9417.39% HP direct damage, 52 credited KOs, 0 successful support actions
+- Your team recurring move · Moonblast: 279 uses, 72 Pokémon appearances with the move, your record 31 wins, 0 draws, 41 losses / 72 appearances, 6989.77% HP direct damage, 61 credited KOs, 0 successful support actions
+- Your team recurring move · Heat Wave: 95 uses, 55 Pokémon appearances with the move, your record 29 wins, 0 draws, 26 losses / 55 appearances, 3249.37% HP direct damage, 25 credited KOs, 0 successful support actions
+- Your team recurring move · Earth Power: 80 uses, 46 Pokémon appearances with the move, your record 16 wins, 0 draws, 30 losses / 46 appearances, 2779.4% HP direct damage, 26 credited KOs, 0 successful support actions
+- Your team recurring move · Electroweb: 128 uses, 61 Pokémon appearances with the move, your record 22 wins, 0 draws, 39 losses / 61 appearances, 2576.66% HP direct damage, 19 credited KOs, 79 successful support actions
+- Your team recurring move · Close Combat: 101 uses, 49 Pokémon appearances with the move, your record 16 wins, 0 draws, 33 losses / 49 appearances, 2458.72% HP direct damage, 33 credited KOs, 0 successful support actions
+- Your team recurring move · Hydro Pump: 21 uses, 18 Pokémon appearances with the move, your record 11 wins, 0 draws, 7 losses / 18 appearances, 1084.04% HP direct damage, 2 credited KOs, 0 successful support actions
+- Your team recurring move · Volt Switch: 38 uses, 29 Pokémon appearances with the move, your record 11 wins, 0 draws, 18 losses / 29 appearances, 1064.85% HP direct damage, 12 credited KOs, 0 successful support actions
+- Your team recurring move · Flash Cannon: 16 uses, 15 Pokémon appearances with the move, your record 7 wins, 0 draws, 8 losses / 15 appearances, 749.91% HP direct damage, 5 credited KOs, 0 successful support actions
+- Your team recurring move · Dire Claw: 14 uses, 13 Pokémon appearances with the move, your record 8 wins, 0 draws, 5 losses / 13 appearances, 438.61% HP direct damage, 1 credited KOs, 0 successful support actions
+- Your team recurring move · Throat Chop: 16 uses, 12 Pokémon appearances with the move, your record 8 wins, 0 draws, 4 losses / 12 appearances, 373.97% HP direct damage, 7 credited KOs, 0 successful support actions
+- Your team recurring move · Hyper Voice: 7 uses, 5 Pokémon appearances with the move, your record 4 wins, 0 draws, 1 losses / 5 appearances, 126.09% HP direct damage, 1 credited KOs, 0 successful support actions
+- Your team recurring move · Life Dew: 25 uses, 18 Pokémon appearances with the move, your record 11 wins, 0 draws, 7 losses / 18 appearances, 0% HP direct damage, 0 credited KOs, 4 successful support actions
+- Your team recurring move · Follow Me: 41 uses, 32 Pokémon appearances with the move, your record 15 wins, 0 draws, 17 losses / 32 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Protect: 310 uses, 153 Pokémon appearances with the move, your record 46 wins, 0 draws, 107 losses / 153 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Earthquake: 125 uses, 54 Pokémon appearances with the move, your record 23 wins, 0 draws, 31 losses / 54 appearances, 8488.05% HP direct damage, 76 credited KOs, 0 successful support actions
+- Opponent recurring move · Muddy Water: 187 uses, 67 Pokémon appearances with the move, your record 22 wins, 0 draws, 45 losses / 67 appearances, 7589.85% HP direct damage, 53 credited KOs, 25 successful support actions
+- Opponent recurring move · Psychic: 215 uses, 88 Pokémon appearances with the move, your record 40 wins, 0 draws, 48 losses / 88 appearances, 5523.53% HP direct damage, 36 credited KOs, 0 successful support actions
+- Opponent recurring move · Order Up: 60 uses, 34 Pokémon appearances with the move, your record 11 wins, 0 draws, 23 losses / 34 appearances, 3222.77% HP direct damage, 27 credited KOs, 0 successful support actions
+- Opponent recurring move · Wave Crash: 39 uses, 34 Pokémon appearances with the move, your record 9 wins, 0 draws, 25 losses / 34 appearances, 2931.53% HP direct damage, 26 credited KOs, 0 successful support actions
+- Opponent recurring move · Expanding Force: 44 uses, 25 Pokémon appearances with the move, your record 3 wins, 0 draws, 22 losses / 25 appearances, 2384.69% HP direct damage, 24 credited KOs, 0 successful support actions
+- Opponent recurring move · Poison Jab: 51 uses, 22 Pokémon appearances with the move, your record 6 wins, 0 draws, 16 losses / 22 appearances, 2150.41% HP direct damage, 27 credited KOs, 0 successful support actions
+- Opponent recurring move · Draco Meteor: 25 uses, 23 Pokémon appearances with the move, your record 14 wins, 0 draws, 9 losses / 23 appearances, 1261.78% HP direct damage, 16 credited KOs, 0 successful support actions
+- Opponent recurring move · Heat Wave: 57 uses, 28 Pokémon appearances with the move, your record 5 wins, 0 draws, 23 losses / 28 appearances, 1219.22% HP direct damage, 16 credited KOs, 0 successful support actions
+- Opponent recurring move · Drill Run: 26 uses, 22 Pokémon appearances with the move, your record 7 wins, 0 draws, 15 losses / 22 appearances, 957.77% HP direct damage, 7 credited KOs, 0 successful support actions
+- Opponent recurring move · Dragon Pulse: 13 uses, 12 Pokémon appearances with the move, your record 5 wins, 0 draws, 7 losses / 12 appearances, 454.03% HP direct damage, 5 credited KOs, 0 successful support actions
+- Opponent recurring move · Trick Room: 4 uses, 3 Pokémon appearances with the move, your record 1 wins, 0 draws, 2 losses / 3 appearances, 0% HP direct damage, 0 credited KOs, 3 successful support actions
+- Opponent recurring move · Follow Me: 24 uses, 23 Pokémon appearances with the move, your record 13 wins, 0 draws, 10 losses / 23 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Helping Hand: 33 uses, 30 Pokémon appearances with the move, your record 12 wins, 0 draws, 18 losses / 30 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Protect: 294 uses, 170 Pokémon appearances with the move, your record 98 wins, 0 draws, 72 losses / 170 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+
+## Opponent 12 · Grimmsnarl Dual Weather
+
+- Your matchup record: 51 wins, 0 draws, 49 losses / 100 battles
+- Your team on side A: 24 wins, 0 draws, 26 losses / 50 battles
+- Your team on side B: 27 wins, 0 draws, 23 losses / 50 battles
+- Opponent player: Shiun (placed #6)
+- Opponent roster: Archaludon, Golisopod, Grimmsnarl, Politoed, Charizard, Garchomp
+- Best recorded lead: Grapploct, Rotom-Wash · 23 wins, 0 draws, 10 losses / 33 battles
+- Best recorded lineup: Clefable, Grapploct, Heatran, Rotom-Wash · 23 wins, 0 draws, 10 losses / 33 battles
+- Your team contribution · Rotom-Wash: 67/100 battles brought, 67/100 led, 28/67 survived, 76 credited KOs, 10314.62% HP direct damage, 127 successful support actions
+- Your team contribution · Heatran: 66/100 battles brought, 0/100 led, 23/66 survived, 66 credited KOs, 8622.62% HP direct damage, 0 successful support actions
+- Your team contribution · Grapploct: 66/100 battles brought, 66/100 led, 16/66 survived, 58 credited KOs, 6475% HP direct damage, 0 successful support actions
+- Your team contribution · Clefable: 100/100 battles brought, 0/100 led, 39/100 survived, 41 credited KOs, 2635.46% HP direct damage, 15 successful support actions
+- Your team contribution · Sneasler: 67/100 battles brought, 67/100 led, 6/67 survived, 21 credited KOs, 4755.52% HP direct damage, 0 successful support actions
+- Your team contribution · Indeedee: 34/100 battles brought, 0/100 led, 9/34 survived, 11 credited KOs, 2237.1% HP direct damage, 0 successful support actions
+- Opponent contribution · Charizard: 67/100 battles brought, 34/100 led, 13/67 survived, 66 credited KOs, 8000.68% HP direct damage, 8 successful support actions
+- Opponent contribution · Politoed: 100/100 battles brought, 100/100 led, 42/100 survived, 71 credited KOs, 8554.01% HP direct damage, 0 successful support actions
+- Opponent contribution · Golisopod: 100/100 battles brought, 33/100 led, 33/100 survived, 73 credited KOs, 8585.75% HP direct damage, 0 successful support actions
+- Opponent contribution · Garchomp: 66/100 battles brought, 33/100 led, 17/66 survived, 32 credited KOs, 5028.36% HP direct damage, 8 successful support actions
+- Opponent contribution · Archaludon: 33/100 battles brought, 0/100 led, 11/33 survived, 27 credited KOs, 2704.26% HP direct damage, 0 successful support actions
+- Opponent contribution · Grimmsnarl: 34/100 battles brought, 0/100 led, 5/34 survived, 3 credited KOs, 509.64% HP direct damage, 11 successful support actions
+- Your team recurring move · Storm Throw: 195 uses, 60 Pokémon appearances with the move, your record 31 wins, 0 draws, 29 losses / 60 appearances, 6475% HP direct damage, 58 credited KOs, 0 successful support actions
+- Your team recurring move · Heat Wave: 177 uses, 54 Pokémon appearances with the move, your record 35 wins, 0 draws, 19 losses / 54 appearances, 6369.93% HP direct damage, 44 credited KOs, 0 successful support actions
+- Your team recurring move · Electroweb: 140 uses, 43 Pokémon appearances with the move, your record 31 wins, 0 draws, 12 losses / 43 appearances, 4202.36% HP direct damage, 33 credited KOs, 121 successful support actions
+- Your team recurring move · Hydro Pump: 89 uses, 46 Pokémon appearances with the move, your record 23 wins, 0 draws, 23 losses / 46 appearances, 3751.92% HP direct damage, 23 credited KOs, 0 successful support actions
+- Your team recurring move · Close Combat: 79 uses, 43 Pokémon appearances with the move, your record 19 wins, 0 draws, 24 losses / 43 appearances, 3219.64% HP direct damage, 18 credited KOs, 0 successful support actions
+- Your team recurring move · Moonblast: 132 uses, 61 Pokémon appearances with the move, your record 35 wins, 0 draws, 26 losses / 61 appearances, 2635.46% HP direct damage, 41 credited KOs, 0 successful support actions
+- Your team recurring move · Volt Switch: 83 uses, 47 Pokémon appearances with the move, your record 28 wins, 0 draws, 19 losses / 47 appearances, 2360.34% HP direct damage, 20 credited KOs, 0 successful support actions
+- Your team recurring move · Expanding Force: 44 uses, 16 Pokémon appearances with the move, your record 5 wins, 0 draws, 11 losses / 16 appearances, 1718.24% HP direct damage, 10 credited KOs, 0 successful support actions
+- Your team recurring move · Dire Claw: 42 uses, 22 Pokémon appearances with the move, your record 15 wins, 0 draws, 7 losses / 22 appearances, 1535.88% HP direct damage, 3 credited KOs, 0 successful support actions
+- Your team recurring move · Flash Cannon: 38 uses, 26 Pokémon appearances with the move, your record 13 wins, 0 draws, 13 losses / 26 appearances, 1262.27% HP direct damage, 11 credited KOs, 0 successful support actions
+- Your team recurring move · Earth Power: 31 uses, 22 Pokémon appearances with the move, your record 13 wins, 0 draws, 9 losses / 22 appearances, 990.42% HP direct damage, 11 credited KOs, 0 successful support actions
+- Your team recurring move · Hyper Voice: 18 uses, 14 Pokémon appearances with the move, your record 7 wins, 0 draws, 7 losses / 14 appearances, 378.86% HP direct damage, 1 credited KOs, 0 successful support actions
+- Your team recurring move · Dazzling Gleam: 4 uses, 3 Pokémon appearances with the move, your record 1 wins, 0 draws, 2 losses / 3 appearances, 140% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Life Dew: 23 uses, 16 Pokémon appearances with the move, your record 8 wins, 0 draws, 8 losses / 16 appearances, 0% HP direct damage, 0 credited KOs, 15 successful support actions
+- Your team recurring move · Will-O-Wisp: 5 uses, 3 Pokémon appearances with the move, your record 0 wins, 0 draws, 3 losses / 3 appearances, 0% HP direct damage, 0 credited KOs, 6 successful support actions
+- Your team recurring move · Follow Me: 48 uses, 28 Pokémon appearances with the move, your record 10 wins, 0 draws, 18 losses / 28 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Your team recurring move · Protect: 409 uses, 206 Pokémon appearances with the move, your record 89 wins, 0 draws, 117 losses / 206 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Weather Ball: 199 uses, 81 Pokémon appearances with the move, your record 36 wins, 0 draws, 45 losses / 81 appearances, 6505.35% HP direct damage, 53 credited KOs, 0 successful support actions
+- Opponent recurring move · Hurricane: 121 uses, 59 Pokémon appearances with the move, your record 31 wins, 0 draws, 28 losses / 59 appearances, 4631.33% HP direct damage, 39 credited KOs, 8 successful support actions
+- Opponent recurring move · Iron Head: 101 uses, 56 Pokémon appearances with the move, your record 26 wins, 0 draws, 30 losses / 56 appearances, 4001.91% HP direct damage, 30 credited KOs, 0 successful support actions
+- Opponent recurring move · Leech Life: 69 uses, 40 Pokémon appearances with the move, your record 21 wins, 0 draws, 19 losses / 40 appearances, 3450.19% HP direct damage, 23 credited KOs, 0 successful support actions
+- Opponent recurring move · Heat Wave: 104 uses, 39 Pokémon appearances with the move, your record 18 wins, 0 draws, 21 losses / 39 appearances, 3046.76% HP direct damage, 22 credited KOs, 0 successful support actions
+- Opponent recurring move · Stomping Tantrum: 86 uses, 37 Pokémon appearances with the move, your record 13 wins, 0 draws, 24 losses / 37 appearances, 2669% HP direct damage, 17 credited KOs, 0 successful support actions
+- Opponent recurring move · Ice Beam: 141 uses, 64 Pokémon appearances with the move, your record 37 wins, 0 draws, 27 losses / 64 appearances, 2371.25% HP direct damage, 23 credited KOs, 0 successful support actions
+- Opponent recurring move · Electro Shot: 45 uses, 22 Pokémon appearances with the move, your record 8 wins, 0 draws, 14 losses / 22 appearances, 1450.71% HP direct damage, 19 credited KOs, 0 successful support actions
+- Opponent recurring move · Sucker Punch: 68 uses, 49 Pokémon appearances with the move, your record 28 wins, 0 draws, 21 losses / 49 appearances, 1133.65% HP direct damage, 20 credited KOs, 0 successful support actions
+- Opponent recurring move · Dragon Claw: 39 uses, 25 Pokémon appearances with the move, your record 12 wins, 0 draws, 13 losses / 25 appearances, 1116.44% HP direct damage, 5 credited KOs, 0 successful support actions
+- Opponent recurring move · Flash Cannon: 19 uses, 13 Pokémon appearances with the move, your record 6 wins, 0 draws, 7 losses / 13 appearances, 888.01% HP direct damage, 5 credited KOs, 0 successful support actions
+- Opponent recurring move · Rock Slide: 31 uses, 21 Pokémon appearances with the move, your record 10 wins, 0 draws, 11 losses / 21 appearances, 675.61% HP direct damage, 5 credited KOs, 4 successful support actions
+- Opponent recurring move · Poison Jab: 19 uses, 15 Pokémon appearances with the move, your record 6 wins, 0 draws, 9 losses / 15 appearances, 567.31% HP direct damage, 5 credited KOs, 4 successful support actions
+- Opponent recurring move · Spirit Break: 17 uses, 10 Pokémon appearances with the move, your record 8 wins, 0 draws, 2 losses / 10 appearances, 509.64% HP direct damage, 3 credited KOs, 11 successful support actions
+- Opponent recurring move · Dragon Pulse: 8 uses, 7 Pokémon appearances with the move, your record 1 wins, 0 draws, 6 losses / 7 appearances, 365.54% HP direct damage, 3 credited KOs, 0 successful support actions
+- Opponent recurring move · Haze: 3 uses, 3 Pokémon appearances with the move, your record 2 wins, 0 draws, 1 losses / 3 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Light Screen: 21 uses, 20 Pokémon appearances with the move, your record 15 wins, 0 draws, 5 losses / 20 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Protect: 452 uses, 196 Pokémon appearances with the move, your record 122 wins, 0 draws, 74 losses / 196 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions
+- Opponent recurring move · Reflect: 15 uses, 14 Pokémon appearances with the move, your record 9 wins, 0 draws, 5 losses / 14 appearances, 0% HP direct damage, 0 credited KOs, 0 successful support actions

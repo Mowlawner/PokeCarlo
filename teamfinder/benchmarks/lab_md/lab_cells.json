@@ -1,0 +1,224 @@
+{
+ "dec11": {
+  "1": {
+   "name": "Regidrago Sun Offense",
+   "wins": 24,
+   "draws": 0,
+   "games": 100
+  },
+  "2": {
+   "name": "Gardevoir Psychic Terrain",
+   "wins": 51,
+   "draws": 0,
+   "games": 100
+  },
+  "3": {
+   "name": "Camerupt Trick Room",
+   "wins": 62,
+   "draws": 0,
+   "games": 100
+  },
+  "4": {
+   "name": "Tyranitar Sand Rush",
+   "wins": 19,
+   "draws": 0,
+   "games": 100
+  },
+  "5": {
+   "name": "Sylveon Tailwind",
+   "wins": 17,
+   "draws": 0,
+   "games": 100
+  },
+  "6": {
+   "name": "Salamence Priority Balance",
+   "wins": 49,
+   "draws": 0,
+   "games": 100
+  },
+  "7": {
+   "name": "Regieleki Rain",
+   "wins": 45,
+   "draws": 0,
+   "games": 100
+  },
+  "8": {
+   "name": "Froslass Aurora Veil",
+   "wins": 52,
+   "draws": 0,
+   "games": 100
+  },
+  "9": {
+   "name": "Cobalion Snow Setup",
+   "wins": 60,
+   "draws": 0,
+   "games": 100
+  },
+  "10": {
+   "name": "Swampert Rain Tailroom",
+   "wins": 31,
+   "draws": 0,
+   "games": 100
+  },
+  "11": {
+   "name": "Dondozo Psychic Terrain",
+   "wins": 18,
+   "draws": 0,
+   "games": 100
+  },
+  "12": {
+   "name": "Grimmsnarl Dual Weather",
+   "wins": 68,
+   "draws": 0,
+   "games": 100
+  }
+ },
+ "cleanbreak": {
+  "1": {
+   "name": "Regidrago Sun Offense",
+   "wins": 25,
+   "draws": 0,
+   "games": 100
+  },
+  "2": {
+   "name": "Gardevoir Psychic Terrain",
+   "wins": 50,
+   "draws": 0,
+   "games": 100
+  },
+  "3": {
+   "name": "Camerupt Trick Room",
+   "wins": 79,
+   "draws": 0,
+   "games": 100
+  },
+  "4": {
+   "name": "Tyranitar Sand Rush",
+   "wins": 18,
+   "draws": 0,
+   "games": 100
+  },
+  "5": {
+   "name": "Sylveon Tailwind",
+   "wins": 31,
+   "draws": 0,
+   "games": 100
+  },
+  "6": {
+   "name": "Salamence Priority Balance",
+   "wins": 15,
+   "draws": 0,
+   "games": 100
+  },
+  "7": {
+   "name": "Regieleki Rain",
+   "wins": 5,
+   "draws": 0,
+   "games": 100
+  },
+  "8": {
+   "name": "Froslass Aurora Veil",
+   "wins": 57,
+   "draws": 0,
+   "games": 100
+  },
+  "9": {
+   "name": "Cobalion Snow Setup",
+   "wins": 29,
+   "draws": 3,
+   "games": 100
+  },
+  "10": {
+   "name": "Swampert Rain Tailroom",
+   "wins": 17,
+   "draws": 0,
+   "games": 100
+  },
+  "11": {
+   "name": "Dondozo Psychic Terrain",
+   "wins": 41,
+   "draws": 0,
+   "games": 100
+  },
+  "12": {
+   "name": "Grimmsnarl Dual Weather",
+   "wins": 51,
+   "draws": 0,
+   "games": 100
+  }
+ },
+ "island2": {
+  "1": {
+   "name": "Regidrago Sun Offense",
+   "wins": 20,
+   "draws": 0,
+   "games": 100
+  },
+  "2": {
+   "name": "Gardevoir Psychic Terrain",
+   "wins": 25,
+   "draws": 0,
+   "games": 100
+  },
+  "3": {
+   "name": "Camerupt Trick Room",
+   "wins": 13,
+   "draws": 0,
+   "games": 100
+  },
+  "4": {
+   "name": "Tyranitar Sand Rush",
+   "wins": 25,
+   "draws": 0,
+   "games": 100
+  },
+  "5": {
+   "name": "Sylveon Tailwind",
+   "wins": 17,
+   "draws": 0,
+   "games": 100
+  },
+  "6": {
+   "name": "Salamence Priority Balance",
+   "wins": 30,
+   "draws": 0,
+   "games": 100
+  },
+  "7": {
+   "name": "Regieleki Rain",
+   "wins": 45,
+   "draws": 0,
+   "games": 100
+  },
+  "8": {
+   "name": "Froslass Aurora Veil",
+   "wins": 24,
+   "draws": 0,
+   "games": 100
+  },
+  "9": {
+   "name": "Cobalion Snow Setup",
+   "wins": 53,
+   "draws": 0,
+   "games": 100
+  },
+  "10": {
+   "name": "Swampert Rain Tailroom",
+   "wins": 44,
+   "draws": 1,
+   "games": 100
+  },
+  "11": {
+   "name": "Dondozo Psychic Terrain",
+   "wins": 2,
+   "draws": 0,
+   "games": 100
+  },
+  "12": {
+   "name": "Grimmsnarl Dual Weather",
+   "wins": 16,
+   "draws": 0,
+   "games": 100
+  }
+ }
+}

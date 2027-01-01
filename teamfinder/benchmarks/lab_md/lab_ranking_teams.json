@@ -1,0 +1,61 @@
+{
+ "format": "gen9championsvgc2026regmd",
+ "note": "header = the team's header in teamfinder/my_teams.txt without the [format] prefix; null = missing, append it as 'Lab/<label>' and rerun",
+ "teams": [
+  {
+   "label": "Dec 11 Zoroark",
+   "lab": 41.3,
+   "header": "Search No Species Prior/Top 1 (g7-17) (91.0%)",
+   "cells": "dec11",
+   "note": "roster Tyranitar Mimikyu Zoroark-Hisui Mamoswine Empoleon Charizard; the sheet used by the lab-md-gap work"
+  },
+  {
+   "label": "Fire/Water/Grass team 1 Hydrapple Sneasler",
+   "lab": 41.2,
+   "header": null
+  },
+  {
+   "label": "Team 2 Mega Feraligatr",
+   "lab": 41.0,
+   "header": null
+  },
+  {
+   "label": "Dragon Cheer",
+   "lab": 38.5,
+   "header": null
+  },
+  {
+   "label": "Clean Break",
+   "lab": 34.8,
+   "header": null,
+   "cells": "cleanbreak",
+   "note": "also called Heist Crew; roster Sneasler Indeedee Clefable Grapploct Heatran Rotom-Wash; lab-md-gap's 'User/Clean Break' is not in any committed team file"
+  },
+  {
+   "label": "Team 1 Corviknight",
+   "lab": 32.0,
+   "header": null
+  },
+  {
+   "label": "Skarmory Garchomp",
+   "lab": 30.5,
+   "header": null
+  },
+  {
+   "label": "Team 3 Mega Charizard X",
+   "lab": 26.8,
+   "header": null
+  },
+  {
+   "label": "Island 2 Cryogonal",
+   "lab": 26.2,
+   "header": "Search No Prior Long/1 Island 2 Top 1 (g29-22) Milotic Ceruledge Annihilape, no Mega (79.3%)",
+   "cells": "island2"
+  },
+  {
+   "label": "Skarmory Clefable",
+   "lab": 25.5,
+   "header": null
+  }
+ ]
+}

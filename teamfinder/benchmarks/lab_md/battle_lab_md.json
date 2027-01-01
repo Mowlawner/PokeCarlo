@@ -1,0 +1,3281 @@
+{
+ "format": "gen9championsvgc2026regmd",
+ "built": "2026-12-26",
+ "use": "evaluation only, never search",
+ "pkmn_teams_commit": "a5c0ec2f5ae0ff9ce3bc0ebe66e197f51658d6de",
+ "reports": [
+  "2026-12-26-dec11-zoroark-reg-md.md",
+  "2026-12-26-heist-crew-reg-md.md",
+  "2026-12-26-island2-cryogonal-reg-md.md"
+ ],
+ "teams": [
+  {
+   "number": 1,
+   "name": "Regidrago Sun Offense",
+   "player": "LpZ (placed #1)",
+   "how": "same-roster team (1 candidates; best move match)",
+   "report_moves_missing": [],
+   "showdown": "Charizard (M) @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 30 HP / 9 Def / 1 SpA / 26 Spe\nModest Nature\n- Heat Wave\n- Protect\n- Solar Beam\n- Weather Ball\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Iron Head\n- Protect\n- Psychic Fangs\n- Stomping Tantrum\n\nRegidrago @ Life Orb\nAbility: Dragon's Maw\nLevel: 50\nEVs: 1 Def / 32 SpA / 1 SpD / 32 Spe\nTimid Nature\n- Draco Meteor\n- Dragon Energy\n- Earth Power\n- Protect\n\nSneasler (M) @ Psychic Seed\nAbility: Unburden\nLevel: 50\nEVs: 14 HP / 20 Atk / 32 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Protect\n- Rock Tomb\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nBold Nature\n- Follow Me\n- Helping Hand\n- Protect\n- Psychic\n\nWhimsicott (M) @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Encore\n- Moonblast\n- Protect\n- Tailwind\n",
+   "sets": [
+    {
+     "lab_name": "Charizard",
+     "source": "gen9championsvgc2026regmd/8bda513470aa",
+     "url": "https://pokepast.es/ff5fb0bd2067023e",
+     "date": "2026-12-06",
+     "fields": "matched",
+     "species": "Charizard",
+     "item": "Charizardite Y",
+     "ability": "Blaze",
+     "nature": "Modest",
+     "evs": [
+      30,
+      0,
+      9,
+      1,
+      0,
+      26
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Heat Wave",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Solar Beam",
+       "status": "seen"
+      },
+      {
+       "move": "Weather Ball",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Metagross",
+     "source": "gen9championsvgc2026regmd/8bda513470aa",
+     "url": "https://pokepast.es/ff5fb0bd2067023e",
+     "date": "2026-12-06",
+     "fields": "matched",
+     "species": "Metagross",
+     "item": "Metagrossite",
+     "ability": "Clear Body",
+     "nature": "Jolly",
+     "evs": [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Iron Head",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Psychic Fangs",
+       "status": "seen"
+      },
+      {
+       "move": "Stomping Tantrum",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Regidrago",
+     "source": "gen9championsvgc2026regmd/8bda513470aa",
+     "url": "https://pokepast.es/ff5fb0bd2067023e",
+     "date": "2026-12-06",
+     "fields": "matched",
+     "species": "Regidrago",
+     "item": "Life Orb",
+     "ability": "Dragon's Maw",
+     "nature": "Timid",
+     "evs": [
+      0,
+      0,
+      1,
+      32,
+      1,
+      32
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Draco Meteor",
+       "status": "seen"
+      },
+      {
+       "move": "Dragon Energy",
+       "status": "seen"
+      },
+      {
+       "move": "Earth Power",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Sneasler",
+     "source": "gen9championsvgc2026regmd/8bda513470aa",
+     "url": "https://pokepast.es/ff5fb0bd2067023e",
+     "date": "2026-12-06",
+     "fields": "matched",
+     "species": "Sneasler",
+     "item": "Psychic Seed",
+     "ability": "Unburden",
+     "nature": "Adamant",
+     "evs": [
+      14,
+      20,
+      0,
+      0,
+      0,
+      32
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Close Combat",
+       "status": "seen"
+      },
+      {
+       "move": "Dire Claw",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Rock Tomb",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Indeedee-Female",
+     "source": "gen9championsvgc2026regmd/8bda513470aa",
+     "url": "https://pokepast.es/ff5fb0bd2067023e",
+     "date": "2026-12-06",
+     "fields": "matched",
+     "species": "Indeedee-F",
+     "item": "Rocky Helmet",
+     "ability": "Psychic Surge",
+     "nature": "Bold",
+     "evs": [
+      32,
+      0,
+      32,
+      0,
+      2,
+      0
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Follow Me",
+       "status": "seen"
+      },
+      {
+       "move": "Helping Hand",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Psychic",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Whimsicott",
+     "source": "gen9championsvgc2026regmd/8bda513470aa",
+     "url": "https://pokepast.es/ff5fb0bd2067023e",
+     "date": "2026-12-06",
+     "fields": "matched",
+     "species": "Whimsicott",
+     "item": "Focus Sash",
+     "ability": "Prankster",
+     "nature": "Timid",
+     "evs": [
+      2,
+      0,
+      0,
+      32,
+      0,
+      32
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Encore",
+       "status": "seen"
+      },
+      {
+       "move": "Moonblast",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Tailwind",
+       "status": "seen"
+      }
+     ]
+    }
+   ],
+   "validator": []
+  },
+  {
+   "number": 2,
+   "name": "Gardevoir Psychic Terrain",
+   "player": "AdityaKS (placed #1)",
+   "how": "per-member sets (no same-roster team)",
+   "report_moves_missing": [],
+   "showdown": "Regidrago @ Life Orb\nAbility: Dragon's Maw\nLevel: 50\nEVs: 1 Def / 32 SpA / 1 SpD / 32 Spe\nTimid Nature\n- Draco Meteor\n- Dragon Energy\n- Earth Power\n- Protect\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Follow Me\n- Helping Hand\n- Protect\n- Psychic\n\nGardevoir (M) @ Gardevoirite\nAbility: Trace\nLevel: 50\nEVs: 1 Def / 32 SpA / 1 SpD / 32 Spe\nModest Nature\n- Expanding Force\n- Hyper Voice\n- Protect\n- Calm Mind\n\nTalonflame (M) @ Sharp Beak\nAbility: Gale Wings\nLevel: 50\nEVs: 6 HP / 30 Atk / 30 Spe\nJolly Nature\n- Dual Wingbeat\n- Flare Blitz\n- Protect\n- Tailwind\n\nTerrakion @ Choice Band\nAbility: Justified\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- High Horsepower\n- Poison Jab\n- Rock Slide\n\nGengar (M) @ Gengarite\nAbility: Cursed Body\nLevel: 50\nShiny: Yes\nEVs: 29 SpA / 5 SpD / 32 Spe\nTimid Nature\n- Focus Blast\n- Protect\n- Shadow Ball\n- Sludge Bomb\n",
+   "sets": [
+    {
+     "lab_name": "Regidrago",
+     "source": "gen9championsvgc2026regmd/dacbc85a664a",
+     "url": "https://pokepast.es/19da91c7aa696c14",
+     "date": "2026-12-19",
+     "fields": "guessed",
+     "shared_roster": 3,
+     "species": "Regidrago",
+     "item": "Life Orb",
+     "ability": "Dragon's Maw",
+     "nature": "Timid",
+     "evs": [
+      0,
+      0,
+      1,
+      32,
+      1,
+      32
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Draco Meteor",
+       "status": "seen"
+      },
+      {
+       "move": "Dragon Energy",
+       "status": "seen"
+      },
+      {
+       "move": "Earth Power",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Indeedee-Female",
+     "source": "gen9championsvgc2026regmc/2f63f86bfd37",
+     "url": "https://pokepast.es/d8faaf4f72f6aab5",
+     "date": "2026-09-10",
+     "fields": "guessed",
+     "shared_roster": 3,
+     "species": "Indeedee-F",
+     "item": "Rocky Helmet",
+     "ability": "Psychic Surge",
+     "nature": "Relaxed",
+     "evs": [
+      32,
+      0,
+      32,
+      0,
+      2,
+      0
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Follow Me",
+       "status": "seen"
+      },
+      {
+       "move": "Helping Hand",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Psychic",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Gardevoir",
+     "source": "gen9championsvgc2026regmd/e65c36d90fa4",
+     "url": "https://pokepast.es/29ed16a9f6567c22",
+     "date": "2026-12-08",
+     "fields": "guessed",
+     "shared_roster": 3,
+     "species": "Gardevoir",
+     "item": "Gardevoirite",
+     "ability": "Trace",
+     "nature": "Modest",
+     "evs": [
+      0,
+      0,
+      1,
+      32,
+      1,
+      32
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Expanding Force",
+       "status": "seen"
+      },
+      {
+       "move": "Hyper Voice",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Calm Mind",
+       "status": "filled from report"
+      }
+     ]
+    },
+    {
+     "lab_name": "Talonflame",
+     "source": "gen9championsvgc2026regmd/dacbc85a664a",
+     "url": "https://pokepast.es/19da91c7aa696c14",
+     "date": "2026-12-19",
+     "fields": "guessed",
+     "shared_roster": 3,
+     "species": "Talonflame",
+     "item": "Sharp Beak",
+     "ability": "Gale Wings",
+     "nature": "Jolly",
+     "evs": [
+      6,
+      30,
+      0,
+      0,
+      0,
+      30
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Dual Wingbeat",
+       "status": "seen"
+      },
+      {
+       "move": "Flare Blitz",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Tailwind",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Terrakion",
+     "source": "gen9championsvgc2026regmd/fc7be8cae712",
+     "url": "https://pokepast.es/d0b51def6ae52d8d",
+     "date": "2026-12-14",
+     "fields": "guessed",
+     "shared_roster": 1,
+     "species": "Terrakion",
+     "item": "Choice Band",
+     "ability": "Justified",
+     "nature": "Jolly",
+     "evs": [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Close Combat",
+       "status": "seen"
+      },
+      {
+       "move": "High Horsepower",
+       "status": "seen"
+      },
+      {
+       "move": "Poison Jab",
+       "status": "unseen"
+      },
+      {
+       "move": "Rock Slide",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Gengar",
+     "source": "gen9championsvgc2026regmc/fe900e28aaef",
+     "url": "https://pokepast.es/98d728e4b3c97701",
+     "date": "2026-11-23",
+     "fields": "guessed",
+     "shared_roster": 3,
+     "species": "Gengar",
+     "item": "Gengarite",
+     "ability": "Cursed Body",
+     "nature": "Timid",
+     "evs": [
+      0,
+      0,
+      0,
+      29,
+      5,
+      32
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Focus Blast",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Shadow Ball",
+       "status": "seen"
+      },
+      {
+       "move": "Sludge Bomb",
+       "status": "seen"
+      }
+     ]
+    }
+   ],
+   "validator": []
+  },
+  {
+   "number": 3,
+   "name": "Camerupt Trick Room",
+   "player": "Hyera (placed #3)",
+   "how": "same-roster team (2 candidates; best move match)",
+   "report_moves_missing": [],
+   "showdown": "Raichu (M) @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 28 HP / 14 Def / 24 Spe\nTimid Nature\n- Fake Out\n- Focus Blast\n- Protect\n- Zap Cannon\n\nRillaboom (M) @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 1 Def / 17 SpD / 1 Spe\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- U-turn\n- Wood Hammer\n\nFarigiraf (M) @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 32 HP / 14 Def / 20 SpD\nCalm Nature\n- Helping Hand\n- Protect\n- Psychic Noise\n- Trick Room\n\nIncineroar (M) @ Mirror Herb\nAbility: Intimidate\nLevel: 50\nEVs: 31 HP / 23 Def / 10 SpD / 2 Spe\nRelaxed Nature\n- Throat Chop\n- Fake Out\n- Flare Blitz\n- Parting Shot\n\nPrimarina (M) @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 25 Def / 4 SpA / 5 SpD\nQuiet Nature\n- Calm Mind\n- Hyper Voice\n- Moonblast\n- Protect\n\nCamerupt (M) @ Cameruptite\nAbility: Solid Rock\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nQuiet Nature\n- Ancient Power\n- Earth Power\n- Heat Wave\n- Protect\n",
+   "sets": [
+    {
+     "lab_name": "Raichu",
+     "source": "gen9championsvgc2026regmd/5b86285dc328",
+     "url": "https://pokepast.es/7e0aa6f557c15475",
+     "date": "2026-12-06",
+     "fields": "matched",
+     "species": "Raichu",
+     "item": "Raichunite Y",
+     "ability": "Lightning Rod",
+     "nature": "Timid",
+     "evs": [
+      28,
+      0,
+      14,
+      0,
+      0,
+      24
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Fake Out",
+       "status": "seen"
+      },
+      {
+       "move": "Focus Blast",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Zap Cannon",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Rillaboom",
+     "source": "gen9championsvgc2026regmd/5b86285dc328",
+     "url": "https://pokepast.es/7e0aa6f557c15475",
+     "date": "2026-12-06",
+     "fields": "matched",
+     "species": "Rillaboom",
+     "item": "Assault Vest",
+     "ability": "Grassy Surge",
+     "nature": "Adamant",
+     "evs": [
+      32,
+      15,
+      1,
+      0,
+      17,
+      1
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Fake Out",
+       "status": "seen"
+      },
+      {
+       "move": "Grassy Glide",
+       "status": "seen"
+      },
+      {
+       "move": "U-turn",
+       "status": "unseen"
+      },
+      {
+       "move": "Wood Hammer",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Farigiraf",
+     "source": "gen9championsvgc2026regmd/5b86285dc328",
+     "url": "https://pokepast.es/7e0aa6f557c15475",
+     "date": "2026-12-06",
+     "fields": "matched",
+     "species": "Farigiraf",
+     "item": "Sitrus Berry",
+     "ability": "Armor Tail",
+     "nature": "Calm",
+     "evs": [
+      32,
+      0,
+      14,
+      0,
+      20,
+      0
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Helping Hand",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Psychic Noise",
+       "status": "filled from report"
+      },
+      {
+       "move": "Trick Room",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Incineroar",
+     "source": "gen9championsvgc2026regmd/5b86285dc328",
+     "url": "https://pokepast.es/7e0aa6f557c15475",
+     "date": "2026-12-06",
+     "fields": "matched",
+     "species": "Incineroar",
+     "item": "Mirror Herb",
+     "ability": "Intimidate",
+     "nature": "Relaxed",
+     "evs": [
+      31,
+      0,
+      23,
+      0,
+      10,
+      2
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Throat Chop",
+       "status": "filled from report"
+      },
+      {
+       "move": "Fake Out",
+       "status": "seen"
+      },
+      {
+       "move": "Flare Blitz",
+       "status": "seen"
+      },
+      {
+       "move": "Parting Shot",
+       "status": "unseen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Primarina",
+     "source": "gen9championsvgc2026regmd/5b86285dc328",
+     "url": "https://pokepast.es/7e0aa6f557c15475",
+     "date": "2026-12-06",
+     "fields": "matched",
+     "species": "Primarina",
+     "item": "Leftovers",
+     "ability": "Liquid Voice",
+     "nature": "Quiet",
+     "evs": [
+      32,
+      0,
+      25,
+      4,
+      5,
+      0
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Calm Mind",
+       "status": "seen"
+      },
+      {
+       "move": "Hyper Voice",
+       "status": "seen"
+      },
+      {
+       "move": "Moonblast",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Camerupt",
+     "source": "gen9championsvgc2026regmd/5b86285dc328",
+     "url": "https://pokepast.es/7e0aa6f557c15475",
+     "date": "2026-12-06",
+     "fields": "matched",
+     "species": "Camerupt",
+     "item": "Cameruptite",
+     "ability": "Solid Rock",
+     "nature": "Quiet",
+     "evs": [
+      32,
+      0,
+      2,
+      32,
+      0,
+      0
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Ancient Power",
+       "status": "seen"
+      },
+      {
+       "move": "Earth Power",
+       "status": "seen"
+      },
+      {
+       "move": "Heat Wave",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      }
+     ]
+    }
+   ],
+   "validator": []
+  },
+  {
+   "number": 4,
+   "name": "Tyranitar Sand Rush",
+   "player": "AKImain (placed #1)",
+   "how": "same-roster team (12 candidates; best move match)",
+   "report_moves_missing": [],
+   "showdown": "Tyranitar (M) @ Tyranitarite\nAbility: Sand Stream\nLevel: 50\nEVs: 18 HP / 16 Atk / 32 Spe\nJolly Nature\n- Dragon Dance\n- Knock Off\n- Protect\n- Rock Slide\n\nExcadrill (M) @ Focus Sash\nAbility: Sand Rush\nLevel: 50\nEVs: 32 Atk / 1 Def / 1 SpD / 32 Spe\nAdamant Nature\n- High Horsepower\n- Iron Head\n- Protect\n- Rock Slide\n\nGholdengo @ Life Orb\nAbility: Good as Gold\nLevel: 50\nEVs: 27 HP / 12 Def / 17 SpD / 10 Spe\nModest Nature\n- Make It Rain\n- Nasty Plot\n- Protect\n- Shadow Ball\n\nMilotic (M) @ Sitrus Berry\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 17 Def / 8 SpA / 5 SpD / 4 Spe\nCalm Nature\n- Ice Beam\n- Icy Wind\n- Protect\n- Scald\n\nSinistcha @ Rocky Helmet\nAbility: Hospitality\nLevel: 50\nEVs: 29 HP / 14 Def / 23 SpD\nBold Nature\n- Matcha Gotcha\n- Protect\n- Rage Powder\n- Strength Sap\n\nStaraptor (M) @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 29 HP / 1 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Brave Bird\n- Close Combat\n- Protect\n- Tailwind\n",
+   "sets": [
+    {
+     "lab_name": "Tyranitar",
+     "source": "gen9championsvgc2026regmc/ca2377830f66",
+     "url": "https://www.vrpastes.com/H0NBcV0M",
+     "date": "2026-10-21",
+     "fields": "matched",
+     "species": "Tyranitar",
+     "item": "Tyranitarite",
+     "ability": "Sand Stream",
+     "nature": "Jolly",
+     "evs": [
+      18,
+      16,
+      0,
+      0,
+      0,
+      32
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Dragon Dance",
+       "status": "seen"
+      },
+      {
+       "move": "Knock Off",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Rock Slide",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Excadrill",
+     "source": "gen9championsvgc2026regmc/ca2377830f66",
+     "url": "https://www.vrpastes.com/H0NBcV0M",
+     "date": "2026-10-21",
+     "fields": "matched",
+     "species": "Excadrill",
+     "item": "Focus Sash",
+     "ability": "Sand Rush",
+     "nature": "Adamant",
+     "evs": [
+      0,
+      32,
+      1,
+      0,
+      1,
+      32
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "High Horsepower",
+       "status": "seen"
+      },
+      {
+       "move": "Iron Head",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Rock Slide",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Gholdengo",
+     "source": "gen9championsvgc2026regmc/ca2377830f66",
+     "url": "https://www.vrpastes.com/H0NBcV0M",
+     "date": "2026-10-21",
+     "fields": "matched",
+     "species": "Gholdengo",
+     "item": "Life Orb",
+     "ability": "Good as Gold",
+     "nature": "Modest",
+     "evs": [
+      27,
+      0,
+      12,
+      0,
+      17,
+      10
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Make It Rain",
+       "status": "seen"
+      },
+      {
+       "move": "Nasty Plot",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Shadow Ball",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Milotic",
+     "source": "gen9championsvgc2026regmc/ca2377830f66",
+     "url": "https://www.vrpastes.com/H0NBcV0M",
+     "date": "2026-10-21",
+     "fields": "matched",
+     "species": "Milotic",
+     "item": "Sitrus Berry",
+     "ability": "Competitive",
+     "nature": "Calm",
+     "evs": [
+      32,
+      0,
+      17,
+      8,
+      5,
+      4
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Ice Beam",
+       "status": "seen"
+      },
+      {
+       "move": "Icy Wind",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Scald",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Sinistcha",
+     "source": "gen9championsvgc2026regmc/ca2377830f66",
+     "url": "https://www.vrpastes.com/H0NBcV0M",
+     "date": "2026-10-21",
+     "fields": "matched",
+     "species": "Sinistcha",
+     "item": "Rocky Helmet",
+     "ability": "Hospitality",
+     "nature": "Bold",
+     "evs": [
+      29,
+      0,
+      14,
+      0,
+      23,
+      0
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Matcha Gotcha",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Rage Powder",
+       "status": "seen"
+      },
+      {
+       "move": "Strength Sap",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Staraptor",
+     "source": "gen9championsvgc2026regmc/ca2377830f66",
+     "url": "https://www.vrpastes.com/H0NBcV0M",
+     "date": "2026-10-21",
+     "fields": "matched",
+     "species": "Staraptor",
+     "item": "Staraptite",
+     "ability": "Intimidate",
+     "nature": "Jolly",
+     "evs": [
+      29,
+      1,
+      0,
+      0,
+      4,
+      32
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Brave Bird",
+       "status": "seen"
+      },
+      {
+       "move": "Close Combat",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Tailwind",
+       "status": "seen"
+      }
+     ]
+    }
+   ],
+   "validator": []
+  },
+  {
+   "number": 5,
+   "name": "Sylveon Tailwind",
+   "player": "tryyourbest 1 (placed #1)",
+   "how": "same-roster team (1 candidates; best move match)",
+   "report_moves_missing": [],
+   "showdown": "Rillaboom (M) @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 15 Atk / 6 SpD / 13 Spe\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- High Horsepower\n- Wood Hammer\n\nHeatran (M) @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 31 HP / 10 Def / 10 SpA / 9 SpD / 6 Spe\nModest Nature\n- Earth Power\n- Heat Wave\n- Protect\n- Flash Cannon\n\nRaichu (M) @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 10 HP / 28 Def / 28 Spe\nTimid Nature\n- Fake Out\n- Focus Blast\n- Protect\n- Zap Cannon\n\nStaraptor (M) @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 27 HP / 7 Atk / 32 Spe\nJolly Nature\n- Brave Bird\n- Close Combat\n- Protect\n- Tailwind\n\nSylveon (M) @ Fairy Feather\nAbility: Pixilate\nLevel: 50\nEVs: 7 HP / 24 Def / 20 SpA / 15 Spe\nModest Nature\n- Detect\n- Hyper Beam\n- Hyper Voice\n- Quick Attack\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Aqua Jet\n- Last Respects\n- Liquidation\n- Protect\n",
+   "sets": [
+    {
+     "lab_name": "Rillaboom",
+     "source": "gen9championsvgc2026regmd/c3f2d33fa67a",
+     "url": "https://pokepast.es/35d07615fca1f255",
+     "date": "2026-12-13",
+     "fields": "matched",
+     "species": "Rillaboom",
+     "item": "Assault Vest",
+     "ability": "Grassy Surge",
+     "nature": "Adamant",
+     "evs": [
+      32,
+      15,
+      0,
+      0,
+      6,
+      13
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Fake Out",
+       "status": "seen"
+      },
+      {
+       "move": "Grassy Glide",
+       "status": "seen"
+      },
+      {
+       "move": "High Horsepower",
+       "status": "seen"
+      },
+      {
+       "move": "Wood Hammer",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Heatran",
+     "source": "gen9championsvgc2026regmd/c3f2d33fa67a",
+     "url": "https://pokepast.es/35d07615fca1f255",
+     "date": "2026-12-13",
+     "fields": "matched",
+     "species": "Heatran",
+     "item": "Shuca Berry",
+     "ability": "Flash Fire",
+     "nature": "Modest",
+     "evs": [
+      31,
+      0,
+      10,
+      10,
+      9,
+      6
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Earth Power",
+       "status": "seen"
+      },
+      {
+       "move": "Heat Wave",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Flash Cannon",
+       "status": "filled from report"
+      }
+     ]
+    },
+    {
+     "lab_name": "Raichu",
+     "source": "gen9championsvgc2026regmd/c3f2d33fa67a",
+     "url": "https://pokepast.es/35d07615fca1f255",
+     "date": "2026-12-13",
+     "fields": "matched",
+     "species": "Raichu",
+     "item": "Raichunite Y",
+     "ability": "Lightning Rod",
+     "nature": "Timid",
+     "evs": [
+      10,
+      0,
+      28,
+      0,
+      0,
+      28
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Fake Out",
+       "status": "seen"
+      },
+      {
+       "move": "Focus Blast",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Zap Cannon",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Staraptor",
+     "source": "gen9championsvgc2026regmd/c3f2d33fa67a",
+     "url": "https://pokepast.es/35d07615fca1f255",
+     "date": "2026-12-13",
+     "fields": "matched",
+     "species": "Staraptor",
+     "item": "Staraptite",
+     "ability": "Intimidate",
+     "nature": "Jolly",
+     "evs": [
+      27,
+      7,
+      0,
+      0,
+      0,
+      32
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Brave Bird",
+       "status": "seen"
+      },
+      {
+       "move": "Close Combat",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Tailwind",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Sylveon",
+     "source": "gen9championsvgc2026regmd/c3f2d33fa67a",
+     "url": "https://pokepast.es/35d07615fca1f255",
+     "date": "2026-12-13",
+     "fields": "matched",
+     "species": "Sylveon",
+     "item": "Fairy Feather",
+     "ability": "Pixilate",
+     "nature": "Modest",
+     "evs": [
+      7,
+      0,
+      24,
+      20,
+      0,
+      15
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Detect",
+       "status": "seen"
+      },
+      {
+       "move": "Hyper Beam",
+       "status": "seen"
+      },
+      {
+       "move": "Hyper Voice",
+       "status": "seen"
+      },
+      {
+       "move": "Quick Attack",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Basculegion-Male",
+     "source": "gen9championsvgc2026regmd/c3f2d33fa67a",
+     "url": "https://pokepast.es/35d07615fca1f255",
+     "date": "2026-12-13",
+     "fields": "matched",
+     "species": "Basculegion",
+     "item": "Focus Sash",
+     "ability": "Adaptability",
+     "nature": "Adamant",
+     "evs": [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Aqua Jet",
+       "status": "seen"
+      },
+      {
+       "move": "Last Respects",
+       "status": "seen"
+      },
+      {
+       "move": "Liquidation",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      }
+     ]
+    }
+   ],
+   "validator": []
+  },
+  {
+   "number": 6,
+   "name": "Salamence Priority Balance",
+   "player": "Fizzy14 (placed #4)",
+   "how": "same-roster team (3 candidates; best move match)",
+   "report_moves_missing": [],
+   "showdown": "Heatran (M) @ Leftovers\nAbility: Flash Fire\nLevel: 50\nEVs: 27 HP / 1 Def / 30 SpA / 1 SpD / 7 Spe\nModest Nature\n- Earth Power\n- Flash Cannon\n- Heat Wave\n- Protect\n\nSneasler (M) @ Focus Sash\nAbility: Poison Touch\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Fake Out\n- Poison Jab\n- Protect\n\nRillaboom (M) @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 25 Atk / 7 Def / 1 SpD / 1 Spe\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- High Horsepower\n- Wood Hammer\n\nBasculegion @ Sitrus Berry\nAbility: Adaptability\nLevel: 50\nEVs: 7 HP / 8 Atk / 30 Def / 6 SpD / 15 Spe\nAdamant Nature\n- Aqua Jet\n- Last Respects\n- Protect\n- Wave Crash\n\nSalamence (M) @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 7 HP / 1 Def / 25 SpA / 1 SpD / 32 Spe\nTimid Nature\n- Draco Meteor\n- Hyper Voice\n- Protect\n- Tailwind\n\nKingambit (M) @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Kowtow Cleave\n- Low Kick\n- Protect\n- Sucker Punch\n",
+   "sets": [
+    {
+     "lab_name": "Heatran",
+     "source": "gen9championsvgc2026regmd/a42e1a73cd08",
+     "url": "https://pokepast.es/32ef92102e0c0f28",
+     "date": "2026-12-10",
+     "fields": "matched",
+     "species": "Heatran",
+     "item": "Leftovers",
+     "ability": "Flash Fire",
+     "nature": "Modest",
+     "evs": [
+      27,
+      0,
+      1,
+      30,
+      1,
+      7
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Earth Power",
+       "status": "seen"
+      },
+      {
+       "move": "Flash Cannon",
+       "status": "seen"
+      },
+      {
+       "move": "Heat Wave",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Sneasler",
+     "source": "gen9championsvgc2026regmd/a42e1a73cd08",
+     "url": "https://pokepast.es/32ef92102e0c0f28",
+     "date": "2026-12-10",
+     "fields": "matched",
+     "species": "Sneasler",
+     "item": "Focus Sash",
+     "ability": "Poison Touch",
+     "nature": "Jolly",
+     "evs": [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Close Combat",
+       "status": "seen"
+      },
+      {
+       "move": "Fake Out",
+       "status": "seen"
+      },
+      {
+       "move": "Poison Jab",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Rillaboom",
+     "source": "gen9championsvgc2026regmd/a42e1a73cd08",
+     "url": "https://pokepast.es/32ef92102e0c0f28",
+     "date": "2026-12-10",
+     "fields": "matched",
+     "species": "Rillaboom",
+     "item": "Assault Vest",
+     "ability": "Grassy Surge",
+     "nature": "Adamant",
+     "evs": [
+      32,
+      25,
+      7,
+      0,
+      1,
+      1
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Fake Out",
+       "status": "seen"
+      },
+      {
+       "move": "Grassy Glide",
+       "status": "seen"
+      },
+      {
+       "move": "High Horsepower",
+       "status": "seen"
+      },
+      {
+       "move": "Wood Hammer",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Basculegion-Male",
+     "source": "gen9championsvgc2026regmd/a42e1a73cd08",
+     "url": "https://pokepast.es/32ef92102e0c0f28",
+     "date": "2026-12-10",
+     "fields": "matched",
+     "species": "Basculegion",
+     "item": "Sitrus Berry",
+     "ability": "Adaptability",
+     "nature": "Adamant",
+     "evs": [
+      7,
+      8,
+      30,
+      0,
+      6,
+      15
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Aqua Jet",
+       "status": "seen"
+      },
+      {
+       "move": "Last Respects",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Wave Crash",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Salamence",
+     "source": "gen9championsvgc2026regmd/a42e1a73cd08",
+     "url": "https://pokepast.es/32ef92102e0c0f28",
+     "date": "2026-12-10",
+     "fields": "matched",
+     "species": "Salamence",
+     "item": "Salamencite",
+     "ability": "Intimidate",
+     "nature": "Timid",
+     "evs": [
+      7,
+      0,
+      1,
+      25,
+      1,
+      32
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Draco Meteor",
+       "status": "seen"
+      },
+      {
+       "move": "Hyper Voice",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Tailwind",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Kingambit",
+     "source": "gen9championsvgc2026regmd/a42e1a73cd08",
+     "url": "https://pokepast.es/32ef92102e0c0f28",
+     "date": "2026-12-10",
+     "fields": "matched",
+     "species": "Kingambit",
+     "item": "Chople Berry",
+     "ability": "Defiant",
+     "nature": "Adamant",
+     "evs": [
+      32,
+      32,
+      2,
+      0,
+      0,
+      0
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Kowtow Cleave",
+       "status": "seen"
+      },
+      {
+       "move": "Low Kick",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Sucker Punch",
+       "status": "seen"
+      }
+     ]
+    }
+   ],
+   "validator": []
+  },
+  {
+   "number": 7,
+   "name": "Regieleki Rain",
+   "player": "Suruga (placed #7)",
+   "how": "per-member sets (no same-roster team)",
+   "report_moves_missing": [],
+   "showdown": "Regieleki @ Life Orb\nAbility: Transistor\nLevel: 50\nEVs: 24 HP / 1 Def / 30 SpA / 11 Spe\nModest Nature\n- Electroweb\n- Protect\n- Rising Voltage\n- Volt Switch\n\nBasculegion @ Choice Scarf\nAbility: Adaptability\nLevel: 50\nEVs: 4 HP / 27 Atk / 11 Def / 24 Spe\nJolly Nature\n- Aqua Jet\n- Flip Turn\n- Last Respects\n- Wave Crash\n\nGolisopod (M) @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 31 HP / 32 Atk / 3 Spe\nAdamant Nature\n- Drill Run\n- Iron Head\n- Leech Life\n- Protect\n\nArchaludon (M) @ Assault Vest\nAbility: Stamina\nLevel: 50\nEVs: 30 HP / 1 SpA / 32 SpD / 3 Spe\nBold Nature\n- Dragon Pulse\n- Electro Shot\n- Flash Cannon\n- Snarl\n\nPelipper (M) @ Sitrus Berry\nAbility: Drizzle\nLevel: 50\nEVs: 15 HP / 16 SpA / 3 SpD / 32 Spe\nModest Nature\n- Hurricane\n- Tailwind\n- Weather Ball\n- Wide Guard\n\nSneasler (F) @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 18 HP / 12 Atk / 4 SpD / 32 Spe\nAdamant Nature\n- Close Combat\n- Fake Out\n- Gunk Shot\n- Rain Dance\n",
+   "sets": [
+    {
+     "lab_name": "Regieleki",
+     "source": "gen9championsvgc2026regmd/0349ad8ea5f9",
+     "url": "https://pokepast.es/d622bb72ef00f456",
+     "date": "2026-12-05",
+     "fields": "guessed",
+     "shared_roster": 4,
+     "species": "Regieleki",
+     "item": "Life Orb",
+     "ability": "Transistor",
+     "nature": "Modest",
+     "evs": [
+      24,
+      0,
+      1,
+      30,
+      0,
+      11
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Electroweb",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Rising Voltage",
+       "status": "unseen"
+      },
+      {
+       "move": "Volt Switch",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Basculegion-Male",
+     "source": "gen9championsvgc2026regmc/5eba1d32d6df",
+     "url": "https://pokepast.es/3e44cc0d5fba21f8",
+     "date": "2026-09-21",
+     "fields": "guessed",
+     "shared_roster": 5,
+     "species": "Basculegion",
+     "item": "Choice Scarf",
+     "ability": "Adaptability",
+     "nature": "Jolly",
+     "evs": [
+      4,
+      27,
+      11,
+      0,
+      0,
+      24
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Aqua Jet",
+       "status": "seen"
+      },
+      {
+       "move": "Flip Turn",
+       "status": "seen"
+      },
+      {
+       "move": "Last Respects",
+       "status": "seen"
+      },
+      {
+       "move": "Wave Crash",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Golisopod",
+     "source": "gen9championsvgc2026regmc/4af2c7502081",
+     "url": "https://pokepast.es/7f0b3db7e5e48675",
+     "date": "2026-10-12",
+     "fields": "guessed",
+     "shared_roster": 4,
+     "species": "Golisopod",
+     "item": "Golisopite",
+     "ability": "Emergency Exit",
+     "nature": "Adamant",
+     "evs": [
+      31,
+      32,
+      0,
+      0,
+      0,
+      3
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Drill Run",
+       "status": "seen"
+      },
+      {
+       "move": "Iron Head",
+       "status": "seen"
+      },
+      {
+       "move": "Leech Life",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Archaludon",
+     "source": "gen9championsvgc2026regmd/3c09a0ce43e5",
+     "url": "https://crob.at/md-sample-golisopod-rain",
+     "date": "2026-12-07",
+     "fields": "guessed",
+     "shared_roster": 5,
+     "note": "set swapped to carry a reported move",
+     "species": "Archaludon",
+     "item": "Assault Vest",
+     "ability": "Stamina",
+     "nature": "Bold",
+     "evs": [
+      30,
+      0,
+      0,
+      1,
+      32,
+      3
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Dragon Pulse",
+       "status": "seen"
+      },
+      {
+       "move": "Electro Shot",
+       "status": "seen"
+      },
+      {
+       "move": "Flash Cannon",
+       "status": "seen"
+      },
+      {
+       "move": "Snarl",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Pelipper",
+     "source": "gen9championsvgc2026regmc/5eba1d32d6df",
+     "url": "https://pokepast.es/3e44cc0d5fba21f8",
+     "date": "2026-09-21",
+     "fields": "guessed",
+     "shared_roster": 5,
+     "species": "Pelipper",
+     "item": "Sitrus Berry",
+     "ability": "Drizzle",
+     "nature": "Modest",
+     "evs": [
+      15,
+      0,
+      0,
+      16,
+      3,
+      32
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Hurricane",
+       "status": "seen"
+      },
+      {
+       "move": "Tailwind",
+       "status": "seen"
+      },
+      {
+       "move": "Weather Ball",
+       "status": "seen"
+      },
+      {
+       "move": "Wide Guard",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Sneasler",
+     "source": "gen9championsvgc2026regmc/bdb7f7f23679",
+     "url": "https://pokepast.es/5e2d21e240e2172e",
+     "date": "2026-12-13",
+     "fields": "guessed",
+     "shared_roster": 3,
+     "note": "set swapped to carry a reported move",
+     "species": "Sneasler",
+     "item": "White Herb",
+     "ability": "Unburden",
+     "nature": "Adamant",
+     "evs": [
+      18,
+      12,
+      0,
+      0,
+      4,
+      32
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Close Combat",
+       "status": "seen"
+      },
+      {
+       "move": "Fake Out",
+       "status": "seen"
+      },
+      {
+       "move": "Gunk Shot",
+       "status": "seen"
+      },
+      {
+       "move": "Rain Dance",
+       "status": "seen"
+      }
+     ]
+    }
+   ],
+   "validator": []
+  },
+  {
+   "number": 8,
+   "name": "Froslass Aurora Veil",
+   "player": "Laxus\\_777 (placed #7)",
+   "how": "per-member sets (no same-roster team)",
+   "report_moves_missing": [],
+   "showdown": "Sneasler (M) @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Acrobatics\n- Close Combat\n- Dire Claw\n- Protect\n\nFroslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 4 HP / 12 Def / 20 SpA / 30 Spe\nModest Nature\n- Aurora Veil\n- Blizzard\n- Protect\n- Shadow Ball\n\nHeatran (M) @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 14 HP / 18 Def / 10 SpA / 24 Spe\nModest Nature\n- Earth Power\n- Flash Cannon\n- Heat Wave\n- Protect\n\nRegieleki @ Focus Sash\nAbility: Transistor\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Electroweb\n- Protect\n- Thunderbolt\n- Volt Switch\n\nGarchomp (M) @ Life Orb\nAbility: Rough Skin\nLevel: 50\nEVs: 6 HP / 28 Atk / 32 Spe\nJolly Nature\n- Dragon Claw\n- Earthquake\n- Protect\n- Rock Slide\n\nPrimarina (M) @ Mystic Water\nAbility: Liquid Voice\nLevel: 50\nEVs: 27 HP / 18 Def / 21 SpA\nQuiet Nature\n- Aqua Jet\n- Hyper Voice\n- Moonblast\n- Protect\n",
+   "sets": [
+    {
+     "lab_name": "Sneasler",
+     "source": "gen9championsvgc2026regmd/2c40d71470c0",
+     "url": "https://crob.at/Y_3Vzr",
+     "date": "2026-12-11",
+     "fields": "guessed",
+     "shared_roster": 5,
+     "species": "Sneasler",
+     "item": "Grassy Seed",
+     "ability": "Unburden",
+     "nature": "Adamant",
+     "evs": [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Acrobatics",
+       "status": "seen"
+      },
+      {
+       "move": "Close Combat",
+       "status": "seen"
+      },
+      {
+       "move": "Dire Claw",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Froslass",
+     "source": "gen9championsvgc2026regmd/1af7cea54b31",
+     "url": "https://pokepast.es/0bd2a5879fccd040",
+     "date": "2026-12-17",
+     "fields": "guessed",
+     "shared_roster": 5,
+     "species": "Froslass",
+     "item": "Froslassite",
+     "ability": "Cursed Body",
+     "nature": "Modest",
+     "evs": [
+      4,
+      0,
+      12,
+      20,
+      0,
+      30
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Aurora Veil",
+       "status": "seen"
+      },
+      {
+       "move": "Blizzard",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Shadow Ball",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Heatran",
+     "source": "gen9championsvgc2026regmd/1af7cea54b31",
+     "url": "https://pokepast.es/0bd2a5879fccd040",
+     "date": "2026-12-17",
+     "fields": "guessed",
+     "shared_roster": 5,
+     "species": "Heatran",
+     "item": "Shuca Berry",
+     "ability": "Flash Fire",
+     "nature": "Modest",
+     "evs": [
+      14,
+      0,
+      18,
+      10,
+      0,
+      24
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Earth Power",
+       "status": "seen"
+      },
+      {
+       "move": "Flash Cannon",
+       "status": "seen"
+      },
+      {
+       "move": "Heat Wave",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Regieleki",
+     "source": "gen9championsvgc2026regmd/1af7cea54b31",
+     "url": "https://pokepast.es/0bd2a5879fccd040",
+     "date": "2026-12-17",
+     "fields": "guessed",
+     "shared_roster": 5,
+     "species": "Regieleki",
+     "item": "Focus Sash",
+     "ability": "Transistor",
+     "nature": "Timid",
+     "evs": [
+      2,
+      0,
+      0,
+      32,
+      0,
+      32
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Electroweb",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Thunderbolt",
+       "status": "seen"
+      },
+      {
+       "move": "Volt Switch",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Garchomp",
+     "source": "gen9championsvgc2026regmd/3d61e7b2abdd",
+     "url": "https://crob.at/md-sample-charizard-tailwind",
+     "date": "2026-12-07",
+     "fields": "guessed",
+     "shared_roster": 3,
+     "species": "Garchomp",
+     "item": "Life Orb",
+     "ability": "Rough Skin",
+     "nature": "Jolly",
+     "evs": [
+      6,
+      28,
+      0,
+      0,
+      0,
+      32
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Dragon Claw",
+       "status": "seen"
+      },
+      {
+       "move": "Earthquake",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Rock Slide",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Primarina",
+     "source": "gen9championsvgc2026regmd/92c846d1c9f6",
+     "url": "https://pokepast.es/3a438601baf20609",
+     "date": "2026-12-05",
+     "fields": "guessed",
+     "shared_roster": 5,
+     "species": "Primarina",
+     "item": "Mystic Water",
+     "ability": "Liquid Voice",
+     "nature": "Quiet",
+     "evs": [
+      27,
+      0,
+      18,
+      21,
+      0,
+      0
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Aqua Jet",
+       "status": "seen"
+      },
+      {
+       "move": "Hyper Voice",
+       "status": "seen"
+      },
+      {
+       "move": "Moonblast",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      }
+     ]
+    }
+   ],
+   "validator": []
+  },
+  {
+   "number": 9,
+   "name": "Cobalion Snow Setup",
+   "player": "Cima93 (placed #4)",
+   "how": "per-member sets (no same-roster team)",
+   "report_moves_missing": [],
+   "showdown": "Volcarona (M) @ Grassy Seed\nAbility: Flame Body\nLevel: 50\nEVs: 22 HP / 19 Def / 12 SpA / 3 SpD / 10 Spe\nBold Nature\n- Fiery Dance\n- Protect\n- Quiver Dance\n- Struggle Bug\n\nCobalion @ Psychic Seed\nAbility: Justified\nLevel: 50\nEVs: 25 HP / 11 Def / 28 SpD / 2 Spe\nImpish Nature\n- Body Press\n- Iron Defense\n- Iron Head\n- Protect\n\nRillaboom (M) @ Miracle Seed\nAbility: Grassy Surge\nLevel: 50\nEVs: 26 HP / 30 Atk / 1 Def / 4 SpD / 5 Spe\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- U-turn\n- Wood Hammer\n\nRaichu (M) @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 32 HP / 11 Def / 23 Spe\nTimid Nature\n- Fake Out\n- Focus Blast\n- Protect\n- Zap Cannon\n\nIncineroar (M) @ Charcoal\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Protect\n- Throat Chop\n\nNinetales-Alola (M) @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 11 HP / 7 Def / 19 SpA / 29 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Freeze-Dry\n- Protect\n",
+   "sets": [
+    {
+     "lab_name": "Volcarona",
+     "source": "gen9championsvgc2026regmc/025a571e523f",
+     "url": "https://pokepast.es/25ab0498e06c8ffb",
+     "date": "2026-09-10",
+     "fields": "guessed",
+     "shared_roster": 4,
+     "species": "Volcarona",
+     "item": "Grassy Seed",
+     "ability": "Flame Body",
+     "nature": "Bold",
+     "evs": [
+      22,
+      0,
+      19,
+      12,
+      3,
+      10
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Fiery Dance",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Quiver Dance",
+       "status": "seen"
+      },
+      {
+       "move": "Struggle Bug",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Cobalion",
+     "source": "gen9championsvgc2026regmd/87dfba942421",
+     "url": "https://pokepast.es/8fa024309848ef90",
+     "date": "2026-12-05",
+     "fields": "guessed",
+     "shared_roster": 2,
+     "species": "Cobalion",
+     "item": "Psychic Seed",
+     "ability": "Justified",
+     "nature": "Impish",
+     "evs": [
+      25,
+      0,
+      11,
+      0,
+      28,
+      2
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Body Press",
+       "status": "seen"
+      },
+      {
+       "move": "Iron Defense",
+       "status": "seen"
+      },
+      {
+       "move": "Iron Head",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Rillaboom",
+     "source": "gen9championsvgc2026regmc/3fd8a9114f25",
+     "url": "https://www.smogon.com/forums/threads/pok%C3%A9mon-champions-vgc-regulation-m-c-sample-teams.3790579/",
+     "date": "2026-10-30",
+     "fields": "guessed",
+     "shared_roster": 4,
+     "species": "Rillaboom",
+     "item": "Miracle Seed",
+     "ability": "Grassy Surge",
+     "nature": "Adamant",
+     "evs": [
+      26,
+      30,
+      1,
+      0,
+      4,
+      5
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Fake Out",
+       "status": "seen"
+      },
+      {
+       "move": "Grassy Glide",
+       "status": "seen"
+      },
+      {
+       "move": "U-turn",
+       "status": "seen"
+      },
+      {
+       "move": "Wood Hammer",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Raichu",
+     "source": "gen9championsvgc2026regmd/bc60991ab28a",
+     "url": "https://www.smogon.com/forums/threads/vgc-teams-of-the-week-accepting-regulation-m-d.3727451/",
+     "date": "2026-12-23",
+     "fields": "guessed",
+     "shared_roster": 4,
+     "species": "Raichu",
+     "item": "Raichunite Y",
+     "ability": "Lightning Rod",
+     "nature": "Timid",
+     "evs": [
+      32,
+      0,
+      11,
+      0,
+      0,
+      23
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Fake Out",
+       "status": "seen"
+      },
+      {
+       "move": "Focus Blast",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Zap Cannon",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Incineroar",
+     "source": "gen9championsvgc2026regma/40156ea12e95",
+     "url": "https://pokepast.es/59124245718edf83",
+     "date": "2026-05-27",
+     "fields": "guessed",
+     "shared_roster": 1,
+     "species": "Incineroar",
+     "item": "Charcoal",
+     "ability": "Intimidate",
+     "nature": "Adamant",
+     "evs": [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Fake Out",
+       "status": "seen"
+      },
+      {
+       "move": "Flare Blitz",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Throat Chop",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Ninetales-Alola",
+     "source": "gen9championsvgc2026regmd/1a76e23d3686",
+     "url": "https://pokepast.es/d62cfe676144610b",
+     "date": "2026-12-08",
+     "fields": "guessed",
+     "shared_roster": 2,
+     "species": "Ninetales-Alola",
+     "item": "Never-Melt Ice",
+     "ability": "Snow Warning",
+     "nature": "Timid",
+     "evs": [
+      11,
+      0,
+      7,
+      19,
+      0,
+      29
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Aurora Veil",
+       "status": "seen"
+      },
+      {
+       "move": "Blizzard",
+       "status": "seen"
+      },
+      {
+       "move": "Freeze-Dry",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      }
+     ]
+    }
+   ],
+   "validator": []
+  },
+  {
+   "number": 10,
+   "name": "Swampert Rain Tailroom",
+   "player": "RelentlessRogue (placed #5)",
+   "how": "same-roster team (2 candidates; best move match)",
+   "report_moves_missing": [],
+   "showdown": "Swampert (M) @ Swampertite\nAbility: Torrent\nLevel: 50\nEVs: 18 HP / 30 Atk / 18 Spe\nAdamant Nature\n- Earthquake\n- Ice Punch\n- Protect\n- Wave Crash\n\nPelipper (M) @ Sitrus Berry\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 11 Def / 15 SpD / 8 Spe\nBold Nature\n- Hurricane\n- Tailwind\n- Weather Ball\n- Wide Guard\n\nArchaludon (M) @ Assault Vest\nAbility: Stamina\nLevel: 50\nEVs: 30 HP / 1 SpA / 32 SpD / 3 Spe\nBold Nature\n- Dragon Pulse\n- Electro Shot\n- Flash Cannon\n- Snarl\n\nSinistcha @ Kasib Berry\nAbility: Hospitality\nLevel: 50\nEVs: 31 HP / 4 Def / 31 SpD\nBold Nature\n- Matcha Gotcha\n- Protect\n- Rage Powder\n- Trick Room\n\nStaraptor (M) @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 29 HP / 1 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Brave Bird\n- Close Combat\n- Protect\n- Tailwind\n\nGholdengo @ Life Orb\nAbility: Good as Gold\nLevel: 50\nEVs: 7 HP / 27 SpA / 32 Spe\nTimid Nature\n- Make It Rain\n- Power Gem\n- Protect\n- Shadow Ball\n",
+   "sets": [
+    {
+     "lab_name": "Swampert",
+     "source": "gen9championsvgc2026regmc/95f62b5a8d48",
+     "url": "https://pokepast.es/231bfe2760e85828",
+     "date": "2026-11-02",
+     "fields": "matched",
+     "species": "Swampert",
+     "item": "Swampertite",
+     "ability": "Torrent",
+     "nature": "Adamant",
+     "evs": [
+      18,
+      30,
+      0,
+      0,
+      0,
+      18
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Earthquake",
+       "status": "seen"
+      },
+      {
+       "move": "Ice Punch",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Wave Crash",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Pelipper",
+     "source": "gen9championsvgc2026regmc/95f62b5a8d48",
+     "url": "https://pokepast.es/231bfe2760e85828",
+     "date": "2026-11-02",
+     "fields": "matched",
+     "species": "Pelipper",
+     "item": "Sitrus Berry",
+     "ability": "Drizzle",
+     "nature": "Bold",
+     "evs": [
+      32,
+      0,
+      11,
+      0,
+      15,
+      8
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Hurricane",
+       "status": "seen"
+      },
+      {
+       "move": "Tailwind",
+       "status": "seen"
+      },
+      {
+       "move": "Weather Ball",
+       "status": "seen"
+      },
+      {
+       "move": "Wide Guard",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Archaludon",
+     "source": "gen9championsvgc2026regmd/3c09a0ce43e5",
+     "url": "https://pokepast.es/231bfe2760e85828",
+     "date": "2026-11-02",
+     "fields": "guessed",
+     "note": "set swapped to carry a reported move",
+     "species": "Archaludon",
+     "item": "Assault Vest",
+     "ability": "Stamina",
+     "nature": "Bold",
+     "evs": [
+      30,
+      0,
+      0,
+      1,
+      32,
+      3
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Dragon Pulse",
+       "status": "seen"
+      },
+      {
+       "move": "Electro Shot",
+       "status": "seen"
+      },
+      {
+       "move": "Flash Cannon",
+       "status": "seen"
+      },
+      {
+       "move": "Snarl",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Sinistcha",
+     "source": "gen9championsvgc2026regmc/95f62b5a8d48",
+     "url": "https://pokepast.es/231bfe2760e85828",
+     "date": "2026-11-02",
+     "fields": "matched",
+     "species": "Sinistcha",
+     "item": "Kasib Berry",
+     "ability": "Hospitality",
+     "nature": "Bold",
+     "evs": [
+      31,
+      0,
+      4,
+      0,
+      31,
+      0
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Matcha Gotcha",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Rage Powder",
+       "status": "seen"
+      },
+      {
+       "move": "Trick Room",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Staraptor",
+     "source": "gen9championsvgc2026regmc/95f62b5a8d48",
+     "url": "https://pokepast.es/231bfe2760e85828",
+     "date": "2026-11-02",
+     "fields": "matched",
+     "species": "Staraptor",
+     "item": "Staraptite",
+     "ability": "Intimidate",
+     "nature": "Jolly",
+     "evs": [
+      29,
+      1,
+      0,
+      0,
+      4,
+      32
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Brave Bird",
+       "status": "seen"
+      },
+      {
+       "move": "Close Combat",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Tailwind",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Gholdengo",
+     "source": "gen9championsvgc2026regmc/95f62b5a8d48",
+     "url": "https://pokepast.es/231bfe2760e85828",
+     "date": "2026-11-02",
+     "fields": "matched",
+     "species": "Gholdengo",
+     "item": "Life Orb",
+     "ability": "Good as Gold",
+     "nature": "Timid",
+     "evs": [
+      7,
+      0,
+      0,
+      27,
+      0,
+      32
+     ],
+     "status": {
+      "item": "matched",
+      "ability": "matched",
+      "spread": "matched",
+      "nature": "matched"
+     },
+     "moves": [
+      {
+       "move": "Make It Rain",
+       "status": "seen"
+      },
+      {
+       "move": "Power Gem",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Shadow Ball",
+       "status": "seen"
+      }
+     ]
+    }
+   ],
+   "validator": []
+  },
+  {
+   "number": 11,
+   "name": "Dondozo Psychic Terrain",
+   "player": "tenki (placed #2)",
+   "how": "per-member sets (no same-roster team)",
+   "report_moves_missing": [],
+   "showdown": "Armarouge (F) @ Life Orb\nAbility: Flash Fire\nLevel: 50\nEVs: 31 HP / 32 SpA / 3 SpD\nQuiet Nature\n- Expanding Force\n- Heat Wave\n- Protect\n- Trick Room\n\nPrimarina (M) @ Assault Vest\nAbility: Liquid Voice\nLevel: 50\nEVs: 28 HP / 22 Def / 14 SpA / 2 Spe\nModest Nature\n- Aqua Jet\n- Dazzling Gleam\n- Hyper Voice\n- Energy Ball\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nBold Nature\n- Follow Me\n- Helping Hand\n- Psychic\n- Trick Room\n\nDondozo (M) @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 32 HP / 25 Def / 9 SpD\nImpish Nature\n- Earthquake\n- Order Up\n- Protect\n- Wave Crash\n\nTatsugiri (M) @ Tatsugirinite\nAbility: Storm Drain\nLevel: 50\nEVs: 11 HP / 20 Def / 15 SpA / 20 Spe\nBold Nature\n- Draco Meteor\n- Dragon Pulse\n- Muddy Water\n- Protect\n\nBeedrill (M) @ Beedrillite\nAbility: Swarm\nLevel: 50\nEVs: 30 Atk / 5 Def / 31 Spe\nAdamant Nature\n- Drill Run\n- Poison Jab\n- Protect\n- U-turn\n",
+   "sets": [
+    {
+     "lab_name": "Armarouge",
+     "source": "gen9championsvgc2026regmd/7deb8a411339",
+     "url": "https://www.smogon.com/forums/threads/champions-m-d-doubles-trick-room-team-w-alot-of-spread-moves-and-new-items.3792393/",
+     "date": "2026-12-08",
+     "fields": "guessed",
+     "shared_roster": 2,
+     "species": "Armarouge",
+     "item": "Life Orb",
+     "ability": "Flash Fire",
+     "nature": "Quiet",
+     "evs": [
+      31,
+      0,
+      0,
+      32,
+      3,
+      0
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Expanding Force",
+       "status": "seen"
+      },
+      {
+       "move": "Heat Wave",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Trick Room",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Primarina",
+     "source": "gen9championsvgc2026regmd/416b9994b396",
+     "url": "https://pokepast.es/867bb6214fc46bf0",
+     "date": "2026-12-17",
+     "fields": "guessed",
+     "shared_roster": 3,
+     "species": "Primarina",
+     "item": "Assault Vest",
+     "ability": "Liquid Voice",
+     "nature": "Modest",
+     "evs": [
+      28,
+      0,
+      22,
+      14,
+      0,
+      2
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Aqua Jet",
+       "status": "seen"
+      },
+      {
+       "move": "Dazzling Gleam",
+       "status": "seen"
+      },
+      {
+       "move": "Hyper Voice",
+       "status": "seen"
+      },
+      {
+       "move": "Energy Ball",
+       "status": "filled from report"
+      }
+     ]
+    },
+    {
+     "lab_name": "Indeedee-Female",
+     "source": "gen9championsvgc2026regmd/be5b0f17c1b2",
+     "url": "https://pokepast.es/174b9c628c8b0735",
+     "date": "2026-12-03",
+     "fields": "guessed",
+     "shared_roster": 3,
+     "species": "Indeedee-F",
+     "item": "Rocky Helmet",
+     "ability": "Psychic Surge",
+     "nature": "Bold",
+     "evs": [
+      32,
+      0,
+      32,
+      0,
+      2,
+      0
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Follow Me",
+       "status": "seen"
+      },
+      {
+       "move": "Helping Hand",
+       "status": "seen"
+      },
+      {
+       "move": "Psychic",
+       "status": "seen"
+      },
+      {
+       "move": "Trick Room",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Dondozo",
+     "source": "gen9championsvgc2026regmd/c803f5261af1",
+     "url": "https://pokepast.es/44dc3256523f28f5",
+     "date": "2026-12-03",
+     "fields": "guessed",
+     "shared_roster": 4,
+     "species": "Dondozo",
+     "item": "Leftovers",
+     "ability": "Unaware",
+     "nature": "Impish",
+     "evs": [
+      32,
+      0,
+      25,
+      0,
+      9,
+      0
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Earthquake",
+       "status": "seen"
+      },
+      {
+       "move": "Order Up",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Wave Crash",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Tatsugiri",
+     "source": "gen9championsvgc2026regmd/f47b5a12d346",
+     "url": "https://pokepast.es/7789d3568bc28bf9",
+     "date": "2026-12-10",
+     "fields": "guessed",
+     "shared_roster": 2,
+     "species": "Tatsugiri",
+     "item": "Tatsugirinite",
+     "ability": "Storm Drain",
+     "nature": "Bold",
+     "evs": [
+      11,
+      0,
+      20,
+      15,
+      0,
+      20
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Draco Meteor",
+       "status": "seen"
+      },
+      {
+       "move": "Dragon Pulse",
+       "status": "seen"
+      },
+      {
+       "move": "Muddy Water",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Beedrill",
+     "source": "gen9championsvgc2026regmb/6717c0cdb537",
+     "url": "https://pokepast.es/ed31a43c2940d91f",
+     "date": "2026-06-28",
+     "fields": "guessed",
+     "shared_roster": 1,
+     "species": "Beedrill",
+     "item": "Beedrillite",
+     "ability": "Swarm",
+     "nature": "Adamant",
+     "evs": [
+      0,
+      30,
+      5,
+      0,
+      0,
+      31
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Drill Run",
+       "status": "seen"
+      },
+      {
+       "move": "Poison Jab",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "U-turn",
+       "status": "seen"
+      }
+     ]
+    }
+   ],
+   "validator": []
+  },
+  {
+   "number": 12,
+   "name": "Grimmsnarl Dual Weather",
+   "player": "Shiun (placed #6)",
+   "how": "per-member sets (no same-roster team)",
+   "report_moves_missing": [],
+   "showdown": "Archaludon (M) @ Leftovers\nAbility: Stamina\nLevel: 50\nEVs: 32 HP / 1 Def / 32 SpD / 1 Spe\nBold Nature\n- Dragon Pulse\n- Electro Shot\n- Flash Cannon\n- Protect\n\nGolisopod (M) @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 1 SpD / 1 Spe\nAdamant Nature\n- Iron Head\n- Leech Life\n- Protect\n- Sucker Punch\n\nGrimmsnarl @ Light Clay\nAbility: Prankster\nLevel: 50\nEVs: 31 HP / 20 Def / 15 SpD\nSassy Nature\n- Light Screen\n- Parting Shot\n- Reflect\n- Spirit Break\n\nPolitoed (M) @ Sitrus Berry\nAbility: Drizzle\nLevel: 50\nShiny: Yes\nEVs: 20 HP / 25 Def / 21 SpA\nModest Nature\n- Ice Beam\n- Haze\n- Protect\n- Weather Ball\n\nCharizard (M) @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 8 HP / 14 Def / 20 SpA / 24 Spe\nTimid Nature\n- Heat Wave\n- Hurricane\n- Protect\n- Weather Ball\n\nGarchomp (M) @ Assault Vest\nAbility: Rough Skin\nLevel: 50\nEVs: 14 HP / 20 Atk / 32 Spe\nAdamant Nature\n- Dragon Claw\n- Poison Jab\n- Rock Slide\n- Stomping Tantrum\n",
+   "sets": [
+    {
+     "lab_name": "Archaludon",
+     "source": "gen9championsvgc2026regmc/b5ecfa48c303",
+     "url": "https://pokepast.es/d2e099953622a32a",
+     "date": "2026-10-25",
+     "fields": "guessed",
+     "shared_roster": 4,
+     "species": "Archaludon",
+     "item": "Leftovers",
+     "ability": "Stamina",
+     "nature": "Bold",
+     "evs": [
+      32,
+      0,
+      1,
+      0,
+      32,
+      1
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Dragon Pulse",
+       "status": "seen"
+      },
+      {
+       "move": "Electro Shot",
+       "status": "seen"
+      },
+      {
+       "move": "Flash Cannon",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Golisopod",
+     "source": "gen9championsvgc2026regmc/478aae3d127c",
+     "url": "https://pokepast.es/3c441ea97058e6c1",
+     "date": "2026-10-08",
+     "fields": "guessed",
+     "shared_roster": 4,
+     "species": "Golisopod",
+     "item": "Golisopite",
+     "ability": "Emergency Exit",
+     "nature": "Adamant",
+     "evs": [
+      32,
+      32,
+      0,
+      0,
+      1,
+      1
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Iron Head",
+       "status": "seen"
+      },
+      {
+       "move": "Leech Life",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Sucker Punch",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Grimmsnarl",
+     "source": "gen9championsvgc2026regmc/17aa1868058d",
+     "url": "https://pokepast.es/62aa4ef34ee42f01",
+     "date": "2026-09-21",
+     "fields": "guessed",
+     "shared_roster": 5,
+     "species": "Grimmsnarl",
+     "item": "Light Clay",
+     "ability": "Prankster",
+     "nature": "Sassy",
+     "evs": [
+      31,
+      0,
+      20,
+      0,
+      15,
+      0
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Light Screen",
+       "status": "seen"
+      },
+      {
+       "move": "Parting Shot",
+       "status": "unseen"
+      },
+      {
+       "move": "Reflect",
+       "status": "seen"
+      },
+      {
+       "move": "Spirit Break",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Politoed",
+     "source": "gen9championsvgc2026regmc/a3e19c735d48",
+     "url": "https://crob.at/dIMc7m",
+     "date": "2026-10-04",
+     "fields": "guessed",
+     "shared_roster": 5,
+     "species": "Politoed",
+     "item": "Sitrus Berry",
+     "ability": "Drizzle",
+     "nature": "Modest",
+     "evs": [
+      20,
+      0,
+      25,
+      21,
+      0,
+      0
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Ice Beam",
+       "status": "seen"
+      },
+      {
+       "move": "Haze",
+       "status": "filled from report"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Weather Ball",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Charizard",
+     "source": "gen9championsvgc2026regmc/17aa1868058d",
+     "url": "https://pokepast.es/62aa4ef34ee42f01",
+     "date": "2026-09-21",
+     "fields": "guessed",
+     "shared_roster": 5,
+     "species": "Charizard",
+     "item": "Charizardite Y",
+     "ability": "Blaze",
+     "nature": "Timid",
+     "evs": [
+      8,
+      0,
+      14,
+      20,
+      0,
+      24
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Heat Wave",
+       "status": "seen"
+      },
+      {
+       "move": "Hurricane",
+       "status": "seen"
+      },
+      {
+       "move": "Protect",
+       "status": "seen"
+      },
+      {
+       "move": "Weather Ball",
+       "status": "seen"
+      }
+     ]
+    },
+    {
+     "lab_name": "Garchomp",
+     "source": "gen9championsvgc2026regmd/e8be6e5f9ebf",
+     "url": "https://pokepast.es/0c9e1ff0a30a8fea",
+     "date": "2026-12-13",
+     "fields": "guessed",
+     "shared_roster": 2,
+     "note": "set swapped to carry a reported move",
+     "species": "Garchomp",
+     "item": "Assault Vest",
+     "ability": "Rough Skin",
+     "nature": "Adamant",
+     "evs": [
+      14,
+      20,
+      0,
+      0,
+      0,
+      32
+     ],
+     "status": {
+      "item": "guessed",
+      "ability": "guessed",
+      "spread": "guessed",
+      "nature": "guessed"
+     },
+     "moves": [
+      {
+       "move": "Dragon Claw",
+       "status": "seen"
+      },
+      {
+       "move": "Poison Jab",
+       "status": "seen"
+      },
+      {
+       "move": "Rock Slide",
+       "status": "seen"
+      },
+      {
+       "move": "Stomping Tantrum",
+       "status": "seen"
+      }
+     ]
+    }
+   ],
+   "validator": []
+  }
+ ]
+}
