@@ -364,25 +364,25 @@ def cmd_games(a):
 
 # ---- invariance test -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-def revealed_species(log):
-    return {m.group(1) for l in log for m in [re.match(r"\|(?:switch|drag|replace)\|p2[ab]: [^|]*\|([^,|]+)", l)] if m}
+def revealed_species(log, opp="p2"):
+    return {m.group(1) for l in log for m in [re.match(r"\|(?:switch|drag|replace)\|" + opp + r"[ab]: [^|]*\|([^,|]+)", l)] if m}
 
 
 def cmd_test(a):
     """Constructs pairs of worlds that differ only in what the opponent's sheet does not show and that produce the IDENTICAL public log, then runs the search on both with the same seeds. The search gets only the public log and our own choices."""
-    W, _ = SB.load_b(a.ck, DEV); jobs = jobs_for("hourly", 100, 1); rng = np.random.default_rng(5); pr_ = prior(); results = []; tried = 0; t0 = time.time()
+    me = a.me; W, _ = SB.load_b(a.ck, DEV); mk = lambda tX, seed: pikapro.Battle(D.FMT, [ta, tX] if me == 0 else [tX, ta], seed, log=True); jobs = jobs_for("hourly", 100, 1); rng = np.random.default_rng(5); pr_ = prior(); results = []; tried = 0; t0 = time.time()
     while len(results) < a.positions and tried < a.positions * 12:
         tried += 1; job = jobs[int(rng.integers(len(jobs)))]; pi, swap, g, ta, tb = job; bs = int(rng.integers(1 << 30)); stop_turn = int(rng.integers(2, 5))
-        bt = pikapro.Battle(D.FMT, [ta, tb], bs, log=True); seats = [D.Seat(bt, 0, "richer", ta, view="real"), D.Seat(bt, 1, "richer", tb, view="real")]; hist = []; r = 0       # the real game, recording the submitted texts (the harness needs them to build world B)
+        bt = mk(tb, bs); seats = [D.Seat(bt, 0, "richer", ta, view="real"), D.Seat(bt, 1, "richer", tb, view="real")]; hist = []; r = 0       # the real game, recording the submitted texts (the harness needs them to build world B)
         while not bt.over and bt.turn < stop_turn and r < 100:
             r += 1; cur = []
-            if seats[0].needs(): seats[0].act(seats[0].s.choose_builtin("simple_heuristics", bs + 7 * r)); cur.append((0, seats[0].last_txt))
-            if seats[1].needs(): seats[1].act(seats[1].s.choose_builtin("simple_heuristics", bs + r)); cur.append((1, seats[1].last_txt))
+            for k in (0, 1):
+                if seats[k].needs(): seats[k].act(seats[k].s.choose_builtin("simple_heuristics", bs + (7 * r if k == me else r))); cur.append((k, seats[k].last_txt))
             hist.append(cur)
             if not bt.over:
                 for s_ in seats: s_.sync()
-        if bt.over or not seats[0].needs() or str(seats[0].s.request_kind) != "move": continue
-        truelog = list(bt.log(0)); rev = revealed_species(truelog); blocks = split_blocks(tb)
+        if bt.over or not seats[me].needs() or str(seats[me].s.request_kind) != "move": continue
+        truelog = list(bt.log(me)); rev = revealed_species(truelog, "p%d" % (2 - me)); blocks = split_blocks(tb)
         for attempt in range(60):            # world B: every opponent Pokemon gets another spread from the prior; Pokemon not revealed in the log swap places with each other (so the back slots hold other species)
             nb = []
             for b in blocks:
@@ -390,22 +390,22 @@ def cmd_test(a):
             unrev = [i for i, b in enumerate(blocks) if not any(species_key(b).startswith(s.split("-")[0]) or s.startswith(species_key(b).split("-")[0]) for s in rev)]
             if len(unrev) >= 2 and attempt % 2 == 0:
                 x, y = rng.choice(unrev, 2, replace=False); nb[x], nb[y] = nb[y], nb[x]
-            tbB = "\n\n".join(nb); bB = pikapro.Battle(D.FMT, [ta, tbB], bs, log=True); ok = True
+            tbB = "\n\n".join(nb); bB = mk(tbB, bs); ok = True
             try:
                 for rnd in hist:
                     for k, txt in rnd: bB.submit(k, bB.parse_choice(k, txt))
             except Exception: ok = False
-            if ok and list(bB.log(0)) == truelog and tbB != tb: break
+            if ok and list(bB.log(me)) == truelog and tbB != tb: break
         else: continue
         outs = []; dbg = []
         for tbX, leaky in ((tb, False), (tbB, False), (tb, True), (tbB, True)):           # the last two are the NEGATIVE CONTROL: the same search given each world's true stat points as its prior (a leak); they must differ
-            btX = pikapro.Battle(D.FMT, [ta, tbX], bs, log=True); belief = Belief(ta, open_sheet(tbX), 99, n=a.particles); pil = PB.Pilot(W, 1, True, 1); trk = Tracker(); nl = 0
+            btX = mk(tbX, bs); belief = Belief(ta, open_sheet(tbX), 99, n=a.particles, me=me); pil = PB.Pilot(W, 1, True, 1); trk = Tracker(); nl = 0
             if leaky: belief.pr = {species_key(b_): [spread_lines(b_)] for b_ in split_blocks(tbX)}
             for ri, rnd in enumerate(hist):           # replayed from the start round by round; the belief sees only our texts and the public lines
                 for k, txt in rnd: btX.submit(k, btX.parse_choice(k, txt))
-                ls = list(btX.log(0)); trk.add_lines(ls[nl:]); nl = len(ls); trk.ours += [t for k, t in rnd if k == 0]
-                if ri + 1 < len(hist) and btX.request_kind(0) != "wait" and str(btX.request_kind(0)) == "move": o, c = trk.take(); belief.update(o, c)
-            sX = D.Seat(btX, 0, "richer", ta, view="real"); r2 = np.random.default_rng(123)
+                ls = list(btX.log(me)); trk.add_lines(ls[nl:]); nl = len(ls); trk.ours += [t for k, t in rnd if k == me]
+                if ri + 1 < len(hist) and str(btX.request_kind(me)) == "move": o, c = trk.take(); belief.update(o, c)
+            sX = D.Seat(btX, me, "richer", ta, view="real"); r2 = np.random.default_rng(123)
             ch, info = decide_core(sX.s.obs[None], sX.s.mask[None], sX.res[None], sX.win_lines, True, belief, trk, pil, W, r2, a.k, a.worlds); outs.append((ch, info.get("scores"), info.get("searched"), belief.alive)); dbg.append((info.get('searched'), belief.stat['dead_at'], len(belief.P)))
         same = outs[0][0] == outs[1][0] and outs[0][1] == outs[1][1] and outs[0][3] == outs[1][3]; leak_same = outs[2][0] == outs[3][0] and outs[2][1] == outs[3][1]
         results.append(dict(turn=bt.turn, same=bool(same), leak_control_same=bool(leak_same), searched=bool(outs[0][2]), a=outs[0][:2], b=outs[1][:2], alive=outs[0][3], differing_spreads=sum(x != y for x, y in zip(split_blocks(tb), split_blocks(tbB))), differing_sheet_order=(open_sheet(tb) != open_sheet(tbB)))); print(len(results), results[-1]["same"], results[-1]["searched"], dbg, flush=True)
@@ -418,6 +418,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
     for nm in ("test", "games"):
         q = sp.add_parser(nm); q.add_argument("ck"); q.add_argument("out"); q.add_argument("--k", type=int, default=4); q.add_argument("--worlds", type=int, default=8); q.add_argument("--particles", type=int, default=64); q.add_argument("--seed", type=int, default=31)
-        if nm == "test": q.add_argument("--positions", type=int, default=40)
+        if nm == "test": q.add_argument("--positions", type=int, default=40); q.add_argument("--me", type=int, default=0, choices=[0, 1], help="our side in the test game")
         else: q.add_argument("--pairs", type=int, default=100); q.add_argument("--games", type=int, default=2); q.add_argument("--workers", type=int, default=22); q.add_argument("--set", default="hourly"); q.add_argument("--modes", nargs="+", default=["ots", "plain"])
     a = ap.parse_args(); {"test": cmd_test, "games": cmd_games}[a.cmd](a)

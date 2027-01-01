@@ -12,39 +12,39 @@
   {
    "label": "Fire/Water/Grass team 1 Hydrapple Sneasler",
    "lab": 41.2,
-   "header": null
+   "header": "Lab/Fire/Water/Grass team 1 Hydrapple+Sneasler"
   },
   {
    "label": "Team 2 Mega Feraligatr",
    "lab": 41.0,
-   "header": null
+   "header": "Lab/Team 2 Mega Feraligatr"
   },
   {
    "label": "Dragon Cheer",
    "lab": 38.5,
-   "header": null
+   "header": "Lab/Dragon Cheer"
   },
   {
    "label": "Clean Break",
    "lab": 34.8,
-   "header": null,
+   "header": "Lab/Clean Break",
    "cells": "cleanbreak",
    "note": "also called Heist Crew; roster Sneasler Indeedee Clefable Grapploct Heatran Rotom-Wash; lab-md-gap's 'User/Clean Break' is not in any committed team file"
   },
   {
    "label": "Team 1 Corviknight",
    "lab": 32.0,
-   "header": null
+   "header": "Lab/Team 1 Corviknight"
   },
   {
    "label": "Skarmory Garchomp",
    "lab": 30.5,
-   "header": null
+   "header": "Lab/Skarmory+Garchomp"
   },
   {
    "label": "Team 3 Mega Charizard X",
    "lab": 26.8,
-   "header": null
+   "header": "Lab/Team 3 Mega Charizard X"
   },
   {
    "label": "Island 2 Cryogonal",
@@ -55,7 +55,7 @@
   {
    "label": "Skarmory Clefable",
    "lab": 25.5,
-   "header": null
+   "header": "Lab/Skarmory+Clefable"
   }
  ]
 }

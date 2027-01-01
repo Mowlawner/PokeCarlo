@@ -5887,3 +5887,499 @@ Timid Nature
 - Energy Ball
 - Glare
 - Dragon Pulse
+
+=== [gen9championsvgc2026regmd] Lab/Fire/Water/Grass team 1 Hydrapple+Sneasler ===
+
+Heatran @ Shuca Berry
+Ability: Flash Fire
+Level: 50
+Modest Nature
+EVs: 32 HP / 32 SpA / 2 Spe
+- Heat Wave
+- Earth Power
+- Flash Cannon
+- Protect
+
+Primarina @ Leftovers
+Ability: Liquid Voice
+Level: 50
+Modest Nature
+EVs: 32 HP / 2 Def / 32 SpA
+- Hyper Voice
+- Moonblast
+- Calm Mind
+- Protect
+
+Hydrapple @ Assault Vest
+Ability: Regenerator
+Level: 50
+Modest Nature
+EVs: 32 HP / 32 SpA / 2 SpD
+- Giga Drain
+- Fickle Beam
+- Earth Power
+- Pollen Puff
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+Jolly Nature
+EVs: 2 HP / 32 Atk / 32 Spe
+- Double-Edge
+- Dragon Claw
+- Tailwind
+- Protect
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+Adamant Nature
+EVs: 2 HP / 32 Atk / 32 Spe
+- Close Combat
+- Dire Claw
+- Fake Out
+- Protect
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+Bold Nature
+EVs: 32 HP / 20 Def / 14 SpD
+- Psychic
+- Trick Room
+- Helping Hand
+- Protect
+
+=== [gen9championsvgc2026regmd] Lab/Team 2 Mega Feraligatr ===
+
+Heatran @ Shuca Berry
+Ability: Flash Fire
+Level: 50
+Modest Nature
+EVs: 32 HP / 32 SpA / 2 Spe
+- Heat Wave
+- Earth Power
+- Flash Cannon
+- Protect
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+Timid Nature
+EVs: 2 HP / 32 SpA / 32 Spe
+- Tailwind
+- Moonblast
+- Encore
+- Protect
+
+Feraligatr @ Feraligite
+Ability: Sheer Force
+Level: 50
+Adamant Nature
+EVs: 2 HP / 32 Atk / 32 Spe
+- Double-Edge
+- Liquidation
+- Aqua Jet
+- Protect
+
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 50
+Adamant Nature
+EVs: 32 HP / 32 Atk / 2 Spe
+- Grassy Glide
+- Wood Hammer
+- Fake Out
+- High Horsepower
+
+Corviknight @ Leftovers
+Ability: Mirror Armor
+Level: 50
+Impish Nature
+EVs: 32 HP / 32 Def / 2 SpD
+- Brave Bird
+- Body Press
+- Roost
+- Tailwind
+
+Sneasler @ Grassy Seed
+Ability: Unburden
+Level: 50
+Adamant Nature
+EVs: 2 HP / 32 Atk / 32 Spe
+- Close Combat
+- Dire Claw
+- Fake Out
+- Protect
+
+=== [gen9championsvgc2026regmd] Lab/Dragon Cheer ===
+
+Feraligatr @ Feraligite
+Ability: Sheer Force
+Level: 50
+Adamant Nature
+EVs: 2 HP / 32 Atk / 32 Spe
+- Slash
+- Shadow Claw
+- Liquidation
+- Protect
+
+Dragapult @ Focus Sash
+Ability: Clear Body
+Level: 50
+Timid Nature
+EVs: 2 HP / 32 SpA / 32 Spe
+- Dragon Cheer
+- Draco Meteor
+- Thunderbolt
+- Protect
+
+Heatran @ Shuca Berry
+Ability: Flash Fire
+Level: 50
+Modest Nature
+EVs: 32 HP / 32 SpA / 2 Spe
+- Heat Wave
+- Earth Power
+- Flash Cannon
+- Protect
+
+Corviknight @ Leftovers
+Ability: Mirror Armor
+Level: 50
+Impish Nature
+EVs: 32 HP / 32 Def / 2 SpD
+- Brave Bird
+- Body Press
+- Roost
+- Tailwind
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+Adamant Nature
+EVs: 2 HP / 32 Atk / 32 Spe
+- Close Combat
+- Dire Claw
+- Fake Out
+- Protect
+
+Kingambit @ Life Orb
+Ability: Defiant
+Level: 50
+Adamant Nature
+EVs: 32 HP / 32 Atk / 2 SpD
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Protect
+
+=== [gen9championsvgc2026regmd] Lab/Clean Break ===
+
+Sneasler @ Psychic Seed
+Ability: Unburden
+Level: 50
+Adamant Nature
+EVs: 32 HP / 32 Atk / 2 Def
+- Close Combat
+- Dire Claw
+- Throat Chop
+- Protect
+
+Indeedee @ Choice Scarf
+Ability: Psychic Surge
+Level: 50
+Timid Nature
+EVs: 32 HP / 32 SpA / 2 Def
+- Expanding Force
+- Hyper Voice
+- Shadow Ball
+- Dazzling Gleam
+
+Clefable @ Leftovers
+Ability: Unaware
+Level: 50
+Bold Nature
+EVs: 32 HP / 32 Def / 2 SpD
+- Follow Me
+- Moonblast
+- Life Dew
+- Protect
+
+Grapploct @ Sitrus Berry
+Ability: Technician
+Level: 50
+Impish Nature
+EVs: 32 HP / 32 Def / 2 SpD
+- Octolock
+- Topsy-Turvy
+- Protect
+- Storm Throw
+
+Heatran @ Heatranite
+Ability: Flash Fire
+Level: 50
+Modest Nature
+EVs: 32 HP / 32 SpA / 2 SpD
+- Heat Wave
+- Earth Power
+- Flash Cannon
+- Protect
+
+Rotom-Wash @ Rindo Berry
+Ability: Levitate
+Level: 50
+Modest Nature
+EVs: 32 HP / 32 SpA / 2 SpD
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Electroweb
+
+=== [gen9championsvgc2026regmd] Lab/Team 1 Corviknight ===
+
+Heatran @ Shuca Berry
+Ability: Flash Fire
+Level: 50
+Modest Nature
+EVs: 32 HP / 32 SpA / 2 Spe
+- Heat Wave
+- Earth Power
+- Flash Cannon
+- Protect
+
+Primarina @ Leftovers
+Ability: Liquid Voice
+Level: 50
+Modest Nature
+EVs: 32 HP / 2 Def / 32 SpA
+- Hyper Voice
+- Moonblast
+- Calm Mind
+- Protect
+
+Hydrapple @ Assault Vest
+Ability: Regenerator
+Level: 50
+Modest Nature
+EVs: 32 HP / 32 SpA / 2 SpD
+- Giga Drain
+- Fickle Beam
+- Earth Power
+- Pollen Puff
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+Jolly Nature
+EVs: 2 HP / 32 Atk / 32 Spe
+- Double-Edge
+- Dragon Claw
+- Tailwind
+- Protect
+
+Corviknight @ Rocky Helmet
+Ability: Mirror Armor
+Level: 50
+Impish Nature
+EVs: 32 HP / 32 Def / 2 SpD
+- Brave Bird
+- Body Press
+- Roost
+- Protect
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+Bold Nature
+EVs: 32 HP / 20 Def / 14 SpD
+- Psychic
+- Trick Room
+- Helping Hand
+- Protect
+
+=== [gen9championsvgc2026regmd] Lab/Skarmory+Garchomp ===
+
+Skarmory @ Skarmorite
+Ability: Sturdy
+Level: 50
+Jolly Nature
+EVs: 2 HP / 32 Atk / 32 Spe
+- Brave Bird
+- Iron Head
+- Tailwind
+- Protect
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+Bold Nature
+EVs: 32 HP / 20 Def / 14 SpD
+- Psychic
+- Helping Hand
+- Thunderbolt
+- Protect
+
+Tauros-Paldea-Aqua @ Mystic Water
+Ability: Intimidate
+Level: 50
+Adamant Nature
+EVs: 32 HP / 32 Atk / 2 Spe
+- Close Combat
+- Raging Bull
+- Rock Slide
+- Protect
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+Timid Nature
+EVs: 2 HP / 32 SpA / 32 Spe
+- Zap Cannon
+- Focus Blast
+- Fake Out
+- Protect
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 50
+Jolly Nature
+EVs: 2 HP / 32 Atk / 32 Spe
+- Stomping Tantrum
+- Fire Fang
+- Dragon Claw
+- Protect
+
+Primarina @ Leftovers
+Ability: Liquid Voice
+Level: 50
+Modest Nature
+EVs: 32 HP / 2 Def / 32 SpA
+- Moonblast
+- Hyper Voice
+- Haze
+- Protect
+
+=== [gen9championsvgc2026regmd] Lab/Team 3 Mega Charizard X ===
+
+Charizard @ Charizardite X
+Ability: Blaze
+Level: 50
+Jolly Nature
+EVs: 2 HP / 32 Atk / 32 Spe
+- Flare Blitz
+- Dragon Claw
+- Dragon Dance
+- Protect
+
+Empoleon @ Chople Berry
+Ability: Competitive
+Level: 50
+Modest Nature
+EVs: 32 HP / 32 SpA / 2 SpD
+- Flash Cannon
+- Ice Beam
+- Hydro Pump
+- Protect
+
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 50
+Timid Nature
+EVs: 2 HP / 32 SpA / 32 Spe
+- Tailwind
+- Moonblast
+- Encore
+- Protect
+
+Clefable @ Rocky Helmet
+Ability: Unaware
+Level: 50
+Bold Nature
+EVs: 32 HP / 32 Def / 2 SpD
+- Follow Me
+- Moonblast
+- Helping Hand
+- Protect
+
+Corviknight @ Leftovers
+Ability: Mirror Armor
+Level: 50
+Impish Nature
+EVs: 32 HP / 32 Def / 2 SpD
+- Brave Bird
+- Body Press
+- Roost
+- Tailwind
+
+Rotom-Wash @ Sitrus Berry
+Ability: Levitate
+Level: 50
+Modest Nature
+EVs: 32 HP / 32 SpA / 2 Spe
+- Hydro Pump
+- Thunderbolt
+- Will-O-Wisp
+- Protect
+
+=== [gen9championsvgc2026regmd] Lab/Skarmory+Clefable ===
+
+Skarmory @ Skarmorite
+Ability: Sturdy
+Level: 50
+Jolly Nature
+EVs: 2 HP / 32 Atk / 32 Spe
+- Brave Bird
+- Iron Head
+- Tailwind
+- Protect
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+Bold Nature
+EVs: 32 HP / 20 Def / 14 SpD
+- Psychic
+- Helping Hand
+- Thunderbolt
+- Protect
+
+Tauros-Paldea-Aqua @ Mystic Water
+Ability: Intimidate
+Level: 50
+Adamant Nature
+EVs: 32 HP / 32 Atk / 2 Spe
+- Close Combat
+- Raging Bull
+- Rock Slide
+- Protect
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+Timid Nature
+EVs: 2 HP / 32 SpA / 32 Spe
+- Zap Cannon
+- Focus Blast
+- Fake Out
+- Protect
+
+Clefable @ Rocky Helmet
+Ability: Unaware
+Level: 50
+Bold Nature
+EVs: 32 HP / 32 Def / 2 SpD
+- Follow Me
+- Moonblast
+- Flamethrower
+- Protect
+
+Primarina @ Leftovers
+Ability: Liquid Voice
+Level: 50
+Modest Nature
+EVs: 32 HP / 2 Def / 32 SpA
+- Moonblast
+- Hyper Voice
+- Haze
+- Protect
