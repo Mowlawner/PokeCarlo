@@ -43,6 +43,19 @@ def prior():
     return _PRIOR
 
 
+NATURES = ["Hardy", "Lonely", "Brave", "Adamant", "Naughty", "Bold", "Docile", "Relaxed", "Impish", "Lax", "Timid", "Hasty", "Serious", "Jolly", "Naive", "Modest", "Mild", "Quiet", "Bashful", "Rash", "Calm", "Gentle", "Sassy", "Careful", "Quirky"]
+GENERIC_SHARE = 0.4          # share of spread draws that ignore the pool's spreads: the real opponent's spread need not be one the pool has (or the species may not be in the pool at all)
+
+
+def generic_spread(rng):
+    """a random legal Champions spread: 66 stat points over the six stats (each at most 32, Dirichlet-shaped so that most points go to two or three stats) and a random nature"""
+    w = rng.dirichlet(np.full(6, 0.6)) * 66; pts = np.minimum(np.floor(w).astype(int), 32)
+    while pts.sum() < 66:
+        k = int(rng.choice(np.flatnonzero(pts < 32), p=None)) if (pts < 32).any() else 0; pts[k] += 1
+    lab = ["HP", "Atk", "Def", "SpA", "SpD", "Spe"]
+    return ["EVs: " + " / ".join(f"{int(v)} {n}" for v, n in zip(pts, lab) if v), NATURES[int(rng.integers(len(NATURES)))] + " Nature"]
+
+
 _FR = re.compile(r"(\d+)/(\d+)")
 DROP = {"", "t:", "request", "player", "gen", "tier", "rule", "clearpoke", "poke", "teamsize", "gametype", "start", "upkeep", "c", "c:", "chat", "j", "J", "l", "L", "n", "N", "raw", "html", "inactive", "inactiveoff", "rated", "title", "split", "uhtml",
         "uhtmlchange", "error", "debug", "win", "tie", "teampreview", "showteam", "init", "updatesearch", "queryresponse", "deinit", "popup", "bigerror", "formats", "-message", "message", "turn_timer", "-hint", "-anim", "-center", "-notarget"}
@@ -57,6 +70,8 @@ def norm_lines(lines):
         l = l.rstrip()
         if q[1] in ("-sidestart", "-sideend", "-sidestart\n") and len(q) > 2:
             l = re.sub(r"\|(p[12]): [^|]*\|", r"|\1|", l, count=1)
+        if q[1] == "move" and len(q) >= 6 and q[-1].startswith("[spread]"):        # the target shown for a spread move is display only (Showdown shows the chosen one, the engine another)
+            l = "|".join(q[:4] + [""] + q[5:])
         out.append(l)
     return out
 
@@ -124,35 +139,48 @@ def derive_opp(b, rng, obs, ptr, oside=1):
         for i, mon in enumerate(side):
             if mon.get("details", "").split(",")[0].split("-")[0] == species and not mon.get("active") and not fainted(mon): return i
         return None
-    parts = []
+    parts = []; tags = []
     if "forceSwitch" in req:
         for j, flag in enumerate(req["forceSwitch"]):
-            if not flag: parts.append("pass"); continue
+            if not flag: parts.append("pass"); tags.append("pass"); continue
             it = next((x for x in obs["items"][j][ptr[j]:] if x["kind"] == "switch"), None)
-            if it is None: parts.append("pass"); continue                            # no replacement was seen (none left to send): pass; a particle that should have had one fails the log match
+            if it is None: parts.append("pass"); tags.append("pass"); continue                            # no replacement was seen (none left to send): pass; a particle that should have had one fails the log match
             bi = bench_index(it["species"])
-            if bi is None: return None
-            ptr[j] = obs["items"][j].index(it) + 1; parts.append(f"switch {bi + 1}")
-        return ", ".join(parts)
+            if bi is None: derive_opp.why = "forced switch: species not on the particle's bench"; return None
+            ptr[j] = obs["items"][j].index(it) + 1; parts.append(f"switch {bi + 1}"); tags.append(f"switch @{it['species']}")
+        derive_opp.tagged = ", ".join(tags); return ", ".join(parts)
     for j, a in enumerate(req.get("active", [])):
         mon = side[j] if j < len(side) else {}
-        if fainted(mon) or a.get("commanding"): parts.append("pass"); continue
+        if fainted(mon) or a.get("commanding"): parts.append("pass"); tags.append("pass"); continue
         it = obs["items"][j][ptr[j]] if ptr[j] < len(obs["items"][j]) else None
         if it is not None and it["kind"] == "switch" and any(f < it["pos"] for f in obs["faints"][j]): it = None       # a replacement after a faint, not this turn's choice
         if it is None:
             opts = [i for i, m in enumerate(a.get("moves", [])) if not m.get("disabled")]
-            if not opts: parts.append("default"); continue
-            parts.append(move_text(a, opts[int(rng.integers(len(opts)))], "", j, bool(obs["mega_slot"].get(j)) and bool(a.get("canMegaEvo")), rng, opp)); continue
+            if not opts: parts.append("default"); tags.append("default"); continue
+            t_ = move_text(a, opts[int(rng.integers(len(opts)))], "", j, bool(obs["mega_slot"].get(j)) and bool(a.get("canMegaEvo")), rng, opp); parts.append(t_); tags.append(t_); continue
         ptr[j] += 1
         if it["kind"] == "switch":
             bi = bench_index(it["species"])
-            if bi is None: return None
-            parts.append(f"switch {bi + 1}")
+            if bi is None: derive_opp.why = "turn switch: species not on the particle's bench"; return None
+            parts.append(f"switch {bi + 1}"); tags.append(f"switch @{it['species']}")
         else:
             mi = next((i for i, m in enumerate(a.get("moves", [])) if (m.get("id") or to_id(m.get("move", ""))) == it["name"]), None)
-            if mi is None: return None
-            parts.append(move_text(a, mi, it["target"], j, it["mega"], rng, opp))
-    return ", ".join(parts) if parts else "default"
+            if mi is None: derive_opp.why = "move %s not among the particle's active moves" % it["name"]; return None
+            t_ = move_text(a, mi, it["target"], j, it["mega"], rng, opp); parts.append(t_); tags.append(t_)
+    derive_opp.tagged = ", ".join(tags) if tags else "default"; return ", ".join(parts) if parts else "default"
+
+
+def resolve_tags(b, k, txt):
+    """a stored opponent choice with `switch @Species` tokens -> the text for this particle's bench (the bench order differs between particles: the unseen Pokemon are re-drawn)"""
+    if "@" not in txt: return txt
+    side = json.loads(b.request_json(k)).get("side", {}).get("pokemon", []); out = []
+    for part in txt.split(", "):
+        if part.startswith("switch @"):
+            sp = part[8:]; bi = next((i for i, mon in enumerate(side) if mon.get("details", "").split(",")[0].split("-")[0] == sp and not mon.get("active") and not str(mon.get("condition", "")).endswith(" fnt")), None)
+            if bi is None: raise ValueError("species not on the bench: " + sp)
+            part = f"switch {bi + 1}"
+        out.append(part)
+    return ", ".join(out)
 
 
 def advance(b, ours, obs, rng, me=0):
@@ -166,10 +194,10 @@ def advance(b, ours, obs, rng, me=0):
             if need0: step.append((me, ours.pop(0)))
             if need1:
                 t = derive_opp(b, rng, obs, ptr, 1 - me)
-                if t is None: advance.last = "derive None"; return None
-                step.append((1 - me, t))
+                if t is None: advance.last = "derive None: " + getattr(derive_opp, "why", "?"); return None
+                step.append((1 - me, t)); tagged = derive_opp.tagged
             for k, t in step: b.submit(k, b.parse_choice(k, t))
-            steps += step
+            steps += [(k, (tagged if k == 1 - me else t)) for k, t in step]
     except Exception as e: advance.last = f"{type(e).__name__}: {e} | step {step}"; return None
     advance.last = "ended: ours left %d, request %s" % (len(ours), b.request_kind(me)); return steps if (not ours and b.request_kind(me) != "wait") else None
 
@@ -179,11 +207,16 @@ class Belief:
     advances every particle through the new public events with fresh random seeds and keeps it only if the events our side saw are reproduced (hit points within `tol` points). After each update the Pokemon that have not been seen are
     re-drawn (other unseen species in the back slots, other stat points) and the particle is rebuilt from its script; it is kept only if its log is identical to the old one, which keeps the back line diverse."""
     def __init__(self, ta, sheet, seed, n=64, tries=300, init_tries=4000, tol=10.0, budget=12000, me=0):
-        self.me = me; self.ta, self.sheet, self.n, self.tries, self.init_tries, self.tol, self.budget = ta, sheet, n, tries, init_tries, tol, budget; self.rng = np.random.default_rng(seed); self.P = []; self.alive = True; self.started = False; self.seen = set()
-        self.pr = prior(); self.stat = dict(updates=0, tries=0, accepted=0, unique_spreads=[], dead_at=None, rejuv_ok=0, rejuv_try=0, deaths=[])
+        self.me = me; self.ta, self.sheet, self.n, self.tries, self.init_tries, self.tol, self.budget = ta, sheet, n, tries, init_tries, tol, budget; self.rng = np.random.default_rng(seed); self.P = []; self.alive = True; self.started = False; self.seen = set(); self.history = []; self._reviving = False
+        self.pr = prior(); self.generic = True; self.stat = dict(updates=0, tries=0, accepted=0, unique_spreads=[], dead_at=None, rejuv_ok=0, rejuv_try=0, deaths=[])
+
+    def _draw(self, key):
+        lst = self.pr.get(key)
+        if self.generic and (not lst or self.rng.random() < GENERIC_SHARE): return generic_spread(self.rng)
+        lst = lst or [[]]; return lst[int(self.rng.integers(len(lst)))]
 
     def _blocks(self):
-        return [with_spread(b, (self.pr.get(species_key(b)) or [[]])[int(self.rng.integers(len(self.pr.get(species_key(b)) or [[]])))]) for b in self.sheet]
+        return [with_spread(b, self._draw(species_key(b))) for b in self.sheet]
 
     def _build(self, blocks, order, seed0, ours0, script):
         me = self.me; b = pikapro.Battle(D.FMT, [self.ta, "\n\n".join(blocks)] if me == 0 else ["\n\n".join(blocks), self.ta], seed0, log=True)
@@ -191,7 +224,7 @@ class Belief:
             b.submit(me, b.parse_choice(me, ours0)); b.submit(1 - me, b.parse_choice(1 - me, "team " + "".join(str(int(i) + 1) for i in order)))
             for sd, steps in script:
                 b = b.fork(sd)
-                for k, txt in steps: b.submit(k, b.parse_choice(k, txt))
+                for k, txt in steps: b.submit(k, b.parse_choice(k, resolve_tags(b, k, txt)))
         except Exception: return None
         return b
 
@@ -220,13 +253,13 @@ class Belief:
                 pick = [int(i) for i in self.rng.permutation(unrev_blocks)]
                 for s, i in zip(slots, pick): order[s] = i
                 for i in unrev_blocks:
-                    sp = self.pr.get(species_key(blocks[i])) or [[]]; blocks[i] = with_spread(self.sheet[i], sp[int(self.rng.integers(len(sp)))])
+                    blocks[i] = with_spread(self.sheet[i], self._draw(species_key(blocks[i])))
                 b = self._build(blocks, order, p["seed0"], self.ours0, p["script"])
                 if b is not None and list(b.log(self.me)) == list(p["b"].log(self.me)): q = dict(p, b=b, blocks=blocks, order=order); self.stat["rejuv_ok"] += 1; break
             if self.rng.random() < 0.5:                                 # a seen Pokemon gets another stat spread from the prior; kept only if the whole public log is still reproduced (same seeds), within the tolerance
                 revd = [i for i in range(len(q["blocks"])) if isrev(q["blocks"][i])]
                 if revd:
-                    i = revd[int(self.rng.integers(len(revd)))]; sp = self.pr.get(species_key(q["blocks"][i])) or [[]]; blocks = list(q["blocks"]); blocks[i] = with_spread(self.sheet[i], sp[int(self.rng.integers(len(sp)))])
+                    i = revd[int(self.rng.integers(len(revd)))]; blocks = list(q["blocks"]); blocks[i] = with_spread(self.sheet[i], self._draw(species_key(q["blocks"][i])))
                     b = self._build(blocks, q["order"], q["seed0"], self.ours0, q["script"]); self.stat["rejuv_try"] += 1
                     if b is not None and lines_match(self.true_all, norm_lines(list(b.log(self.me))), self.tol) is not None: q = dict(q, b=b, blocks=blocks); self.stat["rejuv_ok"] += 1
             new.append(q)
@@ -235,6 +268,7 @@ class Belief:
     def update(self, ours, chunk):
         """ours: our submitted texts not yet consumed (the preview only, the very first time); chunk: the public lines (our perspective: we are p1) since the last update (everything the first time)."""
         if not self.alive: return
+        if not self._reviving: self.history.append((list(ours), list(chunk)))
         if not self.started:
             if len(ours) != 1: self.alive = False; self.stat["dead_at"] = "late-init"; return
             self._init(ours, chunk); return
@@ -255,17 +289,44 @@ class Belief:
             if len(out) >= need or not todo: break
         self.stat["updates"] += 1
         if not out:
+            if not self._reviving and self.stat.get("revived", 0) < 2 and self._revive(): return
             self.alive = False; self.stat["dead_at"] = self.stat["updates"]; self.stat["deaths"].append(dict(ours=list(ours), tail=tail[:40], obs=obs))
             if os.environ.get("OTS_DEBUG_DIR") and self.P:
               try:
                 cands = []
-                for p_ in self.P[:4]:
-                    b = p_["b"].fork(5); st = advance(b, ours, obs, self.rng, self.me); cands.append(dict(why=str(advance.last)[:300], lines=norm_lines(list(b.log(self.me))[p_["raw"]:]) if st is not None else None))
-                Path(os.environ["OTS_DEBUG_DIR"]).mkdir(parents=True, exist_ok=True); (Path(os.environ["OTS_DEBUG_DIR"]) / f"death_{os.getpid()}_{int(time.time())}.json").write_text(json.dumps(dict(ours=ours, tail=tail, obs=obs, cands=cands, me=self.me)))
+                for p_ in self.P[:8]:
+                    b = p_["b"].fork(5); st = advance(b, ours, obs, self.rng, self.me); 
+                    try: bench = [(m["details"][:24], bool(m.get("active")), m["condition"][:12]) for m in json.loads(b.request_json(1 - self.me))["side"]["pokemon"]]
+                    except Exception: bench = None
+                    cands.append(dict(why=str(advance.last)[:300], lines=norm_lines(list(b.log(self.me))[p_["raw"]:]) if st is not None else None, bench=bench, order=[int(i) for i in p_["order"]], species=[species_key(x) for x in p_["blocks"]]))
+                pop = {}
+                for p_ in self.P:                    # what stops the WHOLE population: the first failure of every particle over a few tries
+                    for t_ in range(3):
+                        b = p_["b"].fork(int(self.rng.integers(1 << 30))); st = advance(b, ours, obs, self.rng, self.me)
+                        if st is None: k = re.sub(r"\d+", "N", str(advance.last).split("|")[0])[:80]
+                        else:
+                            cl = norm_lines(list(b.log(self.me))[p_["raw"]:]); k = "length differs" if len(cl) != len(tail) else "lines differ"
+                            for x_, y_ in zip(tail, cl):
+                                if x_ != y_:
+                                    qa, qb = x_.split("|"), y_.split("|"); k = "hp differs" if (qa[1] == qb[1] == "-damage" and _FR.sub("#", x_) == _FR.sub("#", y_)) else f"first diff {qa[1]} vs {qb[1]}"; break
+                        pop[k] = pop.get(k, 0) + 1
+                Path(os.environ["OTS_DEBUG_DIR"]).mkdir(parents=True, exist_ok=True); (Path(os.environ["OTS_DEBUG_DIR"]) / f"death_{os.getpid()}_{int(time.time())}.json").write_text(json.dumps(dict(ours=ours, tail=tail, obs=obs, cands=cands, me=self.me, population=pop)))
               except Exception as e: print("debug dump failed", repr(e), flush=True)
             return
         w = np.array([q["w"] for q in out]); w /= w.sum(); idx = self.rng.choice(len(out), size=self.n, p=w); self.P = [out[i] for i in idx]
         self._rejuvenate(); self.stat["unique_spreads"].append(len({"".join(q["blocks"]) + str(q["order"]) for q in self.P}))
+
+    def _revive(self):
+        """the belief died: rebuild it from the public history (the preview, the leads and every update) with a 2.5x looser hit-point tolerance; public inputs only"""
+        self._reviving = True; tol0 = self.tol; self.tol = tol0 * 2.5; self.P = []; self.alive = True; self.started = False; self.seen = set(); ok = True
+        try:
+            for o, c in self.history:
+                self.update(o, c)
+                if not self.alive: ok = False; break
+        finally: self._reviving = False
+        if ok: self.stat["revived"] = self.stat.get("revived", 0) + 1
+        else: self.tol = tol0; self.alive = False
+        return ok
 
     def sample(self, k):
         idx = self.rng.choice(len(self.P), size=k, replace=True); return [self.P[i] for i in idx]
@@ -400,7 +461,7 @@ def cmd_test(a):
         outs = []; dbg = []
         for tbX, leaky in ((tb, False), (tbB, False), (tb, True), (tbB, True)):           # the last two are the NEGATIVE CONTROL: the same search given each world's true stat points as its prior (a leak); they must differ
             btX = mk(tbX, bs); belief = Belief(ta, open_sheet(tbX), 99, n=a.particles, me=me); pil = PB.Pilot(W, 1, True, 1); trk = Tracker(); nl = 0
-            if leaky: belief.pr = {species_key(b_): [spread_lines(b_)] for b_ in split_blocks(tbX)}
+            if leaky: belief.pr = {species_key(b_): [spread_lines(b_)] for b_ in split_blocks(tbX)}; belief.generic = False
             for ri, rnd in enumerate(hist):           # replayed from the start round by round; the belief sees only our texts and the public lines
                 for k, txt in rnd: btX.submit(k, btX.parse_choice(k, txt))
                 ls = list(btX.log(me)); trk.add_lines(ls[nl:]); nl = len(ls); trk.ours += [t for k, t in rnd if k == me]
