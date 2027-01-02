@@ -1,0 +1,902 @@
+[
+  {
+    "generation": 1,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g0-16",
+    "best_score": 0.439,
+    "best_games": 96,
+    "mean_score": 0.294,
+    "new_in_population": 15,
+    "distinct_species": 114,
+    "cores": 23,
+    "games": 4480,
+    "failed_jobs": 0,
+    "seconds": 48.5
+  },
+  {
+    "generation": 2,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g2-2",
+    "best_score": 0.429,
+    "best_games": 96,
+    "mean_score": 0.327,
+    "new_in_population": 13,
+    "distinct_species": 85,
+    "cores": 16,
+    "games": 8960,
+    "failed_jobs": 0,
+    "seconds": 48.5
+  },
+  {
+    "generation": 3,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g3-20",
+    "best_score": 0.5,
+    "best_games": 96,
+    "mean_score": 0.371,
+    "new_in_population": 15,
+    "distinct_species": 56,
+    "cores": 10,
+    "games": 13440,
+    "failed_jobs": 0,
+    "seconds": 49.5
+  },
+  {
+    "generation": 4,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g4-0",
+    "best_score": 0.49,
+    "best_games": 96,
+    "mean_score": 0.397,
+    "new_in_population": 13,
+    "distinct_species": 30,
+    "cores": 6,
+    "games": 17920,
+    "failed_jobs": 0,
+    "seconds": 50.5
+  },
+  {
+    "generation": 5,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g5-28",
+    "best_score": 0.5,
+    "best_games": 96,
+    "mean_score": 0.408,
+    "new_in_population": 11,
+    "distinct_species": 31,
+    "cores": 5,
+    "games": 22400,
+    "failed_jobs": 0,
+    "seconds": 51.3
+  },
+  {
+    "generation": 6,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g6-4",
+    "best_score": 0.52,
+    "best_games": 96,
+    "mean_score": 0.427,
+    "new_in_population": 13,
+    "distinct_species": 25,
+    "cores": 3,
+    "games": 26880,
+    "failed_jobs": 0,
+    "seconds": 52.5
+  },
+  {
+    "generation": 7,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g7-13",
+    "best_score": 0.541,
+    "best_games": 96,
+    "mean_score": 0.45,
+    "new_in_population": 14,
+    "distinct_species": 20,
+    "cores": 2,
+    "games": 31360,
+    "failed_jobs": 0,
+    "seconds": 53.3
+  },
+  {
+    "generation": 8,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g8-27",
+    "best_score": 0.551,
+    "best_games": 96,
+    "mean_score": 0.46,
+    "new_in_population": 12,
+    "distinct_species": 29,
+    "cores": 4,
+    "games": 35840,
+    "failed_jobs": 0,
+    "seconds": 52.6
+  },
+  {
+    "generation": 9,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g9-9",
+    "best_score": 0.561,
+    "best_games": 96,
+    "mean_score": 0.467,
+    "new_in_population": 11,
+    "distinct_species": 29,
+    "cores": 3,
+    "games": 40320,
+    "failed_jobs": 0,
+    "seconds": 53.4
+  },
+  {
+    "generation": 10,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g10-2",
+    "best_score": 0.51,
+    "best_games": 96,
+    "mean_score": 0.449,
+    "new_in_population": 6,
+    "distinct_species": 30,
+    "cores": 4,
+    "games": 44800,
+    "failed_jobs": 0,
+    "seconds": 53.5
+  },
+  {
+    "generation": 11,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g11-0",
+    "best_score": 0.571,
+    "best_games": 96,
+    "mean_score": 0.471,
+    "new_in_population": 12,
+    "distinct_species": 32,
+    "cores": 6,
+    "games": 49280,
+    "failed_jobs": 0,
+    "seconds": 54.0
+  },
+  {
+    "generation": 12,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g11-19",
+    "best_score": 0.531,
+    "best_games": 192,
+    "mean_score": 0.472,
+    "new_in_population": 9,
+    "distinct_species": 36,
+    "cores": 4,
+    "games": 53760,
+    "failed_jobs": 0,
+    "seconds": 54.0
+  },
+  {
+    "generation": 13,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g13-9",
+    "best_score": 0.541,
+    "best_games": 96,
+    "mean_score": 0.466,
+    "new_in_population": 5,
+    "distinct_species": 35,
+    "cores": 4,
+    "games": 58240,
+    "failed_jobs": 0,
+    "seconds": 53.8
+  },
+  {
+    "generation": 14,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g11-19",
+    "best_score": 0.518,
+    "best_games": 384,
+    "mean_score": 0.471,
+    "new_in_population": 5,
+    "distinct_species": 34,
+    "cores": 5,
+    "games": 62720,
+    "failed_jobs": 0,
+    "seconds": 53.2
+  },
+  {
+    "generation": 15,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g15-0",
+    "best_score": 0.571,
+    "best_games": 96,
+    "mean_score": 0.476,
+    "new_in_population": 8,
+    "distinct_species": 31,
+    "cores": 4,
+    "games": 67200,
+    "failed_jobs": 0,
+    "seconds": 54.2
+  },
+  {
+    "generation": 16,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g16-28",
+    "best_score": 0.561,
+    "best_games": 96,
+    "mean_score": 0.475,
+    "new_in_population": 6,
+    "distinct_species": 33,
+    "cores": 7,
+    "games": 71680,
+    "failed_jobs": 0,
+    "seconds": 54.0
+  },
+  {
+    "generation": 17,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g16-28",
+    "best_score": 0.541,
+    "best_games": 192,
+    "mean_score": 0.479,
+    "new_in_population": 8,
+    "distinct_species": 28,
+    "cores": 6,
+    "games": 76160,
+    "failed_jobs": 0,
+    "seconds": 53.0
+  },
+  {
+    "generation": 18,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g13-23",
+    "best_score": 0.526,
+    "best_games": 576,
+    "mean_score": 0.487,
+    "new_in_population": 8,
+    "distinct_species": 24,
+    "cores": 4,
+    "games": 80640,
+    "failed_jobs": 0,
+    "seconds": 54.3
+  },
+  {
+    "generation": 19,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g19-5",
+    "best_score": 0.592,
+    "best_games": 96,
+    "mean_score": 0.493,
+    "new_in_population": 8,
+    "distinct_species": 25,
+    "cores": 4,
+    "games": 85120,
+    "failed_jobs": 0,
+    "seconds": 54.2
+  },
+  {
+    "generation": 20,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g19-14",
+    "best_score": 0.541,
+    "best_games": 192,
+    "mean_score": 0.485,
+    "new_in_population": 3,
+    "distinct_species": 25,
+    "cores": 4,
+    "games": 89600,
+    "failed_jobs": 0,
+    "seconds": 54.3
+  },
+  {
+    "generation": 21,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g21-4",
+    "best_score": 0.541,
+    "best_games": 96,
+    "mean_score": 0.492,
+    "new_in_population": 10,
+    "distinct_species": 22,
+    "cores": 2,
+    "games": 94080,
+    "failed_jobs": 0,
+    "seconds": 52.9
+  },
+  {
+    "generation": 22,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g22-15",
+    "best_score": 0.582,
+    "best_games": 96,
+    "mean_score": 0.504,
+    "new_in_population": 7,
+    "distinct_species": 13,
+    "cores": 1,
+    "games": 98560,
+    "failed_jobs": 0,
+    "seconds": 52.8
+  },
+  {
+    "generation": 23,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g23-13",
+    "best_score": 0.561,
+    "best_games": 96,
+    "mean_score": 0.497,
+    "new_in_population": 6,
+    "distinct_species": 15,
+    "cores": 1,
+    "games": 103040,
+    "failed_jobs": 0,
+    "seconds": 53.0
+  },
+  {
+    "generation": 24,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g24-19",
+    "best_score": 0.582,
+    "best_games": 96,
+    "mean_score": 0.513,
+    "new_in_population": 9,
+    "distinct_species": 12,
+    "cores": 1,
+    "games": 107520,
+    "failed_jobs": 0,
+    "seconds": 52.3
+  },
+  {
+    "generation": 25,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g24-22",
+    "best_score": 0.593,
+    "best_games": 192,
+    "mean_score": 0.515,
+    "new_in_population": 8,
+    "distinct_species": 16,
+    "cores": 2,
+    "games": 112000,
+    "failed_jobs": 0,
+    "seconds": 53.8
+  },
+  {
+    "generation": 26,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g26-13",
+    "best_score": 0.592,
+    "best_games": 96,
+    "mean_score": 0.529,
+    "new_in_population": 12,
+    "distinct_species": 17,
+    "cores": 2,
+    "games": 116480,
+    "failed_jobs": 0,
+    "seconds": 53.8
+  },
+  {
+    "generation": 27,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g23-20",
+    "best_score": 0.562,
+    "best_games": 480,
+    "mean_score": 0.525,
+    "new_in_population": 5,
+    "distinct_species": 18,
+    "cores": 1,
+    "games": 120960,
+    "failed_jobs": 0,
+    "seconds": 53.8
+  },
+  {
+    "generation": 28,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g28-29",
+    "best_score": 0.571,
+    "best_games": 96,
+    "mean_score": 0.515,
+    "new_in_population": 4,
+    "distinct_species": 16,
+    "cores": 1,
+    "games": 125440,
+    "failed_jobs": 0,
+    "seconds": 54.7
+  },
+  {
+    "generation": 29,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g25-5",
+    "best_score": 0.554,
+    "best_games": 480,
+    "mean_score": 0.511,
+    "new_in_population": 4,
+    "distinct_species": 18,
+    "cores": 1,
+    "games": 129920,
+    "failed_jobs": 0,
+    "seconds": 53.5
+  },
+  {
+    "generation": 30,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g30-29",
+    "best_score": 0.551,
+    "best_games": 96,
+    "mean_score": 0.509,
+    "new_in_population": 7,
+    "distinct_species": 19,
+    "cores": 2,
+    "games": 134400,
+    "failed_jobs": 0,
+    "seconds": 53.8
+  },
+  {
+    "generation": 31,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g31-19",
+    "best_score": 0.612,
+    "best_games": 96,
+    "mean_score": 0.52,
+    "new_in_population": 9,
+    "distinct_species": 19,
+    "cores": 2,
+    "games": 138880,
+    "failed_jobs": 0,
+    "seconds": 54.9
+  },
+  {
+    "generation": 32,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g32-27",
+    "best_score": 0.602,
+    "best_games": 96,
+    "mean_score": 0.536,
+    "new_in_population": 10,
+    "distinct_species": 21,
+    "cores": 4,
+    "games": 143360,
+    "failed_jobs": 0,
+    "seconds": 54.4
+  },
+  {
+    "generation": 33,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g32-26",
+    "best_score": 0.593,
+    "best_games": 192,
+    "mean_score": 0.526,
+    "new_in_population": 3,
+    "distinct_species": 23,
+    "cores": 5,
+    "games": 147840,
+    "failed_jobs": 0,
+    "seconds": 54.6
+  },
+  {
+    "generation": 34,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g34-10",
+    "best_score": 0.571,
+    "best_games": 96,
+    "mean_score": 0.522,
+    "new_in_population": 9,
+    "distinct_species": 24,
+    "cores": 3,
+    "games": 152320,
+    "failed_jobs": 0,
+    "seconds": 54.0
+  },
+  {
+    "generation": 35,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g35-21",
+    "best_score": 0.592,
+    "best_games": 96,
+    "mean_score": 0.527,
+    "new_in_population": 7,
+    "distinct_species": 22,
+    "cores": 3,
+    "games": 156800,
+    "failed_jobs": 0,
+    "seconds": 55.2
+  },
+  {
+    "generation": 36,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g36-9",
+    "best_score": 0.622,
+    "best_games": 96,
+    "mean_score": 0.534,
+    "new_in_population": 11,
+    "distinct_species": 21,
+    "cores": 3,
+    "games": 161280,
+    "failed_jobs": 0,
+    "seconds": 54.9
+  },
+  {
+    "generation": 37,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g35-21",
+    "best_score": 0.614,
+    "best_games": 288,
+    "mean_score": 0.551,
+    "new_in_population": 10,
+    "distinct_species": 22,
+    "cores": 3,
+    "games": 165760,
+    "failed_jobs": 0,
+    "seconds": 57.8
+  },
+  {
+    "generation": 38,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g38-6",
+    "best_score": 0.673,
+    "best_games": 96,
+    "mean_score": 0.552,
+    "new_in_population": 12,
+    "distinct_species": 24,
+    "cores": 4,
+    "games": 170240,
+    "failed_jobs": 0,
+    "seconds": 59.7
+  },
+  {
+    "generation": 39,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g39-31",
+    "best_score": 0.633,
+    "best_games": 96,
+    "mean_score": 0.564,
+    "new_in_population": 11,
+    "distinct_species": 26,
+    "cores": 3,
+    "games": 174720,
+    "failed_jobs": 0,
+    "seconds": 63.4
+  },
+  {
+    "generation": 40,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g40-0",
+    "best_score": 0.653,
+    "best_games": 96,
+    "mean_score": 0.568,
+    "new_in_population": 12,
+    "distinct_species": 21,
+    "cores": 4,
+    "games": 179200,
+    "failed_jobs": 0,
+    "seconds": 60.5
+  },
+  {
+    "generation": 41,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g41-27",
+    "best_score": 0.643,
+    "best_games": 96,
+    "mean_score": 0.576,
+    "new_in_population": 7,
+    "distinct_species": 15,
+    "cores": 1,
+    "games": 183680,
+    "failed_jobs": 0,
+    "seconds": 60.5
+  },
+  {
+    "generation": 42,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g41-27",
+    "best_score": 0.629,
+    "best_games": 192,
+    "mean_score": 0.573,
+    "new_in_population": 9,
+    "distinct_species": 13,
+    "cores": 1,
+    "games": 188160,
+    "failed_jobs": 0,
+    "seconds": 59.8
+  },
+  {
+    "generation": 43,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g42-23",
+    "best_score": 0.649,
+    "best_games": 192,
+    "mean_score": 0.586,
+    "new_in_population": 13,
+    "distinct_species": 16,
+    "cores": 3,
+    "games": 192640,
+    "failed_jobs": 0,
+    "seconds": 60.5
+  },
+  {
+    "generation": 44,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g44-6",
+    "best_score": 0.663,
+    "best_games": 96,
+    "mean_score": 0.598,
+    "new_in_population": 10,
+    "distinct_species": 11,
+    "cores": 2,
+    "games": 197120,
+    "failed_jobs": 0,
+    "seconds": 60.9
+  },
+  {
+    "generation": 45,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g43-2",
+    "best_score": 0.648,
+    "best_games": 288,
+    "mean_score": 0.593,
+    "new_in_population": 7,
+    "distinct_species": 11,
+    "cores": 1,
+    "games": 201600,
+    "failed_jobs": 0,
+    "seconds": 61.2
+  },
+  {
+    "generation": 46,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g43-2",
+    "best_score": 0.65,
+    "best_games": 384,
+    "mean_score": 0.605,
+    "new_in_population": 5,
+    "distinct_species": 13,
+    "cores": 1,
+    "games": 206080,
+    "failed_jobs": 0,
+    "seconds": 61.2
+  },
+  {
+    "generation": 47,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g47-26",
+    "best_score": 0.704,
+    "best_games": 96,
+    "mean_score": 0.604,
+    "new_in_population": 7,
+    "distinct_species": 14,
+    "cores": 1,
+    "games": 210560,
+    "failed_jobs": 0,
+    "seconds": 61.3
+  },
+  {
+    "generation": 48,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g47-17",
+    "best_score": 0.675,
+    "best_games": 192,
+    "mean_score": 0.609,
+    "new_in_population": 9,
+    "distinct_species": 12,
+    "cores": 1,
+    "games": 215040,
+    "failed_jobs": 0,
+    "seconds": 60.0
+  },
+  {
+    "generation": 49,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g49-26",
+    "best_score": 0.694,
+    "best_games": 96,
+    "mean_score": 0.604,
+    "new_in_population": 2,
+    "distinct_species": 11,
+    "cores": 1,
+    "games": 219520,
+    "failed_jobs": 0,
+    "seconds": 58.5
+  },
+  {
+    "generation": 50,
+    "rounds": [
+      72,
+      36,
+      32
+    ],
+    "best": "g49-26",
+    "best_score": 0.68,
+    "best_games": 192,
+    "mean_score": 0.597,
+    "new_in_population": 3,
+    "distinct_species": 12,
+    "cores": 1,
+    "games": 224000,
+    "failed_jobs": 0,
+    "seconds": 59.5
+  }
+]

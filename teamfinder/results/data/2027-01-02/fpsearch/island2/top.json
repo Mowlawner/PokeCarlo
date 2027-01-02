@@ -1,0 +1,45 @@
+{
+ "top": [
+  {
+   "name": "I2 g49-26",
+   "team": "Inteleon @ Focus Sash\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Surf\n- Ice Beam\n- Focus Energy\n- Protect\n\nMetagross @ Metagrossite\nAbility: Light Metal\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Bullet Punch\n- Psychic Fangs\n- Body Press\n- Meteor Mash\n\nAudino @ Audinite\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Dazzling Gleam\n- Thunderbolt\n- Flamethrower\n- Fire Blast\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Drain Punch\n- Shadow Claw\n- Will-O-Wisp\n- Play Rough\n\nGlimmora @ Mental Herb\nAbility: Toxic Debris\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Dazzling Gleam\n- Sludge Wave\n- Spikes\n- Power Gem\n\nKrookodile @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Throat Chop\n- Stealth Rock\n- Earthquake\n- Knock Off\n",
+   "wins": 131.0,
+   "games": 192,
+   "origin": "mutate ability: Metagross Clear Body -> Light Metal of g48-22",
+   "search_score": 0.6804123711340206
+  },
+  {
+   "name": "I2 g47-17",
+   "team": "Mimikyu @ Expert Belt\nAbility: Disguise\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Drain Punch\n- Shadow Claw\n- Will-O-Wisp\n- Play Rough\n\nGlimmora @ Mental Herb\nAbility: Corrosion\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Dazzling Gleam\n- Sludge Wave\n- Spikes\n- Power Gem\n\nAudino @ Audinite\nAbility: Klutz\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Dazzling Gleam\n- Thunderbolt\n- Flamethrower\n- Fire Blast\n\nInteleon @ Focus Sash\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Surf\n- Ice Beam\n- Focus Energy\n- Protect\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Bullet Punch\n- Psychic Fangs\n- Body Press\n- Meteor Mash\n\nGarchomp @ Garchompite Z\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Outrage\n- Earthquake\n- Swords Dance\n- Iron Head\n",
+   "wins": 254.0,
+   "games": 384,
+   "origin": "mutate ability: Glimmora Toxic Debris -> Corrosion of g45-3",
+   "search_score": 0.6606217616580311
+  },
+  {
+   "name": "I2 g49-25",
+   "team": "Inteleon @ Focus Sash\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Surf\n- Ice Beam\n- Dark Pulse\n- Protect\n\nMetagross @ Metagrossite\nAbility: Light Metal\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bullet Punch\n- Psychic Fangs\n- Facade\n- Meteor Mash\n\nAudino @ Audinite\nAbility: Regenerator\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Dazzling Gleam\n- Thunderbolt\n- Flamethrower\n- Fire Blast\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Drain Punch\n- Shadow Claw\n- Will-O-Wisp\n- Play Rough\n\nGlimmora @ Mental Herb\nAbility: Toxic Debris\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Dazzling Gleam\n- Sludge Wave\n- Spikes\n- Power Gem\n\nKrookodile @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Throat Chop\n- Stealth Rock\n- Earthquake\n- Knock Off\n",
+   "wins": 119.0,
+   "games": 192,
+   "origin": "mutate spread: Metagross Jolly:2/32/0/0/0/32 -> Adamant:2/32/0/0/0/32 of g47-26",
+   "search_score": 0.6185567010309279
+  },
+  {
+   "name": "I2 g43-2",
+   "team": "Inteleon @ Focus Sash\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Surf\n- Ice Beam\n- Focus Energy\n- Protect\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Bullet Punch\n- Psychic Fangs\n- Body Press\n- Meteor Mash\n\nAudino @ Audinite\nAbility: Klutz\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Dazzling Gleam\n- Thunderbolt\n- Flamethrower\n- Fire Blast\n\nMimikyu @ Expert Belt\nAbility: Disguise\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Drain Punch\n- Shadow Claw\n- Will-O-Wisp\n- Play Rough\n\nGlimmora @ Mental Herb\nAbility: Toxic Debris\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Dazzling Gleam\n- Sludge Wave\n- Spikes\n- Power Gem\n\nKrookodile @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Throat Chop\n- Stealth Rock\n- Earthquake\n- Knock Off\n",
+   "wins": 472.0,
+   "games": 768,
+   "origin": "mutate move: Metagross Facade -> Body Press of g41-27",
+   "search_score": 0.6142857142857143
+  },
+  {
+   "name": "I2 g48-11",
+   "team": "Mimikyu @ Expert Belt\nAbility: Disguise\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Drain Punch\n- Shadow Claw\n- Will-O-Wisp\n- Play Rough\n\nGlimmora @ Mental Herb\nAbility: Corrosion\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Dazzling Gleam\n- Sludge Wave\n- Spikes\n- Power Gem\n\nAudino @ Audinite\nAbility: Klutz\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Dazzling Gleam\n- Thunderbolt\n- Flamethrower\n- Fire Blast\n\nInteleon @ Focus Sash\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Surf\n- Ice Beam\n- Focus Energy\n- Protect\n\nMetagross @ Metagrossite\nAbility: Light Metal\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Bullet Punch\n- Psychic Fangs\n- Body Press\n- Meteor Mash\n\nGarchomp @ Garchompite Z\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Outrage\n- Earthquake\n- Swords Dance\n- Iron Head\n",
+   "wins": 177.0,
+   "games": 288,
+   "origin": "mutate ability: Metagross Clear Body -> Light Metal of g47-17",
+   "search_score": 0.6137931034482759
+  }
+ ],
+ "takeout": []
+}

@@ -1,0 +1,45 @@
+{
+ "top": [
+  {
+   "name": "I3 g50-28",
+   "team": "Kingambit @ Assault Vest\nAbility: Supreme Overlord\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- X-Scissor\n\nNoivern @ Expert Belt\nAbility: Infiltrator\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Defog\n- Flamethrower\n- Psychic\n\nLucario @ Lucarionite Z\nAbility: Steadfast\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Aura Sphere\n- Flash Cannon\n- Nasty Plot\n- Shadow Ball\n\nMimikyu @ Sitrus Berry\nAbility: Disguise\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Swords Dance\n- Shadow Sneak\n- Play Rough\n- Drain Punch\n\nSerperior @ Rocky Helmet\nAbility: Contrary\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Leaf Storm\n- Dragon Pulse\n- Leech Seed\n- Synthesis\n\nDragapult @ Leftovers\nAbility: Infiltrator\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hex\n- Draco Meteor\n- Protect\n- Fire Blast\n",
+   "wins": 67.0,
+   "games": 96,
+   "origin": "mutate move: Lucario Vacuum Wave -> Flash Cannon of g49-1",
+   "search_score": 0.6938775510204082
+  },
+  {
+   "name": "I3 g50-24",
+   "team": "Dragapult @ Leftovers\nAbility: Infiltrator\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- U-turn\n- Draco Meteor\n- Protect\n- Fire Blast\n\nNoivern @ Expert Belt\nAbility: Infiltrator\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Defog\n- Flamethrower\n- Psychic\n\nMimikyu @ Sitrus Berry\nAbility: Disguise\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Swords Dance\n- Shadow Sneak\n- Play Rough\n- Drain Punch\n\nKingambit @ Assault Vest\nAbility: Supreme Overlord\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- X-Scissor\n\nLucario @ Lucarionite Z\nAbility: Steadfast\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Aura Sphere\n- Vacuum Wave\n- Flash Cannon\n- Shadow Ball\n\nKecleon @ Life Orb\nAbility: Protean\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Knock Off\n- First Impression\n- Body Slam\n- Rock Slide\n",
+   "wins": 66.0,
+   "games": 96,
+   "origin": "mutate member: Serperior -> Kecleon of g44-17",
+   "search_score": 0.6836734693877551
+  },
+  {
+   "name": "I3 g47-3",
+   "team": "Kingambit @ Assault Vest\nAbility: Supreme Overlord\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- X-Scissor\n\nNoivern @ Expert Belt\nAbility: Infiltrator\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Defog\n- Flamethrower\n- Psychic\n\nLucario @ Lucarionite Z\nAbility: Steadfast\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Aura Sphere\n- Vacuum Wave\n- Flash Cannon\n- Shadow Ball\n\nMimikyu @ Sitrus Berry\nAbility: Disguise\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Swords Dance\n- Shadow Sneak\n- Play Rough\n- Drain Punch\n\nSerperior @ Rocky Helmet\nAbility: Contrary\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Leaf Storm\n- Dragon Pulse\n- Leech Seed\n- Synthesis\n\nDragapult @ Leftovers\nAbility: Infiltrator\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hex\n- Draco Meteor\n- Protect\n- Fire Blast\n",
+   "wins": 255.0,
+   "games": 384,
+   "origin": "mutate move: Dragapult U-turn -> Psychic Fangs of g44-17",
+   "search_score": 0.6632124352331606
+  },
+  {
+   "name": "I3 g46-28",
+   "team": "Serperior @ Rocky Helmet\nAbility: Contrary\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Leaf Storm\n- Dragon Pulse\n- Leech Seed\n- Synthesis\n\nMimikyu @ Sitrus Berry\nAbility: Disguise\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Swords Dance\n- Shadow Claw\n- Play Rough\n- Drain Punch\n\nLucario @ Lucarionite Z\nAbility: Steadfast\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Aura Sphere\n- Vacuum Wave\n- Flash Cannon\n- Shadow Ball\n\nKingambit @ Assault Vest\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- X-Scissor\n\nGogoat @ Leftovers\nAbility: Sap Sipper\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Double-Edge\n- Milk Drink\n- Iron Tail\n- Rock Slide\n\nNoivern @ Expert Belt\nAbility: Frisk\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Defog\n- Flamethrower\n- Psychic\n",
+   "wins": 314.0,
+   "games": 480,
+   "origin": "mutate move: Mimikyu Shadow Sneak -> Shadow Claw of g39-0",
+   "search_score": 0.6535269709543569
+  },
+  {
+   "name": "I3 g44-17",
+   "team": "Kingambit @ Assault Vest\nAbility: Supreme Overlord\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- X-Scissor\n\nNoivern @ Expert Belt\nAbility: Infiltrator\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Defog\n- Flamethrower\n- Psychic\n\nLucario @ Lucarionite Z\nAbility: Steadfast\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Aura Sphere\n- Vacuum Wave\n- Flash Cannon\n- Shadow Ball\n\nMimikyu @ Sitrus Berry\nAbility: Disguise\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Swords Dance\n- Shadow Sneak\n- Play Rough\n- Drain Punch\n\nSerperior @ Rocky Helmet\nAbility: Contrary\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Leaf Storm\n- Dragon Pulse\n- Leech Seed\n- Synthesis\n\nDragapult @ Leftovers\nAbility: Infiltrator\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- U-turn\n- Draco Meteor\n- Protect\n- Fire Blast\n",
+   "wins": 436.0,
+   "games": 672,
+   "origin": "neighbor of g37-0",
+   "search_score": 0.6483679525222552
+  }
+ ],
+ "takeout": []
+}

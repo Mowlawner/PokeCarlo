@@ -1,0 +1,19 @@
+search failed_jobs 0 games 896000
+1 top <class 'dict'> ['name', 'team', 'wins', 'games', 'origin', 'search_score']
+Takeout ['Charizard', 'Metagross', 'Mimikyu', 'Primarina', 'Quaquaval', 'Sneasler']
+core A ['I1 g47-27', 'I1 g48-8', 'I1 g49-1', 'I1 g49-28', 'I1 g50-16', 'Takeout']
+core B ['I2 g43-2', 'I2 g47-17', 'I2 g48-11', 'I2 g49-25', 'I2 g49-26']
+core C ['I3 g44-17', 'I3 g46-28', 'I3 g47-3', 'I3 g50-24', 'I3 g50-28']
+core D ['I4 g49-18', 'I4 g50-15', 'I4 g50-18', 'I4 g50-9']
+core E ['I4 g50-14']
+our_bot [('I1 g49-1', 'A'), ('I1 g48-8', 'A'), ('I1 g49-28', 'A'), ('I1 g50-16', 'A'), ('I1 g47-27', 'A'), ('I3 g50-28', 'C'), ('I3 g50-24', 'C'), ('Takeout', 'A')] cores: 2
+foul_play [('I4 g50-18', 'D'), ('I4 g50-15', 'D'), ('I4 g49-18', 'D'), ('I1 g48-8', 'A'), ('I1 g47-27', 'A'), ('Takeout', 'A'), ('I1 g49-1', 'A'), ('I1 g49-28', 'A')] cores: 2
+combined [('I1 g48-8', 'A'), ('I1 g49-1', 'A'), ('I1 g47-27', 'A'), ('I1 g49-28', 'A'), ('I4 g50-18', 'D'), ('I1 g50-16', 'A'), ('Takeout', 'A'), ('I4 g49-18', 'D')] cores: 2
+I1 g48-8 shared with Takeout 5 ['Metagross', 'Mimikyu', 'Primarina', 'Quaquaval', 'Sneasler']
+I4 g50-18 shared with Takeout 0 []
+I3 g50-28 shared with Takeout 1 ['Mimikyu']
+finalist pair overlaps 0 1 0
+I1 g48-8 {'wins': 217.0, 'games': 288, 'fp_wins': 329.0, 'fp_games': 600, 'fp_failed': 0, 'combined': 0.7350693171556453, 'w': 0.6615969581749049, 'gap_all': [0.01, -0.047082176857309754, 0.06708217685730976, 300], 'gap_s1': [-0.0546875, -0.17681161971485423, 0.06743661971485423, 64], 'gap_s2': [0.02754237288135593, -0.03729611761307734, 0.0923808633757892, 236], 'variant': True}
+I4 g50-18 {'wins': 64.0, 'games': 96, 'fp_wins': 363.0, 'fp_games': 600, 'fp_failed': 0, 'combined': 0.7181110896086698, 'w': 0.45723172628304826, 'gap_all': [0.06666666666666667, 0.007287271906742519, 0.1260460614265908, 300], 'gap_s1': [0.09375, -0.035769122046722834, 0.22326912204672283, 64], 'gap_s2': [0.059322033898305086, -0.007952435274237037, 0.12659650307084722, 236], 'variant': False}
+I3 g50-28 {'wins': 67.0, 'games': 96, 'fp_wins': 295.0, 'fp_games': 600, 'fp_failed': 0, 'combined': 0.6829068492811234, 'w': 0.45723172628304826, 'gap_all': [-0.04666666666666667, -0.10519655495862554, 0.011863221625292193, 300], 'gap_s1': [-0.015625, -0.1374477935918106, 0.10619779359181061, 64], 'gap_s2': [-0.05508474576271186, -0.1221583523482268, 0.011988860822803087, 236], 'variant': False}
+Takeout {'wins': 764.0, 'games': 1120, 'fp_wins': 323.0, 'fp_games': 600, 'fp_failed': 0, 'combined': 0.7094758323760629, 'w': 0.7963094393186657, 'gap_all': None, 'gap_s1': None, 'gap_s2': None, 'variant': False}

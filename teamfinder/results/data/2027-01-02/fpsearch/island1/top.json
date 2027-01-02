@@ -1,0 +1,54 @@
+{
+ "top": [
+  {
+   "name": "I1 g49-1",
+   "team": "Primarina @ Sitrus Berry\nAbility: Liquid Voice\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Calm Mind\n- Aqua Jet\n- Draining Kiss\n- Hyper Voice\n\nMetagross @ Metagrossite\nAbility: Light Metal\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 31 HP / 30 Atk / 5 Def\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Wood Hammer\n- Shadow Claw\n\nQuaquaval @ Choice Scarf\nAbility: Moxie\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Aqua Step\n- Close Combat\n- Flip Turn\n- Ice Spinner\n\nSneasler @ Air Balloon\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fire Punch\n- Throat Chop\n\nArcanine-Hisui @ Focus Sash\nAbility: Rock Head\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Head Smash\n- Fire Fang\n- Flare Blitz\n- Extreme Speed\n",
+   "wins": 145.0,
+   "games": 192,
+   "origin": "mutate spread: Quaquaval Adamant:2/32/0/0/0/32 -> Jolly:2/32/0/0/0/32 of g47-14",
+   "search_score": 0.7525773195876289
+  },
+  {
+   "name": "I1 g48-8",
+   "team": "Primarina @ Sitrus Berry\nAbility: Liquid Voice\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Draining Kiss\n- Hyper Voice\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 16 HP / 25 Atk / 25 Spe\nAdamant Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 31 HP / 30 Atk / 5 Def\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Wood Hammer\n- Shadow Claw\n\nQuaquaval @ Choice Scarf\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Knock Off\n- Close Combat\n- Flip Turn\n- Ice Spinner\n\nSneasler @ Air Balloon\nAbility: Unburden\nLevel: 50\nEVs: 16 HP / 10 Atk / 25 Def / 15 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Fire Punch\n- Throat Chop\n\nArcanine-Hisui @ Focus Sash\nAbility: Rock Head\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Rock Slide\n- Will-O-Wisp\n- Flare Blitz\n- Extreme Speed\n",
+   "wins": 217.0,
+   "games": 288,
+   "origin": "mutate move: Quaquaval Aqua Step -> Knock Off of g24-23",
+   "search_score": 0.7517241379310344
+  },
+  {
+   "name": "I1 g49-28",
+   "team": "Primarina @ Sitrus Berry\nAbility: Liquid Voice\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Alluring Voice\n- Aqua Jet\n- Draining Kiss\n- Hyper Voice\n\nMetagross @ Metagrossite\nAbility: Light Metal\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 31 HP / 30 Atk / 5 Def\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Wood Hammer\n- Shadow Claw\n\nQuaquaval @ Choice Scarf\nAbility: Moxie\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Aqua Step\n- Close Combat\n- Flip Turn\n- Ice Spinner\n\nSneasler @ Air Balloon\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fire Punch\n- Throat Chop\n\nArcanine-Hisui @ Focus Sash\nAbility: Rock Head\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Head Smash\n- Fire Fang\n- Flare Blitz\n- Extreme Speed\n",
+   "wins": 144.0,
+   "games": 192,
+   "origin": "mutate move: Primarina Calm Mind -> Alluring Voice of g47-14",
+   "search_score": 0.7474226804123711
+  },
+  {
+   "name": "I1 g50-16",
+   "team": "Primarina @ Sitrus Berry\nAbility: Liquid Voice\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Calm Mind\n- Aqua Jet\n- Draining Kiss\n- Hyper Voice\n\nMetagross @ Metagrossite\nAbility: Light Metal\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 31 HP / 30 Atk / 5 Def\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Wood Hammer\n- Shadow Claw\n\nQuaquaval @ Choice Scarf\nAbility: Moxie\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Aqua Step\n- Close Combat\n- Flip Turn\n- Ice Spinner\n\nSneasler @ Air Balloon\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fire Punch\n- Throat Chop\n\nArcanine-Hisui @ Assault Vest\nAbility: Rock Head\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Head Smash\n- Fire Fang\n- Flare Blitz\n- Extreme Speed\n",
+   "wins": 72.0,
+   "games": 96,
+   "origin": "mutate item: Arcanine-Hisui Focus Sash -> Assault Vest of g47-14",
+   "search_score": 0.7448979591836735
+  },
+  {
+   "name": "I1 g47-27",
+   "team": "Primarina @ Sitrus Berry\nAbility: Liquid Voice\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Calm Mind\n- Aqua Jet\n- Draining Kiss\n- Hyper Voice\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 31 HP / 30 Atk / 5 Def\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Wood Hammer\n- Shadow Claw\n\nQuaquaval @ Choice Scarf\nAbility: Moxie\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Knock Off\n- Close Combat\n- Flip Turn\n- Ice Spinner\n\nSneasler @ Air Balloon\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fire Punch\n- Throat Chop\n\nArcanine-Hisui @ Focus Sash\nAbility: Rock Head\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Rock Slide\n- Fire Fang\n- Flare Blitz\n- Extreme Speed\n",
+   "wins": 285.0,
+   "games": 384,
+   "origin": "mutate spread: Arcanine-Hisui Jolly:2/32/0/0/0/32 -> Adamant:2/32/0/0/0/32 of g27-31",
+   "search_score": 0.7409326424870466
+  }
+ ],
+ "takeout": [
+  {
+   "name": "Takeout",
+   "team": "Primarina @ Sitrus Berry\nAbility: Liquid Voice\nLevel: 50\nEVs: 28 HP / 28 Def / 10 Spe\nModest Nature\n- Moonblast\n- Aqua Jet\n- Draining Kiss\n- Hyper Voice\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 20 Def / 13 SpA / 1 Spe\nModest Nature\n- Solar Beam\n- Flamethrower\n- Weather Ball\n- Dragon Pulse\n\nQuaquaval @ Choice Scarf\nAbility: Moxie\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Aqua Step\n- Close Combat\n- Flip Turn\n- Ice Spinner\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 16 HP / 25 Atk / 25 Spe\nAdamant Nature\n- Ice Punch\n- Psychic Fangs\n- Bullet Punch\n- Earthquake\n\nMimikyu @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 31 HP / 30 Atk / 5 Def\nAdamant Nature\n- Play Rough\n- Shadow Sneak\n- Wood Hammer\n- Shadow Claw\n\nSneasler @ Air Balloon\nAbility: Unburden\nLevel: 50\nEVs: 16 HP / 10 Atk / 25 Def / 15 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Fire Punch\n- Fake Out\n",
+   "wins": 764.0,
+   "games": 1120,
+   "origin": "seed",
+   "search_score": 0.6818181818181818
+  }
+ ]
+}

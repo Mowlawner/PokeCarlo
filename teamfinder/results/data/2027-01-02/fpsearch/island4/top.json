@@ -1,0 +1,45 @@
+{
+ "top": [
+  {
+   "name": "I4 g50-18",
+   "team": "Dragonite @ Dragoninite\nAbility: Multiscale\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hydro Pump\n- Fire Blast\n- Hurricane\n- Draco Meteor\n\nArchaludon @ Assault Vest\nAbility: Stamina\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Draco Meteor\n- Aura Sphere\n- Thunderbolt\n- Flash Cannon\n\nScizor @ Focus Sash\nAbility: Technician\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Superpower\n- Close Combat\n- Bullet Punch\n- Protect\n\nKangaskhan @ Rocky Helmet\nAbility: Scrappy\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Double-Edge\n- Earthquake\n- Fake Out\n\nFurfrou @ Leftovers\nAbility: Fur Coat\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Crunch\n- Protect\n- Double-Edge\n- Cotton Guard\n\nGholdengo @ Choice Scarf\nAbility: Good as Gold\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Shadow Ball\n- Make It Rain\n- Dazzling Gleam\n- Focus Blast\n",
+   "wins": 64.0,
+   "games": 96,
+   "origin": "mutate move: Furfrou Rest -> Double-Edge of g49-18",
+   "search_score": 0.6632653061224489
+  },
+  {
+   "name": "I4 g49-18",
+   "team": "Dragonite @ Dragoninite\nAbility: Multiscale\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hydro Pump\n- Fire Blast\n- Hurricane\n- Draco Meteor\n\nArchaludon @ Assault Vest\nAbility: Stamina\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Draco Meteor\n- Aura Sphere\n- Thunderbolt\n- Flash Cannon\n\nScizor @ Focus Sash\nAbility: Technician\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Superpower\n- Close Combat\n- Bullet Punch\n- Protect\n\nKangaskhan @ Rocky Helmet\nAbility: Scrappy\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Double-Edge\n- Earthquake\n- Fake Out\n\nFurfrou @ Leftovers\nAbility: Fur Coat\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Crunch\n- Protect\n- Rest\n- Cotton Guard\n\nGholdengo @ Choice Scarf\nAbility: Good as Gold\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Shadow Ball\n- Make It Rain\n- Dazzling Gleam\n- Focus Blast\n",
+   "wins": 123.0,
+   "games": 192,
+   "origin": "mutate item: Gholdengo Sitrus Berry -> Choice Scarf of g48-3",
+   "search_score": 0.6391752577319587
+  },
+  {
+   "name": "I4 g50-15",
+   "team": "Scizor @ Focus Sash\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Superpower\n- Knock Off\n- Bullet Punch\n- Protect\n\nKangaskhan @ Rocky Helmet\nAbility: Early Bird\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Double-Edge\n- Earthquake\n- Fake Out\n\nArchaludon @ Assault Vest\nAbility: Stamina\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Draco Meteor\n- Aura Sphere\n- Thunderbolt\n- Flash Cannon\n\nDragonite @ Dragoninite\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hydro Pump\n- Fire Blast\n- Hurricane\n- Draco Meteor\n\nPinsir @ Expert Belt\nAbility: Moxie\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Stone Edge\n- Lunge\n- Earthquake\n\nBellibolt @ Leftovers\nAbility: Electromorphosis\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Thunder\n- Thunderbolt\n- Toxic\n- Zap Cannon\n",
+   "wins": 61.0,
+   "games": 96,
+   "origin": "mutate item: Pinsir Sitrus Berry -> Expert Belt of g49-28",
+   "search_score": 0.6326530612244898
+  },
+  {
+   "name": "I4 g50-9",
+   "team": "Dragonite @ Dragoninite\nAbility: Multiscale\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hydro Pump\n- Fire Blast\n- Hurricane\n- Draco Meteor\n\nArchaludon @ Assault Vest\nAbility: Stamina\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Draco Meteor\n- Foul Play\n- Thunderbolt\n- Flash Cannon\n\nScizor @ Focus Sash\nAbility: Technician\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Superpower\n- Close Combat\n- Bullet Punch\n- Protect\n\nKangaskhan @ Rocky Helmet\nAbility: Scrappy\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Punch\n- Double-Edge\n- Earthquake\n- Fake Out\n\nFurfrou @ Leftovers\nAbility: Fur Coat\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Crunch\n- Double-Edge\n- Rest\n- Cotton Guard\n\nGholdengo @ Sitrus Berry\nAbility: Good as Gold\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Nasty Plot\n- Shadow Ball\n- Make It Rain\n- Dazzling Gleam\n",
+   "wins": 60.0,
+   "games": 96,
+   "origin": "mutate tech move: Archaludon Aura Sphere -> Foul Play of g47-5",
+   "search_score": 0.6224489795918368
+  },
+  {
+   "name": "I4 g50-14",
+   "team": "Archaludon @ Assault Vest\nAbility: Stamina\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Draco Meteor\n- Aura Sphere\n- Thunderbolt\n- Flash Cannon\n\nDragonite @ Dragoninite\nAbility: Multiscale\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hydro Pump\n- Fire Blast\n- Hurricane\n- Draco Meteor\n\nGogoat @ Sitrus Berry\nAbility: Sap Sipper\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- High Horsepower\n- Horn Leech\n- Superpower\n- Earthquake\n\nRunerigus @ Leftovers\nAbility: Wandering Spirit\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Thief\n- Poltergeist\n- Toxic Spikes\n\nScizor @ Focus Sash\nAbility: Technician\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Superpower\n- Knock Off\n- Bullet Punch\n- Protect\n\nMabosstiff @ Life Orb\nAbility: Stakeout\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Wild Charge\n- Play Rough\n- Psychic Fangs\n- Crunch\n",
+   "wins": 59.0,
+   "games": 96,
+   "origin": "neighbor of g46-5",
+   "search_score": 0.6122448979591837
+  }
+ ],
+ "takeout": []
+}

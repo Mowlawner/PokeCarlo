@@ -37,6 +37,8 @@ Aura Guard and Shed Tail fixes, and froze an overnight re-test of the new packag
 (island 1 from Takeout) with no in-search Foul Play checks, then a two-stage Foul Play pre-screen on training opponents
 and the unchanged re-check. Expected about 10.5 h plus 7.3 h for the re-check. Fix 8 guards the Revival Blessing crash.
 
+**Follow-up 5 (2027-01-02):** the search and pre-screen finished (8.8 h, 0 failed games). Finalists: I1 g48-8 (a Takeout variant, +1.0 [−4.7, +6.7] vs Takeout on training opponents), I4 g50-18 (+6.7 [+0.7, +12.6]) and I3 g50-28 (−4.7 [−10.5, +1.2]). The top 8 come from 2 cores in each order. The re-check has not been run.
+
 ## Setup and pins
 
 | component | version |
@@ -988,6 +990,68 @@ nohup caffeinate -i nice -n 19 .venv/bin/python -u scripts/foulplay/fp_recheck.p
 .venv/bin/python scripts/foulplay/fp_recheck.py report --dir data/runs/recheck2
 ```
 
+## Follow-up 5 (2027-01-02): the new search's result
+
+The run finished in 8.8 h (search 4 × 50 generations, 3.2 h at 52–60 s per generation; stage 1 2.2 h; stage 2 3.4 h).
+**Failed games: none.** 0 of 896,000 search games (`failed_jobs` is 0 in every generation of all four islands) and 0 of
+6,936 Foul Play pre-screen games. No hang records. All pre-screen opponents were the 300 `md-train-*` teams; no
+held-out team was used. Full table: `results/data/2027-01-02/fpsearch/prescreen.md`.
+
+### Finalists (chosen by the pre-registered rule; the re-check has not been run)
+
+The gap is the paired difference vs Takeout on the same training opponents (our bot on the team, Foul Play on the
+opponent), with a 95% t interval over opponents. It doesn't decide anything; the re-check does. Foul Play share is
+with a Wilson 95% CI.
+
+| finalist | team | core | Foul Play games | reached stage 2 | Foul Play share | gap vs Takeout, all 300 opp. | stage 2 only (236 fresh opp.) |
+|---|---|---|---|---|---|---|---|
+| 1 | I1 g48-8 | A (Takeout's; shares 5 species with it) | 600 | yes | 54.8 [50.8, 58.8] | +1.0 [−4.7, +6.7] | +2.8 [−3.7, +9.2] |
+| 2 | I4 g50-18 | D (shares 0 with Takeout) | 600 | yes | 60.5 [56.5, 64.3] | +6.7 [+0.7, +12.6] | +5.9 [−0.8, +12.7] |
+| 3 | I3 g50-28 | C (shares 1, Mimikyu) | 600 | yes | 49.2 [45.2, 53.2] | −4.7 [−10.5, +1.2] | −5.5 [−12.2, +1.2] |
+| ref | Takeout | A | 600 | yes | 53.8 [49.8, 57.8] | — | — |
+
+- All three reached stage 2. The finalists share at most 1 species with each other.
+- Finalist 2 is the only team ahead of Takeout on all 300 opponents with a CI above 0. It was picked from 20 candidates
+  on these same games, so expect some winner's curse; its stage-2-only gap (opponents it was not selected on in stage 1)
+  is +5.9 [−0.8, +12.7]. That is right at the +5.9 the re-check needs for 80% power.
+- Finalist 3 ranked 9th on the combined score. The four teams above it that aren't finalists are all core-A Takeout
+  variants, and I4 g49-18 is core D, so the diversity rule skipped them. It is behind Takeout on training opponents.
+- Search scores (our bot, Wilson): I1 g48-8 75.3 [70.1, 80.0] (288 games), I4 g50-18 66.7 [56.8, 75.3] (96),
+  I3 g50-28 69.8 [60.0, 78.1] (96), Takeout 68.2 [65.4, 70.9] (1,120).
+
+The sets are in `results/data/2027-01-02/fpsearch/finalists.txt` (not yet appended to `my_teams.txt`; that waits for
+the re-check's held-out rate). Set quirks worth a look: finalist 2's Scizor runs both Superpower and Close Combat, and
+its Kangaskhan has no stone (Dragonite is the Mega); finalist 3's Contrary Serperior holds Rocky Helmet.
+
+### Top 8 in each order
+
+Cores: teams linked by sharing 4 or more species (the finalist rule). Core A is Takeout's (all island-1 candidates),
+B is island 2, C island 3, D island 4 (plus I4 g50-14 alone as E). Takeout counts as one of the 8.
+
+| # | our bot | Foul Play | combined |
+|---|---|---|---|
+| 1 | I1 g49-1 (A) | I4 g50-18 (D) | I1 g48-8 (A) |
+| 2 | I1 g48-8 (A) | I4 g50-15 (D) | I1 g49-1 (A) |
+| 3 | I1 g49-28 (A) | I4 g49-18 (D) | I1 g47-27 (A) |
+| 4 | I1 g50-16 (A) | I1 g48-8 (A) | I1 g49-28 (A) |
+| 5 | I1 g47-27 (A) | I1 g47-27 (A) | I4 g50-18 (D) |
+| 6 | I3 g50-28 (C) | Takeout (A) | I1 g50-16 (A) |
+| 7 | I3 g50-24 (C) | I1 g49-1 (A) | Takeout (A) |
+| 8 | Takeout (A) | I1 g49-28 (A) | I4 g49-18 (D) |
+| cores | 2 (A, C) | 2 (A, D) | 2 (A, D) |
+
+- The orders disagree mostly on core D: our bot puts I4 g50-18 10th, Foul Play 1st. Core C is the reverse (our bot 6th,
+  Foul Play 15th).
+- Caveat on the Foul Play order: 11 candidates have 128 Foul Play games, the other 9 (and Takeout) 600, so the 128-game
+  ones have wider noise; I4 g50-15 and I4 g49-18 are 2nd–3rd on 128 games.
+- Island 2 (core B) has no team in any top 8 and is 8.6–11.7 points behind Takeout in stage 1.
+- The saved orders are in `prescreen.json` for the re-check's "which predicts best" comparison.
+
+### Not done
+
+The re-check was not started (the user wants to look at the finalists first). Its command:
+`fp_recheck.py run --finalists data/runs/fpsearch/finalists.txt --dir data/runs/recheck2` (about 7.3 h).
+
 ## Commands for the rest (stage-A package; superseded by the overnight run above)
 
 - **Stage B** (seeds 1–3; the rest of the pre-registered 4-seed comparison): about 1 h per 1,104 games at 300 ms, so
@@ -1014,7 +1078,7 @@ nohup caffeinate -i nice -n 19 .venv/bin/python -u scripts/foulplay/fp_recheck.p
 
   The runs resume by job id. Both commands append to the existing files.
 
-## Data (`results/data/2026-12-31/` and `results/data/2027-01-01/`)
+## Data (`results/data/2026-12-31/`, `2027-01-01/` and `2027-01-02/`)
 
 - `2027-01-01/overnight/`: the overnight run's rows (gzipped), report, manifest and events. The full game logs stay in
   the gitignored `data/runs/overnight/`.
@@ -1024,6 +1088,8 @@ nohup caffeinate -i nice -n 19 .venv/bin/python -u scripts/foulplay/fp_recheck.p
   logs stay in `data/runs/recheck/`.
 - `2027-01-01/fpsafe_check/`: the part-3 check (table, JSON, our-bot scores, Foul Play rows).
 - `2027-01-01/fpsearch_quick/`: the new search driver's quick test (pre-screen report and JSON, events, finalists).
+- `2027-01-02/fpsearch/`: the new search's pre-screen (report, JSON, rows gzipped), finalists, events, manifest,
+  per-island histories/top lists/configs, and `summary.py` (cores, overlaps). Game logs stay in `data/runs/fpsearch/`.
 - `benchmarks/real_bss/`: the real held-out pool (`teams.json`) and its import report.
 
 

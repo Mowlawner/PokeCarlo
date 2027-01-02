@@ -219,3 +219,6 @@ The user cares about statistical honesty more than headline numbers:
     protocol `benchmarks/preregistered/singles_md_fpsafe_protocol.md`). It runs 4 × 50 generations (island 1 from
     Takeout), then a two-stage Foul Play pre-screen on training opponents: 3 finalists, then `fp_recheck.py --finalists
     data/runs/fpsearch/finalists.txt`. About 10.5 h + 7.3 h. Fix 8 guards Foul Play's zero-visit crash.
+  - Follow-up 5 (2027-01-02): finished in 8.8 h, 0 failed games. Finalists I1 g48-8 (Takeout variant), I4 g50-18
+    (+6.7 [+0.7, +12.6] vs Takeout on training opponents, best-of-20) and I3 g50-28; top 8 from 2 cores in each order.
+    Re-check not run yet (user reviews the finalists first).

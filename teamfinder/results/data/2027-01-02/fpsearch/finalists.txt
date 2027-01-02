@@ -1,0 +1,185 @@
+=== [gen9championsbssregmd] Search FP-safe Singles/FP-safe Top 1 (I1 g48-8) ===
+
+Primarina @ Sitrus Berry
+Ability: Liquid Voice
+Level: 50
+EVs: 28 HP / 28 Def / 10 Spe
+Modest Nature
+- Moonblast
+- Aqua Jet
+- Draining Kiss
+- Hyper Voice
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 50
+EVs: 16 HP / 25 Atk / 25 Spe
+Adamant Nature
+- Ice Punch
+- Psychic Fangs
+- Bullet Punch
+- Earthquake
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 50
+EVs: 31 HP / 30 Atk / 5 Def
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Wood Hammer
+- Shadow Claw
+
+Quaquaval @ Choice Scarf
+Ability: Torrent
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Knock Off
+- Close Combat
+- Flip Turn
+- Ice Spinner
+
+Sneasler @ Air Balloon
+Ability: Unburden
+Level: 50
+EVs: 16 HP / 10 Atk / 25 Def / 15 Spe
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Fire Punch
+- Throat Chop
+
+Arcanine-Hisui @ Focus Sash
+Ability: Rock Head
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Rock Slide
+- Will-O-Wisp
+- Flare Blitz
+- Extreme Speed
+
+=== [gen9championsbssregmd] Search FP-safe Singles/FP-safe Top 2 (I4 g50-18) ===
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Hydro Pump
+- Fire Blast
+- Hurricane
+- Draco Meteor
+
+Archaludon @ Assault Vest
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Draco Meteor
+- Aura Sphere
+- Thunderbolt
+- Flash Cannon
+
+Scizor @ Focus Sash
+Ability: Technician
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Superpower
+- Close Combat
+- Bullet Punch
+- Protect
+
+Kangaskhan @ Rocky Helmet
+Ability: Scrappy
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Ice Punch
+- Double-Edge
+- Earthquake
+- Fake Out
+
+Furfrou @ Leftovers
+Ability: Fur Coat
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Crunch
+- Protect
+- Double-Edge
+- Cotton Guard
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Shadow Ball
+- Make It Rain
+- Dazzling Gleam
+- Focus Blast
+
+=== [gen9championsbssregmd] Search FP-safe Singles/FP-safe Top 3 (I3 g50-28) ===
+
+Kingambit @ Assault Vest
+Ability: Supreme Overlord
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- X-Scissor
+
+Noivern @ Expert Belt
+Ability: Infiltrator
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Draco Meteor
+- Defog
+- Flamethrower
+- Psychic
+
+Lucario @ Lucarionite Z
+Ability: Steadfast
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Aura Sphere
+- Flash Cannon
+- Nasty Plot
+- Shadow Ball
+
+Mimikyu @ Sitrus Berry
+Ability: Disguise
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Swords Dance
+- Shadow Sneak
+- Play Rough
+- Drain Punch
+
+Serperior @ Rocky Helmet
+Ability: Contrary
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Leaf Storm
+- Dragon Pulse
+- Leech Seed
+- Synthesis
+
+Dragapult @ Leftovers
+Ability: Infiltrator
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Hex
+- Draco Meteor
+- Protect
+- Fire Blast
