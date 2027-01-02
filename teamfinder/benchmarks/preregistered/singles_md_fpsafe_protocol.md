@@ -83,7 +83,7 @@ really be about **5.9 points** better than Takeout to pass with 80% probability 
   - The 2026-12-25 islands had medians of 59–75 s; their stalls came from a memory leak fixed on 2026-12-26.
   - At 75 s per generation: about 4.2 h.
 - **Pre-screen:** 6,936 games at about 1,100 games/h (today's check ran at 1,050–1,100): 2.4 h + 3.9 h.
-- **Expected total: about 10.5 h** (about 9.5 h if generations stay at 53 s). That is under 12 h, so no stage-2
+- **Expected total: about 10.5 h** (about 9.2 h if generations stay at 53 s). That is under 12 h, so no stage-2
   opponents are cut.
 - The re-check afterwards is a separate run of about 7.3 h (the last one).
 

@@ -1,0 +1,22 @@
+{"t": "2027-01-01T23:18:54", "event": "start", "pid": 95432}
+{"t": "2027-01-01T23:18:55", "event": "island_start", "island": 1}
+{"t": "2027-01-01T23:18:57", "event": "gen", "island": 1, "gen": 1}
+{"t": "2027-01-01T23:18:59", "event": "gen", "island": 1, "gen": 2}
+{"t": "2027-01-01T23:19:00", "event": "stopped"}
+{"t": "2027-01-01T23:19:08", "event": "start", "pid": 95522}
+{"t": "2027-01-01T23:19:08", "event": "island_start", "island": 1}
+{"t": "2027-01-01T23:19:11", "event": "gen", "island": 1, "gen": 3}
+{"t": "2027-01-01T23:19:11", "event": "island_end", "island": 1, "search_games": 324, "seconds": 3}
+{"t": "2027-01-01T23:19:11", "event": "island_start", "island": 2}
+{"t": "2027-01-01T23:19:13", "event": "gen", "island": 2, "gen": 1}
+{"t": "2027-01-01T23:19:14", "event": "gen", "island": 2, "gen": 2}
+{"t": "2027-01-01T23:19:16", "event": "gen", "island": 2, "gen": 3}
+{"t": "2027-01-01T23:19:16", "event": "island_end", "island": 2, "search_games": 324, "seconds": 5}
+{"t": "2027-01-01T23:19:16", "event": "stage1_start", "candidates": 6}
+{"t": "2027-01-01T23:19:39", "event": "stopped"}
+{"t": "2027-01-01T23:19:50", "event": "start", "pid": 95871}
+{"t": "2027-01-01T23:19:50", "event": "stage1_start", "candidates": 6}
+{"t": "2027-01-01T23:20:36", "event": "stage1_end", "offset": 0.1186, "stage2": ["I1 g3-3", "I1 g2-0", "I1 g2-3"]}
+{"t": "2027-01-01T23:20:36", "event": "stage2_start"}
+{"t": "2027-01-01T23:21:10", "event": "prescreen_end", "finalists": ["FP-safe Top 1 (I1 g3-3)", "FP-safe Top 2 (I2 g3-imm1)", "FP-safe Top 3 (I2 g0-5)"]}
+{"t": "2027-01-01T23:21:10", "event": "end"}

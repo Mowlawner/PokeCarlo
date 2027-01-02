@@ -1,0 +1,305 @@
+{
+ "offset_stage1": 0.11859777649251334,
+ "offset": 0.20910181436497227,
+ "stage1_order": [
+  "I1 g3-3",
+  "I1 g2-0",
+  "I1 g2-3",
+  "I2 g3-imm1",
+  "I2 g0-5",
+  "I2 g2-0"
+ ],
+ "stage2": [
+  "I1 g3-3",
+  "I1 g2-0",
+  "I1 g2-3"
+ ],
+ "orders": {
+  "our_bot": [
+   "I1 g3-3",
+   "I1 g2-0",
+   "I1 g2-3",
+   "Takeout",
+   "I2 g3-imm1",
+   "I2 g0-5",
+   "I2 g2-0"
+  ],
+  "foul_play": [
+   "I2 g3-imm1",
+   "I1 g2-0",
+   "I1 g3-3",
+   "I1 g2-3",
+   "I2 g0-5",
+   "I2 g2-0",
+   "Takeout"
+  ],
+  "combined": [
+   "I1 g3-3",
+   "I1 g2-0",
+   "I1 g2-3",
+   "Takeout",
+   "I2 g3-imm1",
+   "I2 g0-5",
+   "I2 g2-0"
+  ]
+ },
+ "finalists": [
+  "FP-safe Top 1 (I1 g3-3)",
+  "FP-safe Top 2 (I2 g3-imm1)",
+  "FP-safe Top 3 (I2 g0-5)"
+ ],
+ "teams": [
+  {
+   "name": "I1 g3-3",
+   "wins": 10.0,
+   "games": 12,
+   "origin": "mutate spread: Sneasler Adamant:16/10/25/0/0/15 -> Adamant:2/32/0/0/0/32 of g2-3",
+   "search_score": 0.7857142857142857,
+   "island": 1,
+   "fp_wins": 2.0,
+   "fp_games": 6,
+   "fp_failed": 0,
+   "combined": 0.7759084087501099,
+   "w": 0.040307101727447225,
+   "gap_s1": [
+    -0.6666666666666666,
+    -2.1008842432498187,
+    0.7675509099164853,
+    3
+   ],
+   "gap_s2": [
+    0.6666666666666666,
+    -0.7675509099164853,
+    2.1008842432498187,
+    3
+   ],
+   "gap_all": [
+    0.0,
+    -0.9386437715273612,
+    0.9386437715273612,
+    6
+   ],
+   "s1": {
+    "wins": 0.0,
+    "games": 3,
+    "failed": 0
+   },
+   "s2": {
+    "wins": 2.0,
+    "games": 3,
+    "failed": 0
+   },
+   "variant": true
+  },
+  {
+   "name": "I1 g2-0",
+   "wins": 17.0,
+   "games": 24,
+   "origin": "mutate ability: Quaquaval Moxie -> Torrent of g0-m2",
+   "search_score": 0.6923076923076923,
+   "island": 1,
+   "fp_wins": 3.0,
+   "fp_games": 6,
+   "fp_failed": 0,
+   "combined": 0.6930883487561237,
+   "w": 0.0464839094159714,
+   "gap_s1": [
+    0.3333333333333333,
+    -1.1008842432498187,
+    1.7675509099164852,
+    3
+   ],
+   "gap_s2": [
+    0.0,
+    0.0,
+    0.0,
+    3
+   ],
+   "gap_all": [
+    0.16666666666666666,
+    -0.26176363927271773,
+    0.595096972606051,
+    6
+   ],
+   "s1": {
+    "wins": 3.0,
+    "games": 3,
+    "failed": 0
+   },
+   "s2": {
+    "wins": 0.0,
+    "games": 3,
+    "failed": 0
+   },
+   "variant": true
+  },
+  {
+   "name": "I1 g2-3",
+   "wins": 17.0,
+   "games": 24,
+   "origin": "mutate spread: Quaquaval Adamant:2/32/0/0/0/32 -> Jolly:2/32/0/0/0/32 of Island 2 Top 4 (g6-42) (19-opp held-out 82%)",
+   "search_score": 0.6923076923076923,
+   "island": 1,
+   "fp_wins": 2.0,
+   "fp_games": 6,
+   "fp_failed": 0,
+   "combined": 0.6853410305201284,
+   "w": 0.0464839094159714,
+   "gap_s1": [
+    -0.3333333333333333,
+    -3.2017684864996374,
+    2.5351018198329704,
+    3
+   ],
+   "gap_s2": [
+    0.3333333333333333,
+    -1.1008842432498187,
+    1.7675509099164852,
+    3
+   ],
+   "gap_all": [
+    0.0,
+    -0.9386437715273612,
+    0.9386437715273612,
+    6
+   ],
+   "s1": {
+    "wins": 1.0,
+    "games": 3,
+    "failed": 0
+   },
+   "s2": {
+    "wins": 1.0,
+    "games": 3,
+    "failed": 0
+   },
+   "variant": true
+  },
+  {
+   "name": "I2 g3-imm1",
+   "wins": 5.0,
+   "games": 12,
+   "origin": "immigrant",
+   "search_score": 0.42857142857142855,
+   "island": 2,
+   "fp_wins": 2.0,
+   "fp_games": 3,
+   "fp_failed": 0,
+   "combined": 0.4393534470578401,
+   "w": 0.02411021814006889,
+   "gap_s1": [
+    0.0,
+    -2.4841377117503263,
+    2.4841377117503263,
+    3
+   ],
+   "gap_s2": null,
+   "gap_all": [
+    0.0,
+    -2.4841377117503263,
+    2.4841377117503263,
+    3
+   ],
+   "s1": {
+    "wins": 2.0,
+    "games": 3,
+    "failed": 0
+   },
+   "s2": null,
+   "variant": false
+  },
+  {
+   "name": "I2 g0-5",
+   "wins": 14.0,
+   "games": 36,
+   "origin": "init",
+   "search_score": 0.39473684210526316,
+   "island": 2,
+   "fp_wins": 1.0,
+   "fp_games": 3,
+   "fp_failed": 0,
+   "combined": 0.3987324773301343,
+   "w": 0.027052681537731375,
+   "gap_s1": [
+    -0.3333333333333333,
+    -1.7675509099164852,
+    1.1008842432498187,
+    3
+   ],
+   "gap_s2": null,
+   "gap_all": [
+    -0.3333333333333333,
+    -1.7675509099164852,
+    1.1008842432498187,
+    3
+   ],
+   "s1": {
+    "wins": 1.0,
+    "games": 3,
+    "failed": 0
+   },
+   "s2": null,
+   "variant": false
+  },
+  {
+   "name": "I2 g2-0",
+   "wins": 9.0,
+   "games": 24,
+   "origin": "mutate move: Empoleon Surf -> Air Slash of g0-5",
+   "search_score": 0.38461538461538464,
+   "island": 2,
+   "fp_wins": 1.0,
+   "fp_games": 3,
+   "fp_failed": 0,
+   "combined": 0.38874901172098164,
+   "w": 0.0261920752182673,
+   "gap_s1": [
+    -0.3333333333333333,
+    -1.7675509099164852,
+    1.1008842432498187,
+    3
+   ],
+   "gap_s2": null,
+   "gap_all": [
+    -0.3333333333333333,
+    -1.7675509099164852,
+    1.1008842432498187,
+    3
+   ],
+   "s1": {
+    "wins": 1.0,
+    "games": 3,
+    "failed": 0
+   },
+   "s2": null,
+   "variant": false
+  },
+  {
+   "name": "Takeout",
+   "wins": 18.0,
+   "games": 28,
+   "origin": "seed",
+   "search_score": 0.6333333333333333,
+   "island": 1,
+   "fp_wins": 2.0,
+   "fp_games": 6,
+   "fp_failed": 0,
+   "combined": 0.6290048483030939,
+   "w": 0.04761904761904763,
+   "gap_s1": null,
+   "gap_s2": null,
+   "gap_all": null,
+   "s1": {
+    "wins": 2.0,
+    "games": 3,
+    "failed": 0
+   },
+   "s2": {
+    "wins": 0.0,
+    "games": 3,
+    "failed": 0
+   },
+   "variant": false
+  }
+ ]
+}

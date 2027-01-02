@@ -215,3 +215,7 @@ The user cares about statistical honesty more than headline numbers:
       `scripts/foulplay/fp_safeguard.py`). Its training-pool check on the four teams was no better than our bot's score
       (tau 0.33 vs 0.67), so the new search was not set up. Drafts are in `data/runs/fpsearch_draft/`.
     - The re-check needs a true +5.9 points vs Takeout for 80% power (3 finalists).
+  - Follow-up 4: the new M-D singles search is set up but not started (`scripts/foulplay/fp_search.py run|status|stop`,
+    protocol `benchmarks/preregistered/singles_md_fpsafe_protocol.md`). It runs 4 × 50 generations (island 1 from
+    Takeout), then a two-stage Foul Play pre-screen on training opponents: 3 finalists, then `fp_recheck.py --finalists
+    data/runs/fpsearch/finalists.txt`. About 10.5 h + 7.3 h. Fix 8 guards Foul Play's zero-visit crash.

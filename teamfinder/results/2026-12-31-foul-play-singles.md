@@ -33,6 +33,10 @@ Aura Guard and Shed Tail fixes, and froze an overnight re-test of the new packag
   ordering the four teams (four teams is a sanity check only), so the new search was not set up.
 - The re-check needs a true gap of about +5.9 points vs Takeout for an 80% chance to pass.
 
+**Follow-up 4:** the new search is set up and quick-tested, but not started. It runs 4 islands × 50 generations
+(island 1 from Takeout) with no in-search Foul Play checks, then a two-stage Foul Play pre-screen on training opponents
+and the unchanged re-check. Expected about 10.5 h plus 7.3 h for the re-check. Fix 8 guards the Revival Blessing crash.
+
 ## Setup and pins
 
 | component | version |
@@ -899,6 +903,91 @@ than Takeout** to have an 80% chance of passing with 3 finalists (simulated with
 condition costs almost nothing). Chance of passing at a true +3: 22%; +5: 63%; +7: 92%. With 1 finalist the bar is
 5.1 points, with 5 it is 6.3. The Follow-up 2 plan's 6.3 used a slightly larger variance than the re-check showed.
 
+## Follow-up 4 (2027-01-01, late): the new search, set up with a two-stage pre-screen (not started)
+
+User's decision after Follow-up 3: no Foul Play checks during the search; spend that time on a bigger pre-screen at the end.
+
+### Settings and protocol (committed in 0d5b94b before any search game)
+
+- **Protocol:** `benchmarks/preregistered/singles_md_fpsafe_protocol.md`. **Driver:** `scripts/foulplay/fp_search.py`
+  (one resumable command).
+- **Search:** the 2026-12-25 Reg M-D singles search (same config and legality rules, training pool, our bot's singles
+  blend, population 32 / offspring 32 / immigrants 8, 32 opponents per round, eta 2, 2 workers). 4 islands × 50
+  generations, seeds 101–104.
+  - **Island 1 is seeded from Takeout** plus 31 one-step mutations of it (`my_teams.txt` has no other Takeout variant).
+  - Islands 2–4 start from random teams with no usage prior.
+  - No Foul Play games during the search, and no held-out evaluation (`heldout_games = 0`).
+- **Two-stage pre-screen** (our bot on our team, Foul Play on the opponent, training opponents only, shared seeds):
+  - **Stage 1:** top 5 per island (Takeout itself excluded) + Takeout, 64 training opponents × 2 games.
+  - **Stage 2:** the best 8 by combined score + Takeout, the other 236 training opponents × 2 games.
+  - **Ranking:** all 20 by combined score = s_o − w·(s_o − s_f − offset), with w from the Foul Play games each team
+    actually played (about 0.55 at 128 games, 0.85 at 600).
+  - **Kept:** the best 3 that share at most 3 species with each other, at most one Takeout variant.
+  - **Reported alongside:** each team's paired gap vs Takeout on the same opponents (stage 1, stage 2, all).
+  - **Saved** in `prescreen.json`: the orders by our bot's score, by the Foul Play score and by the combined score, so the
+    re-check can show which one predicts best.
+- **Held-out teams** (the 184, and the 133 real_bss) are never played or read. The pre-screen asserts its opponents are
+  the 300 `md-train-*` teams.
+- **Final test:** the existing re-check against Takeout, pass rule unchanged. It needs a true gap of about +5.9 points
+  for 80% power (Follow-up 3, part 5).
+- **One thing to know:** islands tend to converge to one core each. If the best 8 after stage 1 come from only one or
+  two cores, the third finalist can be a stage-1-only candidate (128 Foul Play games, lower weight). The final ranking
+  covers all 20 candidates for exactly that reason.
+
+### Crash guard (fix 8)
+
+- `fp_worker.py` now guards the Revival Blessing crash. When a search sample has no visited option, it is left out of
+  the pick. If no sample is left, one of the listed options is picked uniformly at random. Every other decision goes to
+  Foul Play's pick unchanged. `FP_ZERO_VISIT_GUARD=0` turns it off.
+- Tests in `engine_followup_test.py`:
+  - the unguarded pick reproduces the ZeroDivisionError;
+  - the guarded pick returns a listed option;
+  - with a dead sample, the pick equals Foul Play's on the other samples;
+  - with every sample visited, picks are identical to Foul Play's (same seeds).
+- 0 failures.
+
+### Time
+
+- Timing run today: 3 real-size generations of a random-start island at 53 s each. The 2026-12-25 medians were 59–75 s,
+  before the 2026-12-26 memory-leak fix.
+- **My estimate: about 10.5 h** at 75 s per generation:
+
+| part | games | hours |
+|---|---|---|
+| search | 896,000 | 4.2 |
+| pre-screen stage 1 | 2,688 | 2.4 |
+| pre-screen stage 2 | 4,248 | 3.9 |
+| **total** | | **10.5** |
+
+- At today's 53 s it would be 9.2 h. Foul Play is taken at 1,100 games/h. Under 12 h, so no stage-2 opponents are cut.
+- The re-check afterwards: about 7.3 h (the last one took 7.3 h for 3 finalists + Takeout).
+
+### Quick test (2 islands × 3 generations, tiny population, stage 1 = 3 opponents, stage 2 = best 3 on 3 others)
+
+- **First stop:** stopped after island 1's generation 2 event, with no Python, worker or Foul Play process left.
+- **Resume:** continued at island 1 generation 3 from the checkpoint, then ran island 2.
+- **Second stop:** stopped partway through stage 1 (6 of 21 games).
+- **Changed-settings check:** a resume with changed settings in the manifest was refused.
+- **Repair:** a deliberately broken last line was repaired on resume.
+- **Finish:** the run completed with 33 Foul Play games, no duplicate job ids and 0 failed. All opponents were
+  `md-train-*`.
+- **Output:** `prescreen.md/json` and `finalists.txt` (3 teams, the core and Takeout-variant rules applied).
+- **Re-check link:** `fp_recheck.py run --finalists data/runs/fpsearch_quick/finalists.txt --quick 4` read the 3
+  finalists and added Takeout.
+- Outputs: `results/data/2027-01-01/fpsearch_quick/`.
+
+### Commands (from `teamfinder/`)
+
+```bash
+# start (about 10.5 h); the same command resumes after a stop
+nohup caffeinate -i nice -n 19 .venv/bin/python -u scripts/foulplay/fp_search.py run > data/runs/fpsearch.out 2>&1 &
+.venv/bin/python scripts/foulplay/fp_search.py status   # generations, pre-screen games, measured speed, hours left
+.venv/bin/python scripts/foulplay/fp_search.py stop     # stops the search, its battle workers and Foul Play
+# afterwards: the re-check of the 3 finalists (about 7.3 h), then its report
+nohup caffeinate -i nice -n 19 .venv/bin/python -u scripts/foulplay/fp_recheck.py run --finalists data/runs/fpsearch/finalists.txt --dir data/runs/recheck2 > data/runs/recheck2.out 2>&1 &
+.venv/bin/python scripts/foulplay/fp_recheck.py report --dir data/runs/recheck2
+```
+
 ## Commands for the rest (stage-A package; superseded by the overnight run above)
 
 - **Stage B** (seeds 1–3; the rest of the pre-registered 4-seed comparison): about 1 h per 1,104 games at 300 ms, so
@@ -934,6 +1023,7 @@ condition costs almost nothing). Chance of passing at a true +3: 22%; +5: 63%; +
 - `2027-01-01/recheck/`: the finalist re-check (report, manifest, events, rows gzipped; `power.py` for part 5). Game
   logs stay in `data/runs/recheck/`.
 - `2027-01-01/fpsafe_check/`: the part-3 check (table, JSON, our-bot scores, Foul Play rows).
+- `2027-01-01/fpsearch_quick/`: the new search driver's quick test (pre-screen report and JSON, events, finalists).
 - `benchmarks/real_bss/`: the real held-out pool (`teams.json`) and its import report.
 
 
