@@ -261,6 +261,35 @@ def _sample_remove_guarded(battler, affinities):
 
 if os.environ.get("FP_ILLUSION_GUARD", "1") != "0":
     _search_bss.sample_pkmn_to_remove = _sample_remove_guarded
+
+# FIX 8 (re-check crash, 1 of 7,608 games): after the opponent's Revival Blessing, Foul Play's search for the revive choice
+# returned a sample whose options all have 0 visits, and select_move_from_mcts_results divided by zero in its log line
+# (avg_score = total_score / visits). Guard: only when a sample has no visited option (or no visits at all), it is left
+# out of the pick; if no sample is left, one of the listed options is picked uniformly at random. Decisions where every
+# sample has a visited option go to Foul Play's pick unchanged. FP_ZERO_VISIT_GUARD=0 turns this off.
+def _informative(res):
+    return res.total_visits > 0 and any(o.visits > 0 for o in res.side_one)
+
+
+def _guard_zero_visits(select):
+    def guarded(mcts_results):
+        if all(_informative(r) for r, _, _ in mcts_results):
+            return select(mcts_results)
+        ok = [x for x in mcts_results if _informative(x[0])]
+        opts = sorted({o.move_choice for r, _, _ in mcts_results for o in r.side_one})
+        logging.getLogger(__name__).warning(f"zero-visit-guard: {len(mcts_results) - len(ok)} of {len(mcts_results)} "
+                                            f"samples without a visited option; options {opts}")
+        if ok:
+            return select(ok)
+        if not opts:
+            return select(mcts_results)
+        return _random.choice(opts)
+    return guarded
+
+
+if os.environ.get("FP_ZERO_VISIT_GUARD", "1") != "0":
+    _search_main.select_move_from_mcts_results = _guard_zero_visits(_search_main.select_move_from_mcts_results)
+    _search_bss.select_move_from_mcts_results = _guard_zero_visits(_search_bss.select_move_from_mcts_results)
 _orig_format = modes_base.format_decision
 
 

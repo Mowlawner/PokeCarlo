@@ -1,5 +1,5 @@
 """Foul Play safeguard for singles searches: score teams with Foul Play piloting TRAINING opponents (results note,
-Follow-up 3). The search driver that would use it is a draft, kept outside git (data/runs/fpsearch_draft/).
+Follow-ups 3-4). Used by the pre-screen in fp_search.py (protocol benchmarks/preregistered/singles_md_fpsafe_protocol.md).
 
   fp_safeguard.py check [--opps 64] [--games 2] [--dir DIR]     # part 3: does the new score order the 4 re-checked
                                                                   # teams more like the re-check than our bot's score?

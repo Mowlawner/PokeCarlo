@@ -216,7 +216,35 @@ def illusion_guard():
     check("guarded: identical to Foul Play when an unrevealed Pokemon is left", a == c and set(a) == {"clefable"}, str(set(a)))
 
 
+# ---------------- FIX 8: zero-visit guard (fp_worker._guard_zero_visits), the Revival Blessing crash
+def zero_visit_guard():
+    from types import SimpleNamespace as NS
+    import random
+    import fp.search.main as SM
+
+    def res(opts, total=None):
+        side = [NS(move_choice=k, visits=v, total_score=v * 0.5) for k, v in opts.items()]
+        return NS(side_one=side, total_visits=sum(opts.values()) if total is None else total)
+    dead = [(res({"switch pawmot": 0, "switch metagross": 0}, total=1000), 1.0, 0)]
+    try:
+        W._orig_select_main(dead); crashed = False
+    except ZeroDivisionError:
+        crashed = True
+    check("unguarded: a sample with no visited option -> ZeroDivisionError", crashed)
+    random.seed(4)
+    got = {SM.select_move_from_mcts_results(dead) for _ in range(60)}
+    check("guarded: picks one of the listed options", got == {"switch pawmot", "switch metagross"}, str(got))
+    good = (res({"a": 60, "b": 50, "c": 5}), 0.7, 1)
+    random.seed(5); x = [SM.select_move_from_mcts_results([good, dead[0]]) for _ in range(100)]
+    random.seed(5); y = [W._wrap_select(W._mega_merged_select)([good]) for _ in range(100)]
+    check("guarded: a dead sample is left out, the rest is Foul Play's pick", x == y, str(set(x)))
+    both = [good, (res({"a": 10, "b": 40}), 0.3, 2)]
+    random.seed(6); x = [SM.select_move_from_mcts_results(both) for _ in range(100)]
+    random.seed(6); y = [W._wrap_select(W._mega_merged_select)(both) for _ in range(100)]
+    check("guarded: identical to Foul Play when every sample has visits", x == y)
+
+
 if __name__ == "__main__":
-    aura_guard(); stance_change(); shed_tail(); mega_merge(); illusion_guard()
+    aura_guard(); stance_change(); shed_tail(); mega_merge(); illusion_guard(); zero_visit_guard()
     print(f"{len(FAILS)} failures")
     sys.exit(1 if FAILS else 0)
