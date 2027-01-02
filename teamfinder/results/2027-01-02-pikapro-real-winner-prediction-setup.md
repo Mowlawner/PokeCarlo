@@ -21,3 +21,14 @@ What still kills beliefs: the remaining 11% of decisions, mostly hidden Speed (m
 
 ## 4. Overnight command (`overnight_pred.py`, at most 9 h, resumable)
 Stages: sets -> baseline -> plain (60 games per set, all sets) -> bot (40 games per set, all sets) -> lookahead (12 games per set on as many sets as fit, same order; deadline 8 h 55 min after the first start). The lookahead sets are a prefix of the same random order. Quick test (40 pipeline sets, including a STOP during the bot stage and a resume, and a deadline check) passed; two bugs found and fixed by it (an old log line re-triggering the stop; a deadline mistaken for a stop). Expected plan: with 1,500 kept sets about 3.3 h for the fast pilots and 541 lookahead sets (5.4 h); with 1,000 kept, 650 lookahead sets; with 2,000, 431.
+
+## Download finished; roster cap 3 vs 10 (2027-01-02, before any prediction result)
+Downloaded 2,080 set files, 5,010 replays (1,999 sets after regrouping by the log's set id; 81 incomplete, 19 without 2 wins). Fixed on the way: `pred_sets.py` did not read the set id from the real log markup (`Game 3</strong> of <a ...>`), so every set was dropped; the earlier pipeline check used single games and never exercised it.
+
+| roster cap | kept sets | rated both | "new" window | largest player+roster component | components |
+| --- | --- | --- | --- | --- | --- |
+| 3 | 914 | 877 | 344 | 409 (45%) | 210 |
+| 10 | 1,265 | 1,218 | 506 | 1,090 (86%) | 116 |
+
+(The player cap of 3 and the one-set-per-pair rule never bind.) Power on the real component structure (`pred_power_real.py`, cluster-robust SE, 877 rated sets for cap 3 vs 1,218 for cap 10, 0.2 correlation of z with the rating difference): cap 3 b_z=0.10: 0.41, b_z=0.25: 0.95; cap 10: 0.75 / 1.00. The cap-10 numbers are not trustworthy: with one cluster holding 86% of the sets the cluster-robust variance is badly underestimated and the bootstrap has effectively one big cluster.
+**Decision by the amendment's rule: keep 3.** Rule (a) passes (+38% sets), (b) fails (largest component 86%, limit 10%), so (c) is not used. **Problem found in the original design:** even with cap 3 the player+roster grouping already gives a 45% component (linking by player alone: largest 2%; by roster alone: 4%), so the pre-registered cluster bootstrap is weaker than the design-effect 1.15 assumed. Not changed (the grouping is the user's instruction); options are in the chat summary. Lookahead coverage with cap 3: 669 sets (640 rated), 12 games per set; estimated total 8.99 h. Default `--roster-cap` is 3.

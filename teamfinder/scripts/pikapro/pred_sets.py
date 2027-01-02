@@ -59,7 +59,7 @@ def read_game(log):
         elif len(q) > 2 and q[1] == "win": win = q[2]
         elif len(q) > 2 and q[1] == "turn" and q[2].isdigit(): turn = max(turn, int(q[2]))
         elif q[1:2] == ["uhtml"] and "bestof" in l:
-            m = re.search(r"Game (\d) of <a href=\"/game-bestof3-([^\"]+)\"", l)
+            m = re.search(r"Game (\d)(?:</strong>)? of <a href=\"/game-bestof3-([^\"]+)\"", l)
             if m: gn, sid = int(m.group(1)), m.group(2)
     return dict(players=pl, sheets=sheets, winner=win, turn=turn, sid=sid, gn=gn)
 
@@ -92,7 +92,7 @@ def sets_from_single(d, limit):
     return out, {}
 
 
-def build(raw, drop, caps=True, engine_check=False, seed=1, roster_cap=10):
+def build(raw, drop, caps=True, engine_check=False, seed=1, roster_cap=3):
     recs = []
     for s in raw:
         gs = s["games"]; a, b = s["names"]; h = int(hashlib.sha1(s["id"].encode()).hexdigest(), 16) % 2; X, Y = (a, b) if h == 0 else (b, a)
@@ -128,7 +128,7 @@ def build(raw, drop, caps=True, engine_check=False, seed=1, roster_cap=10):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["build"]); ap.add_argument("--sets-dir"); ap.add_argument("--single-game-dir"); ap.add_argument("--limit", type=int, default=10 ** 9)
-    ap.add_argument("--out", required=True); ap.add_argument("--engine-check", action="store_true"); ap.add_argument("--roster-cap", type=int, default=10); a = ap.parse_args()
+    ap.add_argument("--out", required=True); ap.add_argument("--engine-check", action="store_true"); ap.add_argument("--roster-cap", type=int, default=3); a = ap.parse_args()
     raw, drop = sets_from_single(a.single_game_dir, a.limit) if a.single_game_dir else sets_from_dir(a.sets_dir)
     recs, drop = build(raw, drop, engine_check=a.engine_check, roster_cap=a.roster_cap)
     rated = [r for r in recs if r["rx"] and r["ry"]]
