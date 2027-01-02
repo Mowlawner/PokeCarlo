@@ -32,3 +32,27 @@ Downloaded 2,080 set files, 5,010 replays (1,999 sets after regrouping by the lo
 
 (The player cap of 3 and the one-set-per-pair rule never bind.) Power on the real component structure (`pred_power_real.py`, cluster-robust SE, 877 rated sets for cap 3 vs 1,218 for cap 10, 0.2 correlation of z with the rating difference): cap 3 b_z=0.10: 0.41, b_z=0.25: 0.95; cap 10: 0.75 / 1.00. The cap-10 numbers are not trustworthy: with one cluster holding 86% of the sets the cluster-robust variance is badly underestimated and the bootstrap has effectively one big cluster.
 **Decision by the amendment's rule: keep 3.** Rule (a) passes (+38% sets), (b) fails (largest component 86%, limit 10%), so (c) is not used. **Problem found in the original design:** even with cap 3 the player+roster grouping already gives a 45% component (linking by player alone: largest 2%; by roster alone: 4%), so the pre-registered cluster bootstrap is weaker than the design-effect 1.15 assumed. Not changed (the grouping is the user's instruction); options are in the chat summary. Lookahead coverage with cap 3: 669 sets (640 rated), 12 games per set; estimated total 8.99 h. Default `--roster-cap` is 3.
+
+## Amendment 2 implemented: official CI, coverage check, power (2027-01-02, fake outcomes only, no real result exists)
+Code: `pred_ci.py` (player bootstrap, roster bootstrap, dyadic sandwich with PSD-projected sharing matrix, official = widest), `pred_analyze.py` now uses it for b_z, the cross-fitted gain and the pilot-minus-baseline difference and reports all three each time (`b_z_cis`, `crossfit_gain_cis`, `gain_minus_baseline.cis`); folds are by player cluster. Cap-3 list (877 rated sets): 450 player clusters (largest 14), 399 roster clusters (largest 33). `pred_coverage.py` runs the fake-outcome check and the power.
+
+**Coverage on fake outcomes** (real cap-3 rated sets, winners from rating + roster and player effects, SD 0.3, plus a fake pilot feature as clustered as a real one but with no effect; 1,000 data sets, 500 bootstrap replicates; required >= 93%):
+
+| statistic (true value 0) | player | roster | dyadic | **official** (Wilson) |
+| --- | --- | --- | --- | --- |
+| b_z | 93.9% | 93.9% | 96.0% | **96.1%** [94.7, 97.1] |
+| paired gain difference, two fake features | 95.9% | 95.7% | 96.3% | **96.6%** [95.3, 97.6] |
+
+Passed, so nothing else was changed. The two bootstrap CIs alone sit just under 95%, the dyadic one is a little conservative, the widest of the three is at 96%.
+
+**Power with the official CI** (same simulation, true b_z in the outcome; 500 data sets each; share whose official lower end is above 0):
+
+| sample | b_z = 0.10 (weak) | b_z = 0.25 (moderate) |
+| --- | --- | --- |
+| all 877 rated sets (plain net, our bot, roster baseline) | 19% [16, 23] | 89% [86, 92] |
+| the 641 rated sets of the first 669 kept (lookahead) | 16% [13, 20] | 76% [72, 80] |
+
+(The older i.i.d. simulation, `pred_power.py`, promised 63% for weak and 87-97% for moderate effects at 3,000+ sets; that is superseded, because the cap leaves only 914 sets and the CI is now wider.) **A failed test therefore rules out only effects we had good power to detect: a moderate effect (b_z about 0.25, odds x1.28 per SD) for the plain net and our bot, a somewhat larger one for the lookahead; a weak effect (b_z 0.10) would usually be missed by every pilot.** The lookahead's 12 games per set also attenuate its measured effect.
+
+**Parser test** (`tests/test_pred_sets_parser.py`, real best-of-three in `tests/data/bo3_real_set.json`, 3 logs of one set): set id and game number are read, the set is regrouped (also when its games sit in different files), filtered and oriented. With the old regex 3 of the 4 tests fail. The set-id bug was invisible before because the earlier pipeline check used one-game "sets".
+**Report step on fake data:** `overnight_pred.py report` on fake results for the real cap-3 list ran in 32 s and printed all three CIs per pilot (no conclusion drawn).
