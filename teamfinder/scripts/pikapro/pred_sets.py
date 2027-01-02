@@ -92,7 +92,7 @@ def sets_from_single(d, limit):
     return out, {}
 
 
-def build(raw, drop, caps=True, engine_check=False, seed=1):
+def build(raw, drop, caps=True, engine_check=False, seed=1, roster_cap=10):
     recs = []
     for s in raw:
         gs = s["games"]; a, b = s["names"]; h = int(hashlib.sha1(s["id"].encode()).hexdigest(), 16) % 2; X, Y = (a, b) if h == 0 else (b, a)
@@ -120,7 +120,7 @@ def build(raw, drop, caps=True, engine_check=False, seed=1):
             pk = tuple(sorted((r["X"], r["Y"]))); rk = (tuple(r["roster_x"]), tuple(r["roster_y"]))
             if pk in pairs: drop["repeat of the same two players"] = drop.get("repeat of the same two players", 0) + 1; continue
             if per_p.get(r["X"], 0) >= 3 or per_p.get(r["Y"], 0) >= 3: drop["player cap (3)"] = drop.get("player cap (3)", 0) + 1; continue
-            if per_r.get(rk[0], 0) >= 3 or per_r.get(rk[1], 0) >= 3: drop["roster cap (3)"] = drop.get("roster cap (3)", 0) + 1; continue
+            if per_r.get(rk[0], 0) >= roster_cap or per_r.get(rk[1], 0) >= roster_cap: drop[f"roster cap ({roster_cap})"] = drop.get(f"roster cap ({roster_cap})", 0) + 1; continue
             pairs.add(pk); per_p[r["X"]] = per_p.get(r["X"], 0) + 1; per_p[r["Y"]] = per_p.get(r["Y"], 0) + 1; per_r[rk[0]] = per_r.get(rk[0], 0) + 1; per_r[rk[1]] = per_r.get(rk[1], 0) + 1; kept.append(r)
         recs = kept
     return recs, drop
@@ -128,9 +128,9 @@ def build(raw, drop, caps=True, engine_check=False, seed=1):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["build"]); ap.add_argument("--sets-dir"); ap.add_argument("--single-game-dir"); ap.add_argument("--limit", type=int, default=10 ** 9)
-    ap.add_argument("--out", required=True); ap.add_argument("--engine-check", action="store_true"); a = ap.parse_args()
+    ap.add_argument("--out", required=True); ap.add_argument("--engine-check", action="store_true"); ap.add_argument("--roster-cap", type=int, default=10); a = ap.parse_args()
     raw, drop = sets_from_single(a.single_game_dir, a.limit) if a.single_game_dir else sets_from_dir(a.sets_dir)
-    recs, drop = build(raw, drop, engine_check=a.engine_check)
+    recs, drop = build(raw, drop, engine_check=a.engine_check, roster_cap=a.roster_cap)
     rated = [r for r in recs if r["rx"] and r["ry"]]
     Path(a.out).write_text(json.dumps(dict(sets=recs, summary=dict(raw_sets=len(raw), kept=len(recs), rated_both=len(rated), new_window=sum(r["window"] == "new" for r in recs), dropped=drop)), indent=1))
     print(json.dumps(dict(raw_sets=len(raw), kept=len(recs), rated_both=len(rated), new_window=sum(r["window"] == "new" for r in recs), dropped=drop)))
