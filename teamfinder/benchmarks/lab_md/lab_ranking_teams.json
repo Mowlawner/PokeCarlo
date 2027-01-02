@@ -7,55 +7,72 @@
    "lab": 41.3,
    "header": "Search No Species Prior/Top 1 (g7-17) (91.0%)",
    "cells": "dec11",
-   "note": "roster Tyranitar Mimikyu Zoroark-Hisui Mamoswine Empoleon Charizard; the sheet used by the lab-md-gap work"
+   "note": "roster Tyranitar Mimikyu Zoroark-Hisui Mamoswine Empoleon Charizard; the sheet used by the lab-md-gap work",
+   "cells_original3": true
   },
   {
    "label": "Fire/Water/Grass team 1 Hydrapple Sneasler",
    "lab": 41.2,
-   "header": "Lab/Fire/Water/Grass team 1 Hydrapple+Sneasler"
+   "header": "Lab/Fire/Water/Grass team 1 Hydrapple+Sneasler",
+   "cells": "hydrapple",
+   "cells_original3": false
   },
   {
    "label": "Team 2 Mega Feraligatr",
    "lab": 41.0,
-   "header": "Lab/Team 2 Mega Feraligatr"
+   "header": "Lab/Team 2 Mega Feraligatr",
+   "cells": "feraligatr",
+   "cells_original3": false
   },
   {
    "label": "Dragon Cheer",
    "lab": 38.5,
-   "header": "Lab/Dragon Cheer"
+   "header": "Lab/Dragon Cheer",
+   "cells": "dragoncheer",
+   "cells_original3": false
   },
   {
    "label": "Clean Break",
    "lab": 34.8,
    "header": "Lab/Clean Break",
    "cells": "cleanbreak",
-   "note": "also called Heist Crew; roster Sneasler Indeedee Clefable Grapploct Heatran Rotom-Wash; lab-md-gap's 'User/Clean Break' is not in any committed team file"
+   "note": "also called Heist Crew; roster Sneasler Indeedee Clefable Grapploct Heatran Rotom-Wash; lab-md-gap's 'User/Clean Break' is not in any committed team file",
+   "cells_original3": true
   },
   {
    "label": "Team 1 Corviknight",
    "lab": 32.0,
-   "header": "Lab/Team 1 Corviknight"
+   "header": "Lab/Team 1 Corviknight",
+   "cells": "corviknight",
+   "cells_original3": false
   },
   {
    "label": "Skarmory Garchomp",
    "lab": 30.5,
-   "header": "Lab/Skarmory+Garchomp"
+   "header": "Lab/Skarmory+Garchomp",
+   "cells": "skarmgarchomp",
+   "cells_original3": false
   },
   {
    "label": "Team 3 Mega Charizard X",
    "lab": 26.8,
-   "header": "Lab/Team 3 Mega Charizard X"
+   "header": "Lab/Team 3 Mega Charizard X",
+   "cells": "charizardx",
+   "cells_original3": false
   },
   {
    "label": "Island 2 Cryogonal",
    "lab": 26.2,
    "header": "Search No Prior Long/1 Island 2 Top 1 (g29-22) Milotic Ceruledge Annihilape, no Mega (79.3%)",
-   "cells": "island2"
+   "cells": "island2",
+   "cells_original3": true
   },
   {
    "label": "Skarmory Clefable",
    "lab": 25.5,
-   "header": "Lab/Skarmory+Clefable"
+   "header": "Lab/Skarmory+Clefable",
+   "cells": "skarmclefable",
+   "cells_original3": false
   }
  ]
 }
